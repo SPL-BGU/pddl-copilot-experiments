@@ -904,3 +904,16 @@
   mark on `NUMBERS.md` S2-C (its solve and simulate rows) and a comment above "What the
   Tool Costs" in `paper/supplement_source.tex`. Neither text was rewritten.
 
+## 2026-11-29 — The open pull requests merged; the token analysis stays out of the ICAPS paper
+
+- **Decided (Omer, 2026-11-29): merge whatever is open.** PRs #154, #155, #156 and #157
+  are merged. Overleaf was pulled first (no co-author change).
+- **Decided (Omer, 2026-11-29): the token metrics do not enter the ICAPS paper.** They
+  stay as an analysis made on 2026-11-26, kept with its date, and may be added if a
+  full thesis text is written. Carried out before the merge: the optional section and
+  its three figure files were removed from `paper/` (so `main.tex` is the paper of PR
+  #156 and nothing of it reached Overleaf); the report and figures moved to
+  `reference/token_consumption/` with a status note at the top (`MOVES.md`). The
+  script, its table generator and its tests are kept. The dated marks on the two
+  older cost claims it contradicts stay.
+

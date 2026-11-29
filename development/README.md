@@ -76,8 +76,15 @@ paper is edited on a short branch off `main` (`STATUS.md`, "Rules that bind ever
 
 **The registered runs after the May sweep: the October rerun, the control, the matched run**
 
+- Token consumption with and without the tools: `token_consumption/` (report and eight
+  figures; `tools/reanalysis/token_consumption.py`). An analysis of 2026-11-26,
+  descriptive and unregistered. **Not in the ICAPS paper** (Omer, 2026-11-29); a dated
+  record that may enter the thesis text.
+- The Claude run (Haiku 5.5, Sonnet 5.5; the paper's Frontier Models table):
+  `frontier55_prereg.md` (registration and freeze record), `frontier55_readout.md`,
+  `frontier55_traceability.md`, `frontier55_t8_audit/`.
 - The matched run (RQ1 on solve and simulate): `matched_run_prereg.md`, its registration
-  and freeze record, arrives with PR #152. `datasets_breakdown.md` is the record of why
+  and freeze record, and `matched_run_readout.md`. `datasets_breakdown.md` is the record of why
   the run exists: every corpus we own, its fault, which question it supports cleanly,
   and Omer's choice of the small matched run (2026-11-25).
 - The corrected-prompt control: `control_prompt_fix_plan.md` (the plan of 2026-11-23,

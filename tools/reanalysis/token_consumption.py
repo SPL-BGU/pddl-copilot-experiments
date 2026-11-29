@@ -4,7 +4,7 @@
     python -m tools.reanalysis.token_consumption \\
         --results /abs/pddl-copilot-experiments/results \\
         --marketplace /abs/pddl-copilot-experiments/external/pddl-copilot-5e4f9c0 \\
-        [--out tools/reanalysis/out] [--figs development/token_consumption] [--cache FILE]
+        [--out tools/reanalysis/out] [--figs development/reference/token_consumption] [--cache FILE]
 
 No registration covers anything here. It reads three corpora, never pools them, and
 never lets a figure of one stand for a cell of another:
@@ -1835,7 +1835,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=HERE / "out")
     ap.add_argument("--filed", type=Path, default=HERE / "out",
                     help="where out/matched_run.json and out/frontier55.json are filed")
-    ap.add_argument("--figs", type=Path, default=REPO / "development" / "token_consumption")
+    ap.add_argument("--figs", type=Path, default=REPO / "development" / "reference" / "token_consumption")
     ap.add_argument("--cache", type=Path, help="pickle of the graded trial records (speeds re-runs)")
     args = ap.parse_args(argv)
     args.rerun_root = args.canonical_root = args.gt_cache = args.plan_verdicts = None

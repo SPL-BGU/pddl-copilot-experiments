@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""LaTeX rows of the paper's optional token table, from out/token_consumption.json.
+"""LaTeX rows of a token table, from out/token_consumption.json. The table is NOT in the
+ICAPS paper (Omer, 2026-11-29); the generator is kept with the analysis for the thesis.
 
     python -m tools.reanalysis.token_consumption_tex [--json FILE] [--out FILE]
 

@@ -1,5 +1,14 @@
 # Token consumption with and without the tools
 
+> **Status (2026-11-29): a dated record, not part of the ICAPS paper.** This analysis was
+> made on 2026-11-26. Omer decided on 2026-11-29 not to bring it into the ICAPS paper;
+> it is kept as it was made and may be added if a full thesis text is written. For a few
+> hours on 2026-11-26 it sat in `paper/main.tex` as an optional section before the
+> appendix; that section and its three figure files were removed from `paper/` before
+> the merge and never reached Overleaf. The numbers below describe the data as of
+> 2026-11-26 (the matched run, the October rerun, the Claude run of Haiku 5.5 and
+> Sonnet 5.5). Nothing here was registered. Its three sources are unverified.
+
 *2026-11-26. For Omer. Descriptive and post hoc: no registration covers any of this, and
 nothing here is a test. All numbers come from one script,
 `tools/reanalysis/token_consumption.py`, which writes the full tables to
@@ -279,11 +288,9 @@ figures are never mixed in one column.
 
 ## What this could add to the paper (outline only)
 
-**Since 2026-11-26 the material sits in an optional section before the appendix of
-`paper/main.tex` (Table tokens and three figures: coverage on solve, the solve
-multiplier against the cache price, where the simulate tokens go), by Omer's decision.
-It has no body text yet and is not in the outline.** The items below remain the
-candidates for the text.
+**Not in the ICAPS paper (Omer, 2026-11-29; see the status note at the top).** The
+items below were the candidates as of 2026-11-26 and are kept for a thesis text. The
+table rows for such a text come from `tools/reanalysis/token_consumption_tex.py`.
 
 - **RQ1, solve, one sentence.** Numbers: tokens per right plan, tools (plain) over no
   tools, 2.2 / 3.1 / 4.7 (Qwen3.5-9B / Gemma-26B / Qwen3.6-35B), with intervals [1.30,

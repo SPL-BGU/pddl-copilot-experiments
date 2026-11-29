@@ -1,5 +1,13 @@
 # MOVES.md — old path → new path, and deleted files
 
+## 2026-11-29: the token-consumption analysis filed as a record
+
+| old path | new path | why |
+|---|---|---|
+| `development/token_consumption/` (the report `README.md` and eight figures, PDF and PNG) | `development/reference/token_consumption/` | an analysis of 2026-11-26 that Omer decided on 2026-11-29 not to bring into the ICAPS paper; kept as a dated record, possibly for the thesis. Last present at the old path at commit `fdfe12a` |
+
+**Deleted:** `paper/figures/tok_coverage_solve.pdf`, `tok_cache_price_solve.pdf`, `tok_simulate_where_tokens_go.pdf` (copies made for the optional paper section; last present at commit `fdfe12a`; the originals are in the folder above). The optional section itself is in `paper/main.tex` at that commit.
+
 ## The clean-up of 2026-11-25
 
 Omer approved the clean-up list on 2026-11-25 (the list itself was
