@@ -187,8 +187,8 @@ baseline's numbers until Omer rewrites them. Generators: `paper/README.md`.
    analysis. The two older cost claims it contradicts keep their dated marks
    (`NUMBERS.md` S2-C; the supplement source's "What the Tool Costs"). Nothing is open
    on it for the paper; before any later use, its three sources are to be verified.
-   `paper_outline.md` still lists "cost in tokens" among the supplement's items; that
-   line is older than this analysis and is Omer's to keep or drop.
+   "Cost in tokens" is also out of the supplement's list in `paper_outline.md` (Omer,
+   2026-11-29).
 3. The GPT and hosted Qwen runs: review the runners, itemize the cost, pilot, run,
    once the keys exist. Before any paid request the itemized cost goes to Omer; stop
    and ask if an estimate passes 500 dollars.

@@ -926,4 +926,11 @@
   is open.
 - **Left open, Omer's:** `paper_outline.md` lists "cost in tokens" among the
   supplement's items; the line is older than this analysis and was not changed.
+- **Decided (Omer, 2026-11-29, later the same day): "cost in tokens" leaves the
+  supplement's list in `paper_outline.md` too.** Item 5 of that list now reads: thinking
+  on; the two small models; contamination (renamed domains). This closes the point left
+  open above. The older subsection "What the Tool Costs" stays in
+  `paper/supplement_source.tex` as raw material with its dated warning; it is not planned
+  for the supplement. Section 13 of the outline was brought up to date in the same edit
+  (the frontier run and the rebuilt tables are done).
 

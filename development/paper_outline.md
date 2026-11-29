@@ -319,7 +319,7 @@ answer while the model only chooses the tool and checks the result.
    both gradings.
 3. All registrations, deviations and tripwire audits.
 4. Every prompt verbatim; one example per task; domain sizes.
-5. Thinking on; the two small models; contamination (renamed domains); cost in tokens.
+5. Thinking on; the two small models; contamination (renamed domains).
 6. The context-window pilot; the JSON constraint pilot; the second gradings.
 7. PlanBench in full. The old Claude runs if a new frontier run replaces them.
 8. Plan-length table; per-wording and per-domain tables.
@@ -361,7 +361,7 @@ items.
 1. The matched run: done 2026-11-26 (`reference/matched_run_readout.md`).
 2. (Not now: Omer, 2026-11-26.) Delivered rates on validate_domain and validate_problem, tools against no tools,
    from the October run (4.2).
-3. The frontier run, once 12.1 is answered.
+3. The frontier run: done 2026-11-26 (`reference/frontier55_readout.md`; section 7).
 4. Tables and figures rebuilt on the matched run (solve by plan length, simulate by
    trace length, plan length, and a table of the three arms with their paired
-   differences): in work on branch `paper/rq1-matched-run`, 2026-11-26.
+   differences): done, on `main` since 2026-11-29 (PR #154).
