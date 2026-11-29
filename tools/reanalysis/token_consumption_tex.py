@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""LaTeX rows of the paper's optional token table, from out/token_consumption.json.
+"""LaTeX rows of the token table, from out/token_consumption.json.
+
+The table is not in the ICAPS 2027 paper (Omer, 2026-11-29). It is kept, with its section,
+in `development/token_consumption/section_for_thesis.tex` for a possible thesis.
 
     python -m tools.reanalysis.token_consumption_tex [--json FILE] [--out FILE]
 
@@ -8,7 +11,7 @@ no registration). No trial is read and nothing is computed again: each cell is a
 of that file, formatted. Halts unless the file records the four frozen package hashes.
 
 Writes `tools/reanalysis/out/tex/tok_main.tex`, the rows between \\midrule and
-\\bottomrule of Table `tab:tokens` in `paper/main.tex`: the three open-weight models by
+\\bottomrule of Table `tab:tokens` in that file: the three open-weight models by
 the five tasks (solve and simulate from the matched run, the three validation tasks from
 the October rerun; tools arm = plain wording), then a group label and the two Claude
 models by the five tasks. Columns:
@@ -20,7 +23,7 @@ models by the five tasks. Columns:
      whose band from the bounds on the cached share is in the json and md only)
   5. break-even token budget (thousands; a dash where there is none)
 
-`paper/main.tex` holds a pasted copy; after a new output, run this again and paste again.
+That file holds a pasted copy; after a new output, run this again and paste again.
 Never edit a number in the tex by hand.
 """
 from __future__ import annotations

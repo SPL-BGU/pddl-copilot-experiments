@@ -1,5 +1,12 @@
 # Token consumption with and without the tools
 
+> **Status (Omer, 2026-11-29): an analysis that was made, and is not part of the ICAPS
+> 2027 paper.** It stays here as it was written on 2026-11-26, under that date, and may
+> be added if a full thesis is written. Nothing in `paper/` uses it. The section that
+> stood in `paper/main.tex` for three days is kept as `section_for_thesis.tex` in this
+> folder. Before any later use: check that the corpora it reads are still the lead ones,
+> and verify its three sources.
+
 *2026-11-26. For Omer. Descriptive and post hoc: no registration covers any of this, and
 nothing here is a test. All numbers come from one script,
 `tools/reanalysis/token_consumption.py`, which writes the full tables to
@@ -279,11 +286,13 @@ figures are never mixed in one column.
 
 ## What this could add to the paper (outline only)
 
-**Since 2026-11-26 the material sits in an optional section before the appendix of
-`paper/main.tex` (Table tokens and three figures: coverage on solve, the solve
-multiplier against the cache price, where the simulate tokens go), by Omer's decision.
-It has no body text yet and is not in the outline.** The items below remain the
-candidates for the text.
+**From 2026-11-26 to 2026-11-29 the material sat in an optional section before the
+appendix of `paper/main.tex` (Table tokens and three figures: coverage on solve, the
+solve multiplier against the cache price, where the simulate tokens go). On 2026-11-29
+Omer decided it does not enter the ICAPS 2027 paper; the section was taken out and is
+kept as `section_for_thesis.tex` in this folder (table, figures and captions, no body
+text).** The items below are what was considered for the paper; they remain the
+candidates if the material is used in a thesis.
 
 - **RQ1, solve, one sentence.** Numbers: tokens per right plan, tools (plain) over no
   tools, 2.2 / 3.1 / 4.7 (Qwen3.5-9B / Gemma-26B / Qwen3.6-35B), with intervals [1.30,
