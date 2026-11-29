@@ -1,8 +1,7 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-11-26, afternoon (the matched run is complete, analysed and
-read out; the Claude run is being collected and its analysis is under review before the
-freeze). The step-by-step record of earlier work is in
+*Content last refreshed: 2026-11-29 (PRs #154 to #158 merged, no PR open; the token
+analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
 `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
@@ -30,7 +29,7 @@ his advisors. The paper is also Omer's thesis.
 | RQ2, RQ3 | the October rerun, tool arms (`results/delivered-rerun`) | final |
 | RQ1 on validate_domain, validate_problem, validate_plan | the October rerun, tool arms against its own no-tools arm | final |
 | RQ1 on solve and simulate | **the matched run** (below) | complete and analysed 2026-11-26; readout with Omer |
-| Frontier rows | a new Claude run (below) | Haiku 5.5 and Sonnet 5.5; complete and analysed 2026-11-26; readout with Omer (PR #155) |
+| Frontier rows | a new Claude run (below) | Haiku 5.5 and Sonnet 5.5; complete and analysed 2026-11-26; readout with Omer (PR #155, merged 2026-11-29) |
 | PlanBench | its own registered study | final, left as it is |
 
 Supplement material, in full, with one pointer sentence in the body: the May sweep
@@ -69,7 +68,7 @@ run approved earlier that day.
   with the tool named). Simulate: no model has tools ahead; for Gemma-26B the unaided
   arm is ahead, -14.0 [-25.3, -3.7], not after Holm. Unaided solve 41.3 to 68.3%; with
   tools 79.3 to 94.0% (plain), 90.0 to 94.7% (steered).
-- **Tables and figures rebuilt (Omer, 2026-11-26: "Yes, rebuild"), PR #154, open.**
+- **Tables and figures rebuilt (Omer, 2026-11-26: "Yes, rebuild"), PR #154, merged 2026-11-29.**
   Tables rq1-simulate, rq1-solve and rq1-planlen and the two by-length figures now take
   their open-model rows from this run (`tools/reanalysis/rq1_matched_metrics.py`, which
   halts unless its counts equal the frozen analysis output; `NUMBERS.md`, block
@@ -98,7 +97,7 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   `--marketplace-path external/pddl-copilot-5e4f9c0` and `--max-usd`); they resume and
   never resend a batch; a leftover `.lock` is removed by hand. Both arms of a model are
   meant to fall on one UTC day (registration, section 6).
-  **Complete and analysed (2026-11-26), PR #155, open.** All four folders hold 4,560
+  **Complete and analysed (2026-11-26), PR #155, merged 2026-11-29.** All four folders hold 4,560
   rows; every request on 2026-11-26 UTC; no refusal, no error row; spend 20.25 dollars
   (Haiku) and 294.49 (Sonnet). The analysis (`tools/reanalysis/frontier55.py`) was
   frozen at package hash `0cbb69b7…` before any row was read (freeze commit `621f07c`;
@@ -117,7 +116,7 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   prose, which the grade does not accept (a post hoc description).
   **These are not the old runs' models:** the merged draft's "22 to 29% unaided solve"
   is Haiku 4.5 and Sonnet 4.6 and does not describe this run.
-  **In the paper (Omer, 2026-11-26: "Yes, build it"), PR #156, open:** a subsection
+  **In the paper (Omer, 2026-11-26: "Yes, build it"), PR #156, merged 2026-11-29:** a subsection
   "Frontier Models" at the end of the Results holding Table claude (ten rows, read
   from the frozen output by `tools/reanalysis/frontier55_tex.py`) and no text yet. The
   rows of the earlier Claude runs left the six body tables that carried them and the
@@ -146,19 +145,18 @@ the supplement, not compiled, not on Overleaf): the Supporting Analyses, the Met
 appendix parts that served them, the repair history of the Results with its appendix
 record, and thinking-on in RQ2. Sentences in `main.tex` that still point at moved parts
 carry a `% TODO(Omer)` comment. RQ1's solve and simulate tables and figures are rebuilt
-on the matched run in PR #154 (open); the paragraphs around them still quote the control
+on the matched run (PR #154); the paragraphs around them still quote the control
 baseline's numbers until Omer rewrites them. Generators: `paper/README.md`.
 
 ## Next steps
 
 **For Omer**
 
-1. Merge PR #154 (the RQ1 tables and figures on the matched run), or say what to
-   change. Its body lists the sentences that quote superseded numbers.
-2. Merge PR #156 (it sits on top of #154 and holds #155, so merging it alone brings
-   all three in), or merge #154, #155 and #156 in that order. Say whether a second,
-   descriptive reading of Haiku's prose traces on simulate is wanted
-   (`reference/frontier55_readout.md`, section 5).
+1. PRs #154 to #158 are merged (2026-11-29). The body of #154 lists the sentences
+   that quote superseded numbers; the body of #156 lists the 27 paragraphs that quote
+   the earlier Claude runs.
+2. Say whether a second, descriptive reading of Haiku's prose traces on simulate is
+   wanted (`reference/frontier55_readout.md`, section 5).
 3. For the GPT and hosted Qwen runs: set `OPENAI_API_KEY` and `NOVITA_API_KEY` in the
    shell (not set on 2026-11-26); say yes or no to GPT at reasoning "low" (it cannot be
    turned off); answer the draft's open questions (GPT's output cap counts its hidden
@@ -177,14 +175,20 @@ baseline's numbers until Omer rewrites them. Generators: `paper/README.md`.
 
 **For the session**
 
-1. The matched run: done; PR #154 carries the tables and figures.
+1. The matched run: done; PR #154 carried the tables and figures.
 2. The Claude run: done; PR #155, and its table in the paper in PR #156.
-   The token-consumption analysis Omer asked for on 2026-11-26 is done: PR #157
-   (branch `analysis/token-consumption`; report in `development/token_consumption/README.md`;
-   descriptive and post hoc; no paper file). It still needs: Omer's choice of what
-   enters the outline, dated marks on the two older cost claims it contradicts (the
-   supplement source's "What the Tool Costs"; `NUMBERS.md` S2-C solve and simulate
-   rows), and its three sources verified before any citation.
+   The token-consumption analysis Omer asked for on 2026-11-26 is done: PRs #157 and
+   #158 (report in `development/token_consumption/README.md`;
+   descriptive and post hoc). **Not in the ICAPS paper (Omer, 2026-11-29):** it is kept
+   as an analysis that was made, under its date of 2026-11-26, and may be added if a
+   full thesis is written. The optional section that stood in `paper/main.tex` since
+   2026-11-26 was taken out before the merge and is kept as
+   `development/token_consumption/section_for_thesis.tex`; nothing in `paper/` uses the
+   analysis. The two older cost claims it contradicts keep their dated marks
+   (`NUMBERS.md` S2-C; the supplement source's "What the Tool Costs"). Nothing is open
+   on it for the paper; before any later use, its three sources are to be verified.
+   `paper_outline.md` still lists "cost in tokens" among the supplement's items; that
+   line is older than this analysis and is Omer's to keep or drop.
 3. The GPT and hosted Qwen runs: review the runners, itemize the cost, pilot, run,
    once the keys exist. Before any paid request the itemized cost goes to Omer; stop
    and ask if an estimate passes 500 dollars.
@@ -244,8 +248,12 @@ metadata; anything attached is an anonymous copy (PR #134, closed, holds the rel
 
 Merged: #130, #133, #135, #136, #138 to #143 (2026-11-22), #145 to #148 (2026-11-23),
 #149, #150 and #151 (2026-11-25), #152 (the matched run's registration and frozen
-analysis) and #153 (the repository clean-up) on 2026-11-26. Closed: #132, #137
-(branches kept).
+analysis) and #153 (the repository clean-up) on 2026-11-26. On 2026-11-29: #154 (the
+RQ1 solve and simulate tables and figures rebuilt on the matched run), #156 (the Claude
+table in a subsection of its own and the earlier Claude rows out of the body; it held
+#155, the Claude run, which came in with it), and #158 (the token-consumption analysis,
+kept as an analysis and out of the paper; it held #157, which came in with it).
+Closed: #132, #137 (branches kept).
 
 Closed without merging (state checked 2026-11-26):
 
@@ -255,11 +263,7 @@ Closed without merging (state checked 2026-11-26):
   under anonymous review. Release terms are decided: code MIT, data CC BY 4.0, BGN
   Technologies as owner (confirm its exact legal name), Omer as author, lab SPL-BGU.
 
-Open: **#154**, the RQ1 solve and simulate tables and figures rebuilt on the matched
-run (2026-11-26); **#155**, the Claude run (runner, registration, frozen analysis,
-readout; no paper file); **#156**, the Claude table in a subsection of its own and the
-earlier Claude rows out of the body (on top of #154, holds #155). **#157**, the token-consumption
-analysis (holds #155; no paper file).
+Open: none (2026-11-29).
 
 ## Hygiene (Omer's to run)
 
