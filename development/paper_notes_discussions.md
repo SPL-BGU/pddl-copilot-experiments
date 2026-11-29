@@ -904,3 +904,26 @@
   mark on `NUMBERS.md` S2-C (its solve and simulate rows) and a comment above "What the
   Tool Costs" in `paper/supplement_source.tex`. Neither text was rewritten.
 
+## 2026-11-29 — The token analysis is kept as an analysis, not in the ICAPS paper; the open PRs are merged
+
+- **Decided (Omer, 2026-11-29): the token-consumption material does not enter the ICAPS
+  2027 paper.** It is kept as an analysis that was made, under the date it was made
+  (2026-11-26), and may be added if a full thesis is written. This replaces the two
+  decisions of 2026-11-26 above that placed it as an optional section before the
+  appendix.
+- **Done:** the optional section "Token Consumption" is out of `paper/main.tex` (the
+  file is byte-identical to the one of PR #156) and its three figures are out of
+  `paper/figures/`; they were never on `main`, so nothing reached Overleaf. The section
+  is kept as it was, table, figures and captions, in
+  `development/token_consumption/section_for_thesis.tex`. The analysis, its script,
+  output, tests and report are unchanged; the report has a status line.
+- **The two dated marks stay** (`NUMBERS.md` S2-C, solve and simulate rows; the comment
+  above "What the Tool Costs" in `paper/supplement_source.tex`): they warn against the
+  older figures and hold whether or not the token analysis is in the paper.
+- **Merged on 2026-11-29 (Omer: merge what is open):** #154, then #156, which held #155,
+  then #158, which is #157 plus the change above. #155 alone conflicted with #154 in
+  `tests/verify.sh`; #156 already held that resolution, so #155 came in with it. No PR
+  is open.
+- **Left open, Omer's:** `paper_outline.md` lists "cost in tokens" among the
+  supplement's items; the line is older than this analysis and was not changed.
+
