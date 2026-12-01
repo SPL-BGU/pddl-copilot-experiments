@@ -1127,3 +1127,12 @@
   the runner already halts on; the answers still name no permission to publish, so
   the direct-API Claude run and the filed PlanBench study are kept usable as
   fallbacks.
+- **Order of the gateway work (Omer, 2026-12-01): "first the single task run, then the
+  PlanBench; Opus is less of a priority."** So: the full runs of GPT, Gemini and the
+  hosted Qwen (scheduled for the night of 2026-12-02 UTC), then Claude Haiku and Sonnet
+  on the same tasks, then PlanBench, and Opus last. **Working rule from him the same
+  day:** raise major issues before a run and then run clean; settings as close as
+  possible to the existing experiment, each real difference stated once as a fact, no
+  trail of caveats. Raised and left as they are: the budget (Opus and PlanBench need a
+  raise), the time PlanBench needs, and that the direct-API Claude run and the filed
+  PlanBench study stay usable. Gemma 26B is left out of the gateway runs.
