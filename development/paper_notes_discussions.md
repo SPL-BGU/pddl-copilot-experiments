@@ -939,3 +939,27 @@
 - The prose draft is kept word for word in `paper/draft_prose_2026-12-01.tex` (not on
   Overleaf). Supplement-bound floats, the technical appendix and the Reproducibility
   Checklist are only there now.
+
+## 2026-12-01 (later) — The hosted runs go through a gateway; more models offered
+
+- **The branch `frontier/gpt-qwen-run` is on GitHub** (pushed on Omer's request,
+  2026-12-01). No pull request; it merges cleanly with `main`.
+- **Decided (Omer, 2026-12-01): both hosted runs, GPT and Qwen, go through an inference
+  gateway he has access to**, with a budget of 1,200 dollars that he can raise. He
+  offered to add a Gemini model or any other relevant model. He pasted the gateway's key
+  in chat; the session did not use it, store it or repeat it, and asked for it to be
+  set in the shell and rotated.
+- **The session's answer on the budget:** on the draft's estimate the two runs with
+  their pilots cost 330 to 529 dollars, 1,127 in the worst case; without the half-price
+  batch route the worst case is about 1,280. The runner's enforced spend limit holds
+  either way. These are the public providers' prices; the gateway's are not known.
+- **Raised by the session, open:** the Qwen run exists to measure the cost of the local
+  4-bit quantization, so the gateway's Qwen must be full precision or that comparison is
+  lost; a gateway can change a request on the way (it has to be checked that the model
+  name returned, the usage counts, the reasoning setting and the tool calls pass
+  through unchanged); the paper must say how the models were reached without naming an
+  author's employer; each added model is its own corpus with its own registration, pilot
+  and frozen analysis, and the deadline (abstract 2026-12-07, paper 2026-12-14) limits
+  how many fit, not the budget. Recommendation: at most one more model, from a third
+  vendor.
+

@@ -136,6 +136,17 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   ever sent to either provider. Estimated cost: GPT 261 to 453 dollars (ceiling 927),
   Qwen about 56 (ceiling 158). Still to do: an independent review of the runners,
   Omer's answers (below), the itemized cost in chat, a pilot, the full run.
+  **Route changed (Omer, 2026-12-01): both runs go through an inference gateway he has
+  access to, not through OpenAI's and Novita's own APIs.** Budget 1,200 dollars, which
+  he can raise; he offered to add a Gemini model or another relevant one. The branch is
+  on GitHub since 2026-12-01. The runner refuses any address but the two registered
+  ones, so the draft and the runner need a registered change of route before anything
+  is sent. Not known yet: the gateway's address and request format, the model names it
+  serves, its prices, whether its Qwen is full precision (the point of that run), and
+  whether it offers a half-price batch route (the draft's GPT no-tools arm assumes one).
+  No key is stored in the repository; none is set in the shell. For the double-blind
+  submission the paper needs a wording for the access route that does not identify an
+  author's employer.
 
 ## The paper file
 
@@ -157,12 +168,12 @@ Reproducibility Checklist are only in that file now. The older material is in
    the earlier Claude runs.
 2. Say whether a second, descriptive reading of Haiku's prose traces on simulate is
    wanted (`reference/frontier55_readout.md`, section 5).
-3. For the GPT and hosted Qwen runs: set `OPENAI_API_KEY` and `NOVITA_API_KEY` in the
-   shell (not set on 2026-11-26); say yes or no to GPT at reasoning "low" (it cannot be
-   turned off); answer the draft's open questions (GPT's output cap counts its hidden
-   reasoning: keep 8,192 and 6,144 or raise them; prompt caching off for GPT; which
-   OpenAI tier, since the lowest paid tier has a 500-dollar monthly cap; what to do if
-   the Qwen host refuses temperature 0).
+3. For the hosted runs (GPT, hosted Qwen, possibly one more model): give the gateway's
+   address and set its key in the shell (not in chat or in a file); say yes or no to
+   GPT at reasoning "low" (it cannot be turned off); answer the draft's open questions
+   (GPT's output cap counts its hidden reasoning: keep 8,192 and 6,144 or raise them;
+   prompt caching off for GPT; what to do if the Qwen host refuses temperature 0);
+   say whether a Gemini model is added, and which.
 4. Write the text. Decided 2026-11-26: the Claude results stay in a small section of
    their own for now; RQ3 quotes the registered trace-loss range with the other
    reading in one clause; PlanBench stays in the body. The `% TODO(Omer)` marks in `main.tex` show where a sentence points
