@@ -1157,3 +1157,17 @@
   registration left open are listed in the freeze record and were settled by the
   session on Omer's delegation; none changes a headline number. All five full runs
   start from one reviewed runner commit.
+- **Decided (Omer, 2026-12-01): the hosted open-model group is widened by ten models**
+  ("if all doesn't cost let's take all ten"), beside the hosted Qwen3.6-35B, and the
+  GPT and Gemini runs stay ("we still want the GPT, Gemini frontier as well side by
+  side"). Chosen from a free tool-calling probe of thirteen candidates as those that
+  run under the cluster models' settings (tools work, thinking off, temperature 0):
+  Qwen3.5-9B, Qwen3.6-27B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B, Gemma-4-31B,
+  Llama-3.3-70B, Nemotron-3-Nano-30B, DeepSeek V4 Flash, GLM 5.3 Flash. Left out:
+  three whose thinking could not be switched off the same way and one that did not
+  call the tool. What it is for: a ladder of sizes within one family under identical
+  settings, and a few other families, so that RQ1's "how does the gain change with the
+  model" rests on more than three models. They are a group of their own beside the
+  three cluster models, never pooled with them. The session's reading of "side by
+  side": the hosted open models and the frontier models appear next to each other in
+  the paper as two blocks, with no ranking or test between them.
