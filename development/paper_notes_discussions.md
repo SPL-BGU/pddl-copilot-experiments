@@ -1171,3 +1171,15 @@
   three cluster models, never pooled with them. The session's reading of "side by
   side": the hosted open models and the frontier models appear next to each other in
   the paper as two blocks, with no ranking or test between them.
+- **Pilot of the ten added hosted open models, 2026-12-01 (counts only).** 160 trials
+  per cell each. Eight pass the plumbing check outright: Qwen3.5-9B, Qwen3.6-27B,
+  Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B, Gemma-4-31B, Llama-3.3-70B, GLM 5.3 Flash.
+  **Nemotron-3-Nano-30B stays in:** its tool arm fails only the "at least 95% non-empty
+  answers" item because in 64 of 160 trials the model kept calling tools until the
+  turn limit and gave no answer; that is the model's behaviour and is data, not a
+  fault of the set-up. **DeepSeek V4 Flash is left out:** 5 of its 160 no-tools answers
+  carried thinking text although thinking was switched off, so it does not run under
+  the group's settings (the rule the other three were left out by). Nine models are
+  run. A start-up check refused by a busy gateway stopped seven pilots halfway; the
+  launch scripts now wait and resume in that case, for every run, and the runner is
+  unchanged.
