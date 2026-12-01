@@ -1120,3 +1120,10 @@
   request form. **They do not cover permission to publish**, and point to the
   employer's own review process for that. The hold stands until Omer states that this
   approval has been granted.
+- **2026-12-01: Omer lifted the hold on the gateway runs.** A duplicate-request test
+  (about one cent) showed that the gateway returns a fresh answer to a repeated
+  request on all four routes in use, so the request shapes stay as piloted. Second set
+  of documentation answers received: a used-up key answers with a stated error, which
+  the runner already halts on; the answers still name no permission to publish, so
+  the direct-API Claude run and the filed PlanBench study are kept usable as
+  fallbacks.
