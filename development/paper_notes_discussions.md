@@ -1104,3 +1104,8 @@
   size per model: 2,400 trials, about 50.7 million input and 4.3 million output tokens
   before thinking. Open for Omer: the model list without Gemma, the rungs, and whether
   the open models keep the 16,384-token window there.
+- **Hold (Omer, 2026-12-01): "wait until I state approval had been granted to use the
+  inference hub for the thesis, to eliminate workplace complications."** Nothing is
+  sent to the gateway until he says so: no full run, pilot, probe or model listing. The
+  pilot's rows stay unread and unused. Code, drafts and reviews that send nothing go
+  on. The full runs, the Claude runs and PlanBench through the gateway all wait.

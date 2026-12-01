@@ -177,6 +177,13 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   of the single-task experiment, as a replacement for the filed PlanBench study (Haiku
   4.5); it needs its own registration. (3) He will raise the budget when needed and is
   open to a wider roster. The cluster runs stay the lead data for the open models.
+  **ON HOLD (Omer, 2026-12-01): no request of any kind goes to the gateway until Omer
+  states that approval to use it for the thesis has been granted.** That covers full
+  runs, pilots, probes and the free model listing. The pilot of 2026-12-01 is done
+  (23.64 dollars, counts only, no outcome read) and its rows stay unread and unused
+  until then. Work that sends nothing (code, registration drafts, reviews) may go on.
+  Measured full-run cost, for when the hold lifts: GPT about 190 dollars, Gemini about
+  380, hosted Qwen none; the full runs need a start just after 00:00 UTC.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to
   the supplement as a check. **Open:** facts about the gateway (limits, billing,
