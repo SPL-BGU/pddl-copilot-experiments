@@ -1070,3 +1070,37 @@
   looks them up in the internal documentation and returns the answers as a file. The
   answers are used for the registrations; the internal text is not copied into the
   repository.
+- **Pilot of the three hosted runs, 2026-12-01 (counts only; no answer was read as
+  right or wrong).** 160 trials per cell, 960 in all, runner commit `11502ba`, after a
+  second review pass found no blocker. Spend at list prices: GPT 7.90 dollars, Gemini
+  3.1 Pro 15.74, hosted Qwen none. No failed try, no lost trial; every refused request
+  was a capacity 429 that the runner waited out. The hosted Qwen passes its check. GPT's
+  and Gemini's folders fail on three rules that the counts show were too strict, and
+  the session amends them before any outcome is read: (a) a row cut by the storage
+  limit fails only when it is not also over the visible cap (the two cut rows are
+  simulate answers of about 22,000 visible tokens against a cap of 6,144, so they are
+  wrong by the registered rule either way); (b) Gemini's thinking count, when the
+  provider leaves it out, is taken from the completion and text counts where those
+  give it exactly; (c) Gemini returned one response slightly above the cap that was
+  sent, which is reported and does not fail the check. Thinking: GPT uses little (28 to
+  99 tokens per request by task), Gemini a lot (1,600 to 4,500 unaided, up to 21,700),
+  and the allowance of 16,384 stays (0 and 0.21% of responses used it up).
+- **Measured cost of the full runs, from the pilot's spend per task:** GPT about 190
+  dollars, Gemini about 380, hosted Qwen none (about 27,000 requests). The gateway's
+  own cost headers come to about a quarter less than list price; the runner and the
+  paper keep list prices.
+- **Speed.** At four requests at a time a full Gemini run would take about a day, and
+  the registered rule asks for both arms of a model on one UTC day. The full runs
+  therefore start just after 00:00 UTC with more requests in parallel.
+- **Probes of 2026-12-01 (under 2 cents):** Claude Haiku, Sonnet and Opus 5.5 answer and
+  call tools through the gateway on both cloud routes; with nothing sent Haiku thinks at
+  least sometimes, so the visible-cap rule applies to the Claude runs too. The hosted
+  Qwen3.5-9B works with tools. **The gateway lists a Gemma 26B build but its deployment
+  answers "not found"**, so Gemma 26B cannot be run there today.
+- **PlanBench through the gateway, scoped (read-only pass over the filed study).** The
+  filed study is task t1 on Blocksworld and Mystery, 600 instances a cell, with tools
+  against a matched no-tools arm, plus two instruction rungs. Pools, prompts, grader
+  and statistics carry over; the driver has to be rebuilt for the gateway. Measured
+  size per model: 2,400 trials, about 50.7 million input and 4.3 million output tokens
+  before thinking. Open for Omer: the model list without Gemma, the rungs, and whether
+  the open models keep the 16,384-token window there.
