@@ -158,8 +158,10 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   output cap applies to the visible answer, with a thinking allowance on top (the
   session's choice on Omer's delegation); the hosted Qwen is read as a robustness
   check of the local result unless its build is established as FP8 or BF16.
-  **Open:** the hosted Qwen's build (the gateway's catalogue card, for Omer to look
-  at); the real cost, which the pilot measures.
+  **The hosted Qwen (Omer, 2026-12-01):** a second run of the same model on a hosted
+  deployment, stated as a fact with no apology; its precision is not stated by the host
+  and is not chased further; no claim about quantization is made from it.
+  **Open:** the real cost, which the pilot measures.
 
 ## The paper file
 

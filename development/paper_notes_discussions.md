@@ -1006,4 +1006,15 @@
 - **Cost:** with default thinking and a thinking allowance the earlier worst-case
   figures no longer hold; the estimate is unknown until the pilot measures the thinking
   per request. The enforced spend limit per run stands.
+- **Decided (Omer, 2026-12-01): the hosted Qwen run stays on the gateway and its
+  precision is not chased further.** His words: "just note that it wasn't ran on bf16,
+  no apology. just another run with a single different setting than the one we ran on
+  the cluster... I'm okay with it." It is a second run of the same model on a hosted
+  deployment, stated as a fact. **How the session will have it written, since two parts
+  of that sentence are not established:** the host does not state the precision of its
+  build, so the paper says "precision not stated by the host" and not "not BF16"; and
+  more than one thing differs from the cluster run (the build, the server version,
+  the hardware, a gateway in between, the date), so it is not described as differing in
+  one setting. One factual sentence in the setup; the list of differences in the
+  supplement. No claim about quantization is made from it.
 
