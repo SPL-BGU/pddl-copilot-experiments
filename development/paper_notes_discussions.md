@@ -1109,3 +1109,14 @@
   sent to the gateway until he says so: no full run, pilot, probe or model listing. The
   pilot's rows stay unread and unused. Code, drafts and reviews that send nothing go
   on. The full runs, the Claude runs and PlanBench through the gateway all wait.
+- **2026-12-01: the hosted-runs branch was taken off GitHub on Omer's word**; the
+  repository is public. The branch and two later commits (the pilot-check amendments
+  and the three Claude runs) exist on the laptop only and are not pushed while the
+  hold stands. Omer also returned the answers of the internal documentation to the
+  session's question list. Most points are not documented there, so the pilot's own
+  measurements stand. What they settle: there is no batch route; the higher GPT price
+  above 272,000 input tokens is part of the gateway's cost settings; Gemini's caching
+  is on by default with no way to decline it; Claude can also be reached in its native
+  request form. **They do not cover permission to publish**, and point to the
+  employer's own review process for that. The hold stands until Omer states that this
+  approval has been granted.
