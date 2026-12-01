@@ -162,6 +162,24 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   deployment, stated as a fact with no apology; its precision is not stated by the host
   and is not chased further; no claim about quantization is made from it.
   **Open:** the real cost, which the pilot measures.
+  **Runner reviewed (2026-12-01):** an independent review found the trials, prompts and
+  grade the same as the Claude run's, and faults in the spend stops and in the cleaning
+  of error text (two arms at once could double a stop; a timed-out request counted as
+  free; an address could reach a log before the first good reply; the listing probe
+  followed redirects). They are being fixed before any paid request. The free tool
+  check passed (1,520 of 1,520 fixtures). **Pilot approved by Omer** for the three runs
+  with stops of 60 dollars each (GPT, Gemini) and 1,500 requests (hosted Qwen);
+  estimate 23 to 51 dollars.
+  **New decisions (Omer, 2026-12-01), not started:** (1) Claude Haiku, Sonnet and Opus
+  are added to the gateway runs, so that every vendor goes through one route; the
+  gateway lists the 5.5 versions of all three. This is a new corpus, never pooled with
+  the direct-API Claude run. (2) PlanBench is rerun through the gateway with the models
+  of the single-task experiment, as a replacement for the filed PlanBench study (Haiku
+  4.5); it needs its own registration. (3) He will raise the budget when needed and is
+  open to a wider roster. The cluster runs stay the lead data for the open models.
+  **Open for Omer:** which Claude run the paper's rows come from; thinking setting of
+  the Claude models on the gateway; PlanBench's model list and scope; order of work
+  before the deadline.
 
 ## The paper file
 

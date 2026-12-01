@@ -1018,3 +1018,44 @@
   one setting. One factual sentence in the setup; the list of differences in the
   supplement. No claim about quantization is made from it.
 
+- **Independent review of the hosted runner (2026-12-01).** Sound: the trials, the
+  three wordings, the prompts, the tools and the grade are those of the Claude run,
+  imported and not rewritten; the key reaches no file and no printed line; no request
+  can go to another host; no printout shows a success rate. Faults, all in the guards
+  and all sent back for fixing before the pilot: a spend stop could be passed about
+  twofold when both arms of a model ran at once; the dollar stop was checked only after
+  a reply; a request that failed after it was sent was counted as free; error text was
+  cleaned of the backend's address only after a first good reply; the listing probe
+  followed redirects; the "answer over the cap" label guessed when the provider gave no
+  thinking count. Decided by the session before the pilot: Gemini caches repeated input
+  by itself and has no switch for it, so its cached-token count is reported and does
+  not fail the pilot check; for GPT the provider's no-caching setting is sent, and
+  cached tokens there go to Omer.
+- **Pilot approved (Omer, 2026-12-01: "Yes, run pilot")** for GPT, Gemini 3.1 Pro and
+  the hosted Qwen: 160 trials per cell, estimate 23 to 51 dollars, stops of 60 dollars
+  each for GPT and Gemini and 1,500 requests for the hosted Qwen. It starts after the
+  fixes.
+- **Asked by Omer: replace the cluster runs with the gateway's roster? The session's
+  advice: no, add to them.** On the cluster the weights, the server version and the
+  settings are known and anyone can repeat the run; on the gateway the build's
+  precision is not stated, the server can change, and nobody outside can rerun it. The
+  cluster runs stay the lead data for the open models.
+- **Decided (Omer, 2026-12-01): Claude Haiku, Sonnet and Opus are added to the gateway
+  runs** ("so that the comparison is identical by provider"). The gateway lists Haiku
+  5.5, Sonnet 5.5 and Opus 5.5, each through two cloud hosts. A new corpus, never
+  pooled with the direct-API Claude run of 2026-11-26. Open: which of the two Claude
+  runs the paper's rows come from, and the thinking setting.
+- **Decided (Omer, 2026-12-01): PlanBench is rerun through the gateway as a replacement
+  for the filed PlanBench study**, with the models of the single-task experiment. The
+  filed study (Haiku 4.5; two domains, 600 instances a cell, 2,400 trials, about 40
+  dollars) stays as filed and is not pooled with the new one. The new one needs its own
+  registration. For the open models the gateway's builds are not the cluster's builds;
+  that is stated wherever the two are shown together.
+- **Budget and roster (Omer, 2026-12-01):** he will raise the cap when needed; the
+  gateway serves many more models and the roster can grow. No model beyond those named
+  above is added yet.
+- **Asked by Omer: were harder problems added to the single-task experiment? No.** The
+  problem set is the same 100 problems (20 domains, five each) in every run. It matters
+  for the strong models: Sonnet 5.5 unaided is right in 94 to 99.7% of trials on four
+  of the five tasks, so there is little room for a tool effect to show, and stronger
+  models leave less. No decision taken.
