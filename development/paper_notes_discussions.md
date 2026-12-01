@@ -1145,3 +1145,15 @@
   dollars, Sonnet about 333. **Both full runs are scheduled with the other three for
   the night of 2026-12-02 UTC** (stops: GPT 280, Gemini 500, Haiku 40, Sonnet 450
   dollars; hosted Qwen 32,000 requests).
+- **The analysis of the hosted runs was frozen on 2026-12-01, before the first request
+  of any full run** (package hash `7ce02e399de2cffcaa5e5c7661e6e40960f484da87046834d3e8e66bb670c8dd`,
+  local tag `hosted-runs-analysis-frozen-20261201`). It follows the frozen Claude
+  analysis of 2026-11-26: the same grade, the same paired tools-minus-no-tools contrast
+  per task, the same tables for RQ2 and RQ3. Five gates: typed load, constants as
+  checks, a clause map, a synthetic fixture with planted traps (970 checks), and an
+  independent review in two passes; the reviewer recomputed ten results by hand and they
+  match. Its one blocker was applied: a stray reply (a gateway retry, a cached token, a
+  second start) is reported and no longer discards a run. Eleven readings the
+  registration left open are listed in the freeze record and were settled by the
+  session on Omer's delegation; none changes a headline number. All five full runs
+  start from one reviewed runner commit.
