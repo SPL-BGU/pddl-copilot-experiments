@@ -183,6 +183,10 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   time. Measured full-run cost: GPT about 190 dollars, Gemini about 380, hosted Qwen
   none. The full runs start just after 00:00 UTC (both arms of a model on one UTC day).
   The hosted-runs branches are kept on the laptop and are not on GitHub.
+  **Claude Haiku 5.5 and Sonnet 5.5 through the gateway:** code reviewed, pilot passed
+  (12.55 dollars), full runs scheduled for the same night (about 20 and 333 dollars).
+  Order after that (Omer): PlanBench, then Opus. Next for the session: write and
+  freeze the analysis of the five runs before any row is read.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to
   the supplement as a check. **Open:** facts about the gateway (limits, billing,

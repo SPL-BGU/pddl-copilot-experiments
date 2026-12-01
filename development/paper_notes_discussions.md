@@ -1136,3 +1136,12 @@
   trail of caveats. Raised and left as they are: the budget (Opus and PlanBench need a
   raise), the time PlanBench needs, and that the direct-API Claude run and the filed
   PlanBench study stay usable. Gemma 26B is left out of the gateway runs.
+- **Pilot of Claude Haiku 5.5 and Sonnet 5.5 through the gateway, 2026-12-01 (counts
+  only).** The code passed an independent review first. 160 trials per cell; 0.70 and
+  11.85 dollars at list prices; no failed try, no lost trial. The route caches input by
+  itself, as Gemini's does, so cached tokens are reported and do not fail the check;
+  the check then passes on all four folders. The visible-answer counts were checked
+  against the answers' lengths and are sound. Measured full-run cost: Haiku about 20
+  dollars, Sonnet about 333. **Both full runs are scheduled with the other three for
+  the night of 2026-12-02 UTC** (stops: GPT 280, Gemini 500, Haiku 40, Sonnet 450
+  dollars; hosted Qwen 32,000 requests).
