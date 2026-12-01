@@ -144,9 +144,16 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   is sent. Not known yet: the gateway's address and request format, the model names it
   serves, its prices, whether its Qwen is full precision (the point of that run), and
   whether it offers a half-price batch route (the draft's GPT no-tools arm assumes one).
-  No key is stored in the repository; none is set in the shell. For the double-blind
-  submission the paper needs a wording for the access route that does not identify an
-  author's employer.
+  No key is stored in the repository; it is in a private file on the laptop
+  (`~/.config/pddl-copilot/nvidia.env`). For the double-blind submission the paper
+  needs a wording for the access route that does not identify an author's employer.
+  **State on 2026-12-01:** the gateway's free listings were read (no model request
+  sent): GPT at 2.00 / 10.00 with no batch route, hosted Qwen at no charge with its
+  precision not stated, Gemini 3.1 Pro at 2.00 / 12.00. **Omer added Gemini 3.1 Pro as
+  the third vendor.** Estimates: GPT 288 to 508 dollars, Gemini about 310 to 564. The
+  runner and the draft are being adapted to the gateway for the three runs; then an
+  independent review, the itemized cost, and a pilot on Omer's go-ahead. Open: the
+  hosted Qwen's precision; the reasoning setting of GPT and of Gemini.
 
 ## The paper file
 

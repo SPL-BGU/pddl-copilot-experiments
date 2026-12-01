@@ -962,4 +962,18 @@
   and frozen analysis, and the deadline (abstract 2026-12-07, paper 2026-12-14) limits
   how many fit, not the budget. Recommendation: at most one more model, from a third
   vendor.
+- **Decided (Omer, 2026-12-01): Gemini 3.1 Pro is the third vendor** in the frontier
+  runs, beside GPT and the hosted Qwen, all through the gateway. He rotated the
+  gateway key; the session saved it to a private file outside the repository
+  (`~/.config/pddl-copilot/nvidia.env`, readable by him only) and never to the repo.
+- **What the gateway's free listings show (2026-12-01, no model request sent):** it
+  serves `gpt-6.2-sol` at 2.00 / 10.00 dollars per million tokens with no half-price
+  batch route, `qwen3.6-35b-a3b` at no charge with its precision not stated, and
+  Gemini 3.1 Pro at 2.00 / 12.00. Estimates: GPT 288 to 508 dollars, Qwen none, Gemini
+  3.1 Pro 310 to 564 (rough: it reuses GPT's token volumes). It also serves
+  `qwen3.5-9b` and a Gemma 26B build; whether full-precision twins of all three local
+  models are wanted is Omer's to decide, and nothing was done about it.
+- **In work:** the runner and the registration draft are being adapted to the gateway
+  (three runs: GPT, hosted Qwen, Gemini 3.1 Pro), with no network call. Then an
+  independent review, the itemized cost to Omer, and a pilot on his go-ahead.
 
