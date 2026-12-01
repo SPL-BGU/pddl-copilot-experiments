@@ -1059,3 +1059,14 @@
   for the strong models: Sonnet 5.5 unaided is right in 94 to 99.7% of trials on four
   of the five tasks, so there is little room for a tool effect to show, and stronger
   models leave less. No decision taken.
+- **Decided (Omer, 2026-12-01): the paper's Claude rows come from the new gateway run**
+  ("a new hub run is definitely the superior choice"), so that all three vendors go
+  through one route. The direct-API Claude run of 2026-11-26 stays as filed and moves
+  to the supplement as a check beside it; the two are never pooled. **The Claude models
+  on the gateway run at the provider's default thinking setting**, the rule of GPT and
+  Gemini (nothing sent). The run of 2026-11-26 had Haiku's thinking off and Sonnet at
+  its lowest setting, so the two Claude runs differ in that as well as in the route.
+- **Open facts about the gateway go to Omer as one list of questions** (2026-12-01); he
+  looks them up in the internal documentation and returns the answers as a file. The
+  answers are used for the registrations; the internal text is not copied into the
+  repository.

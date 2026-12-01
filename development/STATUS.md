@@ -177,9 +177,11 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   of the single-task experiment, as a replacement for the filed PlanBench study (Haiku
   4.5); it needs its own registration. (3) He will raise the budget when needed and is
   open to a wider roster. The cluster runs stay the lead data for the open models.
-  **Open for Omer:** which Claude run the paper's rows come from; thinking setting of
-  the Claude models on the gateway; PlanBench's model list and scope; order of work
-  before the deadline.
+  **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
+  run, at the provider's default thinking setting; the direct-API Claude run goes to
+  the supplement as a check. **Open:** facts about the gateway (limits, billing,
+  caching, what the open-model builds are), sent to Omer as one list of questions;
+  PlanBench's exact scope, fixed in its registration.
 
 ## The paper file
 
