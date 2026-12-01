@@ -976,4 +976,34 @@
 - **In work:** the runner and the registration draft are being adapted to the gateway
   (three runs: GPT, hosted Qwen, Gemini 3.1 Pro), with no network call. Then an
   independent review, the itemized cost to Omer, and a pilot on his go-ahead.
+- **Decided (Omer, 2026-12-01): GPT and Gemini 3.1 Pro run at their default thinking
+  setting.** No thinking field is sent; what each provider reports is recorded.
+- **Plumbing probes (Omer's go-ahead: "Yes, even 10$"; about a dozen tiny requests,
+  half a cent, not part of any dataset).** GPT's native request form works through the
+  gateway and echoes a default effort of "medium"; the hosted Qwen runs with thinking
+  off and temperature 0 and is served by a newer vLLM (0.29.0, against 0.20.2 locally)
+  that thinks by default unless told otherwise; Gemini thinks by default and its tool
+  calls round-trip when its whole reply is passed back. No retry or switch of
+  deployment was reported by the gateway on any request.
+- **Found by the probes: for Gemini the output cap counts hidden thinking** (a cap of 40
+  tokens gave 34 of thinking and 2 of answer); the provider documents the same for GPT.
+- **Decided by the session on Omer's delegation ("what fits best the experiments we
+  made or what will produce the most honest and methodologically correct results;
+  choose whichever complies"): the output cap applies to the visible answer.** In every
+  other run thinking was off, so the cap of 8,192 and 6,144 tokens was room for the
+  answer. For GPT and Gemini the request's cap is the registered cap plus a thinking
+  allowance (16,384 tokens for the pilot; doubled once, by a rule written before the
+  pilot, if more than 1% of a run's pilot responses use it up). An answer whose visible
+  part exceeds the registered cap is counted and graded wrong, the conservative mirror
+  of an open model's answer being cut there.
+- **The hosted Qwen's precision is not established.** NVIDIA's documentation that Omer
+  passed on describes a mixed NVFP4 and FP8 recipe, an NVFP4 checkpoint and an FP8
+  serving variant for this model, and does not say which the gateway hosts. Registered
+  reading unless the gateway's catalogue card establishes FP8 or BF16 before the
+  freeze: the same model in a hosted build of unstated precision on another serving
+  stack, a robustness check of the local result, and not the cost of quantization. A
+  full-precision twin would need the original host (Novita); not pursued.
+- **Cost:** with default thinking and a thinking allowance the earlier worst-case
+  figures no longer hold; the estimate is unknown until the pilot measures the thinking
+  per request. The enforced spend limit per run stands.
 

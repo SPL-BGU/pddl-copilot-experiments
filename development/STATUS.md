@@ -152,8 +152,14 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   precision not stated, Gemini 3.1 Pro at 2.00 / 12.00. **Omer added Gemini 3.1 Pro as
   the third vendor.** Estimates: GPT 288 to 508 dollars, Gemini about 310 to 564. The
   runner and the draft are being adapted to the gateway for the three runs; then an
-  independent review, the itemized cost, and a pilot on Omer's go-ahead. Open: the
-  hosted Qwen's precision; the reasoning setting of GPT and of Gemini.
+  independent review, the itemized cost, and a pilot on Omer's go-ahead.
+  **Settled on 2026-12-01:** GPT and Gemini run at their default thinking setting;
+  plumbing probes (half a cent) showed all three models work through the gateway; the
+  output cap applies to the visible answer, with a thinking allowance on top (the
+  session's choice on Omer's delegation); the hosted Qwen is read as a robustness
+  check of the local result unless its build is established as FP8 or BF16.
+  **Open:** the hosted Qwen's build (the gateway's catalogue card, for Omer to look
+  at); the real cost, which the pilot measures.
 
 ## The paper file
 
