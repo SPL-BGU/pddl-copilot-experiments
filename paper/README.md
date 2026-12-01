@@ -14,6 +14,7 @@ This directory holds the paper.
 - **Structure:** the paper asks three questions: do the tools help (RQ1), does the model
   pick the right tool (RQ2), does it use what the tool returns (RQ3). The Results answer
   them in that order.
+- **Outline mode (2026-12-01):** `main.tex` holds a bullet list per section for Omer to write; the prose draft that stood there is in `draft_prose_2026-12-01.tex` (not compiled, not on Overleaf).
 - **`supplement_source.tex`:** raw material for the supplement. It holds the text that
   left `main.tex` on 2026-11-25, word for word: the Supporting Analyses section, the
   Methods and appendix parts that served it, the history of the unaided baseline and its
