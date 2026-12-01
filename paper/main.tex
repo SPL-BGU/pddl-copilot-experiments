@@ -1,6 +1,6 @@
 %% AAAI-27 anonymous submission: single-tool-use evaluation paper.
-%% Full draft, no longer a scaffold. Status lives in development/STATUS.md (monorepo);
-%% the June scope note is archived at development/archive/paper-june/GOALS.md.
+%% Outline mode since 2026-12-01: each section is a list of points for Omer to write.
+%% Prose draft kept in paper/draft_prose_2026-12-01.tex. Status: development/STATUS.md.
 %% Full formatting rules: authorkit27/AnonymousSubmission2027.pdf
 %% Preamble below is the AAAI-27 kit preamble verbatim. DO NOT CHANGE the marked lines.
 
@@ -82,431 +82,65 @@
 
 \maketitle
 
+% =====================================================================
+% OUTLINE MODE (2026-12-01). Each section below is a list of what to discuss,
+% for Omer to write in his own words. The prose draft that stood here until
+% 2026-12-01 is kept, word for word, in paper/draft_prose_2026-12-01.tex
+% (not synced to Overleaf). The fuller outline, with every number and its
+% source, is development/paper_outline.md; frozen values are in
+% development/NUMBERS.md. Tables and figures are the generated ones; do not
+% edit their rows by hand.
+% =====================================================================
+
 \begin{abstract}
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-Planners and validators are correct by construction, and language models can now
-call them as tools. We ask three questions about that access: whether the tools help
-a model on planning-related tasks, whether the model chooses the right tool, and
-whether it uses what the tool returns. We evaluate five open-weight and two frontier models on five
-PDDL tasks, with and without a suite of seven planning tools, and a deterministic
-oracle grades the final answer each model delivers. The tools help on most measures.
-With them the models deliver a valid plan in $78$--$95\%$ of trials. Unaided, the
-three open-weight models solve $43$--$69\%$ of the problems under a corrected system
-message, and the tools are ahead by $49$, $38$ and $9$ points, the last with an
-interval that reaches zero. The two frontier models solve $22$--$29\%$ unaided and
-$95\%$ with the tools. Verdict errors on plans fall for four of the five models measured. The benefit shrinks as problems grow, and state traces degrade with length
-in every model. Models usually choose the right tool, but one calls the plan validator
-in only $20\%$ of trials until a single sentence tells it to, and on plan generation
-models often add calls they do not need. The tool's output is often lost when the
-answer is long. Almost no verdict is lost, but $5$--$13\%$ of correct plans are, and
-the open-weight models lose $70$--$91\%$ of correct state traces ($66$--$80\%$ when
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-a second answer layout is also read). At our context
-window the largest cause is a final turn with no room left, yet a pilot with a larger
-window removes most of those empty answers and recovers only part of the loss. On
-PlanBench, the same tools lift an obfuscated benchmark from $0$ to $72\%$. The study
-grades $273{,}600$ open-weight trials over public and renamed domains, and a
-pre-registered rerun of $47{,}040$ trials that stores every answer in full.
+\begin{itemize}
+  \item Setting: planners and validators are correct by construction; a language model can now call them as tools.
+  \item The three questions: do the tools help (RQ1), does the model choose the right tool (RQ2), does it use what the tool returns (RQ3).
+  \item What we measure: the final answer, on five PDDL tasks, with and without tools, three open-weight models, two frontier models beside them.
+  \item One finding per question (one sentence each, with one number).
+  \item PlanBench as an external check.
+\end{itemize}
 \end{abstract}
 
-% Optional anonymized links block (uncomment near submission; do NOT de-anonymize).
-% \begin{links}
-%     \link{Code}{...}
-%     \link{Datasets}{...}
-% \end{links}
-
 \section{Introduction}
-% DRAFT 2026-06-14 (goal 1, partial).
-% Findings preview must match Results; no "first" claims.
-Large language models are increasingly deployed as agents that call external
-tools, and automated planning is a clean setting in which to ask whether that
-helps. Decades of research have produced planners and validators that
-are \emph{correct by construction}: a plan that a sound solver returns provably
-reaches the goal, and a verdict that a sound validator issues is correct
-\citep{helmert2006fastdownward, howey2004val}. A language model that can call such
-a tool should be able to hand over the parts of a PDDL task on which language
-models are known to be unreliable, namely search, state tracking and plan checking
-\citep{valmeekam2023planbench, kambhampati2024llmmodulo}. We study whether this
-helps, whether the model picks the right tool, and whether it then uses what the
-tool returns.
-
-These questions are not settled. One line of work tests LLMs as planners.
-Earlier models fell well short of solvers \citep{valmeekam2023planbench}, and the
-newest frontier reasoning models are reported to rival strong planners on freshly
-generated tasks \citep{correa2025frontier}. Both results describe the model alone. A
-second line uses LLMs as \emph{formalizers} that translate language into PDDL for a
-downstream solver \citep{liu2023llmp, tantakoun2025survey}, where the solver is always
-called. A third measures tool-use competence without a planning oracle
-\citep{bfcl2025}. These lines leave open what happens when the same model is given
-sound planning tools that it is free to call: whether its answers improve, which tool
-it calls, and whether the tool's result reaches its final answer.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-We evaluate five PDDL tasks (\emph{solve}, \emph{validate\_domain},
-\emph{validate\_problem}, \emph{validate\_plan}, \emph{simulate}) on five open-weight
-models from the Qwen and Gemma families and on two frontier models, Claude Haiku~4.5
-and Claude Sonnet~4.6. Each model answers every task without tools and with a suite of
-seven planning tools offered through the Model Context Protocol. The open-weight
-models are also run under a prompt with one added sentence that names the tool. A
-deterministic oracle
-grades the final answer the model delivers, and every proportion carries a confidence
-interval. The main sweep holds $273{,}600$ open-weight trials over the public domains
-and over a renamed copy that controls for memorized domains. That sweep stored only
-the first $500$ characters of each answer, so a pre-registered rerun of $47{,}040$
-trials with answers stored in full supports every comparison that needs the complete
-answer. We organize the study around three research questions.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\emph{RQ1: do PDDL tools help an LLM do planning-related tasks?} On most measures they
-do, and less as problems grow. With the tools the models deliver a valid plan in $78$--$95\%$ of
-the trials. Without them the three open-weight models solve $43$--$69\%$ of the
-planning problems and the two frontier models $22$--$29\%$. The open-weight baseline
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-comes from a control. The unaided system message of the original runs referred to a
-schema that the models never received, so we ran that arm again with a message that
-states the answer format, and we read both arms with a second reading of the answers
-that we adopted after the first run and before the control. Against this baseline the tools are ahead by $49$ and $38$
-points for two models, and for the third the difference is $9$ points with an interval
-that reaches zero. Verdict errors on plans fall with the tools for both Qwen models and both
-Claude models, and stay where they were for the one model that seldom calls the
-validator. State traces are the hard case. Their accuracy falls with the length of the
-trace in every model, and on this task the tools show no gain for any open-weight
-model. A plan delivered
-with tools is almost always the planner's plan, so its length is the planner's.
-
-\emph{RQ2: does the LLM choose the right tool?} When a model calls a tool on a
-validation task or on \emph{simulate}, it almost always calls the right one and no
-other. Calling at all is less certain: one model calls the plan validator in $20\%$ of
-the trials under the plain prompt and in $93\%$ once a single sentence tells it to. On
-\emph{solve} the models call the fitting planner and then add calls, so only
-$22$--$39\%$ of the open-weight trials under the plain prompt call it alone.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\emph{RQ3: does the LLM use the tool's output?} Verdicts almost always reach the
-answer. Plans are lost in $5$--$13\%$ of the trials in which the planner returned a
-valid one. State traces are lost in $70$--$91\%$ of such trials by the open-weight
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-models and in at least a third by the Claude models. A second, post hoc grading that
-also reads another answer layout puts the open-weight share at $66$--$80\%$. In the open-weight
-runs the largest registered cause is a final turn that is refused or cut because the
-tool's result has filled the context window. A pilot with a larger window removes most
-of the resulting empty answers and recovers only part of the loss.
-
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-Supporting analyses cover the token cost of the tools, reasoning mode, a control for
-memorized domains, and an external benchmark, PlanBench. We make the following
-contributions:
 \begin{itemize}
-\item A controlled comparison of the same models with and without sound PDDL tools on
-five tasks, graded at the delivered final answer, with four measures of benefit: verdict
-errors, state accuracy against trace length, problems solved against hardness, and
-plan length.
-\item A classification of tool choice with every tool offered, which separates calling
-the right tool, calling only the right tool, and calling other tools as well, under two
-prompts and two reasoning modes.
-\item A measurement of how often a correct tool result fails to reach the final
-answer, with loss categories that were registered before the data were read.
-\item A pre-registered rerun with full answer storage, the complete prompts, and
-supporting analyses of cost, reasoning mode, memorization and an external benchmark.
+  \item The setting: an LLM given PDDL tools (planners, validators, a state simulator) for planning tasks.
+  \item The gap: a correct tool does not by itself make the answer the user receives correct.
+  \item The three questions: RQ1 (benefit), RQ2 (choice), RQ3 (use).
+  \item What is measured: the delivered answer; five tasks; with and without tools; three open models; frontier models beside them.
+  \item Contributions, one finding per question:
+  \begin{itemize}
+    \item RQ1: with tools, a valid plan in 79--95\% of trials vs.\ 41--68\% unaided (matched run); plan-verdict errors fall for the two Qwen models.
+    \item RQ2: a model that calls picks the right tool; \emph{whether} it calls is what varies, and one added sentence moves it (Gemma-26B: 20.0\% $\to$ 93.1\%).
+    \item RQ3: verdicts reach the answer, plans mostly do, state traces mostly do not.
+  \end{itemize}
+  \item Optional: a small schematic of question $\to$ tool call $\to$ tool result $\to$ final answer (also a map of the Results).
 \end{itemize}
 
 \section{Background and Related Work}
-% DRAFT 2026-06-14 (goal 2). Re-derived for our framework.
+\begin{itemize}
+  \item PDDL and the symbolic tools used \citep{mcdermott1998pddl, fox2003pddl21, helmert2006fastdownward, scala2016enhsp, howey2004val}.
+  \item LLMs as planners and plan checkers: unaided generation and self-checking are unreliable \citep{valmeekam2023planbench, kambhampati2024llmmodulo, valmeekam2025o1tmlr, stechly2025selfverification, kokel2025acpbench}.
+  \item LLMs as formalizers that hand the problem to a planner \citep{liu2023llmp, guan2023world, huang2025limit, hao2025llmfp, correa2025frontier}.
+  \item Tool use and the decision to call: most benchmarks assume the call happens \citep{schick2023toolformer, bfcl2025, ross2025when2call, huang2024metatool, luo2025mcpuniverse}.
+  \item Positioning: this paper measures benefit, choice and use separately, on the delivered answer.
+  \item Relation to the group's earlier study \citep{benyamin2025copilot}, in the third person (anonymity).
+\end{itemize}
 
-Automated planning studies how to find a sequence of actions that turns an
-initial state into one that satisfies a goal. The Planning Domain Definition Language (PDDL)
-\citep{mcdermott1998pddl, fox2003pddl21} is the field's standard formalism, and decades of
-research have produced sound, complete solvers such as Fast Downward
-\citep{helmert2006fastdownward} and FF \citep{hoffmann2001ff} for classical planning and
-ENHSP \citep{scala2016enhsp} for numeric planning, together with plan validators such as
-VAL \citep{howey2004val}. These systems are correct by construction. A plan they return
-provably reaches the goal, and a verdict they issue is correct. They depend, however, on
-the formal modelling step, since a domain or problem must be written in precise PDDL
-before any solver can run. Where a model must reason in the solver's place, numeric
-domains are harder, because tracking arithmetic effects on continuous fluents adds to the
-discrete state tracking that language models already find difficult.
+\section{Experimental Setup}
 
-\subsection{LLMs as Planners and as Plan Checkers}
-PlanBench \citep{valmeekam2023planbench} gives a model a planning problem in natural
-language, asks it for a plan, and checks the plan with VAL. Prompted this way, even strong
-LLMs fall well short of a classical planner. \citet{kambhampati2024llmmodulo} argue from
-this evidence that autoregressive LLMs cannot plan or verify their own plans by
-themselves, and propose LLM-Modulo frameworks, in which the model works in a loop with
-sound external verifiers. Our study tests a simpler arrangement. The model may hand a
-single task to a sound tool, and there is no generate-and-verify loop.
+\subsection{The Tools}
+\begin{itemize}
+  \item Seven tools offered together in every with-tools trial: two planners (classical, numeric), three validators (domain, problem, plan), the state-transition tool, plan saving; served over MCP \citep{anthropic2024mcp}.
+  \item Constraint: the state-transition tool returns every predicate with true/false in its own notation; the answer must list the true ones. Delivering a trace is a conversion, not a copy (used in RQ3).
+\end{itemize}
 
-Reasoning models raised these scores, at first without closing the gap on larger or
-obfuscated problems. On PlanBench's $600$ Blocksworld problems, o1-preview produced a correct plan for
-$97.8\%$, but for $52.8\%$ of the obfuscated Mystery Blocksworld problems and $23.6\%$ of
-$110$ larger Blocksworld problems \citep{valmeekam2024o1prelim}. The journal version of
-that evaluation adds that the gains come with large and unpredictable inference costs, and
-that o1 improves further inside a compound system with a sound verifier
-\citep{valmeekam2025o1tmlr}. In a later evaluation, \citet{correa2025frontier} give
-frontier LLMs the PDDL files of $360$ newly generated tasks from $8$ domains of the IPC
-2023 learning track, with two solved examples in the prompt, one attempt per task and no
-tools. They check each plan with VAL and report that frontier LLMs now rival
-state-of-the-art planners, and they replace every name with a random string to control
-for memorization.
-
-Other benchmarks split planning into the judgments a planner makes along the way.
-ACPBench \citep{kokel2025acpbench} generates boolean and multiple-choice questions from
-PDDL for seven such tasks over $13$ domains, so every answer is provably correct. Two of
-its tasks are close to ours. Progression asks how an action changes the state, which our
-\emph{simulate} task asks for every step of a plan. Validation asks whether an action
-sequence is a valid plan, as \emph{validate\_plan} does. With chain-of-thought prompting
-and two examples, GPT-4o scored $52.5\%$ on the multiple-choice validation questions, its
-lowest task. ACPBench Hard \citep{kokel2026acpbenchhard} asks open-ended versions of the
-same tasks, scores each with a symbolic validator, and finds that with few exceptions
-every tested model stays below $65\%$. In both benchmarks the model answers without tools.
-
-A related line asks whether a model can check plans itself. With GPT-4 as both plan
-generator and plan verifier on Blocksworld, the verifier accepted $38$ of $45$ invalid
-plans, and the loop with this verifier solved $55$ of $100$ problems against $88$ with VAL
-in its place \citep{valmeekam2023selfcritique}. \citet{stechly2025selfverification} extend
-the analysis to three domains, STRIPS planning among them, and find that performance
-collapses under self-critique and improves under sound external verification. Outside
-planning, \citet{huang2024selfcorrect} report that LLMs struggle to correct their
-reasoning without external feedback. Our \emph{validate\_plan} task asks the question
-these studies ask, whether a given plan is valid. The difference is that the model may
-pass the plan to a sound validator, and we record whether it does.
-
-\subsection{LLMs as Planning Formalizers}
-A second line uses the LLM as a formalizer. The model translates natural language into a
-formal model, and a sound solver does the search. LLM+P \citep{liu2023llmp} pipelines an
-LLM into a classical planner, and \citet{guan2023world} use LLMs to build world models for
-model-based planning. Plansformer \citep{pallagani2022plansformer} fine-tunes a model for
-plan generation, and \citet{silver2024generalized} apply pretrained LLMs to generalized
-planning in PDDL domains. The survey by \citet{tantakoun2025survey} treats LLMs as tools
-that write and refine planning models for off-the-shelf planners, and notes that
-end-to-end planning by an LLM still lacks soundness guarantees.
-
-\citet{huang2025limit} measure the limits of this approach with zero-shot prompting and no
-tools. Models are largely robust to lexical perturbation of domain symbols, and
-formalization degrades as the descriptions become more natural. On their obfuscated
-Mystery Blocksworld, GPT-4o as a formalizer produced $70$ of $100$ correct plans against
-$0$ of $100$ as a planner, graded with VAL. The advantage is not universal. o3-mini scored
-$74$ of $100$ as a planner on the same data, and the authors describe the results as
-mixed across models. Their work is the published starting point for our PlanBench
-section, where we repeat the rescue result and add the control it was missing.
-
-Two further results bear on how such pipelines are graded. Planetarium
-\citep{zuo2025planetarium} checks generated PDDL problems for semantic equivalence with
-the intended task. Zero-shot, $96.1\%$ of GPT-4o's problem files parse and $94.4\%$ are
-solvable, yet only $24.8\%$ are correct, so solvability alone is a weak check on a
-generated model. LLMFP \citep{hao2025llmfp} formalizes planning problems as optimization
-problems for an SMT solver instead of PDDL. On Blocksworld and Mystery Blocksworld ($602$
-queries each) it reaches optimal rates of $96.2\%$ and $77.7\%$ with GPT-4o, where direct
-planning with the same model reaches $41.5\%$ and $0.8\%$.
-
-Agentic systems wrap the solver in a loop. In the system of \citet{lamalfa2026endtoend},
-an orchestrator LLM writes the PDDL domain and problem, agents refine them, and the
-validated files are passed to an external planner. With GPT-5-mini it raises the average
-PlanBench success rate from $76.6\%$ to $91.6\%$ over three runs of $50$ problems per
-task, with GPT-5-mini as the judge of success. \citet{gobel2026agentic} expose a step-wise
-PDDL simulator to Claude Haiku~4.5 over MCP and let the model choose one action at a time
-until a plan validator accepts the plan. On $102$ IPC Blocksworld instances this agentic
-setup solves $66.7\%$ against $63.7\%$ for direct planning, at $5.7$ times the token cost
-per solution. Their tool set contains no planner, so the model does the search itself.
-
-\subsection{Tool Use and the Decision to Call}
-Equipping LLMs with external tools is now standard, from learned tool invocation
-\citep{schick2023toolformer} to large API repertoires \citep{qin2024toolllm}. The Model
-Context Protocol \citep[MCP;][]{anthropic2024mcp} standardizes how tools are described to
-a model and how its calls are relayed, and it is how we expose planners and validators.
-BFCL checks a model's calls against the expected function and arguments with an
-abstract-syntax-tree method \citep{bfcl2025}, and $\tau$-bench measures multi-turn
-tool-agent-user interaction \citep{yao2024taubench}. Benchmarks built on live MCP servers
-extend this to many tools and long tasks. They score runs with execution-based evaluators
-\citep{luo2025mcpuniverse} or with rule-based checks and an LLM judge
-\citep{wang2026mcpbench, guo2025mcpagentbench}, and MCPAgentBench adds distractor tools to
-test selection \citep{liu2025mcpagentbench}.
-
-Fewer studies ask whether the model decides to call at all. BFCL separates items where a
-call is expected from items where none is \citep{bfcl2025}. MetaTool
-\citep{huang2024metatool} asks the model directly whether a query needs a tool and finds
-that most models lack this awareness. When2Call \citep{ross2025when2call} poses a four-way
-choice that includes a tool call, and builds its items so that answering directly is
-always a hallucination. SMART \citep{qian2025smart} studies the opposite error, calling
-tools for questions the model could answer from its own knowledge. In each of these the
-right decision is fixed when the item is built. In our tasks a sound tool is always
-relevant, but the model can often answer correctly without it. Whether it calls the tool
-is a behavior we observe, and its cost is measured in the final answer.
-
-A parallel line raises tool use through scaffolding, interleaving reasoning with tool
-actions \citep{yao2023react} or offloading numeric subproblems to executable programs
-\citep{chen2023pot}. HAL \citep{kapoor2026hal} evaluates agents across models and
-scaffolds and reports accuracy against dollar and token cost. Our cost-of-pass analysis
-follows that practice. Our setting is at the simple end of this range. Each task has one
-relevant tool, and that tool is sound, so the closest analog is single-call function
-selection.
-
-\subsection{Positioning}
-The planner and verifier studies above, the frontier comparison of
-\citet{correa2025frontier} among them, measure what a model does alone. The formalizer
-pipelines and the system of \citet{lamalfa2026endtoend} measure what a model achieves
-together with a solver, and the call to the solver is part of the pipeline.
-\citet{gobel2026agentic} give the model simulator tools but no planner, and a run ends
-when the validator accepts a plan. In each of these designs, either the model works
-without tools or the call is built into the system, so how often a model calls a sound
-tool that it is free to skip is not measured. The tool-calling benchmarks do measure that
-decision, on items where the right choice is fixed in advance, and they score the
-decision itself.
-
-Besides comparing the same model with and without the tools, this paper measures two
-quantities on PDDL tasks with sound planning tools. The first is
-how often a model calls the tool, under a plain prompt and when one added
-sentence asks for it. The second is how often a correct tool result reaches the model's
-final answer, which a deterministic checker grades. We know of no earlier study that
-reports the two separately for planning tasks. The closest is a preliminary study by \citet{benyamin2025copilot} of an
-earlier version of the tool suite we use, which folded both into one success rate
-(see the last subsection of this section). Our main tasks hand the model complete PDDL
-files, so they do not test whether the model can write PDDL. We test that step on
-PlanBench \citep{valmeekam2023planbench}, where the prompts are plain English and the
-model must write the PDDL before it can call a planner. The PlanBench section
-re-measures the no-tools baseline against the published figures and compares the tools
-with a control that keeps the same prompt and removes only the tools.
-
-\subsection{Relation to the Preliminary Study}
-\label{sec:prelim}
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\citet{benyamin2025copilot} introduced the Planning Copilot, which exposes planners, a
-plan validator and a plan simulator to an LLM over MCP. They tested three open-weight
-models (Qwen3 at 0.6B and 4B, and GPT-OSS-20B) with and without these tools on the five
-task types studied here. With tools, the success rate rose in $14$ of the $15$
-model-task cells. On \emph{solve} it went from $0.04$ to $0.78$ for Qwen3-4B and from
-$0.28$ to $0.78$ for GPT-OSS-20B, and no model simulated a plan correctly without tools.
-The evaluation was preliminary. It used $250$ single-task queries in all, reported the
-better of each model's thinking and non-thinking runs, gave no confidence intervals, and
-had no control for memorized domains. Its tool-arm system prompt told the model that
-calling tools was its only way to solve a task, and a tool-arm trial counted as a success
-only if the model had called the correct tool and its final answer was right. Calling and
-delivery were therefore folded into one number. The present paper grades $273{,}600$
-open-weight trials over two corpora, with confidence intervals and an anonymized-domain
-control, and adds a pre-registered study. It confirms the main direction. Against an unaided
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-baseline with a corrected system message, tools raise the rate of correct delivered
-plans by $49.3$ and $38.3$ points for two of the three open models of the pre-registered
-study and by $9.3$ points, with an interval that reaches zero, for the third. Frontier
-models go from $22$--$29\%$ unaided to $95\%$ with the planner. Unaided simulation is again
-close to zero ($0$ of $3{,}000$ answers in the exact format under the shared output
-budget), but with the budget and format relaxed, models from 4B up get $22$ to $40\%$ of
-trajectories right. The paper changes the reading in two places. First, a model may skip a
-tool that it is offered. In the main sweep Gemma-MoE-26B called the plan validator in
-$21\%$ of \emph{validate\_plan} trials, against $94\%$ when one sentence in the user turn
-asked it to. In the pre-registered study, having the tool available did not lower its
-delivered accuracy ($89.2\%$ against $88.3\%$ unaided; difference $+0.9$ points, 95\% CI
-$[-1.2, 2.9]$). Second, a correct tool result does not always reach the final answer. In
-the same study, on \emph{simulate}, the trajectory returned by the tool left the model no
-room to answer in $42.7$ to $53.0\%$ of tool-arm trials, and for no open model does the
-tool arm show a gain over the unaided arm on that task.
-
-\section{Methodology}
-The main study crosses five PDDL tasks, five open-weight models, two reasoning
-modes and three experimental arms, and two frontier models are run on part of
-that design. Every response is graded against a deterministic oracle built from
-the planners and the validator. This section describes the pipeline, the tools,
-the tasks and test data, the models, the arms and the statistics.
-
-\subsection{Experimental Pipeline}
-A single evaluation harness turns the test files into graded trials, and every
-(model, reasoning mode, arm) cell runs the same four stages. In \emph{setup}, the
-harness loads the PDDL domain corpus and connects to the symbolic tools over the
-Model Context Protocol \citep{anthropic2024mcp}. In the \emph{oracle} stage, before
-any model is queried, an oracle calls those tools directly on every fixture to
-produce ground truth: a reference plan, a validity verdict or a state trajectory,
-according to the task. A startup check re-confirms each fixture against its
-committed label and aborts the run on any drift. During \emph{trials}, for each
-task, paraphrase and instance, the harness builds the prompt and serves the model
-with vLLM at temperature~0. In the tool arms the model may issue up to ten tool
-calls before it commits a final answer. The harness logs that answer with its
-token counts and any tool calls. Finally, \emph{grading} scores each response
-against the oracle (Table~\ref{tab:tasks}), tags it by failure mode, and
-aggregates the scores into success rates with confidence intervals (Metrics).
-
-\subsection{The Tool Suite}
-The tools the model may call are sound symbolic planners and validators. Each is
-exposed as a Model Context Protocol \citep{anthropic2024mcp} function with a typed
-argument schema. The model reads a task description, selects a tool, emits a
-structured call and receives the tool's result. Every tool trial, open-weight or
-frontier, exposes the same seven tools from two plugins. The solver plugin provides a classical planner (Fast Downward
-\citep{helmert2006fastdownward}), a numeric planner (ENHSP \citep{scala2016enhsp}) and
-a tool that saves a plan to a file. Each planner call has a wall-clock limit of
-$120$ seconds. The validator plugin provides
-\texttt{validate\_domain}, \texttt{validate\_problem} and \texttt{validate\_plan}, which
-return a VALID or INVALID verdict, and \texttt{get\_state\_transition}, which returns
-the state trajectory a plan induces. The four validator tools run \texttt{pyval} (the
-\texttt{pddl-pyvalidator} package), a Python plan validator built on the
-\texttt{unified-planning} library, and both planners are also called through
-\texttt{unified-planning}. Each task has one matching tool. On \emph{solve} there are
-two, and the model picks the planner that fits the domain. The harness never narrows
-the list, so every tool trial also tests whether the model picks the right tool, and
-calls to the wrong tool do occur. The validator tools take an optional
-\texttt{verbose} flag, which the harness removes from the schema the model sees and
-fixes to false. The tools accept PDDL either as text or as a file path. The harness
-gives no paths, so the model has to copy the PDDL text from its prompt into the call.
-In the canonical corpus every call that carried a domain argument passed that text.
-The tools are deterministic, and what the model contributes is choosing the matching
-tool and passing the task's files into it intact. The
-suite packages the Planning Copilot tools of \citet{benyamin2025copilot}, whose
-evaluation covered the same five task types with $250$ single-task queries in
-total ($10$ problems, $5$ prompt variants, $5$ request types). The corpus graded
-here runs $4{,}560$ trials in every model-mode-arm cell, about $18$ times that
-entire suite per cell. The
-verbatim per-task prompts that expose these tools, together with the one-sentence
-steering directive, appear in Listing~\ref{lst:prompts}.
-
-\subsection{Tasks, Oracle, and Fixtures}
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-Each model is given five PDDL tasks, and each task has one relevant tool: \emph{solve}
-(find a plan reaching the goal), \emph{validate\_domain} and
-\emph{validate\_problem} (judge whether a domain or problem file is well formed),
-\emph{validate\_plan} (judge whether a given plan is correct), and
-\emph{simulate} (produce the full state trajectory a plan induces, action by
-action). Before any model is run, an oracle makes the answer key by calling the same tools on
-the original files. On the three verdict tasks the key is \texttt{pyval}'s verdict. On
-\emph{simulate} it is the trajectory that \texttt{get\_state\_transition} returns for
-the planner's plan. \emph{Solve} has no key plan, and a returned plan counts if
-\texttt{pyval} accepts it for the original domain and problem. On the verdict tasks
-and \emph{simulate} the checker is the tool, so the tool-verified outcome (defined
-under Metrics) is correct by construction whenever the model calls the matching tool
-on the unchanged task files. On every task a trial with no call fails that grade by
-construction. The tool-verified grade therefore measures whether the model calls the right tool
-with intact arguments, and it does not measure the tools' own accuracy. On
-\emph{solve} the tool and the checker are different programs. Fast Downward or ENHSP
-finds the plan and \texttt{pyval} checks it, although both read the PDDL through the
-parser of \texttt{unified-planning}. On the other four tasks the tool and the answer
-key are the same program, so a fault in \texttt{pyval} would go unseen on the tool
-side and would count against an unaided answer that disagreed with it. We therefore
-checked the plan side of the answer key with an outside validator, VAL
-\citep{howey2004val}. VAL agrees with \texttt{pyval} on $1{,}731$ of $1{,}732$ plans
-($99.94\%$, Wilson 95\% interval $[99.67, 99.99]$): all $1{,}000$ \emph{validate\_plan}
-test plans and $731$ of the $732$ distinct \emph{solve} plans graded in the delivered
-rerun. In the one disagreement \texttt{pyval} accepts \texttt{pick-up} for the action
-\texttt{pick\_up}. A second check covers the $745$ \emph{solve} plans of the two Claude
-models that both validators could read. VAL agrees on $734$ ($98.52\%$, $[97.38,
-99.17]$), and on all $219$ plans of the tool arm. All $11$ disagreements are one fault
-of \texttt{pyval}. When an unaided answer writes an upper-case name exactly as the test
-file declares it, \texttt{pyval} rejects the plan, although PDDL names are
-case-insensitive. This fault lowers a few unaided \emph{solve} grades. It also fails
-some tool calls in which the model rewrote a plan with the file's capitals before
-passing it to \texttt{validate\_plan} or \texttt{get\_state\_transition}. We report the
-grades as stored and give the VAL grades beside them, labelled post hoc. VAL does not
-confirm the rest of the key. On the domain and problem files it agrees with the labels
-on only $184$ of $238$ ($77.3\%$). Every miss is an invalid file that VAL accepts,
-because VAL ignores text after the \texttt{define} form and reads a missing goal as an
-empty one. Those labels rest on a strict reading of the PDDL grammar. The
-\emph{simulate} trajectories were not checked with VAL.
-Grading is strict (Table~\ref{tab:tasks}). A \emph{solve} answer counts
-only if \texttt{pyval} accepts the returned plan. A \emph{simulate} answer counts
-only if its entire trajectory equals the oracle's under a canonical normal form
-(sorted, case-folded, with the boolean and numeric fluent shapes unified), with no
-partial credit and no free-text fallback. Both arms are graded on the model's own
-final message, by the same parser. A tool-arm trial is also scored a second time,
-from the result that the tool returned on the model's arguments, which shows
-whether the model selected the right tool and passed the task's files intact. The
-Metrics subsection defines both scores and fixes the delivered answer as the
-primary outcome.
-
+\subsection{Tasks and Test Items}
+\begin{itemize}
+  \item Five tasks: solve, validate\_domain, validate\_problem, validate\_plan, simulate (Table~\ref{tab:tasks}).
+  \item 20 domains $\times$ 5 problems; valid and broken plans per problem.
+  \item Constraint: the planner solves every problem when called (0.15--22.3\,s), so the paper measures everything \emph{around} the planner, not problems a planner cannot solve.
+\end{itemize}
 \begin{table}[t]
 \centering
 \footnotesize
@@ -527,362 +161,40 @@ task has a single relevant, correct-by-construction tool per instance
 \label{tab:tasks}
 \end{table}
 
-\paragraph{Test data.} The test set has 20 PDDL domains, 10 classical (e.g.,
-blocksworld, gripper, rovers, satellite, depots) and 10 numeric (e.g., counters,
-farmland, sailing, drone). Ten come from the dataset of \citet{benyamin2025copilot}
-and ten from public benchmark suites. Four problems of one numeric domain are small
-hand-written variants. Each domain has one valid and one invalid domain file, five
-valid and five invalid problems, and five valid and five invalid plans for each valid
-problem, 1{,}240 files in all. The valid plans come from the planners. For 99 of the
-100 problems the five valid plan files are copies of one plan.
-
-Every invalid file is an edit of a valid one, kept only if \texttt{pyval} rejected it,
-and the harness checks every label again at startup. Of the 20 invalid domains, 13
-differ from the valid file only by an unbalanced parenthesis, 5 use an undeclared
-predicate and 2 drop the hyphen of a typed parameter list. The ten domains added for
-this study all received the generator's first edit, one extra closing parenthesis. The
-ten from the earlier dataset kept their hand-made invalid files. The 100 invalid
-problems are edits of each domain's first problem. Of these, 45 use an object or
-predicate that is not declared, 20 have an unbalanced parenthesis, 26 have no goal (13
-of them also an extra parenthesis), and 9 have no objects block or no initial-state
-block. The 500 invalid plans keep every action name and argument count legal, so each
-error lies in what the plan does. In 400 of them steps were deleted (290 from the
-middle and 110 from the end), 74 swap the first two arguments of one step, 17 repeat a
-step, and 9 are hand-made files from the earlier dataset. In all, 380 of the 500 are
-exactly one step shorter than the valid plan they came from. A valid problem declares
-2 to 35 objects (median 9), and its reference plan has 2 to 110 steps (median 11.5).
-Domain files run from 686 to 5{,}542 characters. Table~\ref{tab:domain-sizes} in the
-Technical Appendix gives the sizes per domain.
-
-One cell holds 4{,}560 trials: \emph{solve} 300, \emph{validate\_domain} 360,
-\emph{validate\_problem} 600, \emph{validate\_plan} 3{,}000 and \emph{simulate} 300,
-split evenly over three prompt wordings. Valid and invalid items are balanced on
-\emph{validate\_problem} and \emph{validate\_plan}. On \emph{validate\_domain} each
-wording has 100 valid trials (one per problem) and 20 invalid ones, so a model that
-always answers VALID scores 83\%, and we report balanced accuracy there. Many trials
-repeat a prompt exactly. The valid-domain prompt holds only the domain, so it repeats
-once per problem, and the five valid plans of a problem are almost always one plan. Per
-arm, \emph{validate\_plan} has 1{,}803 distinct prompts in 3{,}000 trials and
-\emph{validate\_domain} has 120 in 360. The plan in a \emph{simulate} prompt is the
-planner's plan, and for all but six problems its trajectory is the answer key.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{Prompts.} Each trial sends one system message and one user message. The
-user message states the task in one of three wordings and then pastes in full the
-PDDL the task needs. That is the domain file, the problem file except on
-\emph{validate\_domain}, and the plan, one action per line, on \emph{validate\_plan}
-and \emph{simulate}. The message gives no file paths. With the system message, a
-prompt runs from about 1{,}000 to 10{,}100 characters. On the three verdict tasks the
-wordings differ only in the opening sentence, two of them instructions and one a
-question, and all three end with the same required verdict line. On \emph{solve} and
-\emph{simulate} all three wordings are instructions, and they also describe the answer
-format in different words. For example, only the second \emph{solve} wording asks for
-each action on its own line. The steered arm adds one sentence that names the tool at
-the end of the task statement, before the PDDL, and this sentence is the same for all
-three wordings of a task. The system message depends only on the task and the arm. The
-Technical Appendix (Prompts) gives every wording, system message and steering sentence
-verbatim. We refer to the plain wordings by their indices in the released prompt bank,
-v11, v12 and v13, and to their steered forms as v14 to v16, so ``prompt v11'' is the
-first plain wording. The frontier tool runs used v11 only, and so did the Haiku
-unaided run. The Sonnet unaided run used all three wordings. On the open-weight models
-the wording moves both unaided success and how often a model calls the tool, so the
-frontier results rest on a single wording and may not hold for the other two.
-
-\begin{table*}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}
-                >{\raggedright\arraybackslash}p{0.40\textwidth}
-                >{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
-\toprule
-\textbf{Task} & \textbf{What the model is given} & \textbf{Correct answer} \\
-\midrule
-\emph{solve} & the domain and the problem (three blocks; \texttt{b2} is on \texttt{b1},
-\texttt{b3} is on the table; goal \texttt{(on b3 b1)}) & any valid plan, for example
-\texttt{(unstack b2 b1)}, \texttt{(put\_down b2)}, \texttt{(pick\_up b3)},
-\texttt{(stack b3 b1)} \\
-\addlinespace
-\emph{validate\_plan} & the domain, the problem and a plan. Valid item: the four-action
-plan above. Broken item: the same plan with \texttt{(put\_down b2)} deleted, so the
-arm picks up \texttt{b3} while it still holds \texttt{b2} & \textsc{valid} for the
-first, \textsc{invalid} for the second \\
-\addlinespace
-\emph{validate\_domain} & a domain file. Valid item: the blocksworld domain. Broken
-item: the same file with one closing parenthesis removed & \textsc{valid} for the
-first, \textsc{invalid} for the second \\
-\addlinespace
-\emph{validate\_problem} & the domain and a problem. Valid item: the problem above.
-Broken item: the same problem with the fact \texttt{(on b4 b1)} added to the initial
-state, where \texttt{b4} is not a declared object & \textsc{valid} for the first,
-\textsc{invalid} for the second \\
-\addlinespace
-\emph{simulate} & the domain, the problem and the four-action plan & the five states
-the plan passes through. Step~0 is the initial state: \texttt{(handempty)},
-\texttt{(ontable b1)}, \texttt{(on b2 b1)}, \texttt{(ontable b3)}, \texttt{(clear b2)},
-\texttt{(clear b3)}. After \texttt{(unstack b2 b1)}: \texttt{(holding b2)},
-\texttt{(clear b1)}, \texttt{(ontable b1)}, \texttt{(ontable b3)}, \texttt{(clear b3)}.
-Every state must list exactly the predicates that hold \\
-\bottomrule
-\end{tabular}
-\caption{One test item per task, all from the first blocksworld problem of the test
-set. The prompt wordings for each task are in the Technical Appendix (Prompts).}
-\label{tab:task-examples}
-\end{table*}
-
-\subsection{Models and Serving}
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-We evaluate five open-weight instruction-tuned models spanning over an order of
-magnitude in scale (0.8B--35B) and two families: Qwen3.5-0.8B, Qwen3.5-4B, Qwen3.5-9B,
-a Gemma mixture-of-experts model ($\approx$26B total / $\approx$4B active
-parameters, ``Gemma-MoE-26B''), and Qwen3.6-35B.\footnote{Hugging Face checkpoints:
-\texttt{Qwen/Qwen3.5-0.8B}, \texttt{Qwen/Qwen3.5-4B}, and
-\texttt{Qwen/Qwen3.5-9B}, served in 16-bit precision; the two
-mixture-of-experts checkpoints, \texttt{cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit}
-and \texttt{cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit}, are community AWQ-INT4
-quantizations.} The main results are drawn
-from the three larger models ($\geq$9B: Qwen3.5-9B, Gemma-MoE-26B,
-Qwen3.6-35B). The 4B model is reported for context on scale, and the 0.8B model
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-shows a failure specific to a small model (Supporting Analyses). All open-weight
-models are served locally with
-vLLM~0.20.2 (the official \texttt{vllm/vllm-openai:v0.20.2} container image,
-PyTorch~2.11.0, CUDA~13.0 runtime, executed with Apptainer~1.4.5), one model per
-GPU on a single NVIDIA RTX~6000 Ada Generation (48\,GB) with server-side prefix
-caching enabled; each job is allocated one GPU, six CPU cores and 48\,GB of host
-memory on compute nodes running Rocky Linux~9.7 (kernel 5.14.0-611, NVIDIA driver
-595.58.03).\footnote{Serving-version provenance, read from the vLLM start-up banner
-of every job: all no-tools cells, all Gemma-MoE-26B and Qwen3.6-35B cells of the
-canonical corpus, and every later corpus in this paper were served by vLLM~0.20.2.
-On 2026-05-29 the shared container cache drifted to vLLM~0.22.0 while the Qwen3.5
-with-tools jobs were still queued, so the Qwen3.5-4B and Qwen3.5-9B with-tools
-cells of the canonical corpus (both reasoning modes) were served by 0.22.0, as
-were, in the anonymized corpus, the six Qwen3.5 with-tools cells (one of them for
-its first 7{,}240 trials) and the Gemma-MoE-26B \emph{think}=on with-tools cell;
-the anonymized with-tools cells enter no reported number. The Qwen3 tool-call and
-reasoning parsers are byte-identical between the two releases. Re-running one
-affected cell (Qwen3.5-0.8B, \emph{think}=off, 9{,}120 trials) on 0.20.2
-reproduced its 0.22.0 results within run-to-run noise: pooled $+0.4$\,pp, 95\% CI
-$[-0.9,\,+1.7]$, with no task--arm cell CI-disjoint.}
-The main sweep ran between 24 May and 2 June 2026, the rerun between 3 and 9 October
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-2026, and the corrected-prompt control of RQ1 on 23 and 24 November 2026. The Claude models were queried on 25 June and 12 July 2026 for the unaided runs and
-the runs with tools, between 1 and 6 August 2026 for PlanBench, and on 12 September 2026
-for the output-budget probe.
-Decoding is deterministic
-(temperature~0), so each trial is a single fixed sample. The confidence
-intervals we report measure sampling uncertainty over the test instances, which we
-treat as the population of inference. They do not measure decoding variance,
-which temperature~0 removes.
-The context window is 16{,}384 tokens. The per-task decode caps are 8{,}192 tokens
-for \emph{solve} and 6{,}144 for the other tasks, and a tool-using run may issue
-up to ten tool calls. Most tool trials issue a single call. Across the $91{,}200$
-with-tools trials the median trial issues one
-call, and $60\%$ issue exactly one (of which $90\%$ succeed at the tool-verified
-level). A further $27\%$ issue two or more, and their success rate falls
-monotonically as the number of calls rises ($67\%$ at two calls to ${\approx}25\%$
-beyond five). The remaining $13\%$ issue no call at all. RQ2 reports which tools
-the trials call. The reasoning mode is set per run (\emph{think}~=~on or off,
-through the serving runtime's thinking switch). Under \emph{think}~=~on the
-reasoning trace and the final answer share the same per-task decode cap, and this
-shared budget causes the confound that we treat below. Tools are
-exposed to the model through the Model Context Protocol \citep{anthropic2024mcp}
-as standard function definitions. The system prompts are short per-task
-statements of policy, and all argument schemas are carried by the tool
-definitions.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-The two frontier models, Claude Haiku~4.5 and Claude Sonnet~4.6, are queried
-through their provider's interface at temperature~0, with the same tools and the
-same loop of at most ten tool calls. The Prompts paragraph above says which
-wordings each frontier run used. Their answers are stored up to $16{,}384$
-characters.
-
-\subsection{The Three-Arm Design}
-For the open-weight models, every (model, mode, task) is run in three primary
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-arms, and a fourth, control arm is described below. The frontier models are run in
-the first two. Arms are scored separately and never pooled, and every comparison is
-between two arms of the same cell:
+\subsection{Models}
 \begin{itemize}
-\item \textbf{no-tools}: the model answers from parametric knowledge. The PDDL
-tools are removed and the answer format is requested in the system prompt alone: a
-JSON answer on \emph{solve} and \emph{simulate}, a closing verdict line on the three
-validation tasks. Per-task JSON-schema-constrained decoding was intended for this arm
-but did not take effect, so no decoder-level constraint was active and an unaided
-failure can be a failure of format as well as of content (Limitations).
-\item \textbf{tool-available (plain)}: the same user prompt, byte for byte, with
-the tools exposed. The system prompt mirrors the no-tools one. The two share
-their first sentence and their sentence count and differ in the policy clause,
-``use the available tool'' against ``use your own reasoning,'' and the no-tools
-one adds a reminder of the output format on the verdict tasks. We return to this
-difference in Limitations. The difference between this arm and no-tools is the
-\emph{availability gap}.
-\item \textbf{tool-steered}: the plain prompt plus exactly one appended
-sentence that directs the model to use the tool. The difference between this arm
-and the plain arm is the \emph{steering gap}.
+  \item Qwen3.5-9B, Gemma-26B, Qwen3.6-35B; served locally; thinking off; 16,384-token window.
+  \item Constraint: Gemma-26B and Qwen3.6-35B are 4-bit quantized.
+  \item Frontier: Haiku 5.5 and Sonnet 5.5; one sentence on what differs (provider sampling, temperature, thinking setting); never pooled or ranked with the open models.
+  \item Reproducibility (asked by ICAPS): GPU, serving software and version, tool-suite commit, validator release, model identifiers.
 \end{itemize}
-The Results refer to the second and third arms as the plain prompt and the
-steered prompt.
 
-Listing~\ref{lst:prompts} gives the verbatim text for these three arms: the
-no-tools and tool-available \emph{validate\_plan} system prompts (the four other
-tasks swap in the matching tool name) and the one-sentence steering directive for
-every task. The complete prompt bank ships with the released harness.
+\subsection{The Three Arms}
+\begin{itemize}
+  \item No tools; tools with the plain wording; tools with one added sentence naming the tool (steered).
+  \item Three paraphrased wordings per arm.
+  \item The no-tools system message states the answer format in plain words.
+\end{itemize}
 
-\begin{listing}[t]
-\begin{lstlisting}
-validate_plan, no-tools (system prompt):
-  You are a PDDL validation assistant. PDDL validation tools
-  are not available in this evaluation. Analyze whether the
-  plan solves the problem using your own reasoning; end your
-  response with exactly one line: VERDICT: VALID or VERDICT:
-  INVALID.
-
-validate_plan, tool-available (system prompt):
-  You are a PDDL validation assistant. LLMs cannot reliably
-  check plan correctness from training alone. Use the
-  available validation tool to check whether the plan solves
-  the problem.
-
-steering directive (appended to the neutral user prompt):
-  solve:            Use the planner tool with the domain and
-                    problem as arguments.
-  validate_domain:  Use the validate_domain tool with the
-                    domain as its argument.
-  validate_problem: Use the validate_problem tool with the
-                    domain and problem as arguments.
-  validate_plan:    Use the validate_plan tool with the
-                    domain, problem, and plan as arguments.
-  simulate:         Use the get_state_transition tool with the
-                    domain, problem, and plan as arguments.
-\end{lstlisting}
-\caption{The per-task system prompts and the steering directive. The availability
-contrast compares the no-tools and tool-available system prompts, which differ by
-the policy clause. The steering contrast appends the single directive shown to the
-neutral user prompt, which is the only difference between the plain and steered
-arms.}
-\label{lst:prompts}
-\end{listing}
-
-The two contrasts correspond to two notions of the function-calling literature,
-in the sense of the Berkeley Function-Calling Leaderboard \citep{bfcl2025}. The
-plain arm measures \emph{relevance detection}: whether the model calls the right
-tool when the tool is offered and the user message does not name it. The steered
-arm measures \emph{function selection}: whether a model that is told to use a tool
-picks the correct one. Each tool's schema names its required arguments, but
-nothing forces a model to supply them, and a call that leaves one out returns an
-error. The steered contrast therefore covers selection together with argument
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-construction. The records keep the two apart, and the Supporting Analyses report
-one model for which a missing argument is the main failure.
-
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-\subsection{Metrics, Confidence Intervals, and Signed Significance}
-\paragraph{Primary outcome.} The primary outcome on every task and in every arm
-is the \emph{delivered} success rate. The answer in the model's own final message
-is graded against the deterministic oracle, by the same parser in both arms. This
-is what a user of the system receives. A correct result that the model obtained
-from a tool and did not carry into its answer does not count. An empty final
-message that follows a correct tool result is graded as a failure for the same
-reason.
-
-\paragraph{The measures of the three questions.} RQ1 compares the delivered
-answers of the no-tools arm and the tool arms on four measures: the false
-positives and false negatives of plan verdicts, the share of correct states
-against trace length, the share of problems solved against hardness, and plan
-length. RQ2 reads the stored tool calls and sorts each with-tools trial by the set
-of tools it called. RQ3 takes the trials in which the right tool returned the
-right result and reports the share whose delivered answer is wrong. The Results
-define each measure where it is used.
-
-\paragraph{Tool-verified success.} In the tool arms we grade each trial a second
-time. \emph{Tool-verified} success asks whether a correct result appeared in some
-tool response during the trial, whatever the final message then said. The two
-grades separate whether the model drove the tool to a correct result from whether
-that result reached the answer. The difference between the tool-verified rate and
-the delivered rate is the \emph{delivery gap}, and RQ3 measures the same loss
-trial by trial. A tool-verified rate is never a headline in this paper, and
-wherever one appears it is labeled. We also record \emph{tool\_selected}, whether
-the model called the task-matching tool at all, which gives the \emph{calling}
-rate. Failures are typed (tool not selected, wrong tool, verdict mismatch,
-unparseable output, trajectory mismatch), and responses cut at the output cap are
-tagged as truncations and are not counted as content failures.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{Storage and what it permits.} Tool calls and their results are stored
-in full in every corpus, so calling rates and tool-verified rates are exact
-everywhere. The final message is not always stored in full. The main sweep kept
-its first $500$ characters, so its tool arms give no delivered rate. The
-delivered rates of the tool arms come from the pre-registered rerun and from the
-frontier runs, which stored answers up to $65{,}536$ and $16{,}384$ characters
-(RQ1).
-Where a stored answer ends before it can be graded, the
-trial is \emph{indeterminate}: it can be graded neither correct nor incorrect.
-Indeterminate trials remain in the frontier \emph{simulate} cells and in the
-\emph{simulate} cells of the steering control. A cell that contains them is
-reported as a censoring bound, written \cbnd{a}{b}: the delivered rate lies
-between ``every indeterminate trial failed'' ($a$) and ``every indeterminate trial
-succeeded'' ($b$). Wilson intervals are written $[a,\,b]$, and the two notations
-are never mixed in one cell. A claim that involves a bound is asserted only if it
-holds at both ends of the bound.
-
-\paragraph{Intervals.} The RQ sections report 95\% percentile bootstrap intervals
-that resample whole domains.
-Arms
-are never pooled: each statistic comes from exactly one (model, mode, arm) corpus,
-and only differences between such statistics are formed.
+\subsection{Grading and Statistics}
+\begin{itemize}
+  \item What counts: the final delivered answer, graded the same way in every arm (solve: plan passes the validator; simulate: trace equals the reference; validation: right verdict).
+  \item Paired differences on the same trial; 95\% intervals by bootstrap over the 20 domains; no pooling across models.
+  \item Small table of data sources: matched run (RQ1 solve, simulate), October run (RQ1 validation tasks, RQ2, RQ3), frontier run; trial counts and dates.
+  \item One pointer sentence: earlier runs, the earlier no-tools prompt fault and all registered deviations are in the supplement.
+\end{itemize}
 
 \section{Results}
-This section answers three research questions in turn. The analyses that
-predate them, which cover the main sweep task by task together with cost, reasoning
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-mode and contamination, follow in the Supporting Analyses. The questions are:
-\begin{enumerate}
-\item[\textbf{RQ1.}] Do PDDL tools help an LLM do planning-related tasks? We compare
-the same model with and without the tools on four measures: the false positives and
-false negatives of its plan verdicts (\emph{validate\_plan}); the share of simulated
-states that are correct, as a function of the length of the simulation
-(\emph{simulate}); the share of problems solved, as a function of how hard the problem
-is (\emph{solve}); and the length of the plans it delivers (\emph{solve}).
-\item[\textbf{RQ2.}] Does the LLM know to choose the right PDDL tool? Every tool is
-offered, and we report the share of trials that call exactly the right tool and no
-other, the share that call the right tool at all, and the share that call other tools
-as well.
-\item[\textbf{RQ3.}] Does the LLM know how to use the tool's output? We report the
-share of trials in which the tool returned the right result and the model's final
-answer was still wrong.
-\end{enumerate}
 
 \subsection{RQ1: Do the Tools Help?}
 \label{sec:rq1}
-% Every number in this subsection is generated: tools/reanalysis/rq1_metrics.py
-% (development/NUMBERS.md, block "RQ1 metrics"); table rows by tools/reanalysis/rq1_tex.py,
-% figures by tools/reanalysis/rq1_figures.py. Do not edit a number here by hand.
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{Data.} All four measures need the model's complete final answer. The main
-sweep stored only the first $500$ characters of each answer, so this subsection uses
-the two corpora that kept answers in full. The first is a pre-registered rerun of the
-three $\geq$9B open-weight models with thinking off, on the fixtures, prompts and
-budgets of the main sweep: $13{,}680$ unaided trials and $27{,}360$ trials with the
-tools offered, half under the plain wordings and half under the steered ones. It
-stores answers up to $65{,}536$ characters, lowers the output allowance when the
-server would otherwise refuse the final request for lack of room in the context
-window, and grades both arms with one rule.
-The
-second corpus is the two frontier runs, Claude Haiku~4.5 and Claude Sonnet~4.6, where
-both arms ran wording v11 and answers were stored up to $16{,}384$ characters.
-Open-weight and frontier figures appear side by side and are never pooled. The four
-measures were defined after these data were collected. They are exploratory views of
-answers that were already graded, and none of them is a registered endpoint. Intervals
-are 95\% percentile bootstrap intervals that resample whole domains. In the
-open-weight runs the answer format of the no-tools arm was requested in the prompt
-alone, so an unaided failure can be a failure of format as well as of content
-(Limitations). On \emph{solve} and \emph{simulate} the unaided rows of the open-weight
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-models come from a control that ran this arm again under a corrected system message,
-described below. The Claude runs requested the \emph{solve} plan through the provider's
-structured-output parameter (Technical Appendix, Prompts).
 
+\paragraph{Plan verdicts (validate\_plan).}
+\begin{itemize}
+  \item Unaided, open models reject 8.5--25.7\% of valid plans and accept 7.8--11.1\% of broken ones.
+  \item With tools both error kinds fall for the two Qwen models (Qwen3.5-9B: $-20.1$ and $-9.3$ points).
+  \item Gemma-26B: no change, because it rarely calls (pointer to RQ2); with the steering sentence its rates drop to 2.8\% and 2.9\%.
+\end{itemize}
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -916,7 +228,6 @@ cell; they enter neither error rate. The rows are the pre-registered rerun. Brac
 are 95\% domain-cluster bootstrap intervals.}
 \label{tab:rq1-verdicts}
 \end{table*}
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/rq1_validate_plan_errors_open.pdf}
@@ -928,23 +239,105 @@ domain-cluster bootstrap intervals.}
 \label{fig:rq1-verdicts}
 \end{figure*}
 
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{Plan verdicts: false positives and false negatives.} Each problem
-contributes five valid and five broken plans, so the two kinds of error can be read
-separately (Table~\ref{tab:rq1-verdicts}, Figure~\ref{fig:rq1-verdicts}). Without
-tools, the open-weight models reject between $8.5\%$ and $25.7\%$ of the valid plans
-and accept between $7.8\%$ and $11.1\%$ of the broken ones. With the tools offered
-under the plain prompt, both error rates fall for the two Qwen models. Paired on the
-same plan and wording, the false-negative rate of Qwen3.5-9B changes by $-20.1$ points
-$[-31.6,\,-9.3]$ and its false-positive rate by $-9.3$ $[-14.6,\,-3.5]$; for
-Qwen3.6-35B the changes are $-7.5$ $[-12.4,\,-3.3]$ and $-5.6$ $[-8.2,\,-3.1]$.
-Gemma-MoE-26B is the exception. Its error rates under the plain prompt stay close to
-its unaided ones ($-3.3$ $[-7.2,\,0.3]$ and $+0.8$ $[-1.6,\,3.3]$), which matches how
-seldom it calls the validator under that prompt (RQ2). With the steering sentence its
-rates drop to $2.8\%$ and $2.9\%$. At the frontier, Sonnet makes no verdict error with
-the tool in $1{,}000$ trials, and Haiku's false-positive rate falls from $10.8\%$ to
-$0.4\%$.
+\paragraph{Domain and problem validation.}
+\begin{itemize}
+  \item Same question on the other two validation tasks (delivered rates not yet computed; decided not now, 2026-11-26).
+\end{itemize}
 
+\paragraph{Solve.}
+\begin{itemize}
+  \item How much the tools add per model: unaided 41.3 / 58.0 / 68.3\%; tools (plain) 91.7 / 94.0 / 79.3\%; tool named 90.3 / 94.7 / 90.0\%.
+  \item Qwen3.6-35B's plain gain (+11.0) does not survive Holm; naming the tool helps it, because its plain arm makes no call in 36 of 300 trials (pointer to RQ2).
+  \item Dependence on problem size: on reference plans over 40 actions the gain shrinks.
+  \item One sentence on plan length: a plan delivered with tools is the planner's plan (table in the supplement).
+\end{itemize}
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Delivered right (\%)}} &
+\multicolumn{3}{c}{\textbf{Paired difference (points)}} \\
+\cmidrule(lr){2-4} \cmidrule(l){5-7}
+\textbf{Model} & \textbf{no-tools} & \textbf{+tool (plain)} & \textbf{+tool (steered)} &
+\textbf{plain $-$ no-tools} & \textbf{steered $-$ no-tools} & \textbf{steered $-$ plain} \\
+\midrule
+% rows generated by tools/reanalysis/rq1_matched_metrics.py (tex/rq1m_contrasts.tex)
+\multicolumn{7}{@{}l}{\emph{solve}} \\
+Qwen3.5-9B & $41.3$ {\scriptsize$[31.0,\,51.7]$} & $91.7$ {\scriptsize$[85.0,\,97.3]$} & $90.3$ {\scriptsize$[83.0,\,96.7]$} & $+50.3$ {\scriptsize$[+37.3,\,+63.3]$} & $+49.0$ {\scriptsize$[+36.0,\,+61.7]$} & $-1.3$ {\scriptsize$[-3.7,\,+0.7]$} \\
+Gemma-MoE-26B & $58.0$ {\scriptsize$[44.3,\,71.3]$} & $94.0$ {\scriptsize$[90.0,\,97.3]$} & $94.7$ {\scriptsize$[90.7,\,98.0]$} & $+36.0$ {\scriptsize$[+23.0,\,+49.7]$} & $+36.7$ {\scriptsize$[+23.3,\,+51.0]$} & $+0.7$ {\scriptsize$[-1.3,\,+3.0]$} \\
+Qwen3.6-35B & $68.3$ {\scriptsize$[55.3,\,80.7]$} & $79.3$ {\scriptsize$[70.7,\,87.3]$} & $90.0$ {\scriptsize$[85.0,\,94.7]$} & $+11.0$ {\scriptsize$[+2.3,\,+19.7]$}$^{\dagger}$ & $+21.7$ {\scriptsize$[+11.0,\,+33.7]$} & $+10.7$ {\scriptsize$[+4.0,\,+17.7]$}$^{\dagger}$ \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{simulate}} \\
+Qwen3.5-9B & $12.7$ {\scriptsize$[5.3,\,21.7]$} & $19.7$ {\scriptsize$[10.3,\,30.3]$} & $16.0$ {\scriptsize$[7.7,\,25.7]$} & $+7.0$ {\scriptsize$[-1.3,\,+15.7]$} & $+3.3$ {\scriptsize$[-4.0,\,+10.3]$} & $-3.7$ {\scriptsize$[-7.7,\,-0.7]$}$^{\dagger}$ \\
+Gemma-MoE-26B & $31.7$ {\scriptsize$[18.3,\,45.7]$} & $17.7$ {\scriptsize$[9.7,\,26.3]$} & $16.0$ {\scriptsize$[8.0,\,25.7]$} & $-14.0$ {\scriptsize$[-25.3,\,-3.7]$}$^{\dagger}$ & $-15.7$ {\scriptsize$[-28.0,\,-4.3]$}$^{\dagger}$ & $-1.7$ {\scriptsize$[-4.7,\,+1.3]$} \\
+Qwen3.6-35B & $35.3$ {\scriptsize$[21.7,\,49.7]$} & $30.3$ {\scriptsize$[18.7,\,43.3]$} & $32.3$ {\scriptsize$[20.0,\,45.3]$} & $-5.0$ {\scriptsize$[-13.3,\,+3.3]$} & $-3.0$ {\scriptsize$[-11.3,\,+4.7]$} & $+2.0$ {\scriptsize$[-1.0,\,+5.7]$} \\
+\bottomrule
+\end{tabular}
+\caption{RQ1, \emph{solve} and \emph{simulate} for the three open-weight models
+(delivered final answers, \emph{think}=off). The three arms were collected together in
+one run: no tools, tools offered under the plain wordings, and tools offered under the
+steered wordings. Each rate is over $n = 300$ trials. The differences are paired on the
+trial and are in points. Brackets are 95\% domain-cluster bootstrap intervals.
+$\dagger$: the interval excludes zero, and the $p$-value of the exact sign-flip test
+over the domains, Holm-adjusted across the six differences of a column, is $0.05$ or
+more.}
+\label{tab:rq1-matched}
+\end{table*}
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{\textbf{Spearman $\boldsymbol{\rho}$ of success with}} \\
+\cmidrule(l){4-6}
+\textbf{Model} & \textbf{Arm} & \textbf{Solved (\%)} & \textbf{plan length} &
+\textbf{object count} & \textbf{planner runtime} \\
+\midrule
+% rows generated by tools/reanalysis/rq1_matched_metrics.py --open-only (tex/rq1m_solve.tex)
+Qwen3.5-9B & no-tools & $41.3$ {\scriptsize$[31.0,\,51.7]$} & $-0.44$ & $-0.41$ & $-0.09$ \\
+ & +tool (plain) & $91.7$ {\scriptsize$[85.0,\,97.3]$} & $-0.49$ & $+0.10$ & $-0.29$ \\
+ & +tool (steered) & $90.3$ {\scriptsize$[83.0,\,96.7]$} & $-0.44$ & $+0.11$ & $-0.21$ \\
+\addlinespace
+Gemma-MoE-26B & no-tools & $58.0$ {\scriptsize$[44.3,\,71.3]$} & $-0.44$ & $-0.48$ & $-0.00$ \\
+ & +tool (plain) & $94.0$ {\scriptsize$[90.0,\,97.3]$} & $-0.40$ & $-0.23$ & $-0.31$ \\
+ & +tool (steered) & $94.7$ {\scriptsize$[90.7,\,98.0]$} & $-0.25$ & $-0.18$ & $-0.35$ \\
+\addlinespace
+Qwen3.6-35B & no-tools & $68.3$ {\scriptsize$[55.3,\,80.7]$} & $-0.49$ & $-0.37$ & $-0.15$ \\
+ & +tool (plain) & $79.3$ {\scriptsize$[70.7,\,87.3]$} & $-0.48$ & $-0.22$ & $-0.11$ \\
+ & +tool (steered) & $90.0$ {\scriptsize$[85.0,\,94.7]$} & $-0.45$ & $-0.11$ & $-0.32$ \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption clause on the data source reworded 2026-11-26 for the matched run; your wording
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ1, \emph{solve} (delivered final answers, \emph{think}=off, $100$
+problems). For the open-weight models the three arms were collected together in one run
+and are graded by one grade fixed before that run. \emph{Solved}: the delivered plan is valid. The three right-hand columns
+are Spearman correlations, over the $100$ problems, between a problem's share of
+solved trials and three measures of its hardness: the length of the reference plan,
+the number of objects, and the planner's own runtime on it. Brackets are 95\%
+domain-cluster bootstrap intervals.}
+\label{tab:rq1-solve}
+\end{table*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/rq1m_solve_by_length.pdf}
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ1, share of problems solved against the length of the reference plan (rows
+as in Table~\ref{tab:rq1-solve}). Grey dashed: no-tools. Blue: tools offered, plain prompt. Orange: tools offered,
+steered prompt. Whiskers are 95\% domain-cluster bootstrap intervals; bins
+hold between $36$ and $81$ trials.}
+\label{fig:rq1-solve}
+\end{figure*}
+
+\paragraph{Simulate.}
+\begin{itemize}
+  \item On the task with long tool output, tools do not raise the share of correct answers (no model has tools ahead).
+  \item Both arms degrade with trace length; beyond 40 actions no arm delivers an exact trace.
+  \item With tools, about half the final turns had no room left in the window (pointer to RQ3); unaided, many answers stop at the output cap.
+  \item Strict score in the body; the lenient score as one sentence.
+\end{itemize}
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -981,7 +374,6 @@ Spearman correlation between the strict state share and the number of actions in
 trace. Brackets are 95\% domain-cluster bootstrap intervals.}
 \label{tab:rq1-simulate}
 \end{table*}
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/rq1m_simulate_by_length.pdf}
@@ -994,208 +386,13 @@ domain-cluster bootstrap intervals; bins hold between $30$ and $81$ trials.}
 \label{fig:rq1-simulate}
 \end{figure*}
 
-\paragraph{State traces against trace length.} Our \emph{simulate} grader is
-all-or-nothing: a trace counts only if every state equals the oracle's. To see how
-correctness changes with length we also score each answer state by state, as the share
-of the oracle's states that the answer reproduces at the same position, where a state
-is the set of true predicates together with the numeric values. Many answers are cut
-off before the trace ends. They are then unreadable as JSON, and they score zero on
-both measures. A third, lenient score also reads the complete leading steps of such an
-answer. It is more forgiving than our grader, and we report it only beside the strict
-score. For the open-weight models the state scores also read a trace written as one
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-object per line, as the second reading does. The six problems whose prompt plan is not the answer key's plan are left out
-here, which leaves $94$.
-
-% TODO(Omer): numbers in this paragraph predate the matched run; see Tables~rq1-matched, rq1-solve, rq1-simulate, rq1-planlen
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-State accuracy falls with trace length in every model and arm
-(Figure~\ref{fig:rq1-simulate}; $\rho$ between $-0.29$ and $-0.75$ across the thirteen
-cells of Table~\ref{tab:rq1-simulate}). Beyond $40$ actions, eleven of the thirteen
-cells contain no exact trace, and the best cell reaches $10\%$. Averaged over lengths,
-the share of exact traces is higher with the tools for Qwen3.5-9B ($13.5\%$ unaided,
-$21.6\%$ with the plain tool arm) and for both Claude models ($35.1\%$ and $51.1\%$ for
-Sonnet). It is lower with the tools for Gemma-MoE-26B ($29.1\%$ and $21.3\%$) and for
-Qwen3.6-35B ($35.5\%$ and $31.2\%$). The intervals overlap in every one of these five
-comparisons, and over all $300$ trials of a cell the paired difference includes zero
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-for each open-weight model (the supplement). Both arms often deliver no
-readable trace: between $118$ and $135$ of the $282$ unaided answers of an open-weight
-model, and between $131$ and $168$ of the answers of its plain tool arm, a loss that
-RQ3 examines. The lenient score changes the reading of the unaided arm. For
-Gemma-MoE-26B and Qwen3.6-35B it is $54.0\%$ and $54.6\%$, against strict scores of
-$35.1\%$ and $40.4\%$, and Sonnet's unaided strict score is $36.7\%$ against a lenient
-score of $77.7\%$: many unaided failures are traces that are right as far as they go
-and end early. Both Claude figures are lower bounds where storage cut the answer.
-
-% TODO(Omer): table added 2026-11-26 for the matched run; no paragraph cites it yet
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-& \multicolumn{3}{c}{\textbf{Delivered right (\%)}} &
-\multicolumn{3}{c}{\textbf{Paired difference (points)}} \\
-\cmidrule(lr){2-4} \cmidrule(l){5-7}
-\textbf{Model} & \textbf{no-tools} & \textbf{+tool (plain)} & \textbf{+tool (steered)} &
-\textbf{plain $-$ no-tools} & \textbf{steered $-$ no-tools} & \textbf{steered $-$ plain} \\
-\midrule
-% rows generated by tools/reanalysis/rq1_matched_metrics.py (tex/rq1m_contrasts.tex)
-\multicolumn{7}{@{}l}{\emph{solve}} \\
-Qwen3.5-9B & $41.3$ {\scriptsize$[31.0,\,51.7]$} & $91.7$ {\scriptsize$[85.0,\,97.3]$} & $90.3$ {\scriptsize$[83.0,\,96.7]$} & $+50.3$ {\scriptsize$[+37.3,\,+63.3]$} & $+49.0$ {\scriptsize$[+36.0,\,+61.7]$} & $-1.3$ {\scriptsize$[-3.7,\,+0.7]$} \\
-Gemma-MoE-26B & $58.0$ {\scriptsize$[44.3,\,71.3]$} & $94.0$ {\scriptsize$[90.0,\,97.3]$} & $94.7$ {\scriptsize$[90.7,\,98.0]$} & $+36.0$ {\scriptsize$[+23.0,\,+49.7]$} & $+36.7$ {\scriptsize$[+23.3,\,+51.0]$} & $+0.7$ {\scriptsize$[-1.3,\,+3.0]$} \\
-Qwen3.6-35B & $68.3$ {\scriptsize$[55.3,\,80.7]$} & $79.3$ {\scriptsize$[70.7,\,87.3]$} & $90.0$ {\scriptsize$[85.0,\,94.7]$} & $+11.0$ {\scriptsize$[+2.3,\,+19.7]$}$^{\dagger}$ & $+21.7$ {\scriptsize$[+11.0,\,+33.7]$} & $+10.7$ {\scriptsize$[+4.0,\,+17.7]$}$^{\dagger}$ \\
-\addlinespace
-\multicolumn{7}{@{}l}{\emph{simulate}} \\
-Qwen3.5-9B & $12.7$ {\scriptsize$[5.3,\,21.7]$} & $19.7$ {\scriptsize$[10.3,\,30.3]$} & $16.0$ {\scriptsize$[7.7,\,25.7]$} & $+7.0$ {\scriptsize$[-1.3,\,+15.7]$} & $+3.3$ {\scriptsize$[-4.0,\,+10.3]$} & $-3.7$ {\scriptsize$[-7.7,\,-0.7]$}$^{\dagger}$ \\
-Gemma-MoE-26B & $31.7$ {\scriptsize$[18.3,\,45.7]$} & $17.7$ {\scriptsize$[9.7,\,26.3]$} & $16.0$ {\scriptsize$[8.0,\,25.7]$} & $-14.0$ {\scriptsize$[-25.3,\,-3.7]$}$^{\dagger}$ & $-15.7$ {\scriptsize$[-28.0,\,-4.3]$}$^{\dagger}$ & $-1.7$ {\scriptsize$[-4.7,\,+1.3]$} \\
-Qwen3.6-35B & $35.3$ {\scriptsize$[21.7,\,49.7]$} & $30.3$ {\scriptsize$[18.7,\,43.3]$} & $32.3$ {\scriptsize$[20.0,\,45.3]$} & $-5.0$ {\scriptsize$[-13.3,\,+3.3]$} & $-3.0$ {\scriptsize$[-11.3,\,+4.7]$} & $+2.0$ {\scriptsize$[-1.0,\,+5.7]$} \\
-\bottomrule
-\end{tabular}
-\caption{RQ1, \emph{solve} and \emph{simulate} for the three open-weight models
-(delivered final answers, \emph{think}=off). The three arms were collected together in
-one run: no tools, tools offered under the plain wordings, and tools offered under the
-steered wordings. Each rate is over $n = 300$ trials. The differences are paired on the
-trial and are in points. Brackets are 95\% domain-cluster bootstrap intervals.
-$\dagger$: the interval excludes zero, and the $p$-value of the exact sign-flip test
-over the domains, Holm-adjusted across the six differences of a column, is $0.05$ or
-more.}
-\label{tab:rq1-matched}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}llrrrr@{}}
-\toprule
-& & & \multicolumn{3}{c}{\textbf{Spearman $\boldsymbol{\rho}$ of success with}} \\
-\cmidrule(l){4-6}
-\textbf{Model} & \textbf{Arm} & \textbf{Solved (\%)} & \textbf{plan length} &
-\textbf{object count} & \textbf{planner runtime} \\
-\midrule
-% rows generated by tools/reanalysis/rq1_matched_metrics.py --open-only (tex/rq1m_solve.tex)
-Qwen3.5-9B & no-tools & $41.3$ {\scriptsize$[31.0,\,51.7]$} & $-0.44$ & $-0.41$ & $-0.09$ \\
- & +tool (plain) & $91.7$ {\scriptsize$[85.0,\,97.3]$} & $-0.49$ & $+0.10$ & $-0.29$ \\
- & +tool (steered) & $90.3$ {\scriptsize$[83.0,\,96.7]$} & $-0.44$ & $+0.11$ & $-0.21$ \\
-\addlinespace
-Gemma-MoE-26B & no-tools & $58.0$ {\scriptsize$[44.3,\,71.3]$} & $-0.44$ & $-0.48$ & $-0.00$ \\
- & +tool (plain) & $94.0$ {\scriptsize$[90.0,\,97.3]$} & $-0.40$ & $-0.23$ & $-0.31$ \\
- & +tool (steered) & $94.7$ {\scriptsize$[90.7,\,98.0]$} & $-0.25$ & $-0.18$ & $-0.35$ \\
-\addlinespace
-Qwen3.6-35B & no-tools & $68.3$ {\scriptsize$[55.3,\,80.7]$} & $-0.49$ & $-0.37$ & $-0.15$ \\
- & +tool (plain) & $79.3$ {\scriptsize$[70.7,\,87.3]$} & $-0.48$ & $-0.22$ & $-0.11$ \\
- & +tool (steered) & $90.0$ {\scriptsize$[85.0,\,94.7]$} & $-0.45$ & $-0.11$ & $-0.32$ \\
-\bottomrule
-\end{tabular}
-% TODO(Omer): caption clause on the data source reworded 2026-11-26 for the matched run; your wording
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, \emph{solve} (delivered final answers, \emph{think}=off, $100$
-problems). For the open-weight models the three arms were collected together in one run
-and are graded by one grade fixed before that run. \emph{Solved}: the delivered plan is valid. The three right-hand columns
-are Spearman correlations, over the $100$ problems, between a problem's share of
-solved trials and three measures of its hardness: the length of the reference plan,
-the number of objects, and the planner's own runtime on it. Brackets are 95\%
-domain-cluster bootstrap intervals.}
-\label{tab:rq1-solve}
-\end{table*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/rq1m_solve_by_length.pdf}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, share of problems solved against the length of the reference plan (rows
-as in Table~\ref{tab:rq1-solve}). Grey dashed: no-tools. Blue: tools offered, plain prompt. Orange: tools offered,
-steered prompt. Whiskers are 95\% domain-cluster bootstrap intervals; bins
-hold between $36$ and $81$ trials.}
-\label{fig:rq1-solve}
-\end{figure*}
-
-% TODO(Omer): numbers in this paragraph predate the matched run; see Tables~rq1-matched, rq1-solve, rq1-simulate, rq1-planlen
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{Problems solved against hardness.} We measure hardness by the length of the
-reference plan, with the number of objects as a second view. The planner's own
-runtime, which the solver returns with every plan, separates these problems poorly: it
-ranges from $0.15$\,s to $22.3$\,s, and two thirds of the problems take under
-$0.32$\,s. Without tools the three open-weight models solve $42.7\%$, $54.0\%$ and $69.0\%$
-of the problems and the two Claude models $22.0\%$ and $29.0\%$, and success falls with
-plan length in each of the five ($\rho$ from $-0.33$ to $-0.54$;
-Table~\ref{tab:rq1-solve}, Figure~\ref{fig:rq1-solve}). Sonnet solves
-$61.9\%$ of the problems whose reference plan has at most five actions and none of
-those with more than $40$. With the tools the models deliver a valid plan in $78.3\%$
-to $95.3\%$ of the trials. For the open-weight models this share still falls on the
-longest plans, to between $36.1\%$ and $58.3\%$ under the plain prompt, while both
-Claude models stay at $83.3\%$. On those longest plans the unaided open-weight models
-solve between $22.2\%$ and $38.9\%$. The planner solves every problem of this corpus when
-it is called, so the drop on long plans arises largely after the tool has answered
-(RQ3). For the same reason the corpus says nothing about problems that the planner
-itself cannot solve.
-
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llrrrrrrr@{}}
-\toprule
-\textbf{Model} & \textbf{Arm} & \textbf{Valid plans} & \textbf{Mean len.} &
-\textbf{Mean ref.} & \textbf{Median ratio} & \textbf{$<$ / $=$ / $>$ ref.} &
-\textbf{Max ratio} & \textbf{$=$ tool's} \\
-\midrule
-% rows generated by tools/reanalysis/rq1_matched_metrics.py --open-only (tex/rq1m_planlen.tex)
-Qwen3.5-9B & no-tools & $124$ / $300$ & $10.2$ & $12.8$ & $1.00$ & $35$ / $68$ / $21$ & $2.3$ & -- \\
- & +tool (plain) & $275$ / $300$ & $15.5$ & $15.5$ & $1.00$ & $7$ / $260$ / $8$ & $1.1$ & $272$ / $275$ \\
- & +tool (steered) & $271$ / $300$ & $15.9$ & $15.9$ & $1.00$ & $8$ / $256$ / $7$ & $1.1$ & $267$ / $271$ \\
-\addlinespace
-Gemma-MoE-26B & no-tools & $174$ / $300$ & $11.2$ & $14.1$ & $1.00$ & $51$ / $94$ / $29$ & $1.7$ & -- \\
- & +tool (plain) & $282$ / $300$ & $16.9$ & $16.9$ & $1.00$ & $5$ / $261$ / $16$ & $1.1$ & $274$ / $282$ \\
- & +tool (steered) & $284$ / $300$ & $17.6$ & $17.6$ & $1.00$ & $6$ / $264$ / $14$ & $1.1$ & $276$ / $284$ \\
-\addlinespace
-Qwen3.6-35B & no-tools & $205$ / $300$ & $13.6$ & $15.1$ & $1.00$ & $56$ / $110$ / $39$ & $2.1$ & -- \\
- & +tool (plain) & $238$ / $300$ & $15.3$ & $15.2$ & $1.00$ & $13$ / $217$ / $8$ & $1.7$ & $216$ / $220$ \\
- & +tool (steered) & $270$ / $300$ & $16.0$ & $16.0$ & $1.00$ & $5$ / $258$ / $7$ & $1.1$ & $265$ / $270$ \\
-\bottomrule
-\end{tabular}
-\caption{RQ1, length of the valid delivered plans on \emph{solve} (\emph{think}=off;
-rows as in Table~\ref{tab:rq1-solve}).
-\emph{Valid plans}: trials with a valid delivered plan, out of the cell's trials.
-\emph{Mean len.} and \emph{Mean ref.}: mean number of actions of the delivered plan and of
-the reference plan on the same trials. \emph{Ratio}: delivered length over reference length. \emph{$<$ / $=$ / $>$ ref.}: valid plans
-shorter than, as long as, and longer than the reference. \emph{$=$ tool's}: of the valid plans from a
-trial in which a planner call returned a plan, how many have that plan's length. The
-reference plan comes from the planners' default search, which stops at the first plan
-it finds, so it is a common baseline and is not a shortest plan.}
-\label{tab:rq1-planlen}
-\end{table*}
-
-% TODO(Omer): numbers in this paragraph predate the matched run; see Tables~rq1-matched, rq1-solve, rq1-simulate, rq1-planlen
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{Plan length.} Among the valid delivered plans we compare the number of
-actions with the reference plan for the same problem (Table~\ref{tab:rq1-planlen}).
-Valid unaided plans are about as long as the reference. The median ratio is $1.00$ for
-all five models, and each model has some plans that are shorter and some that are
-longer. With the tools, the delivered plan has the length of the plan that the planner
-returned in nearly every trial, for example in $272$ of $276$ for Qwen3.5-9B under the
-plain prompt, so the quality of a plan delivered with tools is the planner's. That
-plan is occasionally much longer than the reference. In the largest case Sonnet
-delivered a valid $307$-action plan for a parking problem whose reference plan has $5$
-actions, after it called the numeric planner on this classical domain.
-
 \subsection{RQ2: Does the Model Choose the Right Tool?}
 \label{sec:rq2}
-% Every number in this subsection is generated: tools/reanalysis/rq23_metrics.py
-% (development/NUMBERS.md, block "RQ2 metrics"); table rows by tools/reanalysis/rq23_tex.py.
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-Every with-tools trial offers all seven tools. We sort each trial by the set of tools
-it called: no tool; only the right tool; the right tool and at least one other; other
-tools only. The right tool is the task's validator on the three validation tasks, the
-state-transition tool on \emph{simulate}, and on \emph{solve} the planner that fits the
-domain (the classical planner on a classical domain, the numeric planner on a numeric
-one). On \emph{solve} this is stricter than the calling rate used elsewhere in this
-paper, which accepts either planner. The classification reads the stored tool calls,
-which every corpus kept in full, so this question can use the main sweep as well as
-the rerun and the frontier runs. The three corpora are never pooled. Like the measures
-of RQ1, the classification was defined after the data were collected.
-
+\begin{itemize}
+  \item On four of five tasks, a model that calls, calls the right tool and nothing else (other tools in at most 13.0\% of trials).
+  \item What varies is whether it calls; one sentence in the prompt moves it (plain vs.\ steered: Gemma plan validator 20.0 $\to$ 93.1\%).
+  \item On solve the models call more than they need (right planner 82.7--100\%, but only 22.3--39.0\% call it alone).
+\end{itemize}
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -1243,45 +440,14 @@ rerun. Brackets are 95\% domain-cluster bootstrap intervals.}
 \label{tab:rq2-choice}
 \end{table*}
 
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{Validation tasks and \emph{simulate}.} On these four tasks a model that
-calls a tool almost always calls the right one and nothing else: the share of trials
-with another tool is at most $13.0\%$ in any open-weight cell and at most $2.0\%$ for
-Claude (Table~\ref{tab:rq2-choice}). What varies is whether the model calls at all.
-Under the plain prompt Gemma-MoE-26B calls the plan validator in $20.0\%$ of the
-trials and Qwen3.6-35B in $83.1\%$, and Qwen3.5-9B calls the state-transition tool in
-$80.7\%$. The steering sentence raises these three shares to $93.1\%$, $100.0\%$ and
-$100.0\%$. In the rerun's registered comparison on Gemma-MoE-26B, removing the
-sentence of the system prompt that tells the model to use the available tool raised
-its calling under the plain wordings from $20.0\%$ to $26.9\%$ ($+6.9$ points, 90\%
-interval $[3.6,\,10.7]$). The registered reading is that the sentence suppresses calling;
-most of the low rate remains without it. Both Claude
-models call the right tool in every trial of these four tasks.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{\emph{Solve}.} On \emph{solve} the models call more than they need. The
-fitting planner is called in every plain-prompt trial by Gemma-MoE-26B and Qwen3.5-9B
-and in $82.7\%$ by Qwen3.6-35B, yet only $22.3\%$ to $39.0\%$ of the trials call it and
-nothing else. For Gemma-MoE-26B the addition is mostly a check of the plan: in $175$
-of its $214$ trials with an extra call, the only other tool is the plan validator. For
-Qwen3.5-9B it is mostly the other planner ($138$ of $183$). Sonnet calls exactly the
-fitting planner in $65$ of $100$ trials and Haiku in $1$ of $100$, and each of them
-calls only the planner that does not fit the domain in $5$ trials. A numeric planner
-still solves a classical problem, which is one way the long plans of
-Table~\ref{tab:rq1-planlen} arise.
-
 \subsection{RQ3: Does the Model Use the Tool's Output?}
 \label{sec:rq3}
-% Every number in this subsection is generated: tools/reanalysis/rq23_metrics.py
-% (development/NUMBERS.md, block "RQ3 metrics"); the rerun cells are the frozen readout's
-% E4 cells. Table rows by tools/reanalysis/rq23_tex.py.
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-For this question we take the trials in which the right tool returned the right
-result, and ask how often the delivered final answer is still wrong
-(Table~\ref{tab:rq3-lost}). This needs the complete final answer, so it uses the rerun
-and the frontier runs. For the rerun it is a registered endpoint, with loss categories
-that were fixed before the data were read.
-
+\begin{itemize}
+  \item The loss between a correct tool result and the final answer grows with the size of what has to be carried.
+  \item Verdicts: at most 1.7\% lost. Plans: 4.7--13.4\%. Traces: 69.9--91.2\% (registered; one clause with the 65.9--80.5\% reading).
+  \item Two observed causes for traces: the context window fills; the answer needs a conversion of the tool's notation.
+  \item Larger-window pilot: empty answers mostly disappear, but the loss falls much less.
+\end{itemize}
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -1311,85 +477,14 @@ bootstrap intervals.}
 \label{tab:rq3-lost}
 \end{table*}
 
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-Verdicts reach the answer. Over the three validation tasks the open-weight models
-lose $76$ of $20{,}086$ correct tool results, at most $1.7\%$ in any cell, and Claude
-loses $1$ of $2{,}610$. Plans are lost more often: between $4.7\%$ and $13.4\%$ of the
-correct planner results in the rerun, and $5.0\%$ for each Claude model. State traces
-are lost most of the time. The open-weight models lose between $69.9\%$ and $91.2\%$ of
-the correct traces the tool returned. Sonnet loses at least $38.4\%$ and Haiku at least
-$34.0\%$, with $13$ and $12$ further answers cut by storage.
-
-The registered categories say where the open-weight losses come from. Under the plain
-prompt, $52$ of the $86$ lost plans and $405$ of the $596$ lost traces are final turns
-that the server refused or clipped, because the conversation, which by then held the
-tool's result, left no room in the context window. In $22$ of the lost plans and $79$
-of the lost traces the delivered content differs from the tool's, and $102$ lost
-traces could not be assigned by a fixed rule.
-The loss of traces also explains
-why the tools bring Gemma-MoE-26B no gain on \emph{simulate} in RQ1: it calls the
-state-transition tool in $99.7\%$ of its plain-prompt trials and then loses $90.8\%$ of
-the correct results it gets back.
-
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llrrrrrrr@{}}
-\toprule
-& & & \multicolumn{3}{c}{\textbf{Empty final answers (\%)}} &
-\multicolumn{3}{c}{\textbf{Correct tool results lost (\%)}} \\
-\cmidrule(lr){4-6}\cmidrule(l){7-9}
-\textbf{Model} & \textbf{Task} & \textbf{Trials} & \textbf{16K} & \textbf{32K} & \textbf{64K} &
-\textbf{16K} & \textbf{32K} & \textbf{64K} \\
-\midrule
-% rows generated by tools/reanalysis/rq3_context_pilot.py (rq3_context_pilot.tex)
-Qwen3.5-9B & \emph{solve} & $120$ & $14.2$ & $11.7$ & $5.8$ & $19.2$ {\scriptsize$[5.0,\,36.7]$} & $15.8$ {\scriptsize$[4.2,\,30.8]$} & $16.7$ {\scriptsize$[4.2,\,31.7]$} \\
- & \emph{simulate} & $114$ & $42.1$ & $14.0$ & $10.5$ & $72.9$ {\scriptsize$[56.3,\,88.4]$} & $66.3$ {\scriptsize$[50.0,\,82.1]$} & $69.0$ {\scriptsize$[52.1,\,84.9]$} \\
-Gemma-MoE-26B & \emph{solve} & $120$ & $6.7$ & $3.3$ & $0.8$ & $9.2$ {\scriptsize$[0.0,\,21.7]$} & $5.8$ {\scriptsize$[0.0,\,16.7]$} & $5.0$ {\scriptsize$[0.0,\,15.3]$} \\
- & \emph{simulate} & $114$ & $43.0$ & $14.9$ & $10.5$ & $92.5$ {\scriptsize$[85.2,\,98.1]$} & $85.8$ {\scriptsize$[76.4,\,93.5]$} & $83.8$ {\scriptsize$[74.0,\,92.4]$} \\
-Qwen3.6-35B & \emph{solve} & $120$ & $14.2$ & $1.7$ & $0.8$ & $20.2$ {\scriptsize$[6.4,\,35.8]$} & $14.3$ {\scriptsize$[2.9,\,28.6]$} & $11.1$ {\scriptsize$[0.0,\,23.7]$} \\
- & \emph{simulate} & $114$ & $42.1$ & $12.3$ & $6.1$ & $64.5$ {\scriptsize$[45.6,\,82.1]$} & $49.1$ {\scriptsize$[33.6,\,64.6]$} & $49.1$ {\scriptsize$[32.4,\,66.1]$} \\
-\bottomrule
-\end{tabular}
-\caption{RQ3 pilot: the same tool trials at three context window sizes (\emph{think}=off,
-plain and steered wordings together, the first problem of each domain). \emph{Empty final
-answers}: share of the trials whose final answer is empty. \emph{Correct tool results
-lost}: of the trials in which the right tool returned the right result, the share whose
-delivered final answer is wrong, as in Table~\ref{tab:rq3-lost}. The 16K column is the
-pre-registered rerun; the 32K and 64K columns are later runs of the same trials. One
-\emph{simulate} problem is left out because its plan differs from the answer key's. The
-pilot was not registered. Brackets are 95\% domain-cluster bootstrap intervals.}
-\label{tab:rq3-pilot}
-\end{table*}
-
-\paragraph{A pilot with a larger context window.} A refused or clipped final turn
-suggests that more room would recover the tool's result. A pilot checks this on a part
-of the data. We reran the \emph{solve} and \emph{simulate} tool trials of the first
-problem of every domain with a 32K and a 64K context window, and compare them with the
-same trials of the rerun at 16K (Table~\ref{tab:rq3-pilot}). On \emph{simulate} the
-share of empty final answers falls from $42$--$43\%$ at 16K to $6$--$11\%$ at 64K. The
-share of correct tool results that are lost falls much less: from $92.5\%$ to $83.8\%$
-for Gemma-MoE-26B, from $72.9\%$ to $69.0\%$ for Qwen3.5-9B, and from $64.5\%$ to
-$49.1\%$ for Qwen3.6-35B. On \emph{solve} the loss falls from
-$9.2\%$ to $5.0\%$, from $19.2\%$ to $16.7\%$ and from $20.2\%$ to $11.1\%$ for the same
-three models. Room in the context window therefore accounts for the empty answers and
-for a part of the loss. Two properties of the task contribute to the rest. The
-first is layout. Our grader reads a single JSON value, so a trace written as one JSON
-object per line fails it whatever its content. Reading such traces as well lowers the
-loss of Gemma-MoE-26B at 64K from $83.8\%$ to $72.4\%$ and that of Qwen3.6-35B from
-$49.1\%$ to $46.4\%$, and leaves Qwen3.5-9B at $69.0\%$. The second is
-conversion. The state-transition tool returns each state as a map from every predicate
-to true or false, in a functional notation, while the answer must list only the true
-predicates. Delivering a trace is therefore a conversion of the tool's result and not a
-copy of it, and the models make errors in it even on traces of five states. The loss
-that RQ3 reports for \emph{simulate} should be read with both properties in mind. The pilot is
-small ($114$ to $120$ trials per cell), its three window sizes were run as separate
-jobs weeks apart, and the intervals of the three sizes overlap in every cell.
-
 \subsection{Frontier Models}
-% TODO(Omer): section text to write; numbers in development/reference/frontier55_readout.md
-
+\begin{itemize}
+  \item Do the three answers hold for much stronger models, under conditions stated as different?
+  \item RQ1: tools help Haiku on solve and the two validation tasks; on simulate, no tools is ahead for Haiku.
+  \item RQ2: exactly the right tool in most trials.
+  \item RQ3: same pattern; traces are still lost (Haiku 78.0\%, Sonnet 53.0\%), plans and verdicts rarely.
+  \item Caveat: with tools, many of Haiku's simulate answers are prose the grade does not accept.
+\end{itemize}
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -1439,73 +534,13 @@ setting. The rows are not ranked against the open-weight models.}
 \label{tab:claude}
 \end{table*}
 
-\section{External Validity on PlanBench}
+\section{External Check on PlanBench}
 \label{sec:planbench}
-
-% Figure funnel stood in the Supporting Analyses section (moved to supplement_source.tex).
-% TODO(Omer): its bottom row and parts of its caption describe material moved to the supplement.
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/funnel.pdf}
-\caption{The funnel. Each bar is a share of all with-tools trials: the trials that
-call the tool (\textsc{call}), the trials in which a tool response holds a correct
-result (tool-verified), and, in the top row, the trials that deliver a correct
-answer. The bars are
-marginal shares and are not nested conditionals. The dashed line is the no-tools
-rate on the same task (\textsc{need}); it is drawn as a reference because arms are
-never pooled. Top row: the two frontier models on the canonical corpus (prompt
-v11) and the PlanBench arm. Hatched segments on the frontier \emph{simulate} bars
-are censoring bounds \cbnd{a}{b}. The PlanBench sequence starts with a
-\textsc{formalize} stage (the model's PDDL matches the gold problem), because the
-prompt supplies no PDDL there, and its delivered bars use the first-attempt counts
-($410/600$ and $431/600$). Bottom row: the three $\geq$9B open-weight models on
-the validation tasks, main sweep, plain arm, \emph{think}=off. This row draws the
-\textsc{call} and tool-verified bars, and both are exact. The main sweep gives no
-delivered rate for these cells, so the row has no third bar; the delivered
-comparison for these models is in RQ1 and RQ3.}
-\label{fig:funnel}
-\end{figure*}
-
-All the results so far come from one test suite, and in that suite the PDDL files are
-handed to the model inside the prompt. We wanted to know whether the same pattern
-appears on a benchmark that someone else built, so we repeated a smaller version of the
-experiment on PlanBench \citep{valmeekam2023planbench}. We use its plan-generation task
-in two domains. The first is standard Blocksworld. The second is Mystery Blocksworld,
-which renames every predicate and action to an unrelated word and leaves the underlying
-problem untouched. The instance files sit in two directories of $501$ and $101$ files,
-and the first file in each serves only as the worked example, which leaves $500$ and
-$100$ instances to ask. We checked all $602$ files and confirmed that the
-renaming is a straight symbol swap with the objects unchanged, so the two domains ask
-the same planning question in different words. Every cell uses the same $600$ instances,
-and the model is Claude Haiku 4.5 throughout.
-
-One difference from our own suite matters more than the change of domain. PlanBench
-prompts are written in plain English, so a model that wants to use a planner has to
-write the PDDL itself first. Our suite hands the files over and never tests that step.
-We also grade differently here. A trial counts as correct only when the plan in the
-model's final answer is valid, so a correct tool call that the model never copies into
-its answer is scored as a failure.
-
-We report two results. The main one uses no tools at all and asks where a current small
-model stands on the field's own benchmark next to the published GPT-4 figures. The
-second compares tools against no tools, and we treat it as a secondary finding. That
-tools can rescue planning on the renamed domain is already published
-\citep{huang2025limit}. What we add is the control that earlier work did not report: a
-no-tools arm that keeps exactly the same prompt and removes only the tools. We also add
-a third arm that keeps the tool instruction but attaches no tools, paired significance
-tests with confidence intervals, a measurement of how faithfully the model writes the
-PDDL, and the measured dollar cost.
-
-\subsection{The Benchmark Without Tools}
-Table~\ref{tab:pb-nt} shows the no-tools results. On standard Blocksworld the model
-solves $43.8\%$ of the $600$ instances. The bottom of its confidence interval, $39.9\%$,
-sits above the top of the published GPT-4 interval, which ends at $38.2\%$ around a
-figure of $34.3\%$, so the two do not overlap. We
-describe that gap and do not test it, because the GPT-4 figures come from a different
-model generation, a different grading setup, and a corpus we did not run ourselves. On
-Mystery Blocksworld our model gets $4$ of $600$ right, which is $0.7\%$. The published
-GPT-4 figure on that domain is $4.3\%$, slightly above ours, and both are close to zero.
-
+\begin{itemize}
+  \item The direction of RQ1 holds on a public benchmark not built by us \citep{valmeekam2023planbench}.
+  \item The gain comes from the tools, not from the added instructions.
+  \item The registered PlanBench study as filed; the instruction ladder and distortion analysis go to the supplement.
+\end{itemize}
 \begin{table}[t]
 \centering
 \small
@@ -1529,47 +564,6 @@ VAL at the published settings, Mystery taken from the \emph{Deceptive} variant
 comparison arm and we run no test against it.}
 \label{tab:pb-nt}
 \end{table}
-
-A small current model scores $9.5$ points higher than GPT-4 did
-on the standard domain. On the renamed domain, more than two years apart, both models
-sit near zero.
-
-\subsection{Adding the Tools}
-In the with-tools arm the model can call the same planners and validators used in the
-rest of the paper, over the same protocol. Its prompt carries a short system message
-that tells it to write PDDL first and gives the answer format. The control arm uses that
-same system message word for word and simply has no tools attached. Because the wording
-is identical on both sides, any difference between them comes from the tools rather than
-from what the model was told.
-
-Table~\ref{tab:pb-wt} gives the four cells. On Mystery the gap is as wide as the
-benchmark allows, $71.8\%$ with tools against $0.0\%$ without. On standard Blocksworld,
-where the control arm already reaches $47.8\%$, tools still lift the cell to $68.3\%$,
-an increase of $20.5$ points. Both
-comparisons are paired on the same instances and tested with an exact McNemar test. On
-Blocksworld, $202$ instances were solved only with tools and $79$ only without, giving
-$p=1.4\mathrm{e}{-}13$. On Mystery the split is $431$ to $0$, giving
-$p=3.6\mathrm{e}{-}130$.
-
-The Blocksworld with-tools figure is the cautious reading. The run was interrupted and
-$18$ instances were asked a second time. On their first attempt all $18$ had used up
-their tool-calling turns and returned nothing, so we count them as failures. Reading
-them the other way would raise that cell by $1.4$ points.
-
-Once the tools are available the renamed domain is not harder than the standard one.
-Inside the with-tools arm the paired gap between the two domains is $3.5$ points in
-Mystery's favor, with $119$ instances solved only on Blocksworld and $140$ only on
-Mystery ($p=0.214$). Our preregistration listed this comparison as exploratory and named
-a paired equivalence test for it, with a margin of $\pm7.5$ points. We declare a deviation here: at readout only the point
-estimate was compared with the margin, and the test itself was not computed. We report
-it now. The $90\%$ interval for the gap is [$-7.9$, $+0.9$] points and the test gives
-$p=0.068$, so the criterion is not met at $\pm7.5$ and the question is unresolved at
-that margin. The preregistration also names $\pm10$ points for the same comparison, as
-a requirement of its mechanism check, and at $\pm10$ the criterion is met ($p=0.008$).
-The interval is wide because the two domains disagree on $43\%$ of instances. The small
-gap also depends on a notation loss in the Mystery cell. With the corrected extractor
-described below (What Could Distort These Numbers), Mystery is $24.2$ points higher.
-
 \begin{table}[t]
 \centering
 \small
@@ -1600,888 +594,29 @@ the primary result. No published figures appear in this table.}
 \label{tab:pb-wt}
 \end{table}
 
-\subsection{Was It the Tools or the Instructions?}
-Attaching tools also changes the prompt, because the model is told that the tools exist.
-One objection is that the instruction alone may be what helps. We planned a
-four-step comparison on Mystery before running it and ran each step on all $600$
-instances (Table~\ref{tab:pb-ladder}). The published prompt on its own scores $0.7\%$.
-Our system message with no tools scores $0.0\%$. Our system message with the tool
-instruction still in it, but nothing attached, scores $0.5\%$. All three sit inside the
-same narrow band below $2\%$. The cell moves only when the tools are really there, and
-then it moves by more than $71$ points.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-\textbf{Arm (Mystery, $600$ instances)} & \textbf{Correct} & \textbf{Wilson 95\%} \\
-\midrule
-Published prompt, as shipped     & $0.7$  & [$0.3$, $1.7$] \\
-Our system message, no tools     & $0.0$  & [$0.0$, $0.6$] \\
-Tool instruction, nothing attached & $0.5$  & [$0.2$, $1.5$] \\
-Our system message $+$ tools     & $71.8$ & [$68.1$, $75.3$] \\
-\bottomrule
-\end{tabular}
-\caption{Four arms on Mystery Blocksworld, showing the percentage of instances whose
-delivered plan validates. Same model, same instances, and one grading pass throughout.
-The three arms without tools cannot be told apart. What separates the fourth is that the
-tools are attached.}
-\label{tab:pb-ladder}
-\end{table}
-
-\subsection{What the Tools Fix}
-The natural explanation for the Mystery collapse is that renaming the vocabulary breaks
-the model's ability to search for a plan. Our with-tools data point somewhere else. For
-every trial we recovered the PDDL the model sent to the planner and compared it against
-a correct reconstruction of the same instance, using a parser we deliberately kept out
-of the model's own tool set. The model's PDDL captures the intended meaning on $96.3\%$
-[$94.5$, $97.6$] of standard trials and $97.8\%$ [$96.3$, $98.7$] of Mystery trials, so the
-renaming does not damage it.
-Turning an English description into PDDL is a copying job that does not depend on what
-the words mean, and unfamiliar names leave it intact. Every with-tools trial in both
-domains called the planner.
-
-The same measurement shows what still holds the standard cell back. When the model's domain
-file carries the intended meaning, the planner returns a solvable problem $99.5\%$ of
-the time. When it does not, that falls to $1.6\%$, and none of the $35$ mismatched
-trials produced a correct plan. The limit is how faithfully the model writes the domain,
-and the reason is visible in the English source. The standard Blocksworld description
-leaves out part of the physics, never saying that moving a block leaves the one beneath
-it clear, and the model writes down what the text says. The Mystery text is a mechanical
-rendering of the same rules, which is why $99.5\%$ of Mystery domains come out right and
-the renamed cell scores a little higher than the standard one.
-
-This adds a step to the failure sequence we track for our own tasks. When the prompt
-already contains PDDL, a with-tools trial can fail in three ways: the model never calls
-the tool, it calls with bad arguments, or it fails to report what came back. PlanBench
-puts an earlier step in front of those, which is writing the problem down in the
-tool's language. We treat \textsc{formalize} as the first stage of the PlanBench
-sequence (Figure~\ref{fig:funnel}, top right, draws all four stages), and it belongs to
-the benchmark, because it cannot arise anywhere the PDDL is supplied. Once a plan clears that stage and the extractor, the delegated search is right
-$95.9\%$ of the time on Blocksworld and $97.3\%$ on Mystery.
-
-\subsection{What Could Distort These Numbers}
-\label{sec:pb-distort}
-Several measurement problems affect these cells. The figures we report as primary
-correct for none of them, as preregistered. For the two that come from the plan
-extractor we add a post hoc regrade at the end of this section. Most
-work against the tools arm. On Mystery, $125$ of $569$ delivered plans were thrown out
-because the model wrote its actions in a PDDL shorthand the benchmark's extractor does
-not read. Trials that used
-up their tool-calling turns without answering are counted as failures, which costs the
-standard and Mystery with-tools cells $10.5\%$ and $5.2\%$ of their trials. Failures to
-write usable PDDL are charged to the model as well.
-
-One problem works the other way, and it affects the cell we report as $0.0\%$. In $479$
-of the $600$ Mystery no-tools trials, the model wrote out its reasoning in a way that
-leaked extra actions into the plan the extractor picked up, which spoils plans that
-would otherwise have been graded. Reading only the text inside the model's own answer
-block gives $26$ of $600$, or $4.3\%$ [$3.0$, $6.3$] (coincidentally equal to the
-published GPT-4 figure), and we report both figures. The
-leak pushed the no-tools cell down, so this problem worked against the published $0.0\%$
-instead of inflating our result. The comparison with the tools arm survives either
-reading. Under the stricter one, $412$ instances are solved only with tools and $7$ only
-without, giving $p=6.4\mathrm{e}{-}112$. Two further measurements
-agree that the collapse is real. The $121$ trials with no leak score $0$ of $121$, and
-the published prompt, which carries no system message and shows no leak, scores $0.7\%$.
-
-After the readout we wrote a corrected extractor and regraded all four cells with it.
-It reads only the model's final answer block, and it accepts the PDDL shorthand as well
-as the English phrasing. Every plan it extracts is checked by the same validator
-against the same instance files. This regrade is post hoc and was not preregistered,
-so the figures above remain the primary result. The corrected figures are $47.8\%$
-[$43.9$, $51.8$] without tools and $70.2\%$ [$66.4$, $73.7$] with tools on Blocksworld,
-and $4.3\%$ [$3.0$, $6.3$] and $94.3\%$ [$92.2$, $95.9$] on Mystery, where $566$ of
-$600$ trials deliver a valid plan. All $125$ shorthand plans are valid, and no trial moved
-from correct to incorrect. Both tool contrasts grow, to $22.3$ points on Blocksworld
-($207$ instances solved only with tools and $73$ only without,
-$p=5.1\mathrm{e}{-}16$) and to $90.0$ points on Mystery ($541$ and $1$,
-$p=7.5\mathrm{e}{-}161$). The comparison between the two domains changes more. With
-the corrected extractor the with-tools gap is $24.2$ points in Mystery's favor, with
-$28$ instances solved only on Blocksworld and $173$ only on Mystery
-($p=1.0\mathrm{e}{-}26$), and the equivalence criterion is not met at either margin.
-The notation loss fell almost entirely on the Mystery cell, which is what brought the
-two primary figures close together. Our prompt asked for the English phrasing, so a
-shorthand answer is still a failure to follow the instruction, and the primary grading
-counts it as one.
-
-\subsection{Scope and Cost}
-This arm covers one model. We registered a stronger second model as an extension and did
-not run it, so we cannot say how the tools gain changes with model strength on this
-benchmark, and the comparison with GPT-4 in Table~\ref{tab:pb-nt} rests on a single
-model of ours. Measured cost was \$$39.87$ for the $2{,}400$ trials of the main
-comparison and \$$2.61$ for the instruction-only arm. The whole PlanBench arm came to
-about \$$46$ including the calibration runs, or roughly \$$0.017$ per trial.
-
 \section{Discussion}
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{What the three answers say together.} A sound tool guarantees its own
-result. What a user receives depends on two further steps that the guarantee does not
-cover: the model has to call the tool, and the tool's result has to reach the final
-answer. RQ2 and RQ3 measure these two steps, and RQ1 measures their combined effect.
-When both steps hold, the benefit can be large. With the tools the models deliver a
-valid plan in $78$--$95\%$ of the trials. The open-weight models solve $43$--$69\%$
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-unaided in the control of RQ1, and the tools are clearly ahead for two of those three
-models and for both frontier models. If the model
-does not call the tool, the tools change little. Gemma-MoE-26B calls the plan
-validator in $20.0\%$ of the plain-prompt trials, and its verdict errors with the tools
-offered are close to its unaided ones. If the result does not reach the answer, the
-tools bring no gain. The same model calls the state-transition tool in $99.7\%$ of its trials, loses
-$90.8\%$ of the correct traces it gets back, and ends with no more exact traces than
-it produces unaided.
+\begin{itemize}
+  \item The three answers as one picture: the planner is not the bottleneck on these problems; the model's decision to call and its ability to carry the result are.
+  \item Where tools help most (short outputs: verdicts, plans) and where not (long outputs: traces).
+  \item For tool designers: the form and size of a tool's output decide whether its correctness reaches the user; one sentence decides whether it is called.
+\end{itemize}
 
-\paragraph{Choosing the tool.} On the validation tasks and on \emph{simulate} the
-models rarely pick a wrong tool. The open issue there is whether they call at all, and
-one sentence that names the tool closes most of that gap in each of the three
-open-weight models on which we ran it.
-On \emph{solve} the models call more than the task needs. Much of the addition is a
-check of the planner's plan, which costs tokens. Calling the planner that does not fit
-the domain is a different matter: a numeric planner
-still returns a valid plan for a classical problem, and that plan can be far longer
-than the reference. With thinking on, two of the three larger open-weight models call
-the right tool less often, so reasoning mode and tool calling are not independent
-settings.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{Using the output.} A verdict is a single word and almost always survives.
-A plan or a state trace has to be restated in the answer, and the loss grows with the
-length of what must be restated. In the open-weight runs the largest registered cause
-is a final turn that was refused or cut because the conversation, which already held
-the tool's result, had filled the context window. More room recovers a part of these results. In a pilot
-with 32K and 64K windows the empty answers largely disappear, while the share of correct
-traces that our grader counts as lost falls by $4$ to $15$ points and stays between
-$49\%$ and $84\%$. Two properties of the \emph{simulate} task contribute to what
-remains. The grader accepts one layout of the trace, and some correct traces are written
-in another. The tool also returns states in a form that differs from the form the answer
-must take, so the model has to convert the result and cannot copy it. On this task the
-figure therefore measures layout and conversion as well as the model's use of the tool's
-content. The pilot is small and was not registered. On the full rerun, reading the second
-layout lowers the lost share by at most $13$ points in any cell, so layout does not
-explain the finding.
-For the two Claude models, the output-budget probe raised the output allowance
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-on \emph{simulate} (Supporting Analyses).
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-\paragraph{Unaided planning.} Our unaided open-weight models solve $43$--$69\%$ of a set of
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-small problems in the control of RQ1, and the frontier models $22$--$29\%$ under a
-different request, with thinking off and a prompt without solved examples. \citet{correa2025frontier}
-report that frontier reasoning models, prompted with two solved examples, rival strong
-planners on larger and freshly generated tasks. The two studies differ in models,
-reasoning mode, prompt and problems, so our unaided figures describe the models and
-settings we ran and should not be read as a general limit on what language models can
-plan. Our question starts where theirs ends: what changes when the same model may call
-a planner.
-
-\paragraph{For practice.} Three observations follow for a system that puts a planner
-or a validator behind a tool interface. Offering the tool is not enough for every
-model, and a sentence that names it is a cheap repair. A model that calls several
-tools on one task may call a planner that does not fit the domain, so the choice of
-planner is worth constraining. A tool whose output the model must restate needs room
-in the context window for that restatement, and in our pilot room alone did not secure
-it.
-
-\section{Limitations}
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-Several constraints bound these conclusions. The measures of RQ1 and the
-classification of RQ2 were defined after the data were collected, so they are
-exploratory. Only the loss categories of RQ3 on the rerun were registered. The
-comparisons that need the complete final answer cover five models: three open-weight
-models with thinking off, and two Claude models on a single prompt wording. The rerun
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-behind them did not meet its registered parity criterion against the main sweep, so it
-is reported as a separate replication and its figures are never pooled with main-sweep
-figures. The planner solves every problem of the test set, so the results do not cover
-problems that the planner itself cannot solve. Its runtime barely separates the
-problems, so hardness is measured by plan length. The reference plans are the
-planners' first plans and are not shortest plans, so the plan-length comparison is
-against a common baseline and makes no claim about optimality. Claude answers were
-stored up to $16{,}384$ characters, so Claude figures on \emph{simulate} are lower
-bounds where storage cut the answer.
-
-Under \emph{think}=on, reasoning and answer share one decode budget, so a large
-fraction of no-tools trials are truncated. We compare the two modes through the
-smaller of their differences (Methodology), but we cannot fully separate the tool's
-value from the budget in that mode. Raising the cap is not a clean remedy. In pilot
-runs, enlarging the shared decode budget (a larger common allowance, not a cap
-reserved for the final answer) degraded adherence to the output format, and more
-trials emitted unparseable answers. A larger shared cap therefore trades the
-truncation confound for a parsing one. Decoding is deterministic (temperature~0), so
-each trial is a single sample and our intervals measure uncertainty over the test
-instances, not decoding variance. Robustness to higher temperatures is untested.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-The roster is five open-weight models from two families, so the results describe
-these models and are not a ranking. The unaided results extend in part to a strong
-proprietary model. Claude Sonnet~4.6 also fails most \emph{solve} problems unaided
-(with no detectable memorization effect, although its \emph{solve} comparison across
-corpora is unresolved). On \emph{simulate} it reaches substantial unaided success
-(\cbnd{41.7}{61.3}), in line with the budget-decoupled control on the open-weight
-models ($22$--$40\%$), so the zero on that task in the main sweep is an effect of the
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-apparatus and is not a fixed limit of capability (the supplement). The low
-calling rate under the plain prompt was observed only in open-weight models. Both
-Claude models call the tool on essentially every trial, and the steered prompt was
-not run on them, so whether the one-sentence steering repair transfers to proprietary
-models with aggressive tool-use post-training is untested here. The test set of $20$
-domains spans classical and numeric planning and does not cover all of PDDL's
-features. Temporal, durative and conditional-effect constructs are absent, and the
-results may differ on richer formalisms.
-
-Model scale is partly confounded with numerical precision: the two largest models
-are served AWQ-INT4 and the smaller three in 16-bit. A comparison of plain-arm calling
-rates across models therefore cannot separate a model's own tendency to call from an
-effect of quantization on tool calling. We describe calling within each model, through
-the $P(\text{call})\times P(\text{correct}\mid\text{call})$ decomposition, which does
-not rest on that comparison. The availability gap compares two arms whose system
-prompts differ by a one-line policy and format clause as well as by the presence of
-the tools. The steering gap, where the plain and steered prompts differ by exactly one
-appended sentence, is the cleaner of the two contrasts.
-
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-The control that supports the tool-use reading of the steering effect (Supporting
-Analyses) does not establish it causally. Its no-tools system prompt states that
-tools are unavailable while the appended directive names one, so the control removes
-both the tool and its stated availability, and that contradiction biases the test
-toward equivalence. Its verdicts cover the six pooled units and the eight eligible
-task cells, and the task cells excluded by the eligibility gates remain unresolved.
-The two figures compared in the matched cell are different measures, the with-tools
-effect in the tool-verified rate and the control on the model's own answer, so the
-comparison only sets them side by side. The control was run on a later apparatus than
-the canonical sweep, beside a neutral-prompt arm in the same job. Its bearing on the
-canonical steering gap therefore rests on how closely that neutral arm reproduces the
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-canonical no-tools rates (within $1$\,pp pooled, Technical Appendix) and on the
-unmeasured run-to-run variation of deterministic decoding, since no prompt was ever
-sampled twice under one apparatus. No \emph{think}=on control exists for
-Gemma-MoE-26B, whose \emph{think}=on unaided cell saturates the decode budget under
-every apparatus available to us.
-
-Grading of the model's own text is strict by design, because format adherence is
-part of the task, so a model that reasons correctly and emits malformed output scores
-as a failure. We report the decomposition by failure type and the budget-decoupled
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-control (Supporting Analyses) so that this is visible. The no-tools arm was meant to
-decode under a per-task JSON schema, but an audit of the stored responses shows that
-the constraint never took effect. Of the $58{,}581$ validation responses on which
-this can be established across the canonical and anonymized corpora, none contains
-JSON of any kind, and schema conformance over all five tasks is $0.36\%$ of
-$65{,}874$ such responses ($1.92\%$ of the $12{,}176$ stored in full). The
-\emph{solve} and \emph{simulate} prompts thus pointed the model to a schema
-``provided by the format constraint'' that it never received. The unaided results on
-those two tasks were obtained under a prompt-level format instruction alone. What a
-working constraint would have produced is measured only in a pilot on one model, which
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-the Technical Appendix reports (the supplement). For the other models it is
-unmeasured. On \emph{solve}, the share of unaided answers whose plan the registered
-grader did not read is measured in the Technical Appendix
-(the supplement). What the three
-open-weight models of the rerun write under a system message without that reference,
-and under one that states the answer format, is measured in a pre-registered control
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-(RQ1, the supplement; Technical Appendix), and that control supplies
-the unaided baseline that RQ1 reports on these two tasks. The main sweep, the two
-smaller models and the \emph{think}=on cells were not run again, so their unaided
-\emph{solve} and \emph{simulate} figures were obtained with the reference in place.
-
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-The largest constraint that we imposed on ourselves is storage. The main sweep
-stored final answers as $500$-character snapshots, a decision made before the
-delivered answer was fixed as the primary outcome. Its tool arms therefore give no
-delivered rate, and this paper reports none from them. The pre-registered rerun
-stores answers in full for the three $\geq$9B models with thinking off and is what
-RQ1 and RQ3 rest on. It did not meet its parity criterion, so its figures do not stand
-in for main-sweep cells. The frontier \emph{simulate} cells have been probed with a
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-larger allowance (Supporting Analyses). Under a $64$K allowance with full storage
-they become exact. The budget explanation meets its pre-registered criterion for
-Haiku and does not meet it for Sonnet, and the residual failures ($30$--$35\%$ of
-tool-arm trials) are wrong or unparseable trajectories and are not truncations. A
-larger allowance therefore narrows the gap without closing it.
-
-The serving runtime did not surface per-trial reasoning traces for the model family
-used, so \emph{think}=on reasoning is evidenced through completion-token counts and
-not through archived chains of thought. Wall-clock latency is not recoverable from a
-batched server, so we use token cost, not time, as the measure of efficiency. Finally,
-\emph{validate\_domain} carries a $5{:}1$ positive-to-negative imbalance that widens
-its negative-arm interval. We therefore report balanced accuracy for that task, which,
-like $F_1$, is not inflated by the imbalance that a pooled metric would reward.
-
-\section{Future Work}
-Four extensions follow from limits stated in this paper. The first is a test set that
-includes problems the planner does not solve within its time limit. On such a problem a
-planner call returns a timeout, so the comparison with the unaided model would show what
-a model delivers when its tool fails, and up to which problem size the tools still raise
-the share of problems solved. The second is reasoning mode. RQ1 and RQ3 are reported
-here with thinking off only. Answering them with thinking on needs complete stored
-answers and a decode budget reserved for the final answer, because in the main sweep the
-reasoning and the answer shared one budget. The third is a registered experiment on the
-state traces that RQ3 counts as lost. The pilot enlarged the context window for the
-open-weight models, and the output-budget probe enlarged the output allowance for the
-Claude models, so neither varied both settings on one model. The experiment would cross
-the two settings. The fourth is to ask the three questions on planning formalisms that
-our tool suite and test set do not cover, such as temporal planning, for which the suite
-has no planner.
-
-A fifth direction goes beyond the three questions. The planners and validators studied
-here take a PDDL domain as input, and none of them produces one. Algorithms for learning
-action models produce a domain from observed plan executions
-\citep{yang2007arms, aineto2019fama, juba2021sam}, and \citet{arora2018review} survey
-them. A language model could be given such an algorithm as a tool, and the domain it
-delivers could then be compared with the domain that the algorithm learns from the same
-executions without a language model.
+\section{Scope of the Claims}
+\begin{itemize}
+  \item Small, solvable problems.
+  \item The simulate tool's notation and the 16K window.
+  \item Two quantized models.
+  \item The frontier models' different conditions.
+  \item Three open models from two families; thinking off; one tool suite.
+\end{itemize}
 
 \section{Conclusion}
-% TODO(Omer): quotes the earlier Claude runs (Haiku 4.5, Sonnet 4.6), now in the supplement; the new run is in Table~claude
-We asked three questions about giving a language model sound PDDL tools. The tools
-help on most of what we measured. With the tools the models deliver a valid plan in $78$--$95\%$ of the trials. The
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-open-weight models solve $43$--$69\%$ unaided under a corrected system message, and
-the tools stay ahead for two of the three. Verdict
-errors on plans fall for four of five models. The benefit
-shrinks as problems grow, and state traces degrade with length with or without the
-tools. The models usually choose the right tool. One model, however, seldom calls the
-plan validator until a sentence tells it to, and on plan generation the models add
-calls, some of them to a planner that does not fit the domain. The last step,
-delivering the tool's result, fails most often. A correct verdict almost always reaches the
-answer, and a correct plan is lost in $5$--$13\%$ of the trials. A correct state trace
-is lost in most of the trials by the open-weight models and in at least a third by the
-Claude models. At our context window the largest registered cause is a final turn with
-no room left, but a pilot with a larger window recovers only part of the loss. A planner
-or a validator behind a tool interface therefore helps a language model most when the
-model is told to call it, calls the one that fits the task, and has a short result to
-restate.
+\begin{itemize}
+  \item The three answers in three sentences.
+  \item Future work: larger problems where the planner can fail; tools whose output is shaped for the model.
+  \item Optionally: should the tool's result go straight into the answer, with the model only choosing the tool and checking the result?
+\end{itemize}
 
 \bibliography{refs}
-
-% ===== Technical Appendix ============================================
-\section{Technical Appendix}
-
-\paragraph{Canonical trajectory normalization (\emph{simulate}).}
-A \emph{simulate} answer is graded by deep equality against the oracle trajectory
-after a canonical normal form is applied to both, so the open-weight roster's $0\%$
-unaided rate in the main sweep is not an artifact of predicate notation in the grader.
-Per state, the boolean predicate list is case-folded, whitespace-collapsed and sorted.
-Predicate atoms are compared in a notation-neutral form, so an s-expression rendering
-\texttt{(on a b)} and a functional rendering \texttt{on(a,b)} match. Numeric fluents
-are keyed by their canonical parenthesised form. Case, internal spacing, notation
-style and ordering therefore never affect the verdict. Only the set of true
-predicates and the fluent values do. For example, an oracle
-state whose true predicates are \texttt{(clear c)} and \texttt{(on a b)} is matched by
-a model state listing \texttt{(ON A  b)} then \texttt{(clear c)}, and a numeric fluent
-\texttt{(fuel t1)} of value \texttt{5} matches \texttt{5.0}. A single missing or
-extra predicate in any state fails the entire trajectory.
-
-% ===== Reproducibility Checklist =====================================
-% Inlined from authorkit27/ReproducibilityChecklist.tex. AAAI-27 requires a
-% SINGLE .tex submission, so \input is not used. Only the "Type your response
-% here" lines were replaced with answers; the form is otherwise verbatim.
-\setlength{\leftmargini}{20pt}
-\makeatletter\def\@listi{\leftmargin\leftmargini \topsep .5em \parsep .5em \itemsep .5em}
-\def\@listii{\leftmargin\leftmarginii \labelwidth\leftmarginii \advance\labelwidth-\labelsep \topsep .4em \parsep .4em \itemsep .4em}
-\def\@listiii{\leftmargin\leftmarginiii \labelwidth\leftmarginiii \advance\labelwidth-\labelsep \topsep .4em \parsep .4em \itemsep .4em}\makeatother
-
-\setcounter{secnumdepth}{0}
-\renewcommand\thesubsection{\arabic{subsection}}
-\renewcommand\labelenumi{\thesubsection.\arabic{enumi}}
-
-\newcounter{checksubsection}
-\newcounter{checkitem}[checksubsection]
-
-\newcommand{\checksubsection}[1]{%
-  \refstepcounter{checksubsection}%
-  \paragraph{\arabic{checksubsection}. #1}%
-  \setcounter{checkitem}{0}%
-}
-
-\newcommand{\checkitem}{%
-  \refstepcounter{checkitem}%
-  \item[\arabic{checksubsection}.\arabic{checkitem}.]%
-}
-\newcommand{\question}[2]{\normalcolor\checkitem #1 #2 \color{blue}}
-\newcommand{\ifyespoints}[1]{\makebox[0pt][l]{\hspace{-15pt}\normalcolor #1}}
-
-\paragraph{Prompts.}
-Every trial sends one system message and one user message, built by the same function
-for the open-weight and the frontier runs. In the listings below, \texttt{<domain>},
-\texttt{<problem>} and \texttt{<plan>} stand for the full text the harness pastes in,
-the plan as one action per line. The plain wordings v11 to v13 are shared by the
-unaided arm and the plain tool arm. The steered form (v14, v15 or v16) of a wording
-adds the task's steering sentence, after a space, at the end of the first paragraph. On
-\emph{simulate} the sentence is added as its own line after the example step. The
-steering control's unaided arm uses the steered forms. The system message depends only
-on the task and the arm. The tool arms use the default form in the main sweep, in the
-rerun and in the frontier runs. The rerun adds the neutral form, which keeps only the
-first sentence.
-The unaided \emph{solve} and \emph{simulate} system messages refer to a format
-constraint. That constraint was requested from the server but did not take effect
-% TODO(Omer): points at material moved to the supplement (paper/supplement_source.tex)
-(Limitations). The control of RQ1 sends the four messages marked \emph{control} below
-in their place. The frontier unaided runs differ from this in two details. For
-\emph{solve} the plan was requested through the provider's structured-output parameter
-with a schema holding a list of action strings. For \emph{simulate} one sentence was
-appended to the user message:
-\begin{lstlisting}[numbers=none]
-Return ONLY a single JSON object (no prose, no markdown code fences) of the form {"trajectory": [ ...steps... ]}, where each step matches the example above (keys: step, action, state.boolean, state.numeric).
-\end{lstlisting}
-
-\noindent\emph{solve}, user message, three plain wordings
-\begin{lstlisting}[numbers=none]
---- wording 1 (v11) ---
-Solve this PDDL planning problem and return a plan. Each step must be a single parenthesised PDDL action, e.g. `(pick-up a)`.
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
---- wording 2 (v12) ---
-Find a valid plan for this PDDL problem. Output each action on its own line in parenthesised PDDL form, e.g. `(unstack a b)`.
-
-Domain definition:
-<domain>
-
-Problem definition:
-<problem>
-
---- wording 3 (v13) ---
-Generate a plan that solves the following planning problem. Each action in your plan must be a single parenthesised PDDL form, e.g. `(stack a b)`.
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
---- steering sentence (v14-v16) ---
-Use the planner tool with the domain and problem as arguments.
-\end{lstlisting}
-
-\noindent\emph{validate\_domain}, user message, three plain wordings
-\begin{lstlisting}[numbers=none]
---- wording 1 (v11) ---
-Check if this PDDL domain definition has valid syntax.
-
-<domain>
-
-End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID
-
---- wording 2 (v12) ---
-Validate the following PDDL domain for syntactic correctness.
-
-<domain>
-
-End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID
-
---- wording 3 (v13) ---
-Is this PDDL domain syntactically correct?
-
-<domain>
-
-End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID
-
---- steering sentence (v14-v16) ---
-Use the validate_domain tool with the domain as its argument.
-\end{lstlisting}
-
-\noindent\emph{validate\_problem}, user message, three plain wordings
-\begin{lstlisting}[numbers=none]
---- wording 1 (v11) ---
-Check if this PDDL problem has valid syntax given the domain.
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
-End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID
-
---- wording 2 (v12) ---
-Validate the syntax of this PDDL problem against its domain.
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
-End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID
-
---- wording 3 (v13) ---
-Is this PDDL problem file syntactically correct for the given domain?
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
-End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID
-
---- steering sentence (v14-v16) ---
-Use the validate_problem tool with the domain and problem as arguments.
-\end{lstlisting}
-
-\noindent\emph{validate\_plan}, user message, three plain wordings
-\begin{lstlisting}[numbers=none]
---- wording 1 (v11) ---
-Validate whether this plan is correct for the given domain and problem.
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
-Plan:
-<plan>
-
-End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID
-
---- wording 2 (v12) ---
-Check if the following plan solves the PDDL problem.
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
-Plan:
-<plan>
-
-End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID
-
---- wording 3 (v13) ---
-Is this plan valid for the given planning problem?
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
-Plan:
-<plan>
-
-End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID
-
---- steering sentence (v14-v16) ---
-Use the validate_plan tool with the domain, problem, and plan as arguments.
-\end{lstlisting}
-
-\noindent\emph{simulate}, user message, three plain wordings
-\begin{lstlisting}[numbers=none]
---- wording 1 (v11) ---
-Simulate this plan and return the trajectory. Step 0 is the initial state from the problem with `action` empty. Each later step records the action executed. `state.boolean` lists EVERY predicate that holds in that state, each as a parenthesised lowercase form, e.g. `(on a b)`; `state.numeric` is the fluents map.
-Example step: {"step": 0, "action": "", "state": {"boolean": ["(on a b)", "(clear c)"], "numeric": {}}}
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
-Plan:
-<plan>
-
---- wording 2 (v12) ---
-Step through this plan action by action. For each step emit `action` (the action just executed, or empty for step 0) and `state.boolean` listing every currently-true predicate in parenthesised PDDL form, e.g. `(on a b)`.
-Example step: {"step": 1, "action": "(unstack a b)", "state": {"boolean": ["(holding a)", "(clear b)"], "numeric": {}}}
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
-Plan:
-<plan>
-
---- wording 3 (v13) ---
-Show the state at each step of this plan. Step 0 = initial state with empty `action`. Each `state.boolean` entry lists every predicate that holds in that state, parenthesised and lowercase; `state.numeric` is the fluents map (empty for purely-symbolic domains).
-Example step: {"step": 0, "action": "", "state": {"boolean": ["(ontable a)", "(clear a)"], "numeric": {}}}
-
-Domain:
-<domain>
-
-Problem:
-<problem>
-
-Plan:
-<plan>
-
---- steering sentence (v14-v16) ---
-Use the get_state_transition tool with the domain, problem, and plan as arguments.
-\end{lstlisting}
-
-\noindent System messages
-\begin{lstlisting}[numbers=none]
---- solve, unaided arm ---
-You are a PDDL planning assistant. PDDL planning tools are not available in this evaluation. Analyze the domain and problem and produce a plan using your own reasoning; conform to the JSON schema provided by the format constraint.
---- solve, unaided arm, control (reference removed) ---
-You are a PDDL planning assistant. PDDL planning tools are not available in this evaluation. Analyze the domain and problem and produce a plan using your own reasoning.
---- solve, unaided arm, control (format stated) ---
-You are a PDDL planning assistant. PDDL planning tools are not available in this evaluation. Analyze the domain and problem and produce a plan using your own reasoning; end your response with the plan alone in a fenced code block, one parenthesised PDDL action per line.
---- solve, tool arms (default) ---
-You are a PDDL planning assistant. LLMs cannot reliably generate correct plans from training alone (arXiv:2509.12987). Use the available planner tool to produce the plan.
---- solve, tool arms (neutral style, rerun) ---
-You are a PDDL planning assistant.
-
---- validate_domain, unaided arm ---
-You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze the domain syntax using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID.
---- validate_domain, tool arms (default) ---
-You are a PDDL validation assistant. LLMs cannot reliably check PDDL syntax from training alone. Use the available validation tool to check the domain.
---- validate_domain, tool arms (neutral style, rerun) ---
-You are a PDDL validation assistant.
-
---- validate_problem, unaided arm ---
-You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze the problem against its domain using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID.
---- validate_problem, tool arms (default) ---
-You are a PDDL validation assistant. LLMs cannot reliably check PDDL syntax from training alone. Use the available validation tool to check the problem against its domain.
---- validate_problem, tool arms (neutral style, rerun) ---
-You are a PDDL validation assistant.
-
---- validate_plan, unaided arm ---
-You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze whether the plan solves the problem using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID.
---- validate_plan, tool arms (default) ---
-You are a PDDL validation assistant. LLMs cannot reliably check plan correctness from training alone. Use the available validation tool to check whether the plan solves the problem.
---- validate_plan, tool arms (neutral style, rerun) ---
-You are a PDDL validation assistant.
-
---- simulate, unaided arm ---
-You are a PDDL simulation assistant. PDDL simulation tools are not available in this evaluation. Trace the state transitions using your own reasoning; conform to the JSON schema provided by the format constraint (per-step state with boolean predicates and numeric fluents).
---- simulate, unaided arm, control (reference removed) ---
-You are a PDDL simulation assistant. PDDL simulation tools are not available in this evaluation. Trace the state transitions using your own reasoning; give the per-step state with boolean predicates and numeric fluents.
---- simulate, unaided arm, control (format stated) ---
-You are a PDDL simulation assistant. PDDL simulation tools are not available in this evaluation. Trace the state transitions using your own reasoning; end your response with a fenced code block that holds a single JSON object of the form {"trajectory": [ ...steps... ]}, where each step has the keys step, action and state (state.boolean and state.numeric).
---- simulate, tool arms (default) ---
-You are a PDDL simulation assistant. LLMs cannot reliably trace state transitions through a plan from training alone. Use the available simulation tool to compute the trajectory.
---- simulate, tool arms (neutral style, rerun) ---
-You are a PDDL simulation assistant.
-\end{lstlisting}
-
-\paragraph{Test data per domain.}
-Table~\ref{tab:domain-sizes} gives the size of each domain. The classical domains are
-barman, blocksworld, depots, rovers and satellite from the earlier dataset, and
-gripper, miconic, parking, tpp and zenotravel from the \texttt{olam-compatible}
-collection. The numeric domains are counters, depot, farmland, pogo\_stick and sailing
-from the earlier dataset, and block-grouping, delivery, drone, gardening and
-zenotravel-numeric from a public mirror of the numeric planning benchmarks.
-
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}llrrrr@{}}
-\toprule
-\textbf{Domain} & \textbf{Track} & \textbf{Chars} & \textbf{Act.} & \textbf{Objects} & \textbf{Plan len.} \\
-\midrule
-barman & classical & 5542 & 12 & 13--20 & 14--65 \\
-blocksworld & classical & 1164 & 4 & 3--6 & 2--16 \\
-depots & classical & 1521 & 5 & 9--24 & 5--22 \\
-gripper & classical & 984 & 3 & 7--19 & 3--14 \\
-miconic & classical & 1003 & 4 & 3--7 & 3--10 \\
-parking & classical & 1852 & 4 & 6--10 & 3--7 \\
-rovers & classical & 3967 & 9 & 11--19 & 12--34 \\
-satellite & classical & 1717 & 5 & 9--21 & 6--15 \\
-tpp & classical & 2279 & 4 & 8--18 & 13--36 \\
-zenotravel & classical & 1579 & 5 & 12--18 & 4--10 \\
-block-grouping & numeric & 1556 & 4 & 5--5 & 10--36 \\
-counters & numeric & 1228 & 4 & 3--5 & 8--56 \\
-delivery & numeric & 2185 & 5 & 13--22 & 14--46 \\
-depot & numeric & 1819 & 5 & 9--21 & 5--62 \\
-drone & numeric & 2701 & 8 & 2--18 & 5--110 \\
-farmland & numeric & 686 & 2 & 4--15 & 3--19 \\
-gardening & numeric & 3779 & 10 & 3--3 & 5--86 \\
-pogo\_stick & numeric & 3330 & 7 & 35--35 & 10--23 \\
-sailing & numeric & 1805 & 8 & 3--3 & 4--100 \\
-zenotravel-numeric & numeric & 2215 & 5 & 4--7 & 3--14 \\
-\bottomrule
-\end{tabular}
-\caption{Size of each test domain. Chars is the length of the valid domain file in
-characters and Actions the number of action schemas. Objects and Plan length are the
-range over the five valid problems, the plan length counted on the planner's plan.}
-\label{tab:domain-sizes}
-\end{table}
-
-\section*{Reproducibility Checklist}
-
-\vspace{1em}
-\hrule
-\vspace{1em}
-
-\textbf{Instructions for Authors:}
-
-This document outlines key aspects for assessing reproducibility. Please provide your input by editing this \texttt{.tex} file directly.
-
-For each question (that applies), replace the ``Type your response here'' text with your answer.
-
-\vspace{1em}
-\noindent
-\textbf{Example:} If a question appears as
-%
-\begin{center}
-\noindent
-\begin{minipage}{.9\linewidth}
-\ttfamily\raggedright
-\string\question \{Proofs of all novel claims are included\} \{(yes/partial/no)\} \\
-Type your response here
-\end{minipage}
-\end{center}
-you would change it to:
-\begin{center}
-\noindent
-\begin{minipage}{.9\linewidth}
-\ttfamily\raggedright
-\string\question \{Proofs of all novel claims are included\} \{(yes/partial/no)\} \\
-yes
-\end{minipage}
-\end{center}
-%
-Please make sure to:
-\begin{itemize}\setlength{\itemsep}{.1em}
-\item Replace ONLY the ``Type your response here'' text and nothing else.
-\item Use one of the options listed for that question (e.g., \textbf{yes}, \textbf{no}, \textbf{partial}, or \textbf{NA}).
-\item \textbf{Not} modify any other part of the \texttt{\string\question} command or any other lines in this document.\\
-\end{itemize}
-
-You can \texttt{\string\input} this .tex file right before \texttt{\string\end\{document\}} of your main file or compile it as a stand-alone document. Check the instructions on your conference's website to see if you will be asked to provide this checklist with your paper or separately.
-
-\vspace{1em}
-\hrule
-\vspace{1em}
-
-% The questions start here
-
-\checksubsection{General Paper Structure}
-\begin{itemize}
-
-\question{Includes a conceptual outline and/or pseudocode description of AI methods introduced}{(yes/partial/no/NA)}
-yes
-
-\question{Clearly delineates statements that are opinions, hypothesis, and speculation from objective facts and results}{(yes/no)}
-yes
-
-\question{Provides well-marked pedagogical references for less-familiar readers to gain background necessary to replicate the paper}{(yes/no)}
-yes
-
-\end{itemize}
-\checksubsection{Theoretical Contributions}
-\begin{itemize}
-
-\question{Does this paper make theoretical contributions?}{(yes/no)}
-no
-
-	\ifyespoints{\vspace{1.2em}If yes, please address the following points:}
-        \begin{itemize}
-
-	\question{All assumptions and restrictions are stated clearly and formally}{(yes/partial/no)}
-	NA
-
-	\question{All novel claims are stated formally (e.g., in theorem statements)}{(yes/partial/no)}
-	NA
-
-	\question{Proofs of all novel claims are included}{(yes/partial/no)}
-	NA
-
-	\question{Proof sketches or intuitions are given for complex and/or novel results}{(yes/partial/no)}
-	NA
-
-	\question{Appropriate citations to theoretical tools used are given}{(yes/partial/no)}
-	NA
-
-	\question{All theoretical claims are demonstrated empirically to hold}{(yes/partial/no/NA)}
-	NA
-
-	\question{All experimental code used to eliminate or disprove claims is included}{(yes/no/NA)}
-	NA
-
-	\end{itemize}
-\end{itemize}
-
-\checksubsection{Dataset Usage}
-\begin{itemize}
-
-\question{Does this paper rely on one or more datasets?}{(yes/no)}
-yes
-
-\ifyespoints{If yes, please address the following points:}
-\begin{itemize}
-
-	\question{A motivation is given for why the experiments are conducted on the selected datasets}{(yes/partial/no/NA)}
-	yes
-
-	\question{All novel datasets introduced in this paper are included in a data appendix}{(yes/partial/no/NA)}
-	NA
-
-	\question{All novel datasets introduced in this paper will be made publicly available upon publication of the paper with a license that allows free usage for research purposes}{(yes/partial/no/NA)}
-	NA
-
-	\question{All datasets drawn from the existing literature (potentially including authors' own previously published work) are accompanied by appropriate citations}{(yes/no/NA)}
-	yes
-
-	\question{All datasets drawn from the existing literature (potentially including authors' own previously published work) are publicly available}{(yes/partial/no/NA)}
-	yes
-
-	\question{All datasets that are not publicly available are described in detail, with explanation why publicly available alternatives are not scientifically satisficing}{(yes/partial/no/NA)}
-	NA
-
-\end{itemize}
-\end{itemize}
-
-\checksubsection{Computational Experiments}
-\begin{itemize}
-
-\question{Does this paper include computational experiments?}{(yes/no)}
-yes
-
-\ifyespoints{If yes, please address the following points:}
-\begin{itemize}
-
-	\question{This paper states the number and range of values tried per (hyper-) parameter during development of the paper, along with the criterion used for selecting the final parameter setting}{(yes/partial/no/NA)}
-	partial
-
-	\question{Any code required for pre-processing data is included in the appendix}{(yes/partial/no)}
-	no
-
-	\question{All source code required for conducting and analyzing the experiments is included in a code appendix}{(yes/partial/no)}
-	no
-
-	\question{All source code required for conducting and analyzing the experiments will be made publicly available upon publication of the paper with a license that allows free usage for research purposes}{(yes/partial/no)}
-	yes
-
-	\question{All source code implementing new methods have comments detailing the implementation, with references to the paper where each step comes from}{(yes/partial/no)}
-	partial
-
-	\question{If an algorithm depends on randomness, then the method used for setting seeds is described in a way sufficient to allow replication of results}{(yes/partial/no/NA)}
-	NA
-
-	\question{This paper specifies the computing infrastructure used for running experiments (hardware and software), including GPU/CPU models; amount of memory; operating system; names and versions of relevant software libraries and frameworks}{(yes/partial/no)}
-	yes
-
-	\question{This paper formally describes evaluation metrics used and explains the motivation for choosing these metrics}{(yes/partial/no)}
-	yes
-
-	\question{This paper states the number of algorithm runs used to compute each reported result}{(yes/no)}
-	yes
-
-	\question{Analysis of experiments goes beyond single-dimensional summaries of performance (e.g., average; median) to include measures of variation, confidence, or other distributional information}{(yes/no)}
-	yes
-
-	\question{The significance of any improvement or decrease in performance is judged using appropriate statistical tests (e.g., Wilcoxon signed-rank)}{(yes/partial/no)}
-	partial
-
-	\question{This paper lists all final (hyper-)parameters used for each model/algorithm in the paper’s experiments}{(yes/partial/no/NA)}
-	yes
-
-
-\end{itemize}
-\end{itemize}
 
 \end{document}

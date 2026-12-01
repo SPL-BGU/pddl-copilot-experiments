@@ -139,14 +139,14 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 
 ## The paper file
 
-`paper/main.tex` is the long draft of 2026-11-25 without the parts that will not be in
-the body. Those moved, word for word, to `paper/supplement_source.tex` (raw material for
-the supplement, not compiled, not on Overleaf): the Supporting Analyses, the Methods and
-appendix parts that served them, the repair history of the Results with its appendix
-record, and thinking-on in RQ2. Sentences in `main.tex` that still point at moved parts
-carry a `% TODO(Omer)` comment. RQ1's solve and simulate tables and figures are rebuilt
-on the matched run (PR #154); the paragraphs around them still quote the control
-baseline's numbers until Omer rewrites them. Generators: `paper/README.md`.
+`paper/main.tex` is in **outline mode since 2026-12-01** (Omer): every section is a short
+bullet list of what to discuss, for Omer to write in his own words, with the generated
+body tables and figures in place. The prose draft that stood there is kept word for word
+in `paper/draft_prose_2026-12-01.tex` (not compiled, not on Overleaf). The floats that
+`paper_outline.md` sends to the supplement (task examples, prompts listing, plan length,
+context pilot, funnel, PlanBench ladder, domain sizes, the technical appendix) and the
+Reproducibility Checklist are only in that file now. The older material is in
+`paper/supplement_source.tex`. Generators: `paper/README.md`.
 
 ## Next steps
 
@@ -195,10 +195,7 @@ baseline's numbers until Omer rewrites them. Generators: `paper/README.md`.
 4. Now that the matched run is complete: remove the four extension models
    and the gpt-oss effort flags from `cluster-experimenting/`, and correct the script
    header comments.
-5. Remove the Reproducibility Checklist from `paper/main.tex`, in the next paper PR.
-   The ICAPS 2027 call (read 2026-11-26) says the AAAI checklist is not required. The
-   same call has a Reproducibility section that asks for hardware, benchmarks and
-   software versions in the main paper (`paper_outline.md`, 3.3).
+5. (Done 2026-12-01: the checklist left `paper/main.tex` with the outline-mode change.)
 6. Backup zips under `checkpoints/` for `results/control-promptfix`, the pilots,
    `results/matched-run*` and `results/frontier55*`.
 

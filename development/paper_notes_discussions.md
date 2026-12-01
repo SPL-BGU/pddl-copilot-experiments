@@ -927,3 +927,15 @@
 - **Left open, Omer's:** `paper_outline.md` lists "cost in tokens" among the
   supplement's items; the line is older than this analysis and was not changed.
 
+
+## 2026-12-01 — The paper file becomes an outline for Omer to write
+
+- **Decided (Omer, 2026-12-01):** the Overleaf PDF should show, per section, a simple
+  item list of what to discuss, not filled-in prose; Omer writes the text himself.
+- `paper/main.tex` now follows the section order of `development/paper_outline.md`
+  (Introduction, Background, Experimental Setup, Results RQ1 to RQ3 and Frontier,
+  PlanBench, Discussion, Scope, Conclusion), each section a bullet list, the abstract too.
+  The generated body tables and figures stay in place.
+- The prose draft is kept word for word in `paper/draft_prose_2026-12-01.tex` (not on
+  Overleaf). Supplement-bound floats, the technical appendix and the Reproducibility
+  Checklist are only there now.
