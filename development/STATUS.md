@@ -185,8 +185,10 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   The hosted-runs branches are kept on the laptop and are not on GitHub.
   **Claude Haiku 5.5 and Sonnet 5.5 through the gateway:** code reviewed, pilot passed
   (12.55 dollars), full runs scheduled for the same night (about 20 and 333 dollars).
-  Order after that (Omer): PlanBench, then Opus. **The analysis of the five runs is frozen** (2026-12-01,
-  package hash `7ce02e39…`, before any full-run row existed). Next: when the runs end,
+  Order after that (Omer): PlanBench, then Opus. **The analysis of the five runs is frozen** (again on 2026-12-02 at
+  package hash `8353f75e…`, before any row was read: identical set-up replaces the
+  same-day rule, Omer). Four paid runs are being collected since 00:05 UTC on
+  2026-12-02; the hosted Qwen run was paused and resumes after them. Next: when the runs end,
   the apparatus checks, the frozen analysis, the readout and a `NUMBERS.md` entry.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to

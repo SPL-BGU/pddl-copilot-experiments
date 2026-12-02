@@ -1204,3 +1204,10 @@
   hosted Qwen3.6-35B run that was stopped at 04:50 UTC is kept and resumed from the
   same runner commit after the four paid runs, and the nine added open models need not
   each fit into one day.
+- **The analysis of the hosted runs was frozen again on 2026-12-02, about 05:00 UTC**
+  (package hash `8353f75e0f1e069ef9a5af8478c564f5ba42b876036aae83a7c3ac0bb91f4927`, local
+  tag `hosted-runs-analysis-frozen-20261202`), with the one change Omer decided that
+  morning: a run is judged by whether every start of both arms was set up identically,
+  and no longer by the calendar day; dates are reported. The reviewer checked the
+  change, reproduced the hash and recomputed four results by hand. The first freeze
+  (`7ce02e39…`) was never used: the analysis had not been run and no row read.
