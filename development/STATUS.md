@@ -190,6 +190,15 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   same-day rule, Omer). Four paid runs are being collected since 00:05 UTC on
   2026-12-02; the hosted Qwen run was paused and resumes after them. Next: when the runs end,
   the apparatus checks, the frozen analysis, the readout and a `NUMBERS.md` entry.
+  **PlanBench through the gateway (state on 2026-12-02, 11:30 UTC):** the four frontier
+  models' calibrations passed (counts only, 4.55 dollars); the analysis is frozen at
+  package hash `5f508e9c…` (local tag `planbench-hub-analysis-frozen-20261202`) after
+  two independent reviews; graded runs estimated at 136.62 dollars for the four (Haiku
+  3.15, GPT 24.35, Sonnet 47.26, Gemini 61.86). Each model's graded run starts by itself
+  when its single-task run is complete (Omer, 2026-12-02); the ten hosted open models'
+  single-task runs start after those four PlanBench runs. Next for PlanBench: grade,
+  run the frozen analysis, readout, `NUMBERS.md`; then calibrate and run the open
+  models; Opus last.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to
   the supplement as a check. **Open:** facts about the gateway (limits, billing,

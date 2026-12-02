@@ -1272,3 +1272,25 @@
   a cleaned copy in which the address, the key variable and the gateway's model ids
   are read from the environment, and the result folders are scrubbed of them before
   any data release.
+- **PlanBench through the gateway: calibration passed and analysis frozen (2026-12-02,
+  11:30 UTC).** The calibration of GPT, Gemini, Claude Haiku and Claude Sonnet (20 + 20
+  instances, both arms) passed its registered rule on counts alone: every trial has a
+  row, no rejected request, set-up identical in both arms, no trial over the visible
+  cap. No answer was graded. Cost 4.55 dollars. From it the graded runs are estimated
+  at 136.62 dollars for the four models at list prices (Haiku 3.15, GPT 24.35, Sonnet
+  47.26, Gemini 61.86), about a third of the earlier estimate, because the models
+  think little on these problems. The analysis was then frozen at package hash
+  `5f508e9c6ea4dc2e8ac71169207b6b49cf60d8c2e3ab50767af7b123adec05f3` (local tag
+  `planbench-hub-analysis-frozen-20261202`). Two independent reviews came before the
+  hash: the first found the statistics correct and four gaps (the analysis did not
+  check strictly that a folder was graded, the over-the-cap flag, or the registered
+  settings; a pool with no answer at all could not be graded), all fixed before the
+  freeze with planted bad folders in the tests; the second cleared it. The requests
+  the graded runs send are byte-identical to the calibration's.
+- **Order of the remaining runs (Omer, 2026-12-02):** each frontier model's PlanBench
+  graded run starts after that model's single-task run is complete; the ten hosted open
+  models' single-task runs start after the four PlanBench runs, because the open models
+  slowed the paid runs fourfold when they ran beside them. Both are armed to start by
+  themselves. With the single-task runs heading for about 870 dollars at list prices,
+  the four frontier models' single-task and PlanBench runs fit under the present
+  budget of the key; Opus does not.
