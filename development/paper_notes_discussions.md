@@ -1194,3 +1194,13 @@
   (`results/hosted-qwen36-stopped-20261202`) and the run is repeated later with the
   other hosted open models. Open for Omer: what to do if a paid run still crosses
   midnight UTC.
+- **Decided (Omer, 2026-12-02, before any outcome was read): "not continuous is fine if
+  each run is set up identically."** The same-day rule of the hosted runs is replaced:
+  an arm may end on a later day than it began, and a run may be stopped and resumed,
+  as long as every start of both arms has the same runner files, request settings,
+  prompts, tools and model id. The dates of each arm and what the host shows of its
+  backend are reported. The frozen analysis is amended for this and frozen again
+  before it is run; it had not been run and no row had been read. Consequence: the
+  hosted Qwen3.6-35B run that was stopped at 04:50 UTC is kept and resumed from the
+  same runner commit after the four paid runs, and the nine added open models need not
+  each fit into one day.
