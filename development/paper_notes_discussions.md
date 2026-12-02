@@ -1245,3 +1245,10 @@
 - **The analysis of the nine added open models is written** as an extension of the
   frozen one, reviewed with no blocker (seven results recomputed by hand), two small
   fixes pending before its freeze.
+- **The analysis of the nine added hosted open models was frozen on 2026-12-02, about
+  09:00 UTC** (package hash `729e7e61428388f8e1656dd848bc0f7d2ded25c61c7cf08551c06cdbf7e7d89f`,
+  local tag `hosted-open-runs-analysis-frozen-20261202`): the frozen analysis of the
+  hosted Qwen3.6-35B applied to each run, one descriptive table across the group ordered
+  by model size, and Qwen3.5-9B beside its cluster run. Their full runs had started
+  that morning; the analysis had not been run and no row read. The frozen package of
+  the frontier runs is unchanged by it.
