@@ -199,6 +199,13 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   single-task runs start after those four PlanBench runs. Next for PlanBench: grade,
   run the frozen analysis, readout, `NUMBERS.md`; then calibrate and run the open
   models; Opus last.
+  **Single-task frontier runs done and read (2026-12-02, 17:30 UTC):** GPT, Gemini,
+  Haiku and Sonnet complete (4,560 rows per arm), read with the frozen analysis, no
+  tripwire. In the paper as Table `tab:frontier` with results bullets (branch
+  `paper/hub-frontier-table`); figures in `NUMBERS.md`, block "Hosted frontier runs".
+  Left: the hosted open models (their block and rows are added when they finish), the
+  conclusion of the Frontier section (Omer, after the open models), PlanBench (graded
+  runs of the four started 15:24 to 17:27 UTC).
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to
   the supplement as a check. **Open:** facts about the gateway (limits, billing,

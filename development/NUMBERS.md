@@ -2849,6 +2849,8 @@ rows: as filed by `rq1_metrics.py`, unchanged.
 
 ## Claude run — Haiku 5.5 and Sonnet 5.5, tools against no tools, five tasks (added 2026-11-26; registered, `reference/frontier55_prereg.md`; in tex as Table `tab:claude`, this PR, branch `paper/claude-section`)
 
+> **Mark added 2026-12-02 (nothing below is rewritten):** this is the direct-API Claude run. Its table left the paper on 2026-12-02 (branch `paper/hub-frontier-table`): the paper's frontier rows are now the block "Hosted frontier runs" below, by Omer's decision of 2026-12-01. The figures here stay the frozen record of this run.
+
 Provenance: `tools/reanalysis/frontier55.py` at package hash `0cbb69b7…`, frozen before
 any row was read, run on `results/frontier55/` (2 models by 2 arms by 4,560 trials =
 18,240; every request on 2026-11-26 UTC; spend 20.25 dollars for Haiku 5.5 and 294.49
@@ -3080,6 +3082,250 @@ Rows per folder as read by the rerun's frozen loader, and what the sidecar shows
 | claude-sonnet-5-5_no-tools | claude-sonnet-5-5 | 2026-11-26 4560 | 4560 | 2023-06-01 | 0.109.2 | – | 0 | 0 / 0 | – | – |
 | claude-sonnet-5-5_tools | claude-sonnet-5-5 | 2026-11-26 9167 | 9167 | 2023-06-01 | 0.109.2 | api.anthropic.com | 0 | 6 / 6 | – | 5e4f9c0, 0.1.5, dd14507890d3... |
 <!-- END GENERATED: FRONTIER55 -->
+
+## Hosted frontier runs — GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5 through one gateway, tools against no tools, five tasks (added 2026-12-02; registered, `reference/hosted_gpt_qwen_prereg.md` on the local runner branches; in tex as Table `tab:frontier`, branch `paper/hub-frontier-table`)
+
+Provenance: the frozen analysis of the hosted runs at package hash `8353f75e…` (frozen
+2026-12-02 before any row was read; the analysis code and its output are kept outside
+this repository for now), run on Runs A, C, D and E: 4 models by 2 arms by 4,560
+trials = 36,480, every request on 2026-12-02 UTC. No tripwire fired. No run left out,
+no error row, no cell VOID. Dollars at list prices: GPT 196.87, Gemini 423.24, Haiku
+21.56, Sonnet 347.37 (the gateway's own cost figures: 137.51, 316.67, 14.94, 169.50).
+Run B (the hosted Qwen3.6-35B) is not complete and Run F (Opus 5.5) is not run; neither
+is in the tables below. The figures of A, C, D and E do not change when B is added.
+
+- **Quote this for the frontier models in the paper** (Omer, 2026-12-01 and 2026-12-02):
+  the paper's frontier rows, the Claude rows included, are these. The direct-API Claude
+  run (block "Claude run" above) is no longer in the paper's table.
+- **Each model is its own corpus.** Never pool the four, rank them, or test one against
+  another or against an open model. In the paper they stand side by side as a block.
+- **State with every row** the conditions that differ from the open models: reached
+  through one inference gateway, live requests in both arms; provider-default
+  temperature and thinking; hosted weights; the registered output cap applies to the
+  visible answer and an answer over it is wrong whatever it holds (counted in its own
+  column below).
+- **Holding after Holm** (five tasks of a model): GPT validate_problem +11.2; Haiku
+  validate_domain +10.6 and validate_problem +5.8. **Interval excludes zero, not after
+  Holm:** GPT validate_domain +22.8; Gemini validate_domain +7.2; Sonnet
+  validate_problem +1.5. No difference shown on the other 14.
+- **Simulate, when quoted:** answers over the visible cap, no tools / tools, of 300: GPT
+  66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72. They are wrong by the
+  registered rule and are a large part of the misses on that task.
+- **Stale after this block:** "tools help Haiku on solve" (+21.3) and "no tools is ahead
+  for Haiku on simulate" (-20.3) are figures of the direct-API run, not of these rows
+  (here: solve -3.3, simulate +0.0, no difference shown).
+- The open-weight models hosted on the same gateway are a separate analysis (package
+  `729e7e61…`), still running; their block is added when it is run.
+
+*The tables below are the registered output of the frozen analysis for Runs A, C, D and
+E, copied without change (the sections on apparatus, tokens, dates and storage are in
+the output file and are left out here).*
+
+#### Hosted runs: RQ1, right answers per arm
+
+Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, validate_domain 360, validate_problem 600, validate_plan 3000, simulate 300 (three wordings, 20 domains).
+
+| run | model | task | arm | right / trials, rate [95% interval] |
+|---|---|---|---|---|
+| A | gpt-6.2-sol | solve | no tools | 299/300, 99.7 [99.0, 100.0] |
+| A | gpt-6.2-sol | solve | tools | 298/300, 99.3 [98.3, 100.0] |
+| A | gpt-6.2-sol | validate_domain | no tools | 275/360, 76.4 [59.7, 91.1] |
+| A | gpt-6.2-sol | validate_domain | tools | 357/360, 99.2 [97.5, 100.0] |
+| A | gpt-6.2-sol | validate_problem | no tools | 532/600, 88.7 [80.7, 95.7] |
+| A | gpt-6.2-sol | validate_problem | tools | 599/600, 99.8 [99.5, 100.0] |
+| A | gpt-6.2-sol | validate_plan | no tools | 2953/3000, 98.4 [96.2, 99.8] |
+| A | gpt-6.2-sol | validate_plan | tools | 2957/3000, 98.6 [96.1, 100.0] |
+| A | gpt-6.2-sol | simulate | no tools | 211/300, 70.3 [56.0, 83.3] |
+| A | gpt-6.2-sol | simulate | tools | 198/300, 66.0 [53.7, 78.3] |
+| C | gemini-3.1-pro-preview | solve | no tools | 299/300, 99.7 [99.0, 100.0] |
+| C | gemini-3.1-pro-preview | solve | tools | 299/300, 99.7 [99.0, 100.0] |
+| C | gemini-3.1-pro-preview | validate_domain | no tools | 334/360, 92.8 [84.7, 99.4] |
+| C | gemini-3.1-pro-preview | validate_domain | tools | 360/360, 100.0 [100.0, 100.0] |
+| C | gemini-3.1-pro-preview | validate_problem | no tools | 590/600, 98.3 [95.7, 100.0] |
+| C | gemini-3.1-pro-preview | validate_problem | tools | 599/600, 99.8 [99.5, 100.0] |
+| C | gemini-3.1-pro-preview | validate_plan | no tools | 2986/3000, 99.5 [99.0, 99.9] |
+| C | gemini-3.1-pro-preview | validate_plan | tools | 2982/3000, 99.4 [98.6, 99.9] |
+| C | gemini-3.1-pro-preview | simulate | no tools | 194/300, 64.7 [51.3, 78.0] |
+| C | gemini-3.1-pro-preview | simulate | tools | 216/300, 72.0 [60.7, 83.3] |
+| D | claude-haiku-5-5 | solve | no tools | 294/300, 98.0 [96.3, 99.3] |
+| D | claude-haiku-5-5 | solve | tools | 284/300, 94.7 [88.0, 98.7] |
+| D | claude-haiku-5-5 | validate_domain | no tools | 322/360, 89.4 [79.4, 96.9] |
+| D | claude-haiku-5-5 | validate_domain | tools | 360/360, 100.0 [100.0, 100.0] |
+| D | claude-haiku-5-5 | validate_problem | no tools | 560/600, 93.3 [90.7, 95.8] |
+| D | claude-haiku-5-5 | validate_problem | tools | 595/600, 99.2 [98.2, 100.0] |
+| D | claude-haiku-5-5 | validate_plan | no tools | 2913/3000, 97.1 [95.1, 98.9] |
+| D | claude-haiku-5-5 | validate_plan | tools | 2923/3000, 97.4 [95.6, 99.1] |
+| D | claude-haiku-5-5 | simulate | no tools | 144/300, 48.0 [34.0, 62.7] |
+| D | claude-haiku-5-5 | simulate | tools | 144/300, 48.0 [34.3, 62.3] |
+| E | claude-sonnet-5-5 | solve | no tools | 298/300, 99.3 [98.3, 100.0] |
+| E | claude-sonnet-5-5 | solve | tools | 295/300, 98.3 [95.3, 100.0] |
+| E | claude-sonnet-5-5 | validate_domain | no tools | 359/360, 99.7 [99.2, 100.0] |
+| E | claude-sonnet-5-5 | validate_domain | tools | 360/360, 100.0 [100.0, 100.0] |
+| E | claude-sonnet-5-5 | validate_problem | no tools | 588/600, 98.0 [96.8, 99.0] |
+| E | claude-sonnet-5-5 | validate_problem | tools | 597/600, 99.5 [98.5, 100.0] |
+| E | claude-sonnet-5-5 | validate_plan | no tools | 2977/3000, 99.2 [98.2, 100.0] |
+| E | claude-sonnet-5-5 | validate_plan | tools | 2976/3000, 99.2 [98.2, 99.9] |
+| E | claude-sonnet-5-5 | simulate | no tools | 170/300, 56.7 [42.3, 70.3] |
+| E | claude-sonnet-5-5 | simulate | tools | 148/300, 49.3 [36.7, 62.7] |
+
+#### Hosted runs: RQ1, tools minus no tools
+
+Points, paired on the trial (task, domain, problem, plan label, wording). The sign-flip p is exact over the 20 domains, Holm-adjusted across the five tasks of a run. Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, validate_domain 360, validate_problem 600, validate_plan 3000, simulate 300 (three wordings, 20 domains).
+
+| run | task | pairs | difference [95% interval] | reading | sign-flip p | Holm-adjusted p | no tools wrong, tools right | no tools right, tools wrong |
+|---|---|---|---|---|---|---|---|---|
+| A | solve | 300 | -0.3 [-1.7, +0.7] | no difference shown | 1 | 1 | 1 | 2 |
+| A | validate_domain | 360 | +22.8 [+7.8, +39.7] | tools ahead (not after Holm) | 0.0234 | 0.0938 | 85 | 3 |
+| A | validate_problem | 600 | +11.2 [+4.2, +19.3] | tools ahead | 0.00781 | 0.0391 | 67 | 0 |
+| A | validate_plan | 3000 | +0.1 [-0.3, +0.6] | no difference shown | 0.664 | 1 | 24 | 20 |
+| A | simulate | 300 | -4.3 [-9.0, +0.7] | no difference shown | 0.135 | 0.404 | 5 | 18 |
+| C | solve | 300 | +0.0 [-1.0, +1.0] | no difference shown | 1 | 1 | 1 | 1 |
+| C | validate_domain | 360 | +7.2 [+0.6, +15.3] | tools ahead (not after Holm) | 0.125 | 0.625 | 26 | 0 |
+| C | validate_problem | 600 | +1.5 [+0.0, +4.0] | no difference shown | 0.25 | 0.75 | 10 | 1 |
+| C | validate_plan | 3000 | -0.1 [-0.5, +0.1] | no difference shown | 0.625 | 1 | 12 | 16 |
+| C | simulate | 300 | +7.3 [-0.3, +18.0] | no difference shown | 0.139 | 0.625 | 29 | 7 |
+| D | solve | 300 | -3.3 [-9.3, +1.0] | no difference shown | 0.383 | 1 | 4 | 14 |
+| D | validate_domain | 360 | +10.6 [+3.1, +20.6] | tools ahead | 0.00195 | 0.00781 | 38 | 0 |
+| D | validate_problem | 600 | +5.8 [+3.5, +8.5] | tools ahead | 6.1e-05 | 0.000305 | 38 | 3 |
+| D | validate_plan | 3000 | +0.3 [-0.8, +1.3] | no difference shown | 0.606 | 1 | 49 | 39 |
+| D | simulate | 300 | +0.0 [-7.3, +9.3] | no difference shown | 1 | 1 | 23 | 23 |
+| E | solve | 300 | -1.0 [-4.3, +1.3] | no difference shown | 0.875 | 1 | 2 | 5 |
+| E | validate_domain | 360 | +0.3 [+0.0, +0.8] | no difference shown | 1 | 1 | 1 | 0 |
+| E | validate_problem | 600 | +1.5 [+0.2, +2.8] | tools ahead (not after Holm) | 0.0742 | 0.371 | 11 | 2 |
+| E | validate_plan | 3000 | -0.0 [-1.1, +0.9] | no difference shown | 1 | 1 | 20 | 21 |
+| E | simulate | 300 | -7.3 [-15.0, +3.3] | no difference shown | 0.165 | 0.661 | 15 | 37 |
+
+#### Hosted runs: verdict errors on the validation tasks
+
+Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, validate_domain 360, validate_problem 600, validate_plan 3000, simulate 300 (three wordings, 20 domains).
+
+| run | task | arm | valid inputs | called invalid | no verdict | of which error rows | of which over the visible cap | invalid inputs | called valid | no verdict | of which error rows | of which over the visible cap |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | validate_domain | no tools | 300 | 81 | 0 | 0 | 0 | 60 | 4 | 0 | 0 | 0 |
+| A | validate_domain | tools | 300 | 0 | 3 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
+| A | validate_problem | no tools | 300 | 64 | 0 | 0 | 0 | 300 | 3 | 1 | 0 | 0 |
+| A | validate_problem | tools | 300 | 0 | 0 | 0 | 0 | 300 | 1 | 0 | 0 | 0 |
+| A | validate_plan | no tools | 1500 | 34 | 1 | 0 | 0 | 1500 | 12 | 0 | 0 | 0 |
+| A | validate_plan | tools | 1500 | 39 | 0 | 0 | 0 | 1500 | 4 | 0 | 0 | 0 |
+| C | validate_domain | no tools | 300 | 26 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
+| C | validate_domain | tools | 300 | 0 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
+| C | validate_problem | no tools | 300 | 7 | 0 | 0 | 0 | 300 | 3 | 0 | 0 | 0 |
+| C | validate_problem | tools | 300 | 0 | 0 | 0 | 0 | 300 | 0 | 1 | 0 | 0 |
+| C | validate_plan | no tools | 1500 | 10 | 0 | 0 | 0 | 1500 | 4 | 0 | 0 | 0 |
+| C | validate_plan | tools | 1500 | 12 | 0 | 0 | 0 | 1500 | 6 | 0 | 0 | 0 |
+| D | validate_domain | no tools | 300 | 31 | 0 | 0 | 0 | 60 | 7 | 0 | 0 | 0 |
+| D | validate_domain | tools | 300 | 0 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
+| D | validate_problem | no tools | 300 | 16 | 0 | 0 | 0 | 300 | 24 | 0 | 0 | 0 |
+| D | validate_problem | tools | 300 | 0 | 0 | 0 | 0 | 300 | 5 | 0 | 0 | 0 |
+| D | validate_plan | no tools | 1500 | 50 | 0 | 0 | 0 | 1500 | 37 | 0 | 0 | 0 |
+| D | validate_plan | tools | 1500 | 49 | 0 | 0 | 8 | 1500 | 9 | 0 | 0 | 11 |
+| E | validate_domain | no tools | 300 | 1 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
+| E | validate_domain | tools | 300 | 0 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
+| E | validate_problem | no tools | 300 | 0 | 0 | 0 | 0 | 300 | 12 | 0 | 0 | 0 |
+| E | validate_problem | tools | 300 | 0 | 0 | 0 | 0 | 300 | 3 | 0 | 0 | 0 |
+| E | validate_plan | no tools | 1500 | 3 | 0 | 0 | 0 | 1500 | 17 | 3 | 0 | 0 |
+| E | validate_plan | tools | 1500 | 9 | 0 | 0 | 8 | 1500 | 2 | 0 | 0 | 5 |
+
+#### Hosted runs: RQ2, which tool was called (tool arm)
+
+The classes of `tools/reanalysis/rq23_metrics.py`. An error row holds no tool calls; it is left out of the classes and counted beside them. Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, validate_domain 360, validate_problem 600, validate_plan 3000, simulate 300 (three wordings, 20 domains).
+
+| run | task | trials | no call | right only | right + other | other only | error rows left out | exactly the right tool, share of the classed trials [95% interval] | solve: called the other planner | solve: right planner + a plan check only |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | solve | 300 | 0 | 267 | 26 | 7 | 0 (–) | 89.0 [76.7, 98.0] | 19 | 14 |
+| A | validate_domain | 360 | 0 | 359 | 1 | 0 | 0 (–) | 99.7 [99.2, 100.0] | 0 | 0 |
+| A | validate_problem | 600 | 0 | 599 | 1 | 0 | 0 (–) | 99.8 [99.5, 100.0] | 0 | 0 |
+| A | validate_plan | 3000 | 0 | 3000 | 0 | 0 | 0 (–) | 100.0 [100.0, 100.0] | 0 | 0 |
+| A | simulate | 300 | 0 | 300 | 0 | 0 | 0 (–) | 100.0 [100.0, 100.0] | 0 | 0 |
+| C | solve | 300 | 19 | 258 | 11 | 12 | 0 (–) | 86.0 [74.0, 95.3] | 14 | 9 |
+| C | validate_domain | 360 | 0 | 360 | 0 | 0 | 0 (–) | 100.0 [100.0, 100.0] | 0 | 0 |
+| C | validate_problem | 600 | 0 | 598 | 2 | 0 | 0 (–) | 99.7 [99.2, 100.0] | 0 | 0 |
+| C | validate_plan | 3000 | 450 | 2550 | 0 | 0 | 0 (–) | 85.0 [81.3, 88.5] | 0 | 0 |
+| C | simulate | 300 | 4 | 295 | 1 | 0 | 0 (–) | 98.3 [97.0, 99.3] | 0 | 0 |
+| D | solve | 300 | 22 | 214 | 17 | 47 | 0 (–) | 71.3 [58.7, 82.0] | 14 | 11 |
+| D | validate_domain | 360 | 0 | 360 | 0 | 0 | 0 (–) | 100.0 [100.0, 100.0] | 0 | 0 |
+| D | validate_problem | 600 | 0 | 414 | 186 | 0 | 0 (–) | 69.0 [63.7, 74.2] | 0 | 0 |
+| D | validate_plan | 3000 | 4 | 2869 | 127 | 0 | 0 (–) | 95.6 [93.2, 97.7] | 0 | 0 |
+| D | simulate | 300 | 0 | 296 | 4 | 0 | 0 (–) | 98.7 [97.0, 100.0] | 0 | 0 |
+| E | solve | 300 | 9 | 250 | 36 | 5 | 0 (–) | 83.3 [77.0, 88.7] | 4 | 33 |
+| E | validate_domain | 360 | 0 | 359 | 1 | 0 | 0 (–) | 99.7 [99.2, 100.0] | 0 | 0 |
+| E | validate_problem | 600 | 0 | 600 | 0 | 0 | 0 (–) | 100.0 [100.0, 100.0] | 0 | 0 |
+| E | validate_plan | 3000 | 23 | 2947 | 30 | 0 | 0 (–) | 98.2 [97.3, 99.1] | 0 | 0 |
+| E | simulate | 300 | 0 | 300 | 0 | 0 | 0 (–) | 100.0 [100.0, 100.0] | 0 | 0 |
+
+#### Hosted runs: RQ3, tool right and final answer wrong (tool arm)
+
+Of the trials where the right tool returned the right result (the stored harness grade of the tool row), the trials whose final answer is wrong under the registered grade; a trial over the visible cap counts as wrong. Error rows are left out and counted beside. Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, validate_domain 360, validate_problem 600, validate_plan 3000, simulate 300 (three wordings, 20 domains).
+
+| run | task | trials | tool right | answer wrong | of which over the visible cap | share [95% interval] | how the wrong answers ended | error rows left out |
+|---|---|---|---|---|---|---|---|---|
+| A | solve | 300 | 300 | 2 | 0 | 0.7 [0.0, 1.7] | plan_invalid 2 | 0 |
+| A | validate_domain | 360 | 360 | 3 | 0 | 0.8 [0.0, 2.5] | no_verdict_stated 3 | 0 |
+| A | validate_problem | 600 | 599 | 0 | 0 | 0.0 [0.0, 0.0] | – | 0 |
+| A | validate_plan | 3000 | 2959 | 3 | 0 | 0.1 [0.0, 0.3] | verdict_stated_wrong 3 | 0 |
+| A | simulate | 300 | 298 | 100 | 50 | 33.6 [20.9, 46.1] | format_parse_fail 15; over the visible cap 50; trajectory_mismatch 35 | 0 |
+| C | solve | 300 | 281 | 1 | 0 | 0.4 [0.0, 1.1] | plan_invalid 1 | 0 |
+| C | validate_domain | 360 | 360 | 0 | 0 | 0.0 [0.0, 0.0] | – | 0 |
+| C | validate_problem | 600 | 600 | 1 | 0 | 0.2 [0.0, 0.5] | loop exhausted 1 | 0 |
+| C | validate_plan | 3000 | 2533 | 0 | 0 | 0.0 [0.0, 0.0] | – | 0 |
+| C | simulate | 300 | 292 | 79 | 57 | 27.1 [15.5, 38.6] | format_parse_fail 12; over the visible cap 57; stopped at the cap with an answer 10 | 0 |
+| D | solve | 300 | 241 | 14 | 1 | 5.8 [1.1, 13.9] | no_plan_extracted 2; over the visible cap 1; plan_invalid 11 | 0 |
+| D | validate_domain | 360 | 360 | 0 | 0 | 0.0 [0.0, 0.0] | – | 0 |
+| D | validate_problem | 600 | 595 | 0 | 0 | 0.0 [0.0, 0.0] | – | 0 |
+| D | validate_plan | 3000 | 2939 | 20 | 19 | 0.7 [0.1, 1.6] | over the visible cap 19; verdict_stated_wrong 1 | 0 |
+| D | simulate | 300 | 287 | 143 | 58 | 49.8 [35.1, 64.2] | format_parse_fail 51; over the visible cap 58; refused for length (no room) 3; stopped at the cap with an answer 1; stopped at the cap with no answer 3; trajectory_mismatch 27 | 0 |
+| E | solve | 300 | 287 | 5 | 0 | 1.7 [0.0, 4.8] | no_plan_extracted 1; plan_invalid 4 | 0 |
+| E | validate_domain | 360 | 360 | 0 | 0 | 0.0 [0.0, 0.0] | – | 0 |
+| E | validate_problem | 600 | 597 | 0 | 0 | 0.0 [0.0, 0.0] | – | 0 |
+| E | validate_plan | 3000 | 2967 | 14 | 13 | 0.5 [0.0, 1.3] | over the visible cap 13; verdict_stated_wrong 1 | 0 |
+| E | simulate | 300 | 296 | 148 | 70 | 50.0 [36.6, 63.1] | format_parse_fail 12; over the visible cap 70; refused for length (no room) 3; trajectory_mismatch 63 | 0 |
+
+#### Hosted runs: how the trials ended (descriptive)
+
+Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, validate_domain 360, validate_problem 600, validate_plan 3000, simulate 300 (three wordings, 20 domains).
+
+| run | arm | task | right by wording | over the visible cap | visible count unknown (graded on content) | stopped at the cap (of which no text) | at the request cap: with text / thinking only | of them below the registered cap | loop exhausted | no room | clipped final turn | refusals | content filter | other error rows | cut by storage | final answers no reader read |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | no tools | solve | v11 100/100; v12 100/100; v13 99/100 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| A | no tools | validate_domain | v11 92/120; v12 93/120; v13 90/120 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| A | no tools | validate_problem | v11 178/200; v12 171/200; v13 183/200 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| A | no tools | validate_plan | v11 986/1000; v12 982/1000; v13 985/1000 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| A | no tools | simulate | v11 74/100; v12 66/100; v13 71/100 | 66 | 0 | 8 (0) | 8 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | 0 |
+| A | tools | solve | v11 99/100; v12 100/100; v13 99/100 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| A | tools | validate_domain | v11 117/120; v12 120/120; v13 120/120 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| A | tools | validate_problem | v11 200/200; v12 200/200; v13 199/200 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| A | tools | validate_plan | v11 988/1000; v12 983/1000; v13 986/1000 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| A | tools | simulate | v11 72/100; v12 56/100; v13 70/100 | 50 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| C | no tools | solve | v11 100/100; v12 99/100; v13 100/100 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| C | no tools | validate_domain | v11 114/120; v12 111/120; v13 109/120 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| C | no tools | validate_problem | v11 196/200; v12 196/200; v13 198/200 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| C | no tools | validate_plan | v11 995/1000; v12 994/1000; v13 997/1000 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| C | no tools | simulate | v11 64/100; v12 67/100; v13 63/100 | 80 | 0 | 46 (0) | 46 / 0 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+| C | tools | solve | v11 100/100; v12 100/100; v13 99/100 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| C | tools | validate_domain | v11 120/120; v12 120/120; v13 120/120 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| C | tools | validate_problem | v11 200/200; v12 200/200; v13 199/200 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| C | tools | validate_plan | v11 994/1000; v12 995/1000; v13 993/1000 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| C | tools | simulate | v11 73/100; v12 70/100; v13 73/100 | 62 | 0 | 27 (0) | 27 / 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 1 |
+| D | no tools | solve | v11 98/100; v12 98/100; v13 98/100 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| D | no tools | validate_domain | v11 112/120; v12 104/120; v13 106/120 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| D | no tools | validate_problem | v11 189/200; v12 184/200; v13 187/200 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| D | no tools | validate_plan | v11 972/1000; v12 970/1000; v13 971/1000 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| D | no tools | simulate | v11 55/100; v12 43/100; v13 46/100 | 92 | 0 | 33 (5) | 28 / 5 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| D | tools | solve | v11 94/100; v12 96/100; v13 94/100 | 1 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| D | tools | validate_domain | v11 120/120; v12 120/120; v13 120/120 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| D | tools | validate_problem | v11 198/200; v12 199/200; v13 198/200 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| D | tools | validate_plan | v11 972/1000; v12 976/1000; v13 975/1000 | 19 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| D | tools | simulate | v11 54/100; v12 36/100; v13 54/100 | 61 | 0 | 20 (3) | 17 / 3 | 4 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 6 |
+| E | no tools | solve | v11 99/100; v12 99/100; v13 100/100 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| E | no tools | validate_domain | v11 120/120; v12 119/120; v13 120/120 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| E | no tools | validate_problem | v11 197/200; v12 194/200; v13 197/200 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| E | no tools | validate_plan | v11 992/1000; v12 994/1000; v13 991/1000 | 0 | 0 | 3 (1) | 2 / 1 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| E | no tools | simulate | v11 59/100; v12 53/100; v13 58/100 | 102 | 0 | 27 (0) | 27 / 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| E | tools | solve | v11 98/100; v12 99/100; v13 98/100 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| E | tools | validate_domain | v11 120/120; v12 120/120; v13 120/120 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| E | tools | validate_problem | v11 199/200; v12 199/200; v13 199/200 | 0 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| E | tools | validate_plan | v11 992/1000; v12 992/1000; v13 992/1000 | 13 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| E | tools | simulate | v11 53/100; v12 36/100; v13 59/100 | 72 | 0 | 21 (0) | 21 / 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 
 ## Matched run — solve and simulate, no tools and both tool arms collected in one job (added 2026-11-26; registered, `reference/matched_run_prereg.md`; in no tex yet)
 
