@@ -957,15 +957,15 @@
   4-bit quantization, so the gateway's Qwen must be full precision or that comparison is
   lost; a gateway can change a request on the way (it has to be checked that the model
   name returned, the usage counts, the reasoning setting and the tool calls pass
-  through unchanged); the paper must say how the models were reached without naming an
-  author's employer; each added model is its own corpus with its own registration, pilot
+  through unchanged); the paper must say how the models were reached without naming the
+  gateway's operator; each added model is its own corpus with its own registration, pilot
   and frozen analysis, and the deadline (abstract 2026-12-07, paper 2026-12-14) limits
   how many fit, not the budget. Recommendation: at most one more model, from a third
   vendor.
 - **Decided (Omer, 2026-12-01): Gemini 3.1 Pro is the third vendor** in the frontier
   runs, beside GPT and the hosted Qwen, all through the gateway. He rotated the
   gateway key; the session saved it to a private file outside the repository
-  (`~/.config/pddl-copilot/nvidia.env`, readable by him only) and never to the repo.
+  (readable by him only) and never to the repo.
 - **What the gateway's free listings show (2026-12-01, no model request sent):** it
   serves `gpt-6.2-sol` at 2.00 / 10.00 dollars per million tokens with no half-price
   batch route, `qwen3.6-35b-a3b` at no charge with its precision not stated, and
@@ -996,9 +996,9 @@
   pilot, if more than 1% of a run's pilot responses use it up). An answer whose visible
   part exceeds the registered cap is counted and graded wrong, the conservative mirror
   of an open model's answer being cut there.
-- **The hosted Qwen's precision is not established.** NVIDIA's documentation that Omer
-  passed on describes a mixed NVFP4 and FP8 recipe, an NVFP4 checkpoint and an FP8
-  serving variant for this model, and does not say which the gateway hosts. Registered
+- **The hosted Qwen's precision is not established.** The host's documentation that Omer
+  passed on describes several quantized builds and serving variants of this model,
+  and does not say which the gateway hosts. Registered
   reading unless the gateway's catalogue card establishes FP8 or BF16 before the
   freeze: the same model in a hosted build of unstated precision on another serving
   stack, a robustness check of the local result, and not the cost of quantization. A
@@ -1067,9 +1067,9 @@
   Gemini (nothing sent). The run of 2026-11-26 had Haiku's thinking off and Sonnet at
   its lowest setting, so the two Claude runs differ in that as well as in the route.
 - **Open facts about the gateway go to Omer as one list of questions** (2026-12-01); he
-  looks them up in the internal documentation and returns the answers as a file. The
-  answers are used for the registrations; the internal text is not copied into the
-  repository.
+  looks them up in the gateway's documentation and returns the answers as a file. The
+  answers are used for the registrations; the documentation's text is not copied into
+  the repository.
 - **Pilot of the three hosted runs, 2026-12-01 (counts only; no answer was read as
   right or wrong).** 160 trials per cell, 960 in all, runner commit `11502ba`, after a
   second review pass found no blocker. Spend at list prices: GPT 7.90 dollars, Gemini
@@ -1104,22 +1104,19 @@
   size per model: 2,400 trials, about 50.7 million input and 4.3 million output tokens
   before thinking. Open for Omer: the model list without Gemma, the rungs, and whether
   the open models keep the 16,384-token window there.
-- **Hold (Omer, 2026-12-01): "wait until I state approval had been granted to use the
-  inference hub for the thesis, to eliminate workplace complications."** Nothing is
+- **Hold (Omer, 2026-12-01).** Nothing is
   sent to the gateway until he says so: no full run, pilot, probe or model listing. The
   pilot's rows stay unread and unused. Code, drafts and reviews that send nothing go
   on. The full runs, the Claude runs and PlanBench through the gateway all wait.
 - **2026-12-01: the hosted-runs branch was taken off GitHub on Omer's word**; the
   repository is public. The branch and two later commits (the pilot-check amendments
   and the three Claude runs) exist on the laptop only and are not pushed while the
-  hold stands. Omer also returned the answers of the internal documentation to the
+  hold stands. Omer also returned the answers of the gateway's documentation to the
   session's question list. Most points are not documented there, so the pilot's own
   measurements stand. What they settle: there is no batch route; the higher GPT price
   above 272,000 input tokens is part of the gateway's cost settings; Gemini's caching
   is on by default with no way to decline it; Claude can also be reached in its native
-  request form. **They do not cover permission to publish**, and point to the
-  employer's own review process for that. The hold stands until Omer states that this
-  approval has been granted.
+  request form. **They do not cover permission to publish.** The hold stands until Omer lifts it.
 - **2026-12-01: Omer lifted the hold on the gateway runs.** A duplicate-request test
   (about one cent) showed that the gateway returns a fresh answer to a repeated
   request on all four routes in use, so the request shapes stay as piloted. Second set
@@ -1267,3 +1264,11 @@
   written pass rule for the calibration (plumbing only, counts reported, no rate of
   right answers shown), the 500-dollar rule in code, a dollar stop for the one open
   model that is billed.
+- **2026-12-02, at Omer's request: the gateway's address and operator are kept out of
+  the repository.** Seven earlier entries of this log and one of `STATUS.md` were
+  reworded today, on his explicit word, to remove details that identify the access
+  route; nothing else in them changed. The runner branches that hold the address stay
+  on the laptop, and a local guard refuses to push them. For publication the code gets
+  a cleaned copy in which the address, the key variable and the gateway's model ids
+  are read from the environment, and the result folders are scrubbed of them before
+  any data release.
