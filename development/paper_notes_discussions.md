@@ -1228,3 +1228,20 @@
   by the filed run's token counts. The open models therefore keep the window of the
   single-task runs in PlanBench. **The bottleneck is now the key's rate limit,** not
   money: all runs share it.
+- **State at 08:45 UTC, 2026-12-02, and a correction.** Rows: GPT no-tools complete,
+  tool arm 2,071 of 4,560; Sonnet no-tools complete, tool arm 1,905; Gemini no-tools
+  complete, tool arm 172; Haiku no-tools 4,469 of 4,560, held back by refusals and
+  resumed eleven times by the launch script. **The limit is not on the key as a whole,
+  as the session had said:** the gateway's own refusal text names a priority-based
+  limit per model ("Priority: dev ... Model saturation: 70.4%"), so a run is slowed
+  when its model is busy for everyone and our key has the lowest priority. The hosted
+  open models sit on their own deployments, so their full runs were started at 08:47
+  beside the paid runs instead of after them: the paused Qwen3.6-35B resumed from
+  2,213 rows, and the nine added models started thirty seconds apart.
+- **PlanBench through the gateway is built** (driver, analysis, registration draft; 327
+  checks; the filed study's analysis output is byte-identical after the edits) and is
+  with an independent reviewer. Cost at list prices before thinking tokens: GPT 145
+  dollars, Gemini 153, Sonnet 145, Haiku 7, Opus 290, open models none.
+- **The analysis of the nine added open models is written** as an extension of the
+  frozen one, reviewed with no blocker (seven results recomputed by hand), two small
+  fixes pending before its freeze.
