@@ -87,10 +87,11 @@ here, as facts about the setup, each once.
 ### 3.3 Models
 - Qwen3.5-9B, Gemma-26B, Qwen3.6-35B, served locally, thinking off, 16,384-token
   window. **Constraint (quantization):** Gemma-26B and Qwen3.6-35B are 4-bit quantized.
-- Frontier models (decision 12.1). **Constraint (different conditions):** one
-  sentence listing what differs (provider-side sampling, no fixed temperature on the
-  new models, thinking setting), and that their rows are never pooled with or ranked
-  against the open models.
+- Frontier models: GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5 and Claude Sonnet
+  5.5, reached through one inference gateway (Omer, 2026-12-01). **Constraint
+  (different conditions):** one sentence listing what differs (provider-default
+  temperature and thinking, hosted weights, the output cap on the visible answer), and
+  that their rows are never pooled with or ranked against the open models.
 - **Asked for by the call** (ICAPS 2027, Reproducibility section, read 2026-11-26):
   hardware, benchmarks and software versions stated in the main paper. One or two
   sentences here: the GPU class, the serving software and its version, the tool suite's
@@ -232,32 +233,52 @@ To the supplement: the pilot table (`tab:rq3-pilot`), the second grading
 
 **Has to establish:** whether the three answers hold for much stronger models, under
 conditions that are stated as different.
-**Numbers** (the registered Claude run, Haiku 5.5 and Sonnet 5.5; readout
-`reference/frontier55_readout.md`; frozen values in `NUMBERS.md`, block "Claude run")
-- Size: 4,560 trials per arm and model, three plain wordings, all on 2026-11-26.
-- Solve, right per arm (no tools, tools): Haiku 73.7%, 95.0%; Sonnet 94.0%, 97.0%.
-- Simulate, right per arm (no tools, tools): Haiku 41.3%, 21.0%; Sonnet 55.0%, 46.3%.
-- Tools minus no tools, Haiku (points, 95% interval): solve +21.3 [+7.7, +36.3];
-  validate_domain +17.5 [+7.8, +29.4]; validate_problem +8.8 [+4.2, +14.0];
-  validate_plan +0.8 [-1.6, +3.0]; simulate -20.3 [-30.7, -11.0].
-- Tools minus no tools, Sonnet: solve +3.0 [-3.0, +10.7]; validate_domain +0.3
-  [+0.0, +0.8]; validate_problem +3.8 [+2.2, +5.7]; validate_plan +0.4 [-0.5, +1.6];
-  simulate -8.7 [-17.0, +0.0].
-- Registered readings: tools ahead on Haiku solve, validate_domain, validate_problem
-  and on Sonnet validate_problem; no tools ahead on Haiku simulate; no difference shown
-  on the other five. The five differences shown all hold after Holm.
-- Exactly the right tool: Haiku 64.2 to 100% (lowest on validate_problem); Sonnet 91.3
-  to 100%.
-- Tool right and answer wrong, traces: Haiku 78.0% [66.0, 88.0] (223 of 286); Sonnet
-  53.0% [39.0, 66.7] (157 of 296).
-- Tool right and answer wrong, plans: Haiku 5.1% (15 of 294); Sonnet 3.0% (9 of 299).
-  Verdicts: Haiku 5 of 3,763; Sonnet 0 of 3,940.
-- Caveat (post hoc): with tools, 204 of Haiku's 300 simulate answers are prose the
-  grade does not accept.
-- The old runs (Haiku 4.5, Sonnet 4.6) are an earlier record in the supplement source;
-  their figures are not compared with these.
+**Numbers** (the hosted frontier runs through one gateway: GPT 6.2 Sol, Gemini 3.1 Pro,
+Claude Haiku 5.5, Claude Sonnet 5.5; frozen values in `NUMBERS.md`, block "Hosted
+frontier runs"; these replace the direct-API Claude run, Omer 2026-12-02)
+- Size: 4,560 trials per arm and model, three plain wordings, all on 2026-12-02.
+- Right without tools, solve: GPT 99.7%, Gemini 99.7%, Haiku 98.0%, Sonnet 99.3%.
+  Validate_plan: 98.4%, 99.5%, 97.1%, 99.2%.
+- Right without tools, validate_domain: GPT 76.4%, Gemini 92.8%, Haiku 89.4%, Sonnet
+  99.7%. Validate_problem: 88.7%, 98.3%, 93.3%, 98.0%.
+- Simulate, right per arm (no tools, tools): GPT 70.3%, 66.0%; Gemini 64.7%, 72.0%;
+  Haiku 48.0%, 48.0%; Sonnet 56.7%, 49.3%.
+- Tools minus no tools, GPT (points, 95% interval): solve -0.3 [-1.7, +0.7];
+  validate_domain +22.8 [+7.8, +39.7]; validate_problem +11.2 [+4.2, +19.3];
+  validate_plan +0.1 [-0.3, +0.6]; simulate -4.3 [-9.0, +0.7].
+- Tools minus no tools, Gemini: solve +0.0 [-1.0, +1.0]; validate_domain +7.2
+  [+0.6, +15.3]; validate_problem +1.5 [+0.0, +4.0]; validate_plan -0.1 [-0.5, +0.1];
+  simulate +7.3 [-0.3, +18.0].
+- Tools minus no tools, Haiku: solve -3.3 [-9.3, +1.0]; validate_domain +10.6
+  [+3.1, +20.6]; validate_problem +5.8 [+3.5, +8.5]; validate_plan +0.3 [-0.8, +1.3];
+  simulate +0.0 [-7.3, +9.3].
+- Tools minus no tools, Sonnet: solve -1.0 [-4.3, +1.3]; validate_domain +0.3
+  [+0.0, +0.8]; validate_problem +1.5 [+0.2, +2.8]; validate_plan -0.0 [-1.1, +0.9];
+  simulate -7.3 [-15.0, +3.3].
+- Registered readings: tools ahead, holding after Holm, on GPT validate_problem and on
+  Haiku validate_domain and validate_problem; tools ahead but not after Holm on GPT
+  validate_domain, Gemini validate_domain and Sonnet validate_problem; no difference
+  shown on the other 14, among them solve and simulate for all four.
+- Verdict errors without tools, valid inputs called invalid: GPT 81 of 300 domains and
+  64 of 300 problems; Gemini 26 and 7; Haiku 31 and 16; Sonnet 1 and 0. With tools: 0
+  for all four.
+- Exactly the right tool: 95.6 to 100%, except solve (GPT 89.0%, Gemini 86.0%, Haiku
+  71.3%, Sonnet 83.3%), Haiku validate_problem (69.0%) and Gemini validate_plan (85.0%;
+  no call in 450 of 3,000 trials).
+- Tool right and answer wrong, traces: GPT 33.6% [20.9, 46.1] (100 of 298); Gemini
+  27.1% [15.5, 38.6] (79 of 292); Haiku 49.8% [35.1, 64.2] (143 of 287); Sonnet 50.0%
+  [36.6, 63.1] (148 of 296).
+- Tool right and answer wrong, plans: GPT 2 of 300; Gemini 1 of 281; Haiku 14 of 241;
+  Sonnet 5 of 287. Verdicts: GPT 6 of 3,918; Gemini 1 of 3,493; Haiku 20 of 3,894;
+  Sonnet 14 of 3,924.
+- Simulate answers over the visible cap (wrong by the registered rule), no tools /
+  tools, of 300: GPT 66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72.
+- The direct-API Claude run (2026-11-26) and the old runs (Haiku 4.5, Sonnet 4.6) are
+  earlier records; their figures are not compared with these in the paper.
+- **TODO (Omer): conclude when the open models complete too.** The ten hosted
+  open-weight models are still running; their numbers join this section then.
 
-**Table:** `tab:claude` (two models by five tasks: right per arm, the paired
+**Table:** `tab:frontier` (four models by five tasks: right per arm, the paired
 difference, exactly the right tool, tool right and answer wrong).
 **Placement (decided, 12.2):** one short section with one table after RQ3. No Claude
 row in the RQ1 tables or the by-length figures.
