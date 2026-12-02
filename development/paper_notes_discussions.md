@@ -1211,3 +1211,20 @@
   and no longer by the calendar day; dates are reported. The reviewer checked the
   change, reproduced the hash and recomputed four results by hand. The first freeze
   (`7ce02e39…`) was never used: the analysis had not been run and no row read.
+- **2026-12-02, asked by Omer: the open models and PlanBench are scheduled ahead; he
+  will raise the budget.** The hosted open models' full runs are queued to start by
+  themselves when the four paid runs end: the paused Qwen3.6-35B resumes first, then
+  the nine added models, five at a time. Their analysis is being written as a small
+  extension of the frozen one and is frozen before any of their rows is read.
+  **PlanBench through the gateway is being built** (driver, registration draft,
+  analysis): the filed design (task t1, Blocksworld and Mystery, 600 instances a cell,
+  with tools against matched no tools, the same grader and tests), each model with
+  exactly its single-task settings; the two extra instruction rungs are dropped; GPT,
+  Gemini, Haiku and Sonnet first, the hosted open models after, Opus last. It cannot be
+  queued before its driver is reviewed and a small calibration has run. **A correction
+  by the session:** it had told Omer that with the 16,384-token window about half of
+  the open models' with-tools PlanBench trials would run out of room. The scoping
+  figures say otherwise: about 4% of trials exceed the window and about 12% come close,
+  by the filed run's token counts. The open models therefore keep the window of the
+  single-task runs in PlanBench. **The bottleneck is now the key's rate limit,** not
+  money: all runs share it.
