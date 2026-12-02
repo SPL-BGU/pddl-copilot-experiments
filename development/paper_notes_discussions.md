@@ -1312,4 +1312,24 @@
   to 72%, with many answers over the visible cap. The dated prose draft
   (`paper/draft_prose_2026-12-01.tex`) still carries the earlier table and was not
   touched.
+- **Route check and output review of the four frontier runs (2026-12-02).** Checked on
+  the stored record of every request and response (36,480 trials): no tool call in any
+  no-tools trial; in the tools arm only our tools were called (six of the seven); no
+  web-search item, grounding, URL context or server-side tool charge in any response;
+  the prompt sizes counted by the providers leave no room for a hidden prompt or tool
+  definition. An independent reviewer read about 750 sampled trials and scanned all of
+  them: no outside help, no caching, no refusals.
+- **Decision (Omer, 2026-12-02): "If VAL says a file is valid, then it is."** Five
+  numeric domains (block-grouping, delivery, drone, gardening, zenotravel-numeric) have
+  no active `:requirements` line, and without tools the frontier models often call them
+  invalid for that reason (GPT 75 of its 85 unaided validate_domain errors, Gemini 26
+  of 26, Haiku 32 of 38, Sonnet 0 of 1). The answer key stands: VAL accepts all 120
+  valid files (block "VAL cross-check of the answer key" in `NUMBERS.md`), these five
+  among them. No split by these domains is added and no fixture is changed.
+- Facts from the same review, changing no reading: in 33 Claude tool-arm trials (Haiku
+  20, Sonnet 13) the response over the cap is the tool call in which the model retyped
+  the files, counted wrong by the registered per-response rule; the five valid plans of
+  a problem are one plan repeated for 99 of 100 problems (as `domains/README.md`
+  records; the intervals are over domains); every wrong verdict on validate_plan with
+  tools comes from a plan retyped with an action dropped or added.
 
