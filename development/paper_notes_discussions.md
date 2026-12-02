@@ -1183,3 +1183,14 @@
   run. A start-up check refused by a busy gateway stopped seven pilots halfway; the
   launch scripts now wait and resume in that case, for every run, and the runner is
   unchanged.
+- **The night of 2026-12-02 UTC, state at 04:45.** The five full runs started at 00:05
+  from one runner commit. The key's rate limit is shared by all runs (refusals arrive
+  in the same second across providers), so five runs at once went at about a third of
+  the pilots' pace. Rows by then: GPT no-tools complete and its tool arm begun; Sonnet
+  no-tools 91%, Haiku 71%, Gemini 52%, hosted Qwen 49%. At that pace not all five could
+  finish both arms within the UTC day, which the registered same-day rule asks for.
+  **The free hosted Qwen run was stopped at 04:50** to leave the capacity to the four
+  paid runs; its partial folder is set aside unused
+  (`results/hosted-qwen36-stopped-20261202`) and the run is repeated later with the
+  other hosted open models. Open for Omer: what to do if a paid run still crosses
+  midnight UTC.
