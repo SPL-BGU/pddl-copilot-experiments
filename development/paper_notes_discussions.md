@@ -1252,3 +1252,18 @@
   by model size, and Qwen3.5-9B beside its cluster run. Their full runs had started
   that morning; the analysis had not been run and no row read. The frozen package of
   the frontier runs is unchanged by it.
+- **09:05 UTC, 2026-12-02: the open models were paused again, by measurement.** In the
+  eleven minutes after they started, the four paid runs went at about a quarter of
+  their earlier pace (GPT's tool arm 24 rows against about 85, Sonnet's 21 against
+  about 100) while the laptop was idle. So the runs do share a limit on the key, on
+  top of the per-model priority limit the refusal text names; the session's two earlier
+  readings were each half of it. The paid runs keep the capacity; the open models (rows
+  so far kept: Qwen3.6-35B 2,248, four others a few each) start again by themselves
+  when the paid runs end.
+- **PlanBench driver reviewed (independent, 2026-12-02):** money handling, secrets, the
+  prompt texts, the instances and the grade found sound; the filed analysis is
+  byte-identical after the edits; one contrast recomputed by hand. Fixes asked before
+  the graded run, being applied: the set-up check across both arms at every start, a
+  written pass rule for the calibration (plumbing only, counts reported, no rate of
+  right answers shown), the 500-dollar rule in code, a dollar stop for the one open
+  model that is billed.
