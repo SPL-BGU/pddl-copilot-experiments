@@ -1368,4 +1368,13 @@
   itself at 06:37 UTC on 2026-12-03 with 2,626 no-tools rows when the gateway began
   answering under another model name (the runner's guard; no row of the other name was
   written).
+- **GLM-5.3-Flash dropped from the hosted open group (Omer, 2026-12-03, "Drop GLM").**
+  Its run had stopped itself at 06:37 UTC when the gateway began answering under another
+  model name; it is not resumed. Its 2,626 no-tools rows stay on disk, unread and
+  outside every analysis. The hosted open group is final at eight models: the hosted
+  Qwen3.6-35B, Qwen3.5-9B, Qwen3.6-27B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B,
+  Llama-3.3-70B and Nemotron-3-Nano-30B. Left out, each for a stated reason:
+  DeepSeek-V4-Flash (thinking text in answers with thinking off, pilot), Gemma-4-31B
+  (too slow to end in time), GLM-5.3-Flash (the gateway changed what answers under its
+  name mid-run). PlanBench for the open models covers the same eight.
 

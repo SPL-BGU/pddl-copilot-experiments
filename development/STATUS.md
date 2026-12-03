@@ -213,6 +213,10 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   study). The ten hosted open models' single-task runs are running since 2026-12-02
   23:38 UTC; after them: their frozen analysis, the open models' PlanBench (calibration
   first), Opus last.
+  **Hosted open group, final at eight models (Omer, 2026-12-03):** the hosted
+  Qwen3.6-35B, Qwen3.5-9B, Qwen3.6-27B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B,
+  Llama-3.3-70B, Nemotron-3-Nano-30B. Gemma-4-31B and GLM-5.3-Flash were dropped on
+  2026-12-03 (their partial rows stay on disk, unread); DeepSeek earlier.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to
   the supplement as a check. **Open:** facts about the gateway (limits, billing,
