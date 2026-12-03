@@ -1377,4 +1377,14 @@
   DeepSeek-V4-Flash (thinking text in answers with thinking off, pilot), Gemma-4-31B
   (too slow to end in time), GLM-5.3-Flash (the gateway changed what answers under its
   name mid-run). PlanBench for the open models covers the same eight.
+- **Four hosted open models first, four paused (Omer, 2026-12-03, 11:37 UTC).** The
+  gateway's limit is shared over the key, and the with-tools arm of an open model is far
+  slower than its first arm (Nemotron: 161 rows in about three and a half hours), so
+  eight runs side by side risked ending after the deadlines. Kept running: the hosted
+  Qwen3.6-35B and Qwen3.5-9B (each has a cluster run beside it), Llama-3.3-70B (another
+  family) and Qwen3.5-397B (the largest). Paused, rows kept, resumed by themselves when
+  those four end: Qwen3.6-27B (1,901 no-tools rows), Qwen3.5-35B (2,242), Qwen3.5-122B
+  (2,273) and Nemotron-3-Nano (4,560 and 161 with tools). The order was fixed before any
+  open-model result was read. The paper reports the models that complete; nothing is
+  assumed about a model that does not.
 
