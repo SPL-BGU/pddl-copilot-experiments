@@ -1425,3 +1425,40 @@
   holds 4,559 of 4,560 rows. **Open, Omer's decision:** leave Llama out (reported in one
   line as not analysed, with the reason), or amend the registration so that this model
   is asked for one tool call per reply and run the arm again.
+
+## 2026-12-03 — The abstract, drafted on the outline the professor dictated
+
+- **The professor's outline for the abstract (Omer passed on the transcription):**
+  (1) many tools exist for planning models: planners, validators, simulators; (2) with
+  LLMs, are these deterministic tools still needed, or can the LLM be used as is;
+  (3) LLMs are competitive on some tasks, close to the tools and sometimes ahead;
+  (4) we propose giving the tools to the LLM as tools and evaluate with and without
+  them; using tools is often beneficial and much cheaper in tokens; (5) how the LLM with
+  tools handles a combination of tasks (result left open by him).
+- **Instruction (Omer):** write the abstract down, in his style, without the usual
+  machine-writing habits. This is an exception to "Omer writes the prose himself",
+  made by him for the abstract.
+- **Done:** a draft of about 190 words is in `paper/main.tex` (branch
+  `claude/gracious-mendel-8brkfa`, not merged, not on Overleaf). The earlier bullet
+  outline of the abstract is kept above it as comments. Numbers quoted, all frozen:
+  frontier models unaided, solve 98.0 to 99.7% and validate_plan 97.1 to 99.5% (block
+  "Hosted frontier runs"); open models on solve, 41.3 to 68.3% unaided and 79.3 to
+  94.0% with tools, plain wording (block "Matched run").
+- **Three points of the outline that the data do not carry as dictated, open for Omer
+  and the professor:**
+  - *"Sometimes surpassing the tools."* The tools are right by construction, so no LLM
+    is ahead of the tool itself. What the data show is that on simulate no LLM is
+    measurably better with the tool than without it; the one case with the unaided arm
+    ahead (Gemma-26B, -14.0 points) does not hold after the Holm adjustment. The draft
+    says "no measurable gain".
+  - *"Much cheaper in tokens."* The token analysis of 2026-11-26
+    (`development/token_consumption/README.md`) shows the opposite for total tokens: a
+    trial with tools uses 2.6 to 6.4 times the tokens of an unaided trial for the open
+    models, and more per right answer in nearly every cell. With tools the models do
+    write fewer output tokens, and on PlanBench Mystery two frontier models think less
+    with tools. The draft carries a marked TODO in place of a cost sentence.
+  - *Combination of tasks.* No result exists: the multi-task phase was archived on
+    2026-05-05 and its code deleted. The draft carries a marked TODO.
+- **Also to settle:** the abstract follows the professor's framing (are the tools still
+  needed), while the outline of the paper is organised around the three questions
+  (benefit, choice, use). RQ2 and RQ3 are not in this draft of the abstract.

@@ -95,13 +95,34 @@
 % =====================================================================
 
 \begin{abstract}
-\begin{itemize}
-  \item Setting: planners and validators are correct by construction; a language model can now call them as tools.
-  \item The three questions: do the tools help (RQ1), does the model choose the right tool (RQ2), does it use what the tool returns (RQ3).
-  \item What we measure: the final answer, on five PDDL tasks, with and without tools, three open-weight models, two frontier models beside them.
-  \item One finding per question (one sentence each, with one number).
-  \item PlanBench as an external check.
-\end{itemize}
+% Draft of 2026-12-03, written on the outline Omer's professor dictated (see
+% development/paper_notes_discussions.md, same date). Numbers: NUMBERS.md, blocks
+% "Hosted frontier runs" and "Matched run". The two \todo sentences have no result yet.
+% The earlier bullet outline of the abstract:
+% \begin{itemize}
+%   \item Setting: planners and validators are correct by construction; a language model can now call them as tools.
+%   \item The three questions: do the tools help (RQ1), does the model choose the right tool (RQ2), does it use what the tool returns (RQ3).
+%   \item What we measure: the final answer, on five PDDL tasks, with and without tools, three open-weight models, two frontier models beside them.
+%   \item One finding per question (one sentence each, with one number).
+%   \item PlanBench as an external check.
+% \end{itemize}
+Over the years, the planning community has developed many tools for working with
+planning models. Planners generate plans, validators check that a domain, a problem or
+a plan is correct, and simulators execute a plan step by step. With the recent rise of
+large language models (LLMs), we ask whether these deterministic tools are still
+needed, or whether an LLM can do the same tasks as is. We test three open-weight and
+four frontier LLMs on five PDDL tasks. The results show that LLMs are competitive on
+some of them. Without any tool, the frontier LLMs solve at least $98\%$ of our planning
+problems and give the right verdict on at least $97\%$ of the plans, which is close to
+the tools themselves. The open-weight LLMs are further behind and solve $41$--$68\%$ of
+the problems. We then propose to combine the two, giving the planning tools to the LLM
+as tools it can call, and we evaluate each LLM with and without them. Using the tools is
+often beneficial. With them the open-weight LLMs solve $79$--$94\%$ of the problems, and
+some frontier LLMs make fewer mistakes when validating domain and problem files. On plan
+simulation the tools give no measurable gain to any LLM we tested.
+\todo{Cost sentence. Our token analysis does not show that tools are cheaper: a trial
+with tools uses several times the tokens of a trial without. Decide what to claim.}
+\todo{Combination of tasks: one sentence once there is a result.}
 \end{abstract}
 
 \section{Introduction}
