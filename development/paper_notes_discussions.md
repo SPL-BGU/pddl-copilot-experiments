@@ -1358,4 +1358,14 @@
   exists for these runs (`NUMBERS.md`, block "Output cap and response time").
 - **PlanBench section of the paper waits for the open models (Omer, 2026-12-03).** It is
   rebuilt once, when their PlanBench is read, with the frontier rows beside them.
+- **Gemma-4-31B removed from the hosted open group (Omer, 2026-12-03, "Cancel gemma lets
+  remove it").** Its single-task run was stopped at 08:10 UTC with 656 of 4,560 no-tools
+  rows; it ran at about half the pace of the other open models and would not have ended
+  before about 8 to 9 December. The rows stay on disk, unread and outside every
+  analysis. The hosted open group is now the hosted Qwen3.6-35B plus seven added
+  models (Qwen3.5-9B, Qwen3.6-27B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B,
+  Llama-3.3-70B, Nemotron-3-Nano-30B), with GLM-5.3-Flash undecided: its run stopped
+  itself at 06:37 UTC on 2026-12-03 with 2,626 no-tools rows when the gateway began
+  answering under another model name (the runner's guard; no row of the other name was
+  written).
 
