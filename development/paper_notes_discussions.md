@@ -1388,3 +1388,14 @@
   open-model result was read. The paper reports the models that complete; nothing is
   assumed about a model that does not.
 
+- **Early look at two complete no-tools arms (Omer's request, 2026-12-03, about 16:30
+  UTC).** While the with-tools arms were still being collected, Omer asked for a first
+  look at the no-tools arms that were complete: the hosted Qwen3.6-35B and
+  Nemotron-3-Nano (4,560 rows each). Both analyses were frozen on 2026-12-02, before any
+  full-run row was read, so the look cannot change how anything is computed. It used the
+  frozen loader and grader by import, from a script outside the repository, and wrote
+  nothing into the repository. The figures were given in the session only: they are not
+  in `NUMBERS.md` and not in the paper, and the registered readout (both arms, the
+  contrasts, the tripwires) is still the frozen analysis on complete runs. No decision
+  about which runs continue was taken from the look. The three short no-tools arms
+  (Qwen3.5-9B at 4,555, Llama-3.3-70B, Qwen3.5-397B) were not read.
