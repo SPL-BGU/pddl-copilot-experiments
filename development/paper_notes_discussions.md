@@ -1410,3 +1410,18 @@
   rows per half hour whether eight models ran or four, so fewer models at once means
   complete models sooner. Omer's key for the gateway expires on 2026-12-08; every hosted
   run, the open models' PlanBench included, has to end before that unless it is extended.
+- **Hosted Qwen3.5-9B cancelled (Omer, 2026-12-03, about 22:20 UTC).** Omer wrote
+  "Cancel 9b" in the tracker session and had it passed on; his words were read in that
+  session's record before acting. The run was stopped at 22:21 UTC. Rows kept and not
+  read: no-tools 4,560, with tools 723 of 4,560. The with-tools arm had slowed to 17 to
+  32 rows an hour (this model's own token limit for our priority class was used up on
+  most requests), so it could not have ended before the key expires. With one arm only
+  the run is outside the frozen analysis; the cluster run of Qwen3.5-9B is not touched.
+- **Hosted Llama-3.3-70B: the with-tools arm cannot run as registered (2026-12-03, 20:50
+  UTC).** After 6 trials the gateway rejected a request with HTTP 400: this serving of
+  the model accepts one tool call per reply only. The registered rule for such a
+  rejection is that the arm stops, and it did. The runner sends no setting for the
+  number of tool calls per reply (the defaults apply, as registered). Its no-tools arm
+  holds 4,559 of 4,560 rows. **Open, Omer's decision:** leave Llama out (reported in one
+  line as not analysed, with the reason), or amend the registration so that this model
+  is asked for one tool call per reply and run the arm again.
