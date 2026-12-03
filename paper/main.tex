@@ -491,6 +491,21 @@ bootstrap intervals.}
 \end{itemize}
 % TODO(Omer): conclude when the open models complete too. The hosted open-weight models
 % are still running; their rows join this section when their frozen analysis is run.
+
+\noindent\textbf{Note for discussion: the output cap (post hoc, 2026-12-03).}
+\begin{itemize}
+  \item The frontier rows ran with room to think: up to 16{,}384 thinking tokens per response beside the answer cap. The open-weight rows ran with thinking off under the answer cap alone (8{,}192 tokens on solve, 6{,}144 elsewhere).
+  \item PlanBench, the same four models (not in the paper yet), as run: 96.0--100.0\% right without tools in both domains.
+  \item The same answers recounted under a cap of 4{,}096 output tokens per response (thinking and answer together), Mystery, right of 600. No tools: GPT 600, Sonnet 597, Haiku 453, Gemini 300. With tools: GPT 600, Sonnet 599, Haiku 594, Gemini 585.
+  \item Median thinking tokens per unaided Mystery answer: GPT 105, Sonnet 874, Haiku 2{,}419, Gemini 4{,}070.
+  \item Single-task, unaided trials with a response over 4{,}096 output tokens: simulate 35--71\% for all four; Gemini 10--31\% on the other four tasks; Haiku 17\% on solve; otherwise under 6\%.
+  \item Model time per trial is recorded. Median seconds on validate\_plan, no tools / tools: GPT 2.2 / 15.9; Gemini 19.6 / 17.9; Haiku 6.1 / 8.6; Sonnet 4.6 / 9.4.
+  \item Consider showing the cap effect: right answers against the cap, per model and arm (one small table or figure).
+\end{itemize}
+% TODO(Omer): decide whether and where the cap is discussed. The recount is post hoc (the
+% same stored answers; a model given a smaller budget might have answered differently).
+% Figures: development/NUMBERS.md, block "Output cap and response time"; generator
+% tools/reanalysis/hosted_cap_latency.py.
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -629,6 +644,7 @@ the primary result. No published figures appear in this table.}
   \item The simulate tool's notation and the 16K window.
   \item Two quantized models.
   \item The frontier models' different conditions.
+  \item The output cap: the frontier rows allow long thinking, and some unaided results depend on it (note in Frontier Models).
   \item Three open models from two families; thinking off; one tool suite.
 \end{itemize}
 
