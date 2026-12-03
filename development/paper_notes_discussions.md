@@ -1425,3 +1425,11 @@
   holds 4,559 of 4,560 rows. **Open, Omer's decision:** leave Llama out (reported in one
   line as not analysed, with the reason), or amend the registration so that this model
   is asked for one tool call per reply and run the arm again.
+- **Hosted Llama-3.3-70B is left out (Omer, 2026-12-03, late).** Of the two ways open
+  after the gateway stopped its with-tools arm, Omer chose to leave the model out and
+  not to amend the registration. Its rows stay on disk, unread (4,559 without tools, 6
+  with). The paper reports it in one line as not analysed, with the reason: the
+  gateway's serving of this model accepts one tool call per reply. With Qwen3.5-9B
+  cancelled the same evening, the hosted open group is six models: Qwen3.6-35B,
+  Qwen3.5-397B, Qwen3.6-27B, Qwen3.5-35B, Qwen3.5-122B, Nemotron-3-Nano. The open
+  models' PlanBench covers the ones that complete.

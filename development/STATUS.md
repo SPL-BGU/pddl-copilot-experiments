@@ -217,6 +217,15 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   Qwen3.6-35B, Qwen3.5-9B, Qwen3.6-27B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B,
   Llama-3.3-70B, Nemotron-3-Nano-30B. Gemma-4-31B and GLM-5.3-Flash were dropped on
   2026-12-03 (their partial rows stay on disk, unread); DeepSeek earlier.
+  **Six models since 2026-12-03, late (Omer):** Qwen3.5-9B was cancelled (its with-tools
+  arm had nearly stalled; rows kept: 4,560 without tools, 723 with) and Llama-3.3-70B is
+  left out (the gateway's serving of it accepts one tool call per reply and rejected a
+  with-tools request after 6 trials; 4,559 no-tools rows kept). Neither has both arms,
+  so neither is in the frozen analysis; the paper names them in one line as not
+  analysed, with the reason. Left: Qwen3.6-35B, Qwen3.5-397B (running), Qwen3.6-27B,
+  Qwen3.5-35B, Qwen3.5-122B, Nemotron-3-Nano (paused, they follow). The gateway key
+  expires on 2026-12-08: every hosted run, the open models' PlanBench included, ends
+  before that unless Omer extends it.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to
   the supplement as a check. **Open:** facts about the gateway (limits, billing,
