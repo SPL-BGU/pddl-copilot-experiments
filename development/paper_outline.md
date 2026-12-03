@@ -275,6 +275,12 @@ frontier runs"; these replace the direct-API Claude run, Omer 2026-12-02)
   tools, of 300: GPT 66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72.
 - The direct-API Claude run (2026-11-26) and the old runs (Haiku 4.5, Sonnet 4.6) are
   earlier records; their figures are not compared with these in the paper.
+- **For discussion (Omer, 2026-12-03): the output cap.** The frontier rows allow up to
+  16,384 thinking tokens per response; the open rows run with thinking off. Post hoc
+  recount of PlanBench under 4,096 output tokens, unaided Mystery, of 600: GPT 600,
+  Sonnet 597, Haiku 453, Gemini 300 (as run: 600, 598, 576, 598); with tools 600, 599,
+  594, 585. Consider one small table or figure of right answers against the cap. Model
+  time per trial is also recorded. `NUMBERS.md`, block "Output cap and response time".
 - **TODO (Omer): conclude when the open models complete too.** The ten hosted
   open-weight models are still running; their numbers join this section then.
 

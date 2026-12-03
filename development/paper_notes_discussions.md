@@ -1344,4 +1344,18 @@
   Figures in `NUMBERS.md`, block "PlanBench through the gateway". Not in the paper file
   yet. The ten hosted open models' single-task runs started by themselves at 23:38 UTC
   on 2026-12-02; their PlanBench and Opus are still to run.
+- **The output cap is to be discussed in the paper (Omer, 2026-12-03).** On seeing the
+  frontier models at 96 to 100% on PlanBench without tools, Omer asked whether that
+  holds under a conventional output cap. Post hoc recount of the stored answers (right,
+  and every response within the cap, thinking and answer together): under 4,096 tokens
+  unaided Mystery is GPT 600, Sonnet 597, Haiku 453, Gemini 300 of 600 (as run: 600,
+  598, 576, 598); with tools 600, 599, 594, 585. GPT and Sonnet do not depend on the
+  cap; Haiku and Gemini reach their unaided Mystery score through long thinking (median
+  2,419 and 4,070 thinking tokens). A note with these figures and "consider showing the
+  cap effect" was added to the Frontier Models section of `paper/main.tex` and to the
+  outline (branch `paper/cap-note`); wording and placement are Omer's. Also found: the
+  gateway reports the provider's time per request, so a clean model time per trial
+  exists for these runs (`NUMBERS.md`, block "Output cap and response time").
+- **PlanBench section of the paper waits for the open models (Omer, 2026-12-03).** It is
+  rebuilt once, when their PlanBench is read, with the frontier rows beside them.
 
