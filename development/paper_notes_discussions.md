@@ -1433,3 +1433,13 @@
   cancelled the same evening, the hosted open group is six models: Qwen3.6-35B,
   Qwen3.5-397B, Qwen3.6-27B, Qwen3.5-35B, Qwen3.5-122B, Nemotron-3-Nano. The open
   models' PlanBench covers the ones that complete.
+- **Models that are not run to the end are not mentioned in the paper (Omer,
+  2026-12-04).** "The ones we eventually won't run or discuss won't appear in the paper
+  at all... they should not be mentioned." This replaces the wording of the two entries
+  above, where the session wrote that the paper reports the hosted Qwen3.5-9B and
+  Llama-3.3-70B in one line as not analysed: that was the session's wording, not Omer's
+  decision. It holds for every hosted model that was dropped (Qwen3.5-9B, Llama-3.3-70B,
+  Gemma-4-31B, GLM-5.3-Flash, DeepSeek): no row, no sentence, in the body or in the
+  supplement. None of them was dropped for a result: no outcome of any of the five was
+  read. The reasons stay in this log, and the frozen analysis still prints them in its
+  own output, which is not the paper.

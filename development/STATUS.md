@@ -221,8 +221,11 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   arm had nearly stalled; rows kept: 4,560 without tools, 723 with) and Llama-3.3-70B is
   left out (the gateway's serving of it accepts one tool call per reply and rejected a
   with-tools request after 6 trials; 4,559 no-tools rows kept). Neither has both arms,
-  so neither is in the frozen analysis; the paper names them in one line as not
-  analysed, with the reason. Left: Qwen3.6-35B, Qwen3.5-397B (running), Qwen3.6-27B,
+  so neither is in the frozen analysis. **Models that are not run to the end do not
+  appear in the paper at all, not in the body and not in the supplement (Omer,
+  2026-12-04):** this holds for Qwen3.5-9B, Llama-3.3-70B, Gemma-4-31B, GLM-5.3-Flash
+  and DeepSeek. The record of why each was dropped stays in
+  `paper_notes_discussions.md`. Left: Qwen3.6-35B, Qwen3.5-397B (running), Qwen3.6-27B,
   Qwen3.5-35B, Qwen3.5-122B, Nemotron-3-Nano (paused, they follow). The gateway key
   expires on 2026-12-08: every hosted run, the open models' PlanBench included, ends
   before that unless Omer extends it.
