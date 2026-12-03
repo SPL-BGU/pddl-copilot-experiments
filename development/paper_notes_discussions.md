@@ -1399,3 +1399,14 @@
   contrasts, the tripwires) is still the frozen analysis on complete runs. No decision
   about which runs continue was taken from the look. The three short no-tools arms
   (Qwen3.5-9B at 4,555, Llama-3.3-70B, Qwen3.5-397B) were not read.
+- **All hosted open runs paused for a review, the same four started again (Omer,
+  2026-12-03).** At 18:09 UTC Omer paused every run to see what had been collected; at
+  19:38 UTC, on his word, the same four started again under the same set-up (hosted
+  Qwen3.6-35B, Qwen3.5-9B, Llama-3.3-70B, Qwen3.5-397B), from the rows on disk. The
+  other four stay paused and resume by themselves when these end, as decided at 11:37.
+  The order was chosen from the time left and from what each model adds to the design,
+  with no result in hand for the choice. What the run records show about pace (counts
+  and timings only): one limit shared by all our requests fixes the total, about 800
+  rows per half hour whether eight models ran or four, so fewer models at once means
+  complete models sooner. Omer's key for the gateway expires on 2026-12-08; every hosted
+  run, the open models' PlanBench included, has to end before that unless it is extended.
