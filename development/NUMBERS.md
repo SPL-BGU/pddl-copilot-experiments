@@ -3327,6 +3327,39 @@ Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, va
 | E | tools | validate_plan | v11 992/1000; v12 992/1000; v13 992/1000 | 13 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | E | tools | simulate | v11 53/100; v12 36/100; v13 59/100 | 72 | 0 | 21 (0) | 21 / 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 
+## PlanBench through the gateway — GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5, tools against matched no tools (added 2026-12-03; registered, `reference/planbench_hub_prereg.md` on the local runner branch; in no tex yet)
+
+Provenance: the frozen analysis of PlanBench through the gateway at package hash
+`5f508e9c…` (frozen 2026-12-02 before any graded request; code and output kept outside
+this repository for now). Task t1 (plan generation), Blocksworld and Mystery Blocksworld,
+600 instances per cell, two arms per model (matched no tools, tools), each model at its
+single-task settings (provider-default thinking). Every request on 2026-12-02 UTC; graded
+by the benchmark's patched script with VAL. All four models analysed; set-up identical in
+both arms; no answer over the visible cap; no row missing. Dollars at list prices: GPT
+25.30, Gemini 98.37, Haiku 3.97, Sonnet 52.32. Each model is its own corpus: never
+pooled, ranked or tested against another model, the filed study (Haiku 4.5) or an open
+model. The open models and Opus are not run yet.
+
+| model | domain | no tools, right of 600 (%, Wilson 95%) | tools, right of 600 (%, Wilson 95%) | tools minus no tools, paired (points, 95%) | tools right only / no tools right only | exact McNemar p | Holm p (two tests of a model) | trials calling the planner (tools arm) |
+|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | Blocksworld | 600, 100.0 [99.4, 100.0] | 600, 100.0 [99.4, 100.0] | +0.0 [+0.0, +0.0] | 0 / 0 | 1 | 1 | 100.0% |
+| GPT 6.2 Sol | Mystery | 600, 100.0 [99.4, 100.0] | 600, 100.0 [99.4, 100.0] | +0.0 [+0.0, +0.0] | 0 / 0 | 1 | 1 | 100.0% |
+| Gemini 3.1 Pro | Blocksworld | 600, 100.0 [99.4, 100.0] | 600, 100.0 [99.4, 100.0] | +0.0 [+0.0, +0.0] | 0 / 0 | 1 | 1 | 47.0% |
+| Gemini 3.1 Pro | Mystery | 598, 99.7 [98.8, 99.9] | 594, 99.0 [97.8, 99.5] | -0.7 [-1.6, +0.3] | 2 / 6 | 0.289 | 0.578 | 91.5% |
+| Claude Haiku 5.5 | Blocksworld | 595, 99.2 [98.1, 99.6] | 600, 100.0 [99.4, 100.0] | +0.8 [+0.1, +1.6] | 5 / 0 | 0.0625 | 0.0625 | 96.0% |
+| Claude Haiku 5.5 | Mystery | 576, 96.0 [94.1, 97.3] | 598, 99.7 [98.8, 99.9] | +3.7 [+2.0, +5.3] | 24 / 2 | 1.05e-05 | 2.1e-05 | 95.7% |
+| Claude Sonnet 5.5 | Blocksworld | 597, 99.5 [98.5, 99.8] | 600, 100.0 [99.4, 100.0] | +0.5 [-0.1, +1.1] | 3 / 0 | 0.25 | 0.5 | 65.0% |
+| Claude Sonnet 5.5 | Mystery | 598, 99.7 [98.8, 99.9] | 599, 99.8 [99.1, 100.0] | +0.2 [-0.4, +0.7] | 2 / 1 | 1 | 1 | 94.3% |
+
+- **Quote this:** all four models are right on 96.0 to 100.0% of instances without tools
+  in both domains; the one difference that holds after Holm is Haiku on Mystery (+3.7
+  points). The benchmark leaves these models no room for the tools to add.
+- **Do NOT** set these rates beside the filed study's (Haiku 4.5: Mystery 0.0% without
+  tools, 71.8% with) as one experiment: the model generation, the thinking setting and
+  the output cap all differ. Do NOT rank the four models.
+- No tool loop ran out of turns in any cell; the clean apparatus criterion passes for all
+  four (extraction 600 of 600, right given extracted 100%).
+
 ## Matched run — solve and simulate, no tools and both tool arms collected in one job (added 2026-11-26; registered, `reference/matched_run_prereg.md`; in no tex yet)
 
 Provenance: `tools/reanalysis/matched_run.py` at package hash `1f3d0f84…`, run once on

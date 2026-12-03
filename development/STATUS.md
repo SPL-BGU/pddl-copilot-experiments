@@ -206,6 +206,13 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   Left: the hosted open models (their block and rows are added when they finish), the
   conclusion of the Frontier section (Omer, after the open models), PlanBench (graded
   runs of the four started 15:24 to 17:27 UTC).
+  **PlanBench, the four frontier models: done and read (2026-12-03).** Graded and read
+  with the frozen analysis (`5f508e9c…`); figures in `NUMBERS.md`, block "PlanBench
+  through the gateway"; at ceiling without tools (96.0 to 100.0%). Not in the paper file
+  yet (the section's bullets and the two PlanBench tables still show the filed Haiku 4.5
+  study). The ten hosted open models' single-task runs are running since 2026-12-02
+  23:38 UTC; after them: their frozen analysis, the open models' PlanBench (calibration
+  first), Opus last.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to
   the supplement as a check. **Open:** facts about the gateway (limits, billing,

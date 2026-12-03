@@ -1332,4 +1332,16 @@
   a problem are one plan repeated for 99 of 100 problems (as `domains/README.md`
   records; the intervals are over domains); every wrong verdict on validate_plan with
   tools comes from a plan retyped with an action dropped or added.
+- **PlanBench through the gateway, the four frontier models: run, graded and read
+  (2026-12-03).** The graded runs ended on 2026-12-02 (1,200 rows per arm and model, 180
+  dollars at list prices), were graded with the patched benchmark script and VAL, and
+  read with the frozen analysis (package `5f508e9c…`). Bottom line: the benchmark is at
+  its ceiling for these models. Without tools GPT, Gemini, Haiku and Sonnet are right on
+  96.0 to 100.0% of the 600 instances in both Blocksworld and Mystery Blocksworld; with
+  tools 99.0 to 100.0%. The only difference holding after Holm is Haiku on Mystery
+  (576 to 598 of 600, +3.7 points). Gemini and Sonnet call the planner on about half to
+  two thirds of the plain Blocksworld trials and on more than 90% of the Mystery ones.
+  Figures in `NUMBERS.md`, block "PlanBench through the gateway". Not in the paper file
+  yet. The ten hosted open models' single-task runs started by themselves at 23:38 UTC
+  on 2026-12-02; their PlanBench and Opus are still to run.
 
