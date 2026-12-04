@@ -1585,3 +1585,10 @@
 - **ACPBench Hard pilot started (2026-12-04, 11:48 UTC), on Omer's word.** Hosted
   Qwen3.5-397B (no charge), dev set, the first 10 questions of each task, both arms: 160
   trials, stop at 2,500 requests.
+- **ACPBench Hard pilot: which models (Omer, 2026-12-04).** A frontier model is piloted
+  too, and of the two complete hosted Qwens the faster one. In their finished
+  single-task runs the provider's time per request was, at the median, 9.5 s
+  (Qwen3.5-397B) against 9.8 s (Qwen3.6-35B) without tools and 4.1 s against 5.0 s with
+  tools, and the 90th percentiles are lower for Qwen3.5-397B as well: the pilot stays on
+  Qwen3.5-397B. Claude Haiku 5.5 started at 11:57 UTC on the same 160 dev trials, stop at
+  10 dollars (estimate 5 to 8).
