@@ -1608,3 +1608,17 @@
   80 tools-arm trials (it answered from the description); Qwen3.5-397B had called tools
   in 13 of 21. On the validation task the benchmark counts actions from 0 and Haiku
   from 1 (9 of 10 answers were the reference plus one).
+- **ACPBench Hard, the tools arm's instruction (Omer, 2026-12-04).** (1) Where the task
+  gives no PDDL, the model is given none. (2) A model that does not use the tools is
+  told to use them. (3) When it has to write a PDDL domain, it writes it as the
+  marketplace's pddl-authoring skill does, without the skill's human-in-the-loop parts,
+  so that its autonomous PDDL writing is what is tested. Carried out in the tools text,
+  version 3 (driver commit `3859521`): the answer must come from the tools ("you cannot
+  plan, validate or simulate state in your head", the fixing skill's rule); the skill's
+  blank-start steps (intent contract, a draft that mirrors it, validation, a check with
+  the tools against the description) with confirmation, questions and the report taken
+  out; the six offered tools stand in for the skill's parse check and inspection. The
+  no-tools text is unchanged. A tools-arm pilot with this text started at 13:10 UTC for
+  both pilot models (`results/acpbench-hub-pilot3/`); the reruns with the earlier,
+  plainer tools text keep running beside it (`acpbench-hub-pilot2/`), which gives the two
+  wordings side by side.
