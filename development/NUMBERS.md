@@ -3327,6 +3327,75 @@ Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, va
 | E | tools | validate_plan | v11 992/1000; v12 992/1000; v13 992/1000 | 13 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | E | tools | simulate | v11 53/100; v12 36/100; v13 59/100 | 72 | 0 | 21 (0) | 21 / 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 
+## Hosted open models — Qwen3.6-35B and Qwen3.5-397B, tools against no tools (added 2026-12-04; registered, `reference/hosted_gpt_qwen_prereg.md` sections 1 to 9 and 14)
+
+Provenance: the two frozen analyses, run once each on the complete runs on 2026-12-04. Hosted
+Qwen3.6-35B is Run B of `tools/reanalysis/hosted_runs.py` (package hash `8353f75e…`); Qwen3.5-397B is
+Run K of `tools/reanalysis/hosted_open_runs.py` (package hash `729e7e61…`). Both runs: 4,560 trials per
+arm, thinking off, 16,384-token window, the cluster harness's loop, collected 2026-12-02 to 2026-12-04
+with pauses (every start under the same set-up). No tripwire fired in either analysis. The outputs are
+kept locally and are not in git (they hold the gateway's model ids and paths).
+
+**Declared deviation (2026-12-04):** the frozen open-model file calls a function that reads the option
+`--regrade-json`, which its own command line does not define, so live mode stopped with an error before
+any row was read. It was run through a wrapper that supplies that one default (the one the frozen
+single-task analysis uses); the function still checks the file against its recorded hash. No frozen file
+was edited and no computation differs. Omer has not yet ruled on whether this stands or the package is
+frozen again with the option added.
+
+Never pooled with the cluster runs or with the frontier models, and not ranked against them. Six hosted
+open models are in the group; these are the two that are complete.
+
+#### Right answers per arm and the paired difference (95% intervals over 20 domains; exact sign-flip test; Holm over the five tasks of a model)
+
+| model | task | trials | no tools | tools | tools minus no tools | p | p (Holm) | reading |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3.6-35B | solve | 300 | 68.3 [56.0, 79.7] (205) | 75.7 [69.0, 82.3] (227) | +7.3 [-0.7, +15.7] | 0.13 | 0.13 | no difference shown |
+| Qwen3.6-35B | validate_domain | 360 | 77.5 [69.2, 85.3] (279) | 98.9 [97.5, 100.0] (356) | +21.4 [+13.3, +30.0] | 9.2e-05 | 0.00027 | tools ahead |
+| Qwen3.6-35B | validate_problem | 600 | 72.8 [68.0, 77.0] (437) | 94.8 [92.5, 96.8] (569) | +22.0 [+18.5, +25.7] | 1.9e-06 | 9.5e-06 | tools ahead |
+| Qwen3.6-35B | validate_plan | 3,000 | 90.0 [87.0, 93.0] (2701) | 98.1 [97.1, 99.0] (2943) | +8.1 [+5.2, +11.1] | 1.9e-05 | 7.6e-05 | tools ahead |
+| Qwen3.6-35B | simulate | 300 | 34.7 [20.7, 49.7] (104) | 24.3 [14.0, 35.7] (73) | -10.3 [-17.0, -3.7] | 0.013 | 0.027 | no tools ahead |
+| Qwen3.5-397B | solve | 300 | 86.3 [78.0, 93.3] (259) | 93.3 [87.7, 98.0] (280) | +7.0 [-1.0, +15.7] | 0.15 | 0.29 | no difference shown |
+| Qwen3.5-397B | validate_domain | 360 | 57.2 [42.5, 71.7] (206) | 100.0 [100.0, 100.0] (360) | +42.8 [+28.3, +57.5] | 3.1e-05 | 0.00012 | tools ahead |
+| Qwen3.5-397B | validate_problem | 600 | 71.0 [66.5, 75.2] (426) | 97.3 [95.8, 98.7] (584) | +26.3 [+21.7, +31.2] | 1.9e-06 | 9.5e-06 | tools ahead |
+| Qwen3.5-397B | validate_plan | 3,000 | 94.0 [90.9, 96.6] (2819) | 99.2 [98.1, 99.9] (2975) | +5.2 [+2.8, +7.9] | 0.00024 | 0.00073 | tools ahead |
+| Qwen3.5-397B | simulate | 300 | 35.0 [21.3, 50.0] (105) | 35.3 [24.0, 47.3] (106) | +0.3 [-10.0, +9.7] | 1 | 1 | no difference shown |
+
+#### Tool choice and use of the tool's result (tools arm)
+
+| model | task | the right tool was called | only the right tool | trials with no call | the tool was right | of those, the answer was wrong | main reasons |
+|---|---|---|---|---|---|---|---|
+| Qwen3.6-35B | solve | 77.3 [69.3, 85.0] | 24.0 | 40 / 300 | 227 | 32 (14.1%) | refused for length (no room) 19; plan_invalid 7; stopped at the allowance the window left 3 |
+| Qwen3.6-35B | validate_domain | 100.0 [100.0, 100.0] | 100.0 | 0 / 360 | 358 | 2 (0.6%) | stopped at the cap with an answer 2 |
+| Qwen3.6-35B | validate_problem | 95.0 [93.0, 96.8] | 91.5 | 30 / 600 | 556 | 13 (2.3%) | stopped at the cap with an answer 9; stopped at the allowance the window left 2; loop exhausted 1 |
+| Qwen3.6-35B | validate_plan | 88.3 [80.6, 94.1] | 87.7 | 350 / 3000 | 2610 | 4 (0.2%) | loop exhausted 1; stopped at the allowance the window left 1; stopped at the cap with an answer 1 |
+| Qwen3.6-35B | simulate | 91.3 [87.7, 94.7] | 86.0 | 26 / 300 | 259 | 199 (76.8%) | refused for length (no room) 130; format_parse_fail 34; trajectory_mismatch 19 |
+| Qwen3.5-397B | solve | 94.7 [84.3, 100.0] | 17.3 | 0 / 300 | 300 | 20 (6.7%) | refused for length (no room) 15; stopped at the allowance the window left 5 |
+| Qwen3.5-397B | validate_domain | 100.0 [100.0, 100.0] | 100.0 | 0 / 360 | 360 | 0 (0.0%) | none |
+| Qwen3.5-397B | validate_problem | 100.0 [100.0, 100.0] | 97.3 | 0 / 600 | 593 | 9 (1.5%) | stopped at the cap with an answer 9 |
+| Qwen3.5-397B | validate_plan | 100.0 [100.0, 100.0] | 98.9 | 0 / 3000 | 2979 | 4 (0.1%) | refused for length (no room) 3; stopped at the allowance the window left 1 |
+| Qwen3.5-397B | simulate | 99.3 [98.0, 100.0] | 99.3 | 2 / 300 | 294 | 188 (63.9%) | refused for length (no room) 144; format_parse_fail 19; stopped at the allowance the window left 19 |
+
+#### Hosted Qwen3.6-35B beside its cluster run (hosted minus cluster, same grader; descriptive)
+
+| task | arm | difference | reading |
+|---|---|---|---|
+| solve | no-tools | +0.0 [-4.3, +4.7] | criterion met |
+| validate_domain | no-tools | +1.1 [-5.0, +7.5] | unresolved |
+| validate_problem | no-tools | -1.8 [-4.2, +0.5] | criterion met |
+| validate_plan | no-tools | -0.4 [-1.4, +0.7] | criterion met |
+| simulate | no-tools | -0.7 [-5.7, +4.0] | unresolved |
+| solve | tools | -3.7 [-9.0, +1.7] | unresolved |
+| validate_domain | tools | +0.3 [-1.9, +3.3] | criterion met |
+| validate_problem | tools | -1.3 [-3.0, +0.2] | criterion met |
+| validate_plan | tools | +0.3 [-0.6, +1.1] | criterion met |
+| simulate | tools | -6.0 [-10.7, -1.3] | a difference is shown (not after Holm) |
+
+Reading aids, not registered readings: on simulate with tools the tool returned the right trace in 259
+of 300 (Qwen3.6-35B) and 294 of 300 (Qwen3.5-397B) trials, and most of the lost answers ended with no
+room left in the 16,384-token window (130 and 144 trials).
+
+
 ## PlanBench through the gateway — GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5, tools against matched no tools (added 2026-12-03; registered, `reference/planbench_hub_prereg.md` on the local runner branch; in no tex yet)
 
 Provenance: the frozen analysis of PlanBench through the gateway at package hash

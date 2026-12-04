@@ -1443,3 +1443,23 @@
   supplement. None of them was dropped for a result: no outcome of any of the five was
   read. The reasons stay in this log, and the frozen analysis still prints them in its
   own output, which is not the paper.
+- **First two hosted open models read (2026-12-04).** Hosted Qwen3.6-35B and
+  Qwen3.5-397B completed both arms (4,560 trials each) and were read with the frozen
+  analyses, with no tripwire. Figures in `NUMBERS.md`, block "Hosted open models". In
+  short: with tools both are ahead on the three validation tasks (domain +21 and +43
+  points, problem +22 and +26, plan +8 and +5, all after the correction); on solve the
+  difference is about +7 for both and its interval reaches zero; on simulate the tools
+  do not help (+0.3) or the model is ahead without them (-10.3 for Qwen3.6-35B), with
+  most lost answers ending with no room left in the window although the tool had
+  returned the right trace. Both models call the right tool in 77 to 100% of trials and
+  rarely lose a verdict the tool returned. The hosted Qwen3.6-35B agrees with its
+  cluster run on most cells. Not in the paper file yet; the other four models are
+  still being collected.
+- **Declared deviation in running the frozen open-model analysis (2026-12-04).** The
+  frozen file lacks one command-line option (`--regrade-json`) that a function it calls
+  reads, so its live mode stopped with an error before reading any row; the fixture
+  runs at freeze time had not passed through that line. It was run through a wrapper
+  kept outside the repository that supplies the default the frozen single-task analysis
+  uses. No frozen file was edited, the package hash is unchanged, and the function
+  still checks the file against its recorded hash. **Open, Omer's decision:** let the
+  wrapper stand as a declared deviation, or add the option and freeze the package again.
