@@ -1529,3 +1529,36 @@
   grader accepted a reference answer for all 1,040 test and all 320 dev questions, and
   its planner-backed checks ran without a planner error. No model request was sent.
   Not decided: whether to run it, on which models, and with which prompt.
+- **ACPBench Hard is to be run; design decisions (Omer, 2026-12-04).** (1) The prompt is
+  the benchmark's own, unchanged; what differs for the tools arm is its system text and
+  harness, and if the benchmark's rules do not cover that it is noted. (2) The tools arm
+  may use more of the marketplace than the single-task runs did (the parser plugin, the
+  authoring skill). (3) The full test set of 1,040 questions. (4) Which models: decided
+  last, by which are worth connecting to the other benchmarks. (5) The risks named are
+  accepted; grading is done after the runs and may be run on the cluster.
+- **ACPBench Hard driver built (2026-12-04), draft, local branch only, no request sent.**
+  Branch `frontier/hub-acpbench` (worktree `hub-acpbench`, on top of the PlanBench driver's
+  branch): `tools/hosted_runs/acpbench_driver.py`, `acpbench_grade_worker.py` and 79 tests
+  without network. As built:
+  - The user message is the benchmark's two-shot prompt (its two worked examples and its
+    answer instruction per task), the same for both arms. No PDDL is given to either arm.
+  - Each arm has a system text of ours. Both end with one shared sentence on the form of
+    the final message. The tools arm is told to write the PDDL domain and problem itself
+    from the description, check them with the tools, and then let the tools work out the
+    answer. The authoring skill's text is not pasted in: it is written for a dialogue
+    with a user (it pauses for confirmation and reports in tables); its workflow is what
+    the tools text asks for.
+  - Tools: the seven of the single-task runs plus the seven of the parser plugin
+    (applicable actions, applicability of one action, trajectory, inspection,
+    normalisation, state difference).
+  - The solve cap (8,192 on the answer) and at most 10 tool round trips, as elsewhere.
+  - Grading calls the benchmark's parser and evaluators unchanged, under its own
+    interpreter, after the run. Its planner-backed checks carry the benchmark's own
+    3-second limit; the driver reports the slowest answer so a slow machine shows.
+  - Found while testing: the benchmark's parser skips words around an answer, so a
+    right answer inside a sentence was still read as right in all eight tasks.
+  - The tool servers for this run start from a second copy of the tools checkout (same
+    commit, solver and validator packages identical to the paper's), so that adding the
+    parser's environment cannot change the set-up of the single-task runs in progress.
+  Still to do before the test set: a pilot on the dev set, the itemized cost, a
+  registration and a frozen analysis.
