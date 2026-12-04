@@ -1562,3 +1562,26 @@
     parser's environment cannot change the set-up of the single-task runs in progress.
   Still to do before the test set: a pilot on the dev set, the itemized cost, a
   registration and a frozen analysis.
+- **ACPBench Hard: the scores its paper reports, read for a ceiling (Omer's request,
+  2026-12-04).** arXiv 2503.24378v2 (27 Feb 2026), two-shot, description in words, 15
+  models. Best score per task over all of them: action reachability 0.13 (GPT OSS
+  120B), applicability 0.44 (o1-preview), landmarks 0.56 (o1-preview), justification
+  0.65 (DeepSeek V3), reachability 0.68 (GPT OSS 120B), validation 0.78 (o1 mini), next
+  action 0.80 (o1-preview), progression 0.89 (o1-preview). No model there is at a
+  ceiling. The newest models it tests are o1-preview, DeepSeek R1 and GPT OSS 120B: no
+  GPT-5 or later, no Gemini, no Claude, and the project page has no leaderboard. So the
+  paper cannot say where this year's frontier models stand; PlanBench looked open on
+  models of that age too. Read by a sub-agent from the arXiv HTML, not re-read by the
+  session.
+- **ACPBench Hard: six tools offered, not fourteen (Omer, 2026-12-04: "less is exactly
+  right, check it").** The fourteen definitions take about 23,000 characters of every
+  request. Offered: validate_domain and validate_problem (to check the PDDL the model
+  wrote), get_applicable_actions (applicability), get_state_transition (progression,
+  validation), validate_plan (justification), classic_planner (reachability, action
+  reachability, landmarks, next action); about 10,400 characters. Left out: the numeric
+  planner and save_plan (no task here has numbers or files), and six of the parser
+  plugin's seven, which repeat the offered ones. Driver commit `034c2b2` on the local
+  branch.
+- **ACPBench Hard pilot started (2026-12-04, 11:48 UTC), on Omer's word.** Hosted
+  Qwen3.5-397B (no charge), dev set, the first 10 questions of each task, both arms: 160
+  trials, stop at 2,500 requests.
