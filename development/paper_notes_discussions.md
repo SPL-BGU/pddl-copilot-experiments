@@ -1660,3 +1660,17 @@
     124K against 56K.
   Whether to run the test set on this design is Omer's decision; the Qwen3.5-397B pilots
   were still running.
+- **ACPBench Hard, hosted Qwen3.5-397B on the dev sample, second pilot (2026-12-04;
+  thinking off, 10 per task, the plainer tools wording, six tools; 1,004 requests, no
+  charge).**
+  - *No tools:* 42 of 80. Progression 10, landmarks 8, justification 7, validation 6,
+    next action 5, reachability 5, applicability 1, action reachability 0. With thinking
+    off and an answer-only final message it answers in about 40 output tokens a trial.
+  - *Tools:* 25 of 80 (paired: 4 right only with tools, 21 right only without). A tool
+    was called in 33 of 80 trials; 10 trials used up the ten rounds without an answer
+    and 5 ran out of window. Of the 33, its own domain passed the validator at the first
+    call in 7 and at some call in 27; a problem passed in 23.
+  - On landmarks no tool was called and 0 of 10 are right against 8 without tools: the
+    longer system text alone changed the short answer.
+  Both pilot models are worse with the tools than without on this design, on a sample
+  of 10 per task. The firm-wording pilot of this model was still running (22 of 80).
