@@ -1592,3 +1592,19 @@
   tools, and the 90th percentiles are lower for Qwen3.5-397B as well: the pilot stays on
   Qwen3.5-397B. Claude Haiku 5.5 started at 11:57 UTC on the same 160 dev trials, stop at
   10 dollars (estimate 5 to 8).
+- **ACPBench Hard, first pilot (2026-12-04): two faults of the set-up, fixed; its
+  numbers are not used.** Haiku 5.5 completed 160 dev trials (240 requests, 0.15 dollars
+  on the runner's ledger); the Qwen3.5-397B pilot was stopped at 80 + 21 rows.
+  (1) On two tasks (reachability, action reachability) Haiku wrote the two worked
+  examples' answers again before its own in 5 to 8 of 10 answers: the benchmark's
+  two-shot text carries no mark between examples and question. The user message stays
+  the benchmark's; the shared sentence of both system texts now says that the message
+  holds two worked examples and one question, and to answer only the question.
+  (2) The open-model route takes its tool list from the tool connection itself, so
+  Qwen was offered all fourteen tools and called some of the eight left out; the
+  connection now holds only the six. Driver commit `2130730`. Both pilots were started
+  again into `results/acpbench-hub-pilot2/`.
+  Seen in that first pilot and still to be watched: Haiku called no tool in any of its
+  80 tools-arm trials (it answered from the description); Qwen3.5-397B had called tools
+  in 13 of 21. On the validation task the benchmark counts actions from 0 and Haiku
+  from 1 (9 of 10 answers were the reference plus one).
