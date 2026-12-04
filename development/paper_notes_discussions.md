@@ -1463,3 +1463,52 @@
   uses. No frozen file was edited, the package hash is unchanged, and the function
   still checks the file against its recorded hash. **Open, Omer's decision:** let the
   wrapper stand as a declared deviation, or add the option and freeze the package again.
+- **Opus 5.5 is not run (Omer, 2026-12-04).** Haiku 5.5 and Sonnet 5.5 already do well
+  and he sees no added value. The frontier group is final at four models.
+- **The gateway key (Omer, 2026-12-04).** No higher limit is asked for. He extends the
+  key by 2026-12-07 if the runs have not ended by then.
+- **How the access route is named (Omer, 2026-12-04).** In the paper, and in every
+  document or comment on GitHub or Overleaf: a unified API server that routes requests.
+  Its operator is not named anywhere.
+- **Token consumption of the hosted runs is wanted (Omer, 2026-12-04).** Tokens, not
+  money: input, thinking and answer tokens per trial, with the comparison of the arms
+  given over a range of output prices, so that it does not depend on any price list and
+  serves others for estimating consumption. This reopens, for the hosted runs, the
+  decision of 2026-11-29 that kept the token analysis out. `NUMBERS.md` gets the block
+  when the four open models still running are complete and read. Script:
+  `tools/reanalysis/hosted_token_consumption.py` (post hoc; "right" is the registered
+  grade exported from the frozen code, every cell's counts reproduced).
+  **First reading, the six complete runs (post hoc, descriptive):**
+  - *All tokens.* A trial with tools uses 2.0 to 9.7 times the tokens of a trial without,
+    in all 30 cells (input alone 6.7 to 25.8 times). "Tools are much cheaper in tokens"
+    does not hold on totals.
+  - *Thinking.* With tools the four frontier models think less in all 20 cells: 0.03 to
+    0.51 times the unaided thinking tokens on the four tasks other than simulate, 0.19 to
+    0.76 on simulate (one interval reaches 1: Sonnet, validate_problem).
+  - *Thinking and answer together.* They fall only where the unaided model thinks or
+    writes a lot: Gemini on solve, validate_domain and validate_plan (0.39 to 0.73), and
+    some open-model cells. They rise for GPT (5.7 to 10.1 times off simulate) and Sonnet
+    (1.7 to 3.6), because the model writes the PDDL into its tool call.
+  - *Price range.* With output at five times the input price, the tools arm costs less
+    per trial in two cells (Gemini validate_domain 0.78 [0.62, 1.01]; Qwen3.5-397B
+    simulate 0.82 [0.69, 0.97]) and more in the rest (up to 8.7). For GPT and Sonnet no
+    output price makes the tools arm cheaper off simulate. No caching discount applied.
+  - *Recounted under an output cap of 4,096 per response* (same answers, not a capped
+    run): the unaided arm loses right answers where it relies on long output and the
+    tools arm mostly keeps them. Gemini solve 208 against 295 of 300 (as run 299 and
+    299), validate_domain 245 against 360 of 360; Qwen3.5-397B solve 188 against 279;
+    Qwen3.6-35B solve 155 against 198; Haiku solve 244 against 271. GPT and Sonnet do
+    not depend on that cap off simulate. Under 2,048 the direction turns for the Claude
+    models on the validation tasks (Haiku validate_plan 2,113 without tools against
+    1,534 with), because the tool call itself carries the PDDL text.
+- **The advisor outline's "tools are much cheaper in tokens" (Omer, 2026-12-04):** his
+  reading is that tools replace thinking and that the claim holds under an output cap.
+  The first reading above supports "tools replace thinking" for thinking tokens and the
+  cap statement at 4,096 for the models that think or write at length; it does not
+  support "cheaper in tokens" overall. Wording is his.
+- **A newer benchmark is wanted (Omer, 2026-12-04),** for the result on combined tasks:
+  more recent than PlanBench (2022) and easy to integrate. Options surveyed the same day
+  (not chosen): our own IPC 2023 size ladder (solve only; ground truth exists); ACPBench
+  Hard (ICLR 2026); the formalizer sets of Huang and Zhang (ACL 2025) run from the
+  description to the plan, the one chained task whose grading we already have;
+  Planetarium (NAACL 2025).
