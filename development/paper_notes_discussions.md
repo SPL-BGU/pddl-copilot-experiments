@@ -1674,3 +1674,15 @@
     longer system text alone changed the short answer.
   Both pilot models are worse with the tools than without on this design, on a sample
   of 10 per task. The firm-wording pilot of this model was still running (22 of 80).
+- **ACPBench Hard, hosted Qwen3.5-397B, the tools arm under the firm wording (third
+  pilot, ended 15:19 UTC on 2026-12-04; dev sample, 10 per task; 537 requests).** A tool
+  was called in 79 of 80 trials (33 under the plainer wording). Its own domain passed
+  the validator at the first call in 34 of 79 and at some call in 66; a problem passed
+  in 65. Right: 19 of 80, against 42 without tools and 25 under the plainer wording
+  (paired with no tools: 4 right only with tools, 27 right only without). 26 trials gave
+  no answer: 17 used up the ten rounds, 9 ran out of window; of the 54 that answered, 19
+  are right. **All pilots are done. On this design (no PDDL given, the model writes it)
+  both models are worse with the tools than without, and the firm wording raises tool
+  use and not the number right: Haiku 55 without, 52 plainer, 48 firm; Qwen3.5-397B 42,
+  25, 19.** Counts of 10 per task on the dev set; the test set is unread and unrun.
+  The decision to run the test set on this design or to change benchmark is with Omer.
