@@ -1639,3 +1639,24 @@
     a location to the same location). A model that writes its own PDDL from the
     description cannot recover them, so the tools arm cannot be expected to solve this
     task as it is designed.
+- **ACPBench Hard, Haiku 5.5, the tools arm under the firm wording (third pilot,
+  2026-12-04; dev sample, 10 per task; 246 requests, 0.31 dollars on the ledger).**
+  - *The instruction works:* a tool was called in 58 of 80 trials (2 of 80 under the
+    plainer wording). No tool in 22: reachability 7, landmarks 6, next action 3,
+    validation 3, action reachability 2, justification 1.
+  - *Its own PDDL:* of the 58, the domain passed the validator at the first call in 44
+    and at some call in 47; a problem passed in 30. Nine of 173 tool calls returned an
+    error. One trial ended on the provider's context limit.
+  - *Right answers:* 48 of 80 against 55 of 80 without tools on the same questions
+    (paired: 4 right only with tools, 11 right only without). The loss is on
+    applicability (4 against 10) and justification (5 against 7); the other six tasks
+    are within one answer.
+  - *Reading (the session's):* the reference answers come from the benchmark's hidden
+    PDDL. A domain the model writes from the description differs from it in details, and
+    a tool is then exact about the wrong model, while the model's own reading of the
+    description was right on those questions. On this sample the autonomous writing of
+    the PDDL is the weak step, not the use of the tools.
+  - *Tokens:* input 1.80M against 0.16M without tools, output 266K against 61K, thinking
+    124K against 56K.
+  Whether to run the test set on this design is Omer's decision; the Qwen3.5-397B pilots
+  were still running.
