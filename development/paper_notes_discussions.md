@@ -1512,3 +1512,12 @@
   Hard (ICLR 2026); the formalizer sets of Huang and Zhang (ACL 2025) run from the
   description to the plan, the one chained task whose grading we already have;
   Planetarium (NAACL 2025).
+- **The wrapper stands (Omer, 2026-12-04, "I accept").** The frozen open-model analysis
+  keeps being started through it; the package is not frozen again. It is a line in the
+  run record and is not mentioned in the paper.
+- **The direct-API Haiku run is not mentioned in the cap discussion (Omer,
+  2026-12-04).** A second set-up would confuse the reader.
+- **"Much cheaper in tokens" is dropped as a claim (Omer, 2026-12-04, "a weak claim").**
+  He is considering an economic reading in its place: the tools move work from the
+  model's hardware to CPU-bound programs. Not decided; what the data can carry is with
+  him.
