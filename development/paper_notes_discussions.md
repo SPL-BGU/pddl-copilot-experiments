@@ -1622,3 +1622,20 @@
   both pilot models (`results/acpbench-hub-pilot3/`); the reruns with the earlier,
   plainer tools text keep running beside it (`acpbench-hub-pilot2/`), which gives the two
   wordings side by side.
+- **ACPBench Hard, Haiku 5.5 on the dev sample, second pilot (2026-12-04; 10 questions
+  per task, so each figure is a count of 10 and no more).** Graded with the benchmark's
+  grader; 228 requests, 0.15 dollars on the runner's ledger.
+  - *No tools:* 55 of 80. Applicability 10, landmarks 10, progression 10, next action 9,
+    reachability 8, justification 7, validation 1, action reachability 0. The examples
+    are no longer answered again (0 answers).
+  - *Tools, the plainer wording:* 52 of 80, and a tool was called in 2 of 80 trials. With
+    that wording Haiku's tools arm is a second no-tools arm.
+  - *Ceiling:* five of the eight tasks are at 8 to 10 of 10 for the smallest of the four
+    frontier models. What is left open is action reachability and justification.
+  - *Validation is low for a reason of convention:* the benchmark numbers the actions
+    from 0 and Haiku from 1; 9 of 10 answers are the reference plus one.
+  - *Action reachability:* the reference answers rest on preconditions of the hidden PDDL
+    domain that the description does not state (for example that a ferry cannot sail from
+    a location to the same location). A model that writes its own PDDL from the
+    description cannot recover them, so the tools arm cannot be expected to solve this
+    task as it is designed.
