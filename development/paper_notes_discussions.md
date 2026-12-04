@@ -1521,3 +1521,11 @@
   He is considering an economic reading in its place: the tools move work from the
   model's hardware to CPU-bound programs. Not decided; what the data can carry is with
   him.
+- **ACPBench Hard: its grader runs on the laptop (2026-12-04; Omer leans towards this
+  benchmark and asked for the test).** Repository at commit `c93f61c` (2026-10-16),
+  licence CDLA-Permissive-2.0, kept under `external/` (not in git) with its own Python
+  3.12 environment. Test set: 8 tasks x 13 domains x 10 questions = 1,040, and a dev set
+  of 320; every question carries its PDDL domain and problem. The benchmark's own
+  grader accepted a reference answer for all 1,040 test and all 320 dev questions, and
+  its planner-backed checks ran without a planner error. No model request was sent.
+  Not decided: whether to run it, on which models, and with which prompt.
