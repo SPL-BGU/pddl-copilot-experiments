@@ -22,6 +22,11 @@ frontier PlanBench were read; the bullets of `paper/main.tex` are revised to it)
 3. They do not help on traces: a correct tool result still has to reach the answer, and
    long results mostly do not.
 
+**Lead data changed on 2026-12-05 (Omer):** the Results lead with the runs made through
+the API (four frontier models, the hosted open-weight models); the three cluster models
+follow as a supporting block (the smaller models, the steered prompt, problem size).
+Sections 4 to 6 below describe the cluster analyses as they stood when they led.
+
 RQ1 is answered in these three parts (checking, planning, tracing); RQ2 and RQ3 keep
 their answers and hold in the hosted open and frontier blocks too. PlanBench no longer
 carries "the direction of RQ1 holds on a public benchmark" for the current frontier
