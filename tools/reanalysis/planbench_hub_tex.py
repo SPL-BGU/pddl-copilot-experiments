@@ -22,7 +22,7 @@ two domains, with the columns
   5. Holm-adjusted p of the exact McNemar test (two tests of a model)
   6. tool-arm trials that called the planner (%)
 
-and one last row that says which models are not run. The output lists every model of
+and one last row that says which models have no row yet. The output lists every model of
 the registration; the four below must be analysed and every other must be "not run",
 or the script halts (this table is then no longer the whole of what was read).
 
@@ -44,8 +44,8 @@ HERE = Path(__file__).resolve().parent
 FROZEN = "5f508e9c6ea4dc2e8ac71169207b6b49cf60d8c2e3ab50767af7b123adec05f3"
 DOMAINS = (("clean", "Blocksworld"), ("mystery", "Mystery"))
 N = 600
-NOT_RUN = (r"\multicolumn{8}{@{}l}{\emph{The hosted open-weight models have not been run "
-           r"on PlanBench.}} \\")
+NOT_RUN = (r"\multicolumn{8}{@{}l}{\emph{Hosted open-weight models: runs are being collected; "
+           r"the rows are added when they are complete}} \\")
 
 
 def read_output(path: Path) -> dict:

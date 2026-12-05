@@ -1927,3 +1927,43 @@
   section starts (to be emptied before submission). "Hosted" in the paper's bullets and
   tables means the open-weight models reached through the gateway's API, as opposed to
   the three models run on the cluster.
+- **The filed PlanBench study leaves the paper (Omer, 2026-12-05: "Drop").** Asked
+  whether the two tables of the filed study (Claude Haiku 4.5) and the published GPT-4
+  row are kept as context, moved to the supplement or dropped. Removed from
+  `paper/main.tex` on branch `paper/drop-filed-planbench`: Tables `tab:pb-nt` and
+  `tab:pb-wt` and the three bullets on the filed study. The PlanBench section now holds
+  the four frontier models through the gateway only, with a note row for the hosted
+  open models, whose runs started the same day. The tables are kept word for word in
+  `paper/draft_prose_2026-12-01.tex` and the study's figures in `NUMBERS.md`. Not
+  decided by this: the supplement's planned material from the same study (the
+  instruction ladder, the funnel figure, the distortion analysis). Pull request 165
+  (Qwen3.6-27B, the figure, the table placement) was merged by the session on Omer's
+  word ("Merge"), and the Overleaf sync passed.
+- **Token consumption stays in the paper (Omer, 2026-12-05; his message read as "token
+  consumption should not be dropped").** Added on branch `paper/drop-filed-planbench`: a
+  subsection Token Consumption after Frontier Models with Table `tab:tokens` (nine
+  models by five tasks: tokens per trial in each arm, the ratios of all, thinking and
+  generated tokens, and right answers within a 4,096-token output cap as a recount) and
+  six bullets; where it finally sits (body, Discussion or supplement) is marked as his.
+  The script `tools/reanalysis/hosted_token_consumption.py` enters the repository with
+  it, and a `NUMBERS.md` block. Nine runs: the four frontier models, Qwen3.6-35B,
+  Qwen3.6-27B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B (grades of the open runs exported
+  from the frozen code, every cell equal to the frozen output; the six runs read on
+  2026-12-04 reproduce exactly). **Reading, nine models (post hoc, descriptive):** a
+  trial with tools uses 1.97 to 9.65 times the tokens of a trial without in all 45 cells
+  (input alone 6.7 to 26.8 times), so the tools are not cheaper in tokens; with tools
+  the four frontier models think less (0.03 to 0.51 times off simulate, 0.19 to 0.76 on
+  simulate); generated tokens fall in 17 cells and rise in 17; priced at 5:1 the tools
+  arm is cheaper with its whole interval in one cell (Qwen3.5-397B simulate). Recounted
+  under 4,096 output tokens the unaided arm loses right answers where it thinks or
+  writes at length (solve: Gemini 208 against 295 with tools, Qwen3.5-122B 139 against
+  265, Qwen3.6-27B 191 against 278). Nemotron-3-Nano-30B is added when complete. This
+  reopens, for the hosted runs, the decision of 2026-11-29 that kept the earlier token
+  analysis out of the paper.
+- **PlanBench, hosted open models: all five complete models are in graded runs
+  (2026-12-05, 14:58 UTC).** Qwen3.5-397B's and Qwen3.6-27B's calibrations passed
+  (397B: a tool call in 4 of 40 tool-arm trials; 27B: none). The record of the five
+  calibrations is `results/hosted-logs/planbench_calibration_record_open_2026-12-05.md`
+  (outside git until the graded runs are done). The gateway throttles while these run
+  beside Nemotron's single-task run; a start that meets a rate-limit reply is retried by
+  the launcher.
