@@ -1741,6 +1741,16 @@
     benefit of the tools. They are at or near the top without them, and what is left is
     set by the grader's conventions and by facts the description does not state.
   The two Qwen3.5-397B set-ups were still running.
+- **ACPBench Hard pilots covered two domains only; the rest of the dev set is run
+  (Omer, 2026-12-05: "Yes. Approved").** The dev file of each task is ordered by domain,
+  five questions each, and every pilot took the first ten: ferry and logistics, the
+  second of which is also one of the two domains of the benchmark's worked examples.
+  The other six dev domains (blocksworld, grid, floor-tile, gripper, rover,
+  grid-visit-all) had not been asked. Step 1, started 2026-12-05: the no-tools arm
+  (recipe variant's no-tools text) for Haiku 5.5 and GPT 6.2 Sol on the remaining 30
+  questions per task, to see whether the frontier models are at the top there too.
+  Step 2, the tools arm, only if step 1 leaves room. This uses the whole dev set, which
+  is what a dev set is for; the test set stays unread.
 - **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
   per arm and were read with the frozen open-model analysis through the wrapper; no
   tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
