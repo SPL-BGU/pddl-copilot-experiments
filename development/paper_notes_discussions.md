@@ -1751,6 +1751,27 @@
   questions per task, to see whether the frontier models are at the top there too.
   Step 2, the tools arm, only if step 1 leaves room. This uses the whole dev set, which
   is what a dev set is for; the test set stays unread.
+- **ACPBench Hard, the whole dev set without tools (2026-12-05; 320 questions, 8 tasks
+  by 8 domains by 5; recipe variant's no-tools text; graded with the benchmark's
+  grader).** Right of 320: **GPT 6.2 Sol 267 (83%), Haiku 5.5 219 (68%).** On the first
+  ten per task they were at 68 and 60 of 80 (85% and 75%), on the other thirty at 199
+  and 159 of 240 (83% and 66%): the two-domain sample flattered Haiku and hid where the
+  room is.
+  - *GPT, right of 40 per task:* progression 40, validation 40, next action 38,
+    applicability 35, justification 35, reachability 33, landmarks 32, action
+    reachability 14.
+  - *Haiku:* progression 37, validation 37, justification 33, next action 33,
+    applicability 25, landmarks 25, reachability 20, action reachability 9.
+  - *The misses come in whole cells.* Several task-and-domain cells are 0 of 5 for both
+    models: applicability on gripper, landmarks on grid-visit-all, action reachability
+    on logistics, grid, floor-tile and grid-visit-all; justification on logistics is
+    the upper and lower case of the grader. A cell that is all right or all wrong looks
+    like a convention or a rule of the hidden domain, not like questions of varying
+    difficulty. Not examined cell by cell yet.
+  - Cost so far for this root: GPT 6.00 dollars, Haiku 0.41 (both arms of the first
+    ten and the no-tools arm of the rest).
+  Whether the tools arm is run on the other thirty (about 15 dollars, nearly all GPT)
+  is asked of Omer.
 - **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
   per arm and were read with the frozen open-model analysis through the wrapper; no
   tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
