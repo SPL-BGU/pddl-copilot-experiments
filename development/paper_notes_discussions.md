@@ -1887,3 +1887,28 @@
   its XX placeholders. No paragraph of Omer's and none of his comments was changed.
   Still open: where the hosted open models sit, the filed PlanBench tables, whether the
   open models' PlanBench starts.
+- **Hosted Qwen3.6-27B complete and read (2026-12-05, about 14:34 UTC).** Its tools arm
+  ended at 14:13 UTC with 4,560 rows; the 13 missing rows of its no-tools arm were
+  filled by restarting its queue line (as the handoff prescribes), and the frozen
+  open-model analysis was run through the wrapper: no tripwire, and the figures of
+  Qwen3.5-35B, Qwen3.5-122B and Qwen3.5-397B reproduced exactly. In `NUMBERS.md`, block
+  "Hosted open models", now five models. Tools ahead on all three validation tasks
+  (domain +57.8 [+43.6, +70.8], problem +18.5, plan +4.1) and on solve (+13.0 [+4.7,
+  +23.0], 79.7 to 92.7%), all after Holm; simulate no difference shown (+1.3 [-12.0,
+  +16.3]). The right tool is called in 93.7 to 100% of trials. Tool right and answer
+  wrong: none on domain and problem verdicts, 1 of 2,970 on plan verdicts, 7.3% on
+  plans, 57.0% on traces (143 of the 167 lost with no room left in the window). It fits
+  the narrative agreed the same day; on solve tools are now ahead for two of the five
+  hosted open models read. Its five rows replace its note row in Table `tab:hosted-open`,
+  and the bullets that quote the group's ranges are updated (branch `paper/hosted-27b`).
+  Nemotron-3-Nano-30B is still being collected.
+- **PlanBench for the hosted open models started (Omer, 2026-12-05: "Yes, start it").**
+  Free of charge (the models are listed at zero). Calibration (20 + 20 instances, both
+  arms) of Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B and Qwen3.5-397B started at 14:23 UTC
+  with a stop of 1,500 requests each. The first three passed `check --calibration`
+  (counts only: every trial has a row, no rejected request, no error row, settings as
+  registered; no trial without room, none at the tool-turn limit) and their graded runs
+  (600 instances per domain and arm) started at about 14:36 UTC with a stop of 25,000
+  requests each, from the worktree at the frozen commit `773941b`. The calibration
+  record is kept outside that worktree until the graded runs are done. Qwen3.5-397B's
+  calibration was still running; Qwen3.6-27B and Nemotron follow when their turn comes.

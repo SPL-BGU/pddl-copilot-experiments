@@ -3327,15 +3327,17 @@ Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, va
 | E | tools | validate_plan | v11 992/1000; v12 992/1000; v13 992/1000 | 13 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | E | tools | simulate | v11 53/100; v12 36/100; v13 59/100 | 72 | 0 | 21 (0) | 21 / 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 
-## Hosted open models — Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B and Qwen3.5-397B, tools against no tools (added 2026-12-04, two models added 2026-12-05; registered, `reference/hosted_gpt_qwen_prereg.md` sections 1 to 9 and 14)
+## Hosted open models — Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B and Qwen3.6-27B, tools against no tools (added 2026-12-04, three models added 2026-12-05; registered, `reference/hosted_gpt_qwen_prereg.md` sections 1 to 9 and 14)
 
-> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:hosted-open` with results bullets in Frontier Models (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/hosted_open_runs_tex.py`; all 20 rows were compared with the two tables below, figure by figure, with no mismatch. Qwen3.6-27B and Nemotron-3-Nano-30B have a note row in the table and no number.
+> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:hosted-open` with results bullets in Frontier Models (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/hosted_open_runs_tex.py`; all 20 rows were compared with the two tables below, figure by figure, with no mismatch. Qwen3.6-27B and Nemotron-3-Nano-30B have a note row in the table and no number. **Later the same day** Qwen3.6-27B completed and was read (Run H below); its five rows joined the table (branch `paper/hosted-27b`), compared in the same way, and only Nemotron-3-Nano-30B keeps a note row.
 
 Provenance: the two frozen analyses, run on the complete runs. Hosted Qwen3.6-35B is Run B of
 `tools/reanalysis/hosted_runs.py` (package hash `8353f75e…`, run 2026-12-04); Qwen3.5-35B, Qwen3.5-122B
 and Qwen3.5-397B are Runs I, J and K of `tools/reanalysis/hosted_open_runs.py` (package hash
 `729e7e61…`; K read on 2026-12-04, I and J on 2026-12-05 in a run that reproduced K's figures
-exactly). Every run: 4,560 trials per arm, thinking off, 16,384-token window, the cluster harness's
+exactly). Qwen3.6-27B is Run H of the same analysis, read on 2026-12-05 at about 14:34 UTC, after
+its tools arm ended and the 13 missing rows of its no-tools arm were filled, in a run that
+reproduced the figures of I, J and K exactly. Every run: 4,560 trials per arm, thinking off, 16,384-token window, the cluster harness's
 loop, collected 2026-12-02 to 2026-12-05 with pauses (every start under the same set-up). No tripwire
 fired in any analysis. The outputs are
 kept locally and are not in git (they hold the gateway's model ids and paths).
@@ -3348,8 +3350,8 @@ was edited and no computation differs. The wrapper stands (Omer, 2026-12-04); it
 record and is not mentioned in the paper.
 
 Never pooled with the cluster runs or with the frontier models, and not ranked against them. Six hosted
-open models are in the group; these are the four that are complete (Qwen3.6-27B and Nemotron-3-Nano
-were still being collected on 2026-12-05).
+open models are in the group; these are the five that are complete (Nemotron-3-Nano was still being
+collected on 2026-12-05).
 
 #### Right answers per arm and the paired difference (95% intervals over 20 domains; exact sign-flip test; Holm over the five tasks of a model)
 
@@ -3375,6 +3377,11 @@ were still being collected on 2026-12-05).
 | Qwen3.5-397B | validate_problem | 600 | 71.0 [66.5, 75.2] (426) | 97.3 [95.8, 98.7] (584) | +26.3 [+21.7, +31.2] | 1.9e-06 | 9.5e-06 | tools ahead |
 | Qwen3.5-397B | validate_plan | 3,000 | 94.0 [90.9, 96.6] (2819) | 99.2 [98.1, 99.9] (2975) | +5.2 [+2.8, +7.9] | 0.00024 | 0.00073 | tools ahead |
 | Qwen3.5-397B | simulate | 300 | 35.0 [21.3, 50.0] (105) | 35.3 [24.0, 47.3] (106) | +0.3 [-10.0, +9.7] | 1 | 1 | no difference shown |
+| Qwen3.6-27B | solve | 300 | 79.7 [69.7, 88.7] (239) | 92.7 [86.7, 97.7] (278) | +13.0 [+4.7, +23.0] | 0.0049 | 0.015 | tools ahead |
+| Qwen3.6-27B | validate_domain | 360 | 42.2 [29.2, 56.4] (152) | 100.0 [100.0, 100.0] (360) | +57.8 [+43.6, +70.8] | 1.9e-06 | 9.5e-06 | tools ahead |
+| Qwen3.6-27B | validate_problem | 600 | 80.3 [76.7, 83.5] (482) | 98.8 [97.3, 100.0] (593) | +18.5 [+14.7, +22.7] | 1.9e-06 | 9.5e-06 | tools ahead |
+| Qwen3.6-27B | validate_plan | 3,000 | 94.8 [92.0, 97.4] (2845) | 99.0 [97.6, 100.0] (2969) | +4.1 [+1.6, +7.0] | 0.005 | 0.015 | tools ahead |
+| Qwen3.6-27B | simulate | 300 | 40.7 [25.0, 57.0] (122) | 42.0 [28.0, 56.0] (126) | +1.3 [-12.0, +16.3] | 0.9 | 0.9 | no difference shown |
 
 #### Tool choice and use of the tool's result (tools arm)
 
@@ -3400,6 +3407,11 @@ were still being collected on 2026-12-05).
 | Qwen3.5-397B | validate_problem | 100.0 [100.0, 100.0] | 97.3 | 0 / 600 | 593 | 9 (1.5%) | stopped at the cap with an answer 9 |
 | Qwen3.5-397B | validate_plan | 100.0 [100.0, 100.0] | 98.9 | 0 / 3000 | 2979 | 4 (0.1%) | refused for length (no room) 3; stopped at the allowance the window left 1 |
 | Qwen3.5-397B | simulate | 99.3 [98.0, 100.0] | 99.3 | 2 / 300 | 294 | 188 (63.9%) | refused for length (no room) 144; format_parse_fail 19; stopped at the allowance the window left 19 |
+| Qwen3.6-27B | solve | 93.7 [82.3, 100.0] | 27.0 | 0 / 300 | 300 | 22 (7.3%) | refused for length (no room) 12; plan_invalid 7; stopped at the allowance the window left 3 |
+| Qwen3.6-27B | validate_domain | 100.0 [100.0, 100.0] | 100.0 | 0 / 360 | 360 | 0 (0.0%) | none |
+| Qwen3.6-27B | validate_problem | 100.0 [100.0, 100.0] | 100.0 | 0 / 600 | 593 | 0 (0.0%) | none |
+| Qwen3.6-27B | validate_plan | 100.0 [100.0, 100.0] | 100.0 | 0 / 3000 | 2970 | 1 (0.0%) | loop exhausted 1 |
+| Qwen3.6-27B | simulate | 100.0 [100.0, 100.0] | 99.7 | 0 / 300 | 293 | 167 (57.0%) | refused for length (no room) 143; stopped at the allowance the window left 20; format_parse_fail 3 |
 
 #### Hosted Qwen3.6-35B beside its cluster run (hosted minus cluster, same grader; descriptive)
 
@@ -3417,12 +3429,13 @@ were still being collected on 2026-12-05).
 | simulate | tools | -6.0 [-10.7, -1.3] | a difference is shown (not after Holm) |
 
 Reading aids, not registered readings: on simulate with tools the tool returned the right trace in 259
-of 300 (Qwen3.6-35B), 257 (Qwen3.5-35B), 290 (Qwen3.5-122B) and 294 (Qwen3.5-397B) trials, and most of
-the lost answers ended with no room left in the 16,384-token window (130, 124, 140 and 144 trials).
-Across the four models: tools ahead on the three validation tasks in all four (after Holm); on solve
-tools ahead for Qwen3.5-122B only (+16.7 [+8.3, +26.3]) and no difference shown for the other three
-(+4.7 to +7.3, intervals reaching zero); on simulate no model has tools ahead, and the unaided arm is
-ahead for Qwen3.6-35B and Qwen3.5-35B.
+of 300 (Qwen3.6-35B), 257 (Qwen3.5-35B), 290 (Qwen3.5-122B), 294 (Qwen3.5-397B) and 293 (Qwen3.6-27B)
+trials, and most of the lost answers ended with no room left in the 16,384-token window (130, 124, 140,
+144 and 143 trials). Across the five models: tools ahead on the three validation tasks in all five
+(after Holm); on solve tools ahead for Qwen3.5-122B (+16.7 [+8.3, +26.3]) and Qwen3.6-27B (+13.0
+[+4.7, +23.0]), both after Holm, and no difference shown for the other three (+4.7 to +7.3, intervals
+reaching zero); on simulate no model has tools ahead, and the unaided arm is ahead for Qwen3.6-35B and
+Qwen3.5-35B.
 
 
 ## PlanBench through the gateway — GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5, tools against matched no tools (added 2026-12-03; registered, `reference/planbench_hub_prereg.md` on the local runner branch; in no tex yet)
