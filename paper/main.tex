@@ -861,6 +861,7 @@ bootstrap intervals.}
 \label{sec:planbench}
 \begin{itemize}
   \item What PlanBench shows for the current frontier models: they are right on 96.0--100.0\% of instances alone, so the benchmark gives the tools nothing to add \citep{valmeekam2023planbench}. This agrees with solve in Table~\ref{tab:frontier}.
+  \item What it shows for the hosted open models read so far (three of six): the benchmark leaves them room (25.8--42.0\% right alone on Blocksworld, 1.2--4.8\% on Mystery), and with the tools offered they almost never call the planner (0 to 3 of 1{,}200 trials per model). The task is given in words; calling the planner means writing the PDDL first.
   \item For discussion, the effort behind that score (post hoc): the long-thinking models reach it by thinking a lot, and with tools they reach it with little thinking (note on the output cap in Token Consumption). A count over stored answers; no model was run under a smaller cap.
 \end{itemize}
 
@@ -873,8 +874,19 @@ bootstrap intervals.}
   \item The planner was called in 91.5--100\% of the tool-arm trials, except on Blocksworld for Gemini (47.0\%) and Sonnet (65.0\%).
   \item The benchmark is at its ceiling for these models and leaves the tools no room to add.
   \item The same answers recounted under a cap of 4{,}096 output tokens: note on the output cap in Token Consumption.
-  \item The hosted open-weight models are being run on PlanBench (started 2026-12-05); their rows join the table when the runs are complete and read.
 \end{itemize}
+
+\noindent\textbf{PlanBench with the hosted open models (three of six read, 2026-12-05).}
+\begin{itemize}
+  \item Read: Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, at their single-task settings (thinking off, the 16{,}384-token window). Still being collected: Qwen3.5-397B, Qwen3.6-27B, Nemotron-3-Nano-30B.
+  \item No tools: Blocksworld 25.8, 26.8 and 42.0\% right; Mystery 1.2, 1.2 and 4.8\%.
+  \item The planner is called in 0.0--0.5\% of the tool-arm trials (3, 2 and 0 of 1{,}200). On solve, where the problem is given in PDDL, the same three models call the planner in 72.0--93.7\% of trials.
+  \item So the two arms differ in their system message and tool list, hardly in tool use. With tools offered, Blocksworld is lower for all three ($-4.3$, $-5.2$, $-7.0$, each holding after Holm); Mystery is higher for the two 35B models ($+1.5$, $+1.8$, holding after Holm; 16 and 18 of 600 right) and no difference is shown for Qwen3.5-122B ($-0.7$ $[-2.4, +1.1]$).
+  \item For RQ2: whether the model calls decides here too. The frontier models called the planner in 47.0--100\% of these trials.
+\end{itemize}
+% TODO(Omer): on PlanBench the open models are weak alone and still gain nothing, because
+% they do not call. Sentence 2 of the narrative ("they add to planning where the model is
+% weak alone") holds where the model calls; whether to say so is yours.
 % The earlier PlanBench study (Claude Haiku 4.5) and the published GPT-4 row were dropped
 % from the paper on 2026-12-05 (Omer). Its two tables are kept word for word in
 % paper/draft_prose_2026-12-01.tex and its figures in development/NUMBERS.md.
@@ -908,11 +920,21 @@ Claude Haiku~5.5 & Blocksworld & $99.2$ {\scriptsize$[98.1,\,99.6]$} & $100.0$ {
 Claude Sonnet~5.5 & Blocksworld & $99.5$ {\scriptsize$[98.5,\,99.8]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.5$ {\scriptsize$[-0.1,\,+1.1]$} & $3$ / $0$ & $0.5$ & $65.0$ \\
  & Mystery & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $99.8$ {\scriptsize$[99.1,\,100.0]$} & $+0.2$ {\scriptsize$[-0.4,\,+0.7]$} & $2$ / $1$ & $1$ & $94.3$ \\
 \addlinespace
-\multicolumn{8}{@{}l}{\emph{Hosted open-weight models: runs are being collected; the rows are added when they are complete}} \\
+Qwen3.6-35B & Blocksworld & $25.8$ {\scriptsize$[22.5,\,29.5]$} & $21.5$ {\scriptsize$[18.4,\,25.0]$} & $-4.3$ {\scriptsize$[-8.1,\,-0.6]$} & $54$ / $80$ & $0.045$ & $0.5$ \\
+ & Mystery & $1.2$ {\scriptsize$[0.6,\,2.4]$} & $2.7$ {\scriptsize$[1.6,\,4.3]$} & $+1.5$ {\scriptsize$[+0.3,\,+2.7]$} & $11$ / $2$ & $0.045$ & $0.0$ \\
+\addlinespace
+Qwen3.5-35B & Blocksworld & $26.8$ {\scriptsize$[23.4,\,30.5]$} & $21.7$ {\scriptsize$[18.6,\,25.1]$} & $-5.2$ {\scriptsize$[-8.7,\,-1.6]$} & $45$ / $76$ & $0.0062$ & $0.0$ \\
+ & Mystery & $1.2$ {\scriptsize$[0.6,\,2.4]$} & $3.0$ {\scriptsize$[1.9,\,4.7]$} & $+1.8$ {\scriptsize$[+0.8,\,+2.9]$} & $11$ / $0$ & $0.002$ & $0.3$ \\
+\addlinespace
+Qwen3.5-122B & Blocksworld & $42.0$ {\scriptsize$[38.1,\,46.0]$} & $35.0$ {\scriptsize$[31.3,\,38.9]$} & $-7.0$ {\scriptsize$[-10.4,\,-3.6]$} & $34$ / $76$ & $1.5\times10^{-4}$ & $0.0$ \\
+ & Mystery & $4.8$ {\scriptsize$[3.4,\,6.9]$} & $4.2$ {\scriptsize$[2.8,\,6.1]$} & $-0.7$ {\scriptsize$[-2.4,\,+1.1]$} & $12$ / $16$ & $0.57$ & $0.0$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Qwen3.5-397B, Qwen3.6-27B, Nemotron-3-Nano-30B: runs are being collected; the rows are added when they are complete}} \\
 \bottomrule
 \end{tabular}
 % TODO(Omer): caption is factual and minimal; the wording of the conditions is yours.
-\caption{PlanBench plan generation with the four frontier models, tools against matched
+\caption{PlanBench plan generation with the four frontier models and the hosted
+open-weight models, tools against matched
 no tools \citep{valmeekam2023planbench}. Cells are the percentage of the $600$ instances
 of a domain whose delivered plan validates, with Wilson 95\% intervals, graded by the
 benchmark's script using VAL \citep{howey2004val}. \emph{Paired difference}: tools minus

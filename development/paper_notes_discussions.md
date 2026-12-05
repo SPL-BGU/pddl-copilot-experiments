@@ -2015,3 +2015,21 @@
   requests per trial). Its PlanBench calibration passed (no tool call in 40 tool-arm
   trials) and its graded run started at 17:51 UTC; all six open models are in graded
   PlanBench runs.
+- **PlanBench, hosted open models: the first three read (2026-12-05, about 19:56 UTC).**
+  The graded runs of Qwen3.5-35B, Qwen3.6-35B and Qwen3.5-122B ended between 19:21 and
+  19:36 UTC with 1,200 rows in each arm; checked, graded with the benchmark's script and
+  read with the frozen analysis (`5f508e9c…`), which reproduced the four frontier models
+  exactly. **Unaided the benchmark leaves them room:** Blocksworld 25.8, 26.8 and 42.0%
+  right, Mystery 1.2, 1.2 and 4.8%. **With the tools offered they almost never call the
+  planner:** 3, 2 and 0 of 1,200 tool-arm trials (the calibration had shown 0 of 40
+  each). On solve, where the problem is given in PDDL, the same models call the planner
+  in 72.0 to 93.7% of trials; here the task is in words and a call means writing the
+  PDDL first. So the two arms differ in the system message and the tool list, hardly in
+  tool use: Blocksworld is lower with tools for all three (-4.3, -5.2, -7.0, each after
+  Holm), Mystery higher for the two 35B models (+1.5, +1.8, after Holm) and no
+  difference for Qwen3.5-122B. For RQ2 this is the calling result again, on a public
+  benchmark. For the narrative: weak-alone models gain nothing on planning when they do
+  not call; marked with a `% TODO(Omer)` in the PlanBench section. In the paper on
+  branch `paper/nemotron`: six rows in Table `tab:pb-frontier` (generator extended; a
+  note row names the three models still running), bullets, the `NUMBERS.md` block.
+  Qwen3.5-397B, Qwen3.6-27B and Nemotron-3-Nano-30B are still in their tools arms.

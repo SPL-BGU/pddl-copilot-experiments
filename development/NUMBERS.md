@@ -3468,7 +3468,7 @@ out in 5 of 7 (validate_domain), 107 of 128 (validate_problem), 597 of 688 (vali
 
 ## PlanBench through the gateway — GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5, tools against matched no tools (added 2026-12-03; registered, `reference/planbench_hub_prereg.md` on the local runner branch; in no tex yet)
 
-> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:pb-frontier` with results bullets in External Check on PlanBench (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/planbench_hub_tex.py`, compared with the table below. The tables of the filed study (Haiku 4.5) and the published GPT-4 row are unchanged in the tex until Omer decides on them. **Decided 2026-12-05 (Omer): dropped.** They left `paper/main.tex` on branch `paper/drop-filed-planbench`; the filed study's figures stay in this file as the record of that study.
+> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:pb-frontier` with results bullets in External Check on PlanBench (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/planbench_hub_tex.py`, compared with the table below. The tables of the filed study (Haiku 4.5) and the published GPT-4 row are unchanged in the tex until Omer decides on them. **Decided 2026-12-05 (Omer): dropped.** They left `paper/main.tex` on branch `paper/drop-filed-planbench`; the filed study's figures stay in this file as the record of that study. **Hosted open models, first three read 2026-12-05 (about 19:56 UTC):** rows added to the table below and to Table `tab:pb-frontier` (branch `paper/nemotron`).
 
 Provenance: the frozen analysis of PlanBench through the gateway at package hash
 `5f508e9c…` (frozen 2026-12-02 before any graded request; code and output kept outside
@@ -3491,7 +3491,23 @@ model. The open models and Opus are not run yet.
 | Claude Haiku 5.5 | Mystery | 576, 96.0 [94.1, 97.3] | 598, 99.7 [98.8, 99.9] | +3.7 [+2.0, +5.3] | 24 / 2 | 1.05e-05 | 2.1e-05 | 95.7% |
 | Claude Sonnet 5.5 | Blocksworld | 597, 99.5 [98.5, 99.8] | 600, 100.0 [99.4, 100.0] | +0.5 [-0.1, +1.1] | 3 / 0 | 0.25 | 0.5 | 65.0% |
 | Claude Sonnet 5.5 | Mystery | 598, 99.7 [98.8, 99.9] | 599, 99.8 [99.1, 100.0] | +0.2 [-0.4, +0.7] | 2 / 1 | 1 | 1 | 94.3% |
+| Qwen3.6-35B (hosted) | Blocksworld | 155, 25.8 [22.5, 29.5] | 129, 21.5 [18.4, 25.0] | -4.3 [-8.1, -0.6] | 54 / 80 | 0.0304 | 0.0449 | 0.5% |
+| Qwen3.6-35B (hosted) | Mystery | 7, 1.2 [0.6, 2.4] | 16, 2.7 [1.6, 4.3] | +1.5 [+0.3, +2.7] | 11 / 2 | 0.0225 | 0.0449 | 0.0% |
+| Qwen3.5-35B (hosted) | Blocksworld | 161, 26.8 [23.4, 30.5] | 130, 21.7 [18.6, 25.1] | -5.2 [-8.7, -1.6] | 45 / 76 | 0.00615 | 0.00615 | 0.0% |
+| Qwen3.5-35B (hosted) | Mystery | 7, 1.2 [0.6, 2.4] | 18, 3.0 [1.9, 4.7] | +1.8 [+0.8, +2.9] | 11 / 0 | 0.000977 | 0.00195 | 0.3% |
+| Qwen3.5-122B (hosted) | Blocksworld | 252, 42.0 [38.1, 46.0] | 210, 35.0 [31.3, 38.9] | -7.0 [-10.4, -3.6] | 34 / 76 | 7.69e-05 | 0.000154 | 0.0% |
+| Qwen3.5-122B (hosted) | Mystery | 29, 4.8 [3.4, 6.9] | 25, 4.2 [2.8, 6.1] | -0.7 [-2.4, +1.1] | 12 / 16 | 0.572 | 0.572 | 0.0% |
 
+- **Hosted open models (three read on 2026-12-05; thinking off, temperature 0, the 16,384
+  window; free of charge; calibrations passed, record kept locally):** unaided they are
+  right on 25.8 to 42.0% of Blocksworld and 1.2 to 4.8% of Mystery, and with the tools
+  offered they almost never call the planner (3, 2 and 0 of 1,200 tool-arm trials). The
+  two arms therefore differ in the system message and the tool list, hardly in tool use:
+  Blocksworld is lower with tools for all three (after Holm), Mystery higher for the two
+  35B models (after Holm, 16 and 18 of 600 right). Do NOT read these differences as the
+  effect of calling a planner. The frozen analysis of 2026-12-05 reproduced the four
+  frontier models exactly. Qwen3.5-397B, Qwen3.6-27B and Nemotron-3-Nano-30B were still
+  running.
 - **Quote this:** all four models are right on 96.0 to 100.0% of instances without tools
   in both domains; the one difference that holds after Holm is Haiku on Mystery (+3.7
   points). The benchmark leaves these models no room for the tools to add.
