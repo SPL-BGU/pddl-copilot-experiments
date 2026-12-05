@@ -1782,6 +1782,11 @@
   recipe wordings and at some call in 65 to 77. **For this model every tools set-up is
   far below no tools: 46 without, then 25 (plainer), 19 (firm), 15 (recipe), 27 (recipe
   with more room).** More room recovers part of the loss; the recipe does not.
+- **ACPBench Hard, the frontier tools arm on the rest of the dev set (Omer, 2026-12-05:
+  "Yes").** Haiku 5.5 and GPT 6.2 Sol, tools arm with the recipe, the other 30 dev
+  questions per task (six more domains), into the same folders as the first ten. Stops:
+  25 dollars on GPT's ledger for this set-up (6.00 spent before), 5 on Haiku's; estimate
+  about 15 dollars.
 - **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
   per arm and were read with the frozen open-model analysis through the wrapper; no
   tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
