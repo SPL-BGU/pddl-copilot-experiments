@@ -1787,6 +1787,16 @@
   questions per task (six more domains), into the same folders as the first ten. Stops:
   25 dollars on GPT's ledger for this set-up (6.00 spent before), 5 on Haiku's; estimate
   about 15 dollars.
+- **ACPBench Hard, Haiku 5.5 on the whole dev set, both arms (2026-12-05; 320
+  questions, recipe variant).** No tools 219, tools 217 (paired: 24 right only with
+  tools, 26 only without). A tool was called in 76 of 320 trials; in those, 58 are right
+  with tools and 57 without on the same questions. One trial ended on the provider's
+  context limit. Per task, no tools then tools, of 40: applicability 25 and 27, action
+  reachability 9 and 8, justification 33 and 32, landmarks 25 and 24, next action 33
+  and 37, progression 37 and 39, reachability 20 and 15, validation 37 and 35. On the
+  whole dev set the tools make no difference for Haiku.
+  GPT's tools arm was stopped by accident at 220 of 320 rows (Omer, from the app) and
+  resumed at 12:50 UTC from the rows on disk after its two lock files were removed.
 - **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
   per arm and were read with the frozen open-model analysis through the wrapper; no
   tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
