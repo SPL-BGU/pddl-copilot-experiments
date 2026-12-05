@@ -1797,6 +1797,27 @@
   whole dev set the tools make no difference for Haiku.
   GPT's tools arm was stopped by accident at 220 of 320 rows (Omer, from the app) and
   resumed at 12:50 UTC from the rows on disk after its two lock files were removed.
+- **ACPBench Hard, GPT 6.2 Sol on the dev set, both arms (2026-12-05; recipe variant).**
+  The tools arm ended on its spend stop at 250 of 320 rows (23.17 of 25 dollars on this
+  set-up's ledger; the session's estimate of 15 more dollars was too low, a tools trial
+  costs about 10 cents). Not asked: 30 reachability, 30 validation and 10 progression
+  questions. On the 250 questions both arms hold: **no tools 204, tools 205** (202 right
+  in both, 3 only with tools, 2 only without). A tool was called in all 250 trials and
+  its own domain passed the validator at the first call in 247. Every cell that is
+  missed without tools is missed with them too: applicability on gripper 0 and 0 of 5,
+  landmarks on grid-visit-all 0 and 0, action reachability 14 and 13 of 40,
+  justification on logistics 0 and 0 (the case of the letters: 40 of 40 in both arms
+  once the answer uses the question's case). A tools trial takes about 26,500 input and
+  2,700 output tokens against about 1,500 and 55 without tools.
+- **ACPBench Hard, where the pilots end (2026-12-05).** On the dev set, with the task
+  given in words and the model writing its own PDDL: GPT 6.2 Sol is right equally often
+  with and without the tools (205 and 204 of 250), Haiku 5.5 too (217 and 219 of 320),
+  and Qwen3.5-397B is far worse with them (15 to 27 against 46 of 80). The frontier
+  models are not at the top of the scale on the whole dev set (83% and 68%), but what
+  they miss comes in whole task-and-domain cells that the tools do not recover, because
+  the model's own PDDL carries the same reading as its answer. Money spent on ACPBench
+  Hard: about 30 dollars for GPT and under 2 for Haiku. The test set is unread and
+  unrun. The decision on the benchmark is Omer's.
 - **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
   per arm and were read with the frozen open-model analysis through the wrapper; no
   tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
