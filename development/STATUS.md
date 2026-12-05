@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-11-29 (PRs #154 to #158 merged, no PR open; the token
+*Content last refreshed: 2026-12-05 for the hosted runs (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
 analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
 `paper_notes_discussions.md`.*
 
@@ -229,6 +229,21 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   Qwen3.5-35B, Qwen3.5-122B, Nemotron-3-Nano (paused, they follow). The gateway key
   expires on 2026-12-08: every hosted run, the open models' PlanBench included, ends
   before that unless Omer extends it.
+  **State on 2026-12-05, 13:30 UTC.** Hosted open models complete and read with the
+  frozen analyses: Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B (`NUMBERS.md`,
+  "Hosted open models"). Still running: Qwen3.6-27B (13 no-tools rows to fill after its
+  tools arm) and Nemotron-3-Nano. Opus 5.5 is not run (Omer, 2026-12-04). The open
+  models' PlanBench is not started. **Next (Omer, 2026-12-05):** the completed
+  single-task results and the completed PlanBench results go into the paper today, with
+  a note in the table or figure for what is not complete yet; then the narrative is
+  agreed with Omer and the paper's bullets are revised to it. A new benchmark, ACPBench
+  Hard (ICLR 2026), was piloted on its dev set on 4 and 5 December: with the task in
+  words and the model writing its own PDDL the tools do not help (GPT 204 without and
+  205 with tools of 250, Haiku 219 and 217 of 320, Qwen3.5-397B 46 and 15 of 80);
+  whether it enters the paper is not decided, and its test set is unrun. Token
+  consumption of the hosted runs is evaluated for six models and waits for the rest
+  before it enters `NUMBERS.md`. Details: `paper_notes_discussions.md`, entries of
+  2026-12-04 and 2026-12-05.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to
   the supplement as a check. **Open:** facts about the gateway (limits, billing,

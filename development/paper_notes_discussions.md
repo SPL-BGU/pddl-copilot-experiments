@@ -1818,6 +1818,20 @@
   the model's own PDDL carries the same reading as its answer. Money spent on ACPBench
   Hard: about 30 dollars for GPT and under 2 for Haiku. The test set is unread and
   unrun. The decision on the benchmark is Omer's.
+- **What happens next (Omer, 2026-12-05).** (1) The ACPBench Hard pilots are left as a
+  summary with their data in one folder (`results/acpbench-pilot-summary/`, not in git);
+  he opens another session to investigate them. Whether the benchmark enters the paper
+  is not decided: "even negative tool results can contribute to the discussion, and the
+  surprising results are a contribution to science as well". (2) Another agent takes
+  over this session's work: it runs the single-task analysis on the completed trials
+  and puts the results into the paper; a model that is not complete gets a note inside
+  the table, graph or plot, to be filled when its trials are done; the same for the
+  completed PlanBench trials. This supersedes the decision of 2026-12-03 to rebuild the
+  PlanBench section only after the open models' PlanBench. Aim: the paper is revised by
+  the end of the day whatever happens with ACPBench Hard. (3) After the results are
+  read, the narrative is agreed with Omer and the paper's bullets are revised to it.
+  (4) The note for an incomplete model applies to the two still running (Qwen3.6-27B,
+  Nemotron-3-Nano); the dropped models stay out of the paper as decided on 2026-12-04.
 - **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
   per arm and were read with the frozen open-model analysis through the wrapper; no
   tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
