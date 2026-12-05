@@ -313,6 +313,15 @@ row in the RQ1 tables or the by-length figures.
 
 ## 8. External check on PlanBench
 
+**Changed on 2026-12-05 (Omer).** The section now carries PlanBench with the four
+frontier models through the gateway (Table `tab:pb-frontier`; `NUMBERS.md`, "PlanBench
+through the gateway"): right on 96.0 to 100.0% of instances without tools, so the
+benchmark gives the tools nothing to add for them. The filed study (Haiku 4.5) and the
+published GPT-4 row were dropped from the paper; its tables are kept in
+`paper/draft_prose_2026-12-01.tex`. The hosted open models' PlanBench runs started the
+same day and join the table when read. What follows is the outline as it stood for the
+filed study.
+
 **Has to establish:** the direction of RQ1 holds on a public benchmark that was not
 built by us, and the gain comes from the tools and not from the added instructions.
 **Numbers:** the registered PlanBench study as filed (Haiku 4.5; 600 instances per
@@ -399,7 +408,8 @@ saying so.
 ### 12.4 PlanBench in the body or the supplement
 Lean: body, one paragraph and one table. It is the only evidence outside our own test
 items.
-> ANSWER: **yes, in the body (Omer, 2026-11-26).**
+> ANSWER: **yes, in the body (Omer, 2026-11-26).** Since 2026-12-05 the body's PlanBench
+> is the gateway run of the current models; the filed Haiku 4.5 study is dropped (Omer).
 
 ---
 

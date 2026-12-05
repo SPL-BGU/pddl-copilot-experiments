@@ -3440,7 +3440,7 @@ Qwen3.5-35B.
 
 ## PlanBench through the gateway — GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5, tools against matched no tools (added 2026-12-03; registered, `reference/planbench_hub_prereg.md` on the local runner branch; in no tex yet)
 
-> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:pb-frontier` with results bullets in External Check on PlanBench (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/planbench_hub_tex.py`, compared with the table below. The tables of the filed study (Haiku 4.5) and the published GPT-4 row are unchanged in the tex until Omer decides on them.
+> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:pb-frontier` with results bullets in External Check on PlanBench (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/planbench_hub_tex.py`, compared with the table below. The tables of the filed study (Haiku 4.5) and the published GPT-4 row are unchanged in the tex until Omer decides on them. **Decided 2026-12-05 (Omer): dropped.** They left `paper/main.tex` on branch `paper/drop-filed-planbench`; the filed study's figures stay in this file as the record of that study.
 
 Provenance: the frozen analysis of PlanBench through the gateway at package hash
 `5f508e9c…` (frozen 2026-12-02 before any graded request; code and output kept outside

@@ -1927,3 +1927,15 @@
   section starts (to be emptied before submission). "Hosted" in the paper's bullets and
   tables means the open-weight models reached through the gateway's API, as opposed to
   the three models run on the cluster.
+- **The filed PlanBench study leaves the paper (Omer, 2026-12-05: "Drop").** Asked
+  whether the two tables of the filed study (Claude Haiku 4.5) and the published GPT-4
+  row are kept as context, moved to the supplement or dropped. Removed from
+  `paper/main.tex` on branch `paper/drop-filed-planbench`: Tables `tab:pb-nt` and
+  `tab:pb-wt` and the three bullets on the filed study. The PlanBench section now holds
+  the four frontier models through the gateway only, with a note row for the hosted
+  open models, whose runs started the same day. The tables are kept word for word in
+  `paper/draft_prose_2026-12-01.tex` and the study's figures in `NUMBERS.md`. Not
+  decided by this: the supplement's planned material from the same study (the
+  instruction ladder, the funnel figure, the distortion analysis). Pull request 165
+  (Qwen3.6-27B, the figure, the table placement) was merged by the session on Omer's
+  word ("Merge"), and the Overleaf sync passed.

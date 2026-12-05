@@ -30,7 +30,7 @@ his advisors. The paper is also Omer's thesis.
 | RQ1 on validate_domain, validate_problem, validate_plan | the October rerun, tool arms against its own no-tools arm | final |
 | RQ1 on solve and simulate | **the matched run** (below) | complete and analysed 2026-11-26; readout with Omer |
 | Frontier rows | a new Claude run (below) | Haiku 5.5 and Sonnet 5.5; complete and analysed 2026-11-26; readout with Omer (PR #155, merged 2026-11-29) |
-| PlanBench | its own registered study (Haiku 4.5), and since 2026-12-05 the four frontier models through the gateway (Table `tab:pb-frontier`) | the filed study is final; what happens to its tables is Omer's call |
+| PlanBench | its own registered study (Haiku 4.5), and since 2026-12-05 the four frontier models through the gateway (Table `tab:pb-frontier`) | the filed study is final and was dropped from the paper on 2026-12-05 (Omer; its tables are kept in `paper/draft_prose_2026-12-01.tex`); the hosted open models' PlanBench is running since 2026-12-05 |
 
 Supplement material, in full, with one pointer sentence in the body: the May sweep
 (`sweep5v2-live`, `sweep6-live`), the corrected-prompt control, the pilots, the old

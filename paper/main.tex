@@ -744,13 +744,6 @@ models or against the open-weight models run on our cluster.}
   \item For discussion, the effort behind that score (post hoc): the long-thinking models reach it by thinking a lot, and with tools they reach it with little thinking (note on the output cap in Frontier Models). A count over stored answers; no model was run under a smaller cap.
 \end{itemize}
 
-\noindent\textbf{The filed study (Claude Haiku 4.5), as it stood.}
-\begin{itemize}
-  \item For that earlier model the direction of RQ1 on planning held on a public benchmark not built by us.
-  \item The gain came from the tools, not from the added instructions.
-  \item The registered PlanBench study as filed; the instruction ladder and distortion analysis go to the supplement.
-\end{itemize}
-
 \noindent\textbf{PlanBench with the four frontier models (read 2026-12-03).}
 \begin{itemize}
   \item The same four models as in Frontier Models, through the same gateway at their single-task settings: plan generation, Blocksworld and Mystery Blocksworld, 600 instances per domain and arm, tools against matched no tools (Table~\ref{tab:pb-frontier}).
@@ -760,14 +753,12 @@ models or against the open-weight models run on our cluster.}
   \item The planner was called in 91.5--100\% of the tool-arm trials, except on Blocksworld for Gemini (47.0\%) and Sonnet (65.0\%).
   \item The benchmark is at its ceiling for these models and leaves the tools no room to add.
   \item The same answers recounted under a cap of 4{,}096 output tokens: note on the output cap in Frontier Models.
-  \item The hosted open-weight models have not been run on PlanBench.
+  \item The hosted open-weight models are being run on PlanBench (started 2026-12-05); their rows join the table when the runs are complete and read.
 \end{itemize}
-% TODO(Omer): the three bullets under "The filed study" above and the two tables below
-% (the filed Haiku 4.5 study, the published GPT-4 row) describe the filed study; the
-% tables are unchanged. Yours to decide: keep them as context, move them to the supplement, or drop
-% them. The filed study and this run are two experiments (the model generation, the
-% thinking setting and the output cap all differ): their rates are not set side by side
-% as one comparison. Figures: development/NUMBERS.md, block "PlanBench through the
+% The earlier PlanBench study (Claude Haiku 4.5) and the published GPT-4 row were dropped
+% from the paper on 2026-12-05 (Omer). Its two tables are kept word for word in
+% paper/draft_prose_2026-12-01.tex and its figures in development/NUMBERS.md.
+% Figures of the table below: development/NUMBERS.md, block "PlanBench through the
 % gateway"; generator tools/reanalysis/planbench_hub_tex.py.
 \begin{table*}[t]
 \centering
@@ -797,7 +788,7 @@ Claude Haiku~5.5 & Blocksworld & $99.2$ {\scriptsize$[98.1,\,99.6]$} & $100.0$ {
 Claude Sonnet~5.5 & Blocksworld & $99.5$ {\scriptsize$[98.5,\,99.8]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.5$ {\scriptsize$[-0.1,\,+1.1]$} & $3$ / $0$ & $0.5$ & $65.0$ \\
  & Mystery & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $99.8$ {\scriptsize$[99.1,\,100.0]$} & $+0.2$ {\scriptsize$[-0.4,\,+0.7]$} & $2$ / $1$ & $1$ & $94.3$ \\
 \addlinespace
-\multicolumn{8}{@{}l}{\emph{The hosted open-weight models have not been run on PlanBench.}} \\
+\multicolumn{8}{@{}l}{\emph{Hosted open-weight models: runs are being collected; the rows are added when they are complete}} \\
 \bottomrule
 \end{tabular}
 % TODO(Omer): caption is factual and minimal; the wording of the conditions is yours.
@@ -811,62 +802,9 @@ exact McNemar test, Holm-adjusted across the two domains of a model. $\dagger$: 
 interval excludes zero and the adjusted $p$ is $0.05$ or more. \emph{Planner called}:
 share of the tool-arm trials that called the planner. Each model ran at its single-task
 settings, through the same gateway, and is its own corpus: the rows are not ranked
-against each other or set against the earlier study of Claude Haiku~4.5
-(Tables~\ref{tab:pb-nt} and~\ref{tab:pb-wt}).}
+against each other.}
 \label{tab:pb-frontier}
 \end{table*}
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-\textbf{System (no tools)} & \textbf{Blocksworld} & \textbf{Mystery} \\
-\midrule
-Claude Haiku 4.5 (ours) & $43.8$ & $0.7$ \\
-                        & \footnotesize[$39.9$, $47.8$] & \footnotesize[$0.3$, $1.7$] \\
-GPT-4 (published) & $34.3$ & $4.3$ \\
-                  & \footnotesize[$30.6$, $38.2$] & \footnotesize[$3.0$, $6.3$] \\
-\bottomrule
-\end{tabular}
-\caption{PlanBench plan generation with no tools. Each cell is the percentage of
-instances whose delivered plan validates, with a Wilson 95\% interval below it. Our row:
-Claude Haiku 4.5, plain-English prompt, no system message, $600$ instances per domain,
-graded by the benchmark's own script using VAL \citep{howey2004val}. Published row:
-GPT-4 on $600$ instances per domain, its $2023$ responses graded with Fast Downward and
-VAL at the published settings, Mystery taken from the \emph{Deceptive} variant
-\citep{valmeekam2023planbench}. That row is context only. We do not treat it as a
-comparison arm and we run no test against it.}
-\label{tab:pb-nt}
-\end{table}
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lccc@{}}
-\toprule
-\textbf{Domain} & \textbf{no tools} & \textbf{$+$tools} & \textbf{paired $\Delta$} \\
-\midrule
-Blocksworld & $47.8$ & $68.3$ & $+20.5$ \\
- & \footnotesize[$43.9$, $51.8$] & \footnotesize[$64.5$, $71.9$]
- & \footnotesize$p{=}1.4$e$-$13 \\
-\quad\emph{post hoc} & $47.8$ & $70.2$ & $+22.3$ \\
-\addlinespace
-Mystery & $0.0$ & $71.8$ & $+71.8$ \\
- & \footnotesize[$0.0$, $0.6$] & \footnotesize[$68.1$, $75.3$]
- & \footnotesize$p{=}3.6$e$-$130 \\
-\quad\emph{post hoc} & $4.3$ & $94.3$ & $+90.0$ \\
-\bottomrule
-\end{tabular}
-\caption{Tools against no tools on PlanBench, Claude Haiku 4.5. Cells are the percentage
-of instances whose delivered plan validates, with Wilson 95\% intervals, $600$ instances
-per cell, all graded in one pass by the benchmark's script using VAL. The two arms share
-the same system message word for word and differ only in whether any tools are attached.
-$\Delta$ is paired instance by instance and tested with an exact McNemar test. The
-Blocksworld $+$tools cell is the cautious reading described in the text. The rows
-marked \emph{post hoc} regrade the same responses with the corrected plan extractor
-(What Could Distort These Numbers). They were not preregistered, and the rows above them are
-the primary result. No published figures appear in this table.}
-\label{tab:pb-wt}
-\end{table}
 
 \outlineflush
 \section{Discussion}
