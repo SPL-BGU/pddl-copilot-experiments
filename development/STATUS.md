@@ -255,10 +255,11 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   model calls them; they add to planning where the model is weak alone and nothing at
   the frontier on problems this small; they do not help on traces. The output-cap
   recount is a statement about effort, post hoc, and is not an RQ1 claim (no model was
-  run under a smaller cap). **Overleaf does not hold this yet:** the sync Action stopped
-  on its guard, because the newest Overleaf commit is Omer's edit of 2026-12-05 (which
-  is in the merge, checked file by file); the push that passes the guard is Omer's to
-  run or approve. **Open with Omer:** where the hosted open models sit, the filed
+  run under a smaller cap). **On Overleaf since 14:02 UTC the same day:** the sync Action
+  stopped on its guard, because the newest Overleaf commit was Omer's edit of
+  2026-12-05 (which is in the merge, checked file by file); the push was then made by
+  hand with the script's override, on Omer's word, and Overleaf's four paper files
+  equal `main`'s. **Open with Omer:** where the hosted open models sit, the filed
   PlanBench tables and the GPT-4 row, whether the open models' PlanBench starts,
   whether token consumption (eight runs evaluated, kept locally) enters the paper.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
