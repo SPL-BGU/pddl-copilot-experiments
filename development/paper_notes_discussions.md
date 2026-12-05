@@ -1711,6 +1711,36 @@
     in a second worktree, `hub-acpbench-b`, so that the code of the pilots in progress
     is not touched). Its rows are under `acpbench-ablation/recipe-low/`; the folder
     `recipe-lowthink/` holds the failed start and no row.
+- **ACPBench Hard ablation, the frontier models (2026-12-05; dev sample, 10 per task,
+  right of 80; graded with the benchmark's grader; about 11.7 dollars in all: Haiku
+  0.26 and 0.15, GPT 5.05 and 6.26).**
+
+  | set-up | Haiku 5.5 | GPT 6.2 Sol |
+  |---|---|---|
+  | no tools, positions counted from 0 stated | 60 | 68 |
+  | tools, recipe | 56 (a tool in 20 trials) | 68 (a tool in 80) |
+  | low thinking: no tools | 59 | 69 |
+  | low thinking: tools, recipe | 53 (a tool in 6) | 69 (a tool in 80) |
+
+  - *The note on counting fixes validation:* Haiku 1 of 10 before, 10 with the note (9
+    with tools); GPT 10.
+  - *GPT is at the top of the scale without tools:* 10 of 10 on six tasks. Its 5 of 10
+    on justification is the grader's upper and lower case: the five questions whose plan
+    is written in upper case are all marked wrong for a lower-case answer, and all ten
+    are right once the answer is put in the question's case (a diagnostic with the
+    benchmark's own evaluator, not a grade). That leaves action reachability (3 of 10),
+    which rests on rules of the hidden domain. With the tools GPT follows the recipe in
+    every trial, its own domain passes the validator at the first call in 78 of 80, and
+    its counts per task are the same as without tools.
+  - *Haiku follows the recipe less than the firm wording* (a tool in 20 trials, 58
+    under the firm wording) and is right a little less often with tools than without.
+  - *Low thinking changes little:* Haiku's thinking falls from 729 to 617 tokens a trial
+    without tools and the counts stay within one or two; GPT thinks about 10 tokens a
+    trial at its default.
+  - *Reading (the session's):* for the frontier models this benchmark cannot show a
+    benefit of the tools. They are at or near the top without them, and what is left is
+    set by the grader's conventions and by facts the description does not state.
+  The two Qwen3.5-397B set-ups were still running.
 - **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
   per arm and were read with the frozen open-model analysis through the wrapper; no
   tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
