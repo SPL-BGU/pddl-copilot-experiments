@@ -81,9 +81,8 @@
 \begin{document}
 
 \maketitle
-
 \noindent\omer{Consider adding the cap analysis of the LLM's output (how the results change with the output-token cap) and discussing the cap as a limitation of the experiment. See the note in Frontier Models.}
-
+\omer{run a sequence of tasks, and then tool usage can be better tested: an this should be ran for part of the models roster}
 % =====================================================================
 % OUTLINE MODE (2026-12-01). Each section below is a list of what to discuss,
 % for Omer to write in his own words. The prose draft that stood here until
@@ -94,25 +93,24 @@
 % edit their rows by hand.
 % =====================================================================
 
+
 \begin{abstract}
-\begin{itemize}
-  \item Setting: planners and validators are correct by construction; a language model can now call them as tools.
-  \item The three questions: do the tools help (RQ1), does the model choose the right tool (RQ2), does it use what the tool returns (RQ3).
-  \item What we measure: the final answer, on five PDDL tasks, with and without tools, three open-weight models, two frontier models beside them.
-  \item One finding per question (one sentence each, with one number).
-  \item PlanBench as an external check.
-\end{itemize}
+Classical planning with PDDL relies on deterministic symbolic tools: planners that generate plans, validators that check domains, problems, and plans, and simulators that trace plan execution. With the rise of large language models (LLMs), we study how reliably LLMs handle these tasks on their own, and whether giving them access to these tools closes the gap. We evaluate frontier and open-weight LLMs across 20 PDDL domains on five tasks with established symbolic baselines: plan generation, plan validation, domain validation, problem validation, and plan simulation. Without tools, frontier models return valid plans in XX\% of trials and validate plans correctly in XX\%, whereas open-weight models return valid plans in XX\%. Plan simulation is far harder: even frontier models trace plan execution correctly in only XX\% of trials. We then expose the planner, validator, and simulator as callable tools and compare each model with and without tool access. Tool access improves performance on most tasks: open-weight plan generation rises to XX\%, and frontier accuracy on domain and problem validation increases from XX\% to XX\%. Yet plan simulation stays difficult for frontier models even with a simulator tool (XX\%), showing that tool availability alone does not guarantee reliable multi-step state tracking.
 \end{abstract}
 
 \section{Introduction}
+\omer{the new experiments can show different results since the cap and tkens limit is by far less restricitve. this can allow us adding the cap evaluation noted at the top}
 \begin{itemize}
-  \item The setting: an LLM given PDDL tools (planners, validators, a state simulator) for planning tasks.
+  \item The setting: an LLM given PDDL tools (planners, validators, a state simulator) for planning tasks. \omer{claude suggested to construc the paragraph like this: tools are always correct but need exact PDDL. Models are unreliable at search, tracking state and checking plans. So handing those parts to a tool should help. Then name the three questions}
   \item The gap: a correct tool does not by itself make the answer the user receives correct.
+  \omer{ium uncertain what gaps to focus. im thinking about the fixed loop vs decision making.
+perhaps taalk about the recent vs latest frontiuer models evaluation }
+\omer{ latest frontier models needs a more recent unfamilliar benchmark then planbech. maybe i can set it up quickly to show it.}
   \item The three questions: RQ1 (benefit), RQ2 (choice), RQ3 (use).
   \item What is measured: the delivered answer; five tasks; with and without tools; three open models; frontier models beside them.
   \item Contributions, one finding per question:
-  \begin{itemize}
-    \item RQ1: with tools, a valid plan in 79--95\% of trials vs.\ 41--68\% unaided (matched run); plan-verdict errors fall for the two Qwen models.
+  \begin{itemize} 
+    \item RQ1: with tools, a valid plan in 79--95\% of trials vs.\ 41--68\% unaided (matched run); plan-verdict errors fall for the two Qwen models.\omer{Not up to date. we wait till tomorrow to recieve a full open models results and update it to the latest trials that ran on stable environment}
     \item RQ2: a model that calls picks the right tool; \emph{whether} it calls is what varies, and one added sentence moves it (Gemma-26B: 20.0\% $\to$ 93.1\%).
     \item RQ3: verdicts reach the answer, plans mostly do, state traces mostly do not.
   \end{itemize}
@@ -121,12 +119,15 @@
 
 \section{Background and Related Work}
 \begin{itemize}
-  \item PDDL and the symbolic tools used \citep{mcdermott1998pddl, fox2003pddl21, helmert2006fastdownward, scala2016enhsp, howey2004val}.
-  \item LLMs as planners and plan checkers: unaided generation and self-checking are unreliable \citep{valmeekam2023planbench, kambhampati2024llmmodulo, valmeekam2025o1tmlr, stechly2025selfverification, kokel2025acpbench}.
-  \item LLMs as formalizers that hand the problem to a planner \citep{liu2023llmp, guan2023world, huang2025limit, hao2025llmfp, correa2025frontier}.
-  \item Tool use and the decision to call: most benchmarks assume the call happens \citep{schick2023toolformer, bfcl2025, ross2025when2call, huang2024metatool, luo2025mcpuniverse}.
-  \item Positioning: this paper measures benefit, choice and use separately, on the delivered answer.
-  \item Relation to the group's earlier study \citep{benyamin2025copilot}, in the third person (anonymity).
+  \item PDDL and the symbolic tools used \citep{mcdermott1998pddl, fox2003pddl21, helmert2006fastdownward, scala2016enhsp, howey2004val}.\omer{The tools are sound (a returned plan reaches the goal, and a verdict is always right), but they need exact PDDL as input. Our validator and simulator are built on Unified Planning, and the answer key was cross-checked with VAL. TODO, add unified planning to bibtex}
+  \item LLMs as planners and plan checkers: unaided generation and self-checking are unreliable \citep{valmeekam2023planbench, kambhampati2024llmmodulo, valmeekam2025o1tmlr, stechly2025selfverification, kokel2025acpbench}. \noindent\omer{not neccessariley true for frontier models. it is true when capping the output (such is a realistic constraint that usually applies "Realistic constraint" needs a citation. The cost papers support it: the o1 study reports large inference cost (valmeekam2025o1tmlr), Corrêa note the energy and time cost, and HAL is kapoor2026hal.
+Fix the citation list: correa2025frontier sits in bullet 3, but it is a no-tools planner paper. It belongs here.}
+  \item LLMs as formalizers that hand the problem to a planner \citep{liu2023llmp, guan2023world, huang2025limit, hao2025llmfp, correa2025frontier}. \noindent\omer{(none of them leaves the planner usage decision to the agent, its fixed withing the flow, proceess/pipeline)}
+  \noindent\omer{(LLM-Modulo, Göbel 2026, La Malfa 2026) have the same fixed flow, so cite them here too. Göbel is your closest neighbour: MCP tools, but no planner.
+Planetarium (zuo2025planetarium): a file that passes a check can still be wrong. This motivates grading the delivered answer.}
+  \item Tool use and the decision to call: most benchmarks assume the call happens \citep{schick2023toolformer, bfcl2025, ross2025when2call, huang2024metatool, luo2025mcpuniverse}. \noindent\omer{A few benchmarks test whether to call, but with the right choice fixed in advance and the call itself scored. In our tasks a sound tool is always relevant, yet answering alone is possible, and we grade the final answer.}
+  \item Positioning: this paper measures benefit, choice and use separately, on the delivered answer.\omer{Three gaps lead to RQ1 (same model, with and without freely callable tools), RQ2 (a free choice among 7 tools), and RQ3 (a correct tool result lost before the answer. literature thin, closest is T-Eval). The answer format is stated in words with no decoder constraint, because format restrictions lower reasoning (Tam 2024); our one-model pilot saw the same direction. Important: this is a real issue we faced in our experimenting so perhaps we can use history to streghten that claim}
+  \item Relation to the group's earlier study \citep{benyamin2025copilot}, in the third person (anonymity).\omer{how should i phrase this, since yarin is a writer here too?}
 \end{itemize}
 
 \section{Experimental Setup}
