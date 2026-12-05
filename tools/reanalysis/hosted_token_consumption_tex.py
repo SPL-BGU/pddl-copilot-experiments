@@ -40,7 +40,7 @@ import sys
 from pathlib import Path
 
 from tools.reanalysis.frontier55_tex import Halt, task_tex
-from tools.reanalysis.hosted_open_runs_tex import GROUP
+from tools.reanalysis.hosted_open_runs_tex import GROUP, name_cell
 
 HERE = Path(__file__).resolve().parent
 FRONTIER = (("A", "GPT~6.2 Sol"), ("C", "Gemini~3.1 Pro"), ("D", "Claude Haiku~5.5"),
@@ -60,7 +60,7 @@ def _total(arm: dict) -> float:
     return arm["input"] + arm["thinking"] + arm["answer"]
 
 
-def _model_rows(name: str, rec: dict) -> list:
+def _model_rows(run: str, name: str, rec: dict) -> list:
     if set(rec["tasks"]) != set(TASKS):
         raise Halt(f"{name}: the output does not hold the five tasks")
     out = []
@@ -74,7 +74,7 @@ def _model_rows(name: str, rec: dict) -> list:
             raise Halt(f"{name}/{t}: the totals and the ratio of all tokens disagree")
         thinking = _ratio(pt["thinking"]) if nt["thinking"] > 0 else "--"
         out.append(" & ".join([
-            name if ti == 0 else "", task_tex(t),
+            name_cell(run, name, ti), task_tex(t),
             f"${_total(nt):,.0f}$".replace(",", "{,}"), f"${_total(wt):,.0f}$".replace(",", "{,}"),
             _ratio(pt["all"]), thinking, _ratio(pt["generated"]),
             f"${c['caps']['no-tools'][CAP]}$", f"${c['caps']['tools'][CAP]}$"]) + r" \\")
@@ -93,7 +93,7 @@ def rows(res: list) -> str:
     out = []
     for i, (run, name, frontier) in enumerate(wanted):
         if run in by:
-            out.extend(_model_rows(name, by[run]))
+            out.extend(_model_rows(run, name, by[run]))
         elif frontier:
             raise Halt(f"Run {run} ({name}) is not in the output")
         else:

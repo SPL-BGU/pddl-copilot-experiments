@@ -3327,9 +3327,9 @@ Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, va
 | E | tools | validate_plan | v11 992/1000; v12 992/1000; v13 992/1000 | 13 | 0 | 0 (0) | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | E | tools | simulate | v11 53/100; v12 36/100; v13 59/100 | 72 | 0 | 21 (0) | 21 / 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
 
-## Hosted open models — Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B and Qwen3.6-27B, tools against no tools (added 2026-12-04, three models added 2026-12-05; registered, `reference/hosted_gpt_qwen_prereg.md` sections 1 to 9 and 14)
+## Hosted open models — Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B, Qwen3.6-27B and Nemotron-3-Nano-30B, tools against no tools (added 2026-12-04, four models added 2026-12-05; registered, `reference/hosted_gpt_qwen_prereg.md` sections 1 to 9 and 14)
 
-> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:hosted-open` with results bullets in Frontier Models (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/hosted_open_runs_tex.py`; all 20 rows were compared with the two tables below, figure by figure, with no mismatch. Qwen3.6-27B and Nemotron-3-Nano-30B have a note row in the table and no number. **Later the same day** Qwen3.6-27B completed and was read (Run H below); its five rows joined the table (branch `paper/hosted-27b`), compared in the same way, and only Nemotron-3-Nano-30B keeps a note row.
+> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:hosted-open` with results bullets in Frontier Models (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/hosted_open_runs_tex.py`; all 20 rows were compared with the two tables below, figure by figure, with no mismatch. Qwen3.6-27B and Nemotron-3-Nano-30B have a note row in the table and no number. **Later the same day** Qwen3.6-27B completed and was read (Run H below); its five rows joined the table (branch `paper/hosted-27b`), compared in the same way, and only Nemotron-3-Nano-30B keeps a note row. **In the evening** Nemotron-3-Nano-30B completed and was read (Run N below, after an audited tripwire); its rows joined the table and the figure (branch `paper/nemotron`), all 30 rows compared in the same way. The group of six is complete.
 
 Provenance: the two frozen analyses, run on the complete runs. Hosted Qwen3.6-35B is Run B of
 `tools/reanalysis/hosted_runs.py` (package hash `8353f75e…`, run 2026-12-04); Qwen3.5-35B, Qwen3.5-122B
@@ -3337,7 +3337,19 @@ and Qwen3.5-397B are Runs I, J and K of `tools/reanalysis/hosted_open_runs.py` (
 `729e7e61…`; K read on 2026-12-04, I and J on 2026-12-05 in a run that reproduced K's figures
 exactly). Qwen3.6-27B is Run H of the same analysis, read on 2026-12-05 at about 14:34 UTC, after
 its tools arm ended and the 13 missing rows of its no-tools arm were filled, in a run that
-reproduced the figures of I, J and K exactly. Every run: 4,560 trials per arm, thinking off, 16,384-token window, the cluster harness's
+reproduced the figures of I, J and K exactly. Nemotron-3-Nano-30B is Run N, read on 2026-12-05 at
+about 17:55 UTC (its run ended at 17:27 UTC), in a run that reproduced the figures of H, I, J and K
+exactly.
+
+**Tripwire fired and audited for Run N (T4, no-tools arm, solve):** the first run of the analysis
+halted because 88 of the 300 unaided solve answers were answers that no reader read (the line is 15).
+Audited before any readout sentence: the 88 hold a fenced block with grounded action schemas (45), a
+`(:plan ...)` list (8) or other PDDL text with no action list (35), and the registered grade counts
+each wrong. A post hoc generous reading that takes the schemas or the list as the plan and validates
+it finds 4 of the 88 valid (all zenotravel-numeric): 5 right of 300 against 1 registered. The cell's
+211 other wrong answers were read by the grader (180 of them plain action lists) and are invalid.
+The registered figure stands; the analysis was run again with the audit note, which is in its output.
+Record kept locally (`results/hosted-logs/audit_T4_N_2026-12-05/`). Every run: 4,560 trials per arm, thinking off, 16,384-token window, the cluster harness's
 loop, collected 2026-12-02 to 2026-12-05 with pauses (every start under the same set-up). No tripwire
 fired in any analysis. The outputs are
 kept locally and are not in git (they hold the gateway's model ids and paths).
@@ -3350,8 +3362,7 @@ was edited and no computation differs. The wrapper stands (Omer, 2026-12-04); it
 record and is not mentioned in the paper.
 
 Never pooled with the cluster runs or with the frontier models, and not ranked against them. Six hosted
-open models are in the group; these are the five that are complete (Nemotron-3-Nano was still being
-collected on 2026-12-05).
+open models are in the group, and all six are complete since 2026-12-05.
 
 #### Right answers per arm and the paired difference (95% intervals over 20 domains; exact sign-flip test; Holm over the five tasks of a model)
 
@@ -3382,6 +3393,11 @@ collected on 2026-12-05).
 | Qwen3.6-27B | validate_problem | 600 | 80.3 [76.7, 83.5] (482) | 98.8 [97.3, 100.0] (593) | +18.5 [+14.7, +22.7] | 1.9e-06 | 9.5e-06 | tools ahead |
 | Qwen3.6-27B | validate_plan | 3,000 | 94.8 [92.0, 97.4] (2845) | 99.0 [97.6, 100.0] (2969) | +4.1 [+1.6, +7.0] | 0.005 | 0.015 | tools ahead |
 | Qwen3.6-27B | simulate | 300 | 40.7 [25.0, 57.0] (122) | 42.0 [28.0, 56.0] (126) | +1.3 [-12.0, +16.3] | 0.9 | 0.9 | no difference shown |
+| Nemotron-3-Nano-30B | solve | 300 | 0.3 [0.0, 1.0] (1) | 22.7 [12.3, 34.3] (68) | +22.3 [+12.0, +34.0] | 0.00012 | 0.00061 | tools ahead |
+| Nemotron-3-Nano-30B | validate_domain | 360 | 54.4 [40.0, 68.9] (196) | 79.2 [66.9, 89.2] (285) | +24.7 [+7.5, +40.6] | 0.011 | 0.045 | tools ahead |
+| Nemotron-3-Nano-30B | validate_problem | 600 | 65.0 [58.7, 71.0] (390) | 54.0 [44.7, 62.8] (324) | -11.0 [-21.2, -1.2] | 0.053 | 0.16 | no tools ahead (not after Holm) |
+| Nemotron-3-Nano-30B | validate_plan | 3,000 | 53.1 [50.8, 55.8] (1593) | 41.1 [25.7, 57.1] (1232) | -12.0 [-26.7, +3.0] | 0.14 | 0.16 | no difference shown |
+| Nemotron-3-Nano-30B | simulate | 300 | 2.3 [0.7, 4.3] (7) | 0.3 [0.0, 1.0] (1) | -2.0 [-3.7, -0.7] | 0.062 | 0.16 | no tools ahead (not after Holm) |
 
 #### Tool choice and use of the tool's result (tools arm)
 
@@ -3412,6 +3428,11 @@ collected on 2026-12-05).
 | Qwen3.6-27B | validate_problem | 100.0 [100.0, 100.0] | 100.0 | 0 / 600 | 593 | 0 (0.0%) | none |
 | Qwen3.6-27B | validate_plan | 100.0 [100.0, 100.0] | 100.0 | 0 / 3000 | 2970 | 1 (0.0%) | loop exhausted 1 |
 | Qwen3.6-27B | simulate | 100.0 [100.0, 100.0] | 99.7 | 0 / 300 | 293 | 167 (57.0%) | refused for length (no room) 143; stopped at the allowance the window left 20; format_parse_fail 3 |
+| Nemotron-3-Nano-30B | solve | 59.3 [45.0, 73.3] | 8.3 | 0 / 300 | 138 | 70 (50.7%) | loop exhausted 41; refused for length (no room) 14; no_plan_extracted 11 |
+| Nemotron-3-Nano-30B | validate_domain | 100.0 [100.0, 100.0] | 100.0 | 0 / 360 | 292 | 7 (2.4%) | loop exhausted 5; verdict_stated_wrong 2 |
+| Nemotron-3-Nano-30B | validate_problem | 94.5 [90.7, 97.5] | 54.5 | 0 / 600 | 450 | 128 (28.4%) | loop exhausted 107; verdict_stated_wrong 13; refused for length (no room) 8 |
+| Nemotron-3-Nano-30B | validate_plan | 100.0 [99.9, 100.0] | 58.5 | 0 / 3000 | 1920 | 688 (35.8%) | loop exhausted 597; refused for length (no room) 70; verdict_stated_wrong 21 |
+| Nemotron-3-Nano-30B | simulate | 91.7 [84.3, 97.7] | 30.3 | 0 / 300 | 80 | 79 (98.8%) | format_parse_fail 49; refused for length (no room) 23; trajectory_mismatch 4 |
 
 #### Hosted Qwen3.6-35B beside its cluster run (hosted minus cluster, same grader; descriptive)
 
@@ -3435,12 +3456,19 @@ trials, and most of the lost answers ended with no room left in the 16,384-token
 (after Holm); on solve tools ahead for Qwen3.5-122B (+16.7 [+8.3, +26.3]) and Qwen3.6-27B (+13.0
 [+4.7, +23.0]), both after Holm, and no difference shown for the other three (+4.7 to +7.3, intervals
 reaching zero); on simulate no model has tools ahead, and the unaided arm is ahead for Qwen3.6-35B and
-Qwen3.5-35B.
+Qwen3.5-35B. (The sentences above are about the five Qwen models.) **Nemotron-3-Nano-30B is unlike
+them:** tools ahead on solve (0.3 to 22.7%) and on validate_domain (54.4 to 79.2%), both after Holm;
+on validate_problem the unaided arm is ahead (-11.0 [-21.2, -1.2], not after Holm) and on
+validate_plan no difference is shown (-12.0 [-26.7, +3.0]). It calls a tool in every trial and the
+right tool in 91.7 to 100% on four tasks (59.3% on solve), but with the right result returned it
+often goes on calling tools until the ten-turn limit: of its lost verdicts and plans, the loop ran
+out in 5 of 7 (validate_domain), 107 of 128 (validate_problem), 597 of 688 (validate_plan) and 41 of
+70 (solve). Do NOT fold Nemotron into a range quoted for the Qwen models.
 
 
 ## PlanBench through the gateway — GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5, tools against matched no tools (added 2026-12-03; registered, `reference/planbench_hub_prereg.md` on the local runner branch; in no tex yet)
 
-> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:pb-frontier` with results bullets in External Check on PlanBench (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/planbench_hub_tex.py`, compared with the table below. The tables of the filed study (Haiku 4.5) and the published GPT-4 row are unchanged in the tex until Omer decides on them. **Decided 2026-12-05 (Omer): dropped.** They left `paper/main.tex` on branch `paper/drop-filed-planbench`; the filed study's figures stay in this file as the record of that study.
+> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:pb-frontier` with results bullets in External Check on PlanBench (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/planbench_hub_tex.py`, compared with the table below. The tables of the filed study (Haiku 4.5) and the published GPT-4 row are unchanged in the tex until Omer decides on them. **Decided 2026-12-05 (Omer): dropped.** They left `paper/main.tex` on branch `paper/drop-filed-planbench`; the filed study's figures stay in this file as the record of that study. **Hosted open models, first three read 2026-12-05 (about 19:56 UTC):** rows added to the table below and to Table `tab:pb-frontier` (branch `paper/nemotron`).
 
 Provenance: the frozen analysis of PlanBench through the gateway at package hash
 `5f508e9c…` (frozen 2026-12-02 before any graded request; code and output kept outside
@@ -3463,7 +3491,23 @@ model. The open models and Opus are not run yet.
 | Claude Haiku 5.5 | Mystery | 576, 96.0 [94.1, 97.3] | 598, 99.7 [98.8, 99.9] | +3.7 [+2.0, +5.3] | 24 / 2 | 1.05e-05 | 2.1e-05 | 95.7% |
 | Claude Sonnet 5.5 | Blocksworld | 597, 99.5 [98.5, 99.8] | 600, 100.0 [99.4, 100.0] | +0.5 [-0.1, +1.1] | 3 / 0 | 0.25 | 0.5 | 65.0% |
 | Claude Sonnet 5.5 | Mystery | 598, 99.7 [98.8, 99.9] | 599, 99.8 [99.1, 100.0] | +0.2 [-0.4, +0.7] | 2 / 1 | 1 | 1 | 94.3% |
+| Qwen3.6-35B (hosted) | Blocksworld | 155, 25.8 [22.5, 29.5] | 129, 21.5 [18.4, 25.0] | -4.3 [-8.1, -0.6] | 54 / 80 | 0.0304 | 0.0449 | 0.5% |
+| Qwen3.6-35B (hosted) | Mystery | 7, 1.2 [0.6, 2.4] | 16, 2.7 [1.6, 4.3] | +1.5 [+0.3, +2.7] | 11 / 2 | 0.0225 | 0.0449 | 0.0% |
+| Qwen3.5-35B (hosted) | Blocksworld | 161, 26.8 [23.4, 30.5] | 130, 21.7 [18.6, 25.1] | -5.2 [-8.7, -1.6] | 45 / 76 | 0.00615 | 0.00615 | 0.0% |
+| Qwen3.5-35B (hosted) | Mystery | 7, 1.2 [0.6, 2.4] | 18, 3.0 [1.9, 4.7] | +1.8 [+0.8, +2.9] | 11 / 0 | 0.000977 | 0.00195 | 0.3% |
+| Qwen3.5-122B (hosted) | Blocksworld | 252, 42.0 [38.1, 46.0] | 210, 35.0 [31.3, 38.9] | -7.0 [-10.4, -3.6] | 34 / 76 | 7.69e-05 | 0.000154 | 0.0% |
+| Qwen3.5-122B (hosted) | Mystery | 29, 4.8 [3.4, 6.9] | 25, 4.2 [2.8, 6.1] | -0.7 [-2.4, +1.1] | 12 / 16 | 0.572 | 0.572 | 0.0% |
 
+- **Hosted open models (three read on 2026-12-05; thinking off, temperature 0, the 16,384
+  window; free of charge; calibrations passed, record kept locally):** unaided they are
+  right on 25.8 to 42.0% of Blocksworld and 1.2 to 4.8% of Mystery, and with the tools
+  offered they almost never call the planner (3, 2 and 0 of 1,200 tool-arm trials). The
+  two arms therefore differ in the system message and the tool list, hardly in tool use:
+  Blocksworld is lower with tools for all three (after Holm), Mystery higher for the two
+  35B models (after Holm, 16 and 18 of 600 right). Do NOT read these differences as the
+  effect of calling a planner. The frozen analysis of 2026-12-05 reproduced the four
+  frontier models exactly. Qwen3.5-397B, Qwen3.6-27B and Nemotron-3-Nano-30B were still
+  running.
 - **Quote this:** all four models are right on 96.0 to 100.0% of instances without tools
   in both domains; the one difference that holds after Holm is Haiku on Mystery (+3.7
   points). The benchmark leaves these models no room for the tools to add.
@@ -3650,31 +3694,35 @@ The gateway's count of the provider's time, summed over the trial's requests. Ra
 | Claude Sonnet 5.5 | PlanBench Mystery | tools | 5.6 | 6.7 |
 
 
-## Token consumption of the hosted runs — nine models, tools against no tools (added 2026-12-05; post hoc, descriptive, not registered; in tex as Table `tab:tokens` and the subsection Token Consumption, branch `paper/drop-filed-planbench`)
+## Token consumption of the hosted runs — ten models, tools against no tools (added 2026-12-05; post hoc, descriptive, not registered; in tex as Table `tab:tokens` and the subsection Token Consumption, branch `paper/drop-filed-planbench`)
 
 Provenance: `tools/reanalysis/hosted_token_consumption.py` on the stored per-request token
-counts of nine complete hosted runs: the four frontier models (Runs A, C, D, E), the hosted
-Qwen3.6-35B (B), Qwen3.6-27B (H), Qwen3.5-35B (I), Qwen3.5-122B (J) and Qwen3.5-397B (K).
+counts of ten complete hosted runs: the four frontier models (Runs A, C, D, E), the hosted
+Qwen3.6-35B (B), Qwen3.6-27B (H), Qwen3.5-35B (I), Qwen3.5-122B (J), Qwen3.5-397B (K) and
+Nemotron-3-Nano-30B (N, added the same evening; the nine earlier runs reproduce exactly).
 "Right" is the registered grade of the frozen analyses (`8353f75e…`, `729e7e61…`), exported
 per trial from the frozen code; the script reproduces the trial and right counts of every
 cell and halts on a difference. Nothing is graded again. Asked by Omer on 2026-12-04
 ("I want this evaluation": tokens, not money, over a range of prices) and kept in the
-paper on 2026-12-05. Nemotron-3-Nano-30B is added when its run is complete. The outputs
+paper on 2026-12-05. The outputs
 are kept locally and are not in git.
 
-- **Quote this:** a trial with tools uses 1.97 to 9.65 times the tokens of a trial without,
-  in all 45 cells (input alone 6.7 to 26.8 times). With tools the four frontier models
+- **Quote this:** a trial with tools uses more tokens than a trial without in all 50 cells:
+  1.97 to 9.65 times for nine models (input alone 6.7 to 26.8 times) and 16.47 to 47.49
+  times for Nemotron-3-Nano-30B (input 16.5 to 69.6 times; its tool-arm trials run to 2.3 to
+  8.7 requests). With tools the four frontier models
   think less: 0.03 to 0.51 times the unaided thinking tokens off simulate (interval below
   1 in 15 of 16 cells; Sonnet validate_problem 0.46 [0.21, 1.05]), 0.19 to 0.76 on
   simulate.
 - **Generated tokens** (thinking and answer): interval below 1 in 17 cells (Gemini solve,
   validate_domain, validate_plan; 14 hosted open cells, among them validate_plan and
-  simulate for all five) and above 1 in 17 (GPT and Sonnet on the four tasks other than
+  simulate for all five) and above 1 in 22 (all five tasks for Nemotron; GPT and Sonnet on the four tasks other than
   simulate, Haiku validate_problem and validate_plan, validate_problem for all five
   hosted open models, solve for the two 35B models).
 - **Priced 5:1:** below 1 with its whole interval in one cell (Qwen3.5-397B simulate 0.82
   [0.69, 0.97]); point estimate below 1 in three more (Gemini validate_domain 0.78,
-  Qwen3.5-122B simulate 0.85, Qwen3.6-27B simulate 0.84); up to 8.68 elsewhere.
+  Qwen3.5-122B simulate 0.85, Qwen3.6-27B simulate 0.84); up to 8.68 elsewhere for nine models
+  and up to 65.26 for Nemotron.
 - **Do NOT** write that the tools are cheaper in tokens (Omer, 2026-12-04). Do NOT quote a
   recounted figure as the result of a capped run: say "recounted under a cap of", never
   "at a cap of". Do NOT rank or pool the models. No caching discount is applied.
@@ -3777,6 +3825,16 @@ Input is summed over the trial's requests. Answer = output that is not thinking 
 | Qwen3.5-397B | validate_plan | tools | 3000 | 2975 | 2.03 | 11,981 | 8,950 | 0 | 1,487 |
 | Qwen3.5-397B | simulate | no tools | 300 | 105 | 1.00 | 1,457 | 401 | 0 | 4,502 |
 | Qwen3.5-397B | simulate | tools | 300 | 106 | 1.50 | 9,800 | 5,662 | 0 | 1,957 |
+| Nemotron-3-Nano-30B | solve | no tools | 300 | 1 | 1.00 | 1,144 | 0 | 0 | 2,279 |
+| Nemotron-3-Nano-30B | solve | tools | 300 | 68 | 8.68 | 79,688 | 0 | 0 | 7,732 |
+| Nemotron-3-Nano-30B | validate_domain | no tools | 360 | 196 | 1.00 | 780 | 0 | 0 | 7 |
+| Nemotron-3-Nano-30B | validate_domain | tools | 360 | 285 | 2.34 | 12,835 | 0 | 0 | 998 |
+| Nemotron-3-Nano-30B | validate_problem | no tools | 600 | 390 | 1.00 | 1,116 | 0 | 0 | 7 |
+| Nemotron-3-Nano-30B | validate_problem | tools | 600 | 324 | 4.75 | 38,629 | 0 | 0 | 3,588 |
+| Nemotron-3-Nano-30B | validate_plan | no tools | 3000 | 1593 | 1.00 | 1,312 | 0 | 0 | 7 |
+| Nemotron-3-Nano-30B | validate_plan | tools | 3000 | 1232 | 6.33 | 56,331 | 0 | 0 | 6,317 |
+| Nemotron-3-Nano-30B | simulate | no tools | 300 | 7 | 1.00 | 1,413 | 0 | 0 | 2,982 |
+| Nemotron-3-Nano-30B | simulate | tools | 300 | 1 | 7.34 | 64,543 | 0 | 0 | 7,826 |
 
 #### 2. Tools over no tools, per trial
 
@@ -3829,6 +3887,11 @@ Generated = thinking + answer. Priced = input + 5 x generated. 95% intervals ove
 | Qwen3.5-397B | validate_problem | 9.09 [8.28, 10.15] | – | 2.10 [1.44, 3.21] | 6.64 [5.67, 7.71] | 3.99 [3.00, 5.30] |
 | Qwen3.5-397B | validate_plan | 8.85 [8.06, 9.89] | – | 0.85 [0.75, 0.97] | 4.35 [3.99, 4.81] | 1.93 [1.74, 2.16] |
 | Qwen3.5-397B | simulate | 6.73 [5.22, 8.61] | – | 0.43 [0.38, 0.50] | 1.97 [1.60, 2.43] | 0.82 [0.69, 0.97] |
+| Nemotron-3-Nano-30B | solve | 69.64 [62.81, 77.84] | – | 3.39 [2.26, 5.85] | 25.53 [19.23, 35.14] | 9.44 [6.49, 15.20] |
+| Nemotron-3-Nano-30B | validate_domain | 16.46 [13.50, 20.26] | – | 142.64 [94.88, 199.81] | 17.58 [14.40, 21.60] | 21.88 [17.72, 26.94] |
+| Nemotron-3-Nano-30B | validate_problem | 34.61 [30.18, 39.54] | – | 512.64 [386.54, 642.50] | 37.59 [32.75, 42.91] | 49.14 [42.63, 55.93] |
+| Nemotron-3-Nano-30B | validate_plan | 42.93 [32.87, 53.87] | – | 902.43 [630.71, 1202.50] | 47.49 [36.63, 59.36] | 65.26 [50.18, 81.59] |
+| Nemotron-3-Nano-30B | simulate | 45.66 [37.17, 54.76] | – | 2.62 [1.88, 3.58] | 16.47 [13.20, 20.15] | 6.35 [5.05, 7.90] |
 
 #### 3. Per right answer, and the break-even output price
 
@@ -3881,6 +3944,11 @@ Break-even = the price of an output token, in input tokens, at which the two arm
 | Qwen3.5-397B | validate_problem | 4.84 [4.04, 5.83] | 2.91 [2.17, 3.95] | none [none, none] | none [none, none] |
 | Qwen3.5-397B | validate_plan | 4.13 [3.73, 4.61] | 1.83 [1.63, 2.07] | 42.1 [22.4, 256.9] | 30.3 [17.6, 86.6] |
 | Qwen3.5-397B | simulate | 1.95 [1.35, 2.67] | 0.81 [0.58, 1.07] | 3.3 [2.3, 4.7] | 3.2 [1.7, 5.8] |
+| Nemotron-3-Nano-30B | solve | 0.38 [0.23, 1.52] | 0.14 [0.08, 0.61] | none [none, none] | 0.0 [0.0, 2.2] |
+| Nemotron-3-Nano-30B | validate_domain | 12.09 [8.87, 16.01] | 15.05 [11.07, 19.77] | none [none, none] | none [none, none] |
+| Nemotron-3-Nano-30B | validate_problem | 45.25 [33.98, 61.87] | 59.15 [44.07, 80.92] | none [none, none] | none [none, none] |
+| Nemotron-3-Nano-30B | validate_plan | 61.41 [35.18, 116.56] | 84.39 [48.22, 159.60] | none [none, none] | none [none, none] |
+| Nemotron-3-Nano-30B | simulate | 115.26 [39.02, 199.95] | 44.46 [15.62, 76.57] | none [none, none] | none [none, none] |
 
 #### 4. Right, and every response within an output cap
 
@@ -3978,6 +4046,16 @@ The cap counts thinking and answer together, per response. A recount of the same
 | Qwen3.5-397B | validate_plan | tools | 3000 | 2975 | 2975 | 2975 | 2638 |
 | Qwen3.5-397B | simulate | no tools | 300 | 105 | 105 | 87 | 32 |
 | Qwen3.5-397B | simulate | tools | 300 | 106 | 106 | 105 | 93 |
+| Nemotron-3-Nano-30B | solve | no tools | 300 | 1 | 1 | 1 | 1 |
+| Nemotron-3-Nano-30B | solve | tools | 300 | 68 | 68 | 68 | 68 |
+| Nemotron-3-Nano-30B | validate_domain | no tools | 360 | 196 | 196 | 196 | 196 |
+| Nemotron-3-Nano-30B | validate_domain | tools | 360 | 285 | 285 | 285 | 285 |
+| Nemotron-3-Nano-30B | validate_problem | no tools | 600 | 390 | 390 | 390 | 390 |
+| Nemotron-3-Nano-30B | validate_problem | tools | 600 | 324 | 324 | 323 | 315 |
+| Nemotron-3-Nano-30B | validate_plan | no tools | 3000 | 1593 | 1593 | 1593 | 1593 |
+| Nemotron-3-Nano-30B | validate_plan | tools | 3000 | 1232 | 1232 | 1222 | 1147 |
+| Nemotron-3-Nano-30B | simulate | no tools | 300 | 7 | 7 | 6 | 5 |
+| Nemotron-3-Nano-30B | simulate | tools | 300 | 1 | 1 | 1 | 1 |
 
 ## Matched run — solve and simulate, no tools and both tool arms collected in one job (added 2026-11-26; registered, `reference/matched_run_prereg.md`; in no tex yet)
 
