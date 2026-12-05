@@ -492,13 +492,32 @@ bootstrap intervals.}
   \item RQ3: tool right and answer wrong in 0.0--5.8\% on four tasks; on simulate 27.1\% (Gemini), 33.6\% (GPT), 49.8\% (Haiku), 50.0\% (Sonnet).
   \item Simulate, answers over the visible cap (counted wrong), no tools / tools, of 300: GPT 66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72.
 \end{itemize}
-% TODO(Omer): conclude when the open models complete too. The hosted open-weight models
-% are still running; their rows join this section when their frozen analysis is run.
+% TODO(Omer): conclude when the open models complete too. Four of the six hosted
+% open-weight models are complete and read (Table hosted-open, bullets below); Qwen3.6-27B
+% and Nemotron-3-Nano-30B are still being collected, and their rows join the table when
+% their frozen analysis is run.
+
+\noindent\textbf{Hosted open-weight models (four of six complete, 2026-12-05).}
+\begin{itemize}
+  \item Six open-weight models served by a host and reached through the same gateway, at the settings of the open-weight rows: thinking off, temperature 0, the 16{,}384-token window, the answer cap alone (8{,}192 tokens on solve, 6{,}144 elsewhere); 4{,}560 trials per arm and model.
+  \item Complete and read: Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B (Table~\ref{tab:hosted-open}). Still being collected: Qwen3.6-27B, Nemotron-3-Nano-30B.
+  \item RQ1, no tools: solve 68.3--86.3\%; validate\_domain 38.1--77.5\%; validate\_problem 66.3--73.5\%; validate\_plan 90.0--94.0\%; simulate 32.3--35.7\%.
+  \item RQ1, the three validation tasks: tools ahead for all four, holding after Holm; validate\_domain $+20.8$ to $+61.7$, validate\_problem $+21.8$ to $+30.0$, validate\_plan $+5.2$ to $+8.4$; with tools 94.8--100.0\% right.
+  \item RQ1, solve: tools ahead for Qwen3.5-122B ($+16.7$ $[+8.3, +26.3]$); no difference shown for the other three ($+4.7$ to $+7.3$, intervals reaching zero).
+  \item RQ1, simulate: no model has tools ahead; the unaided arm is ahead for Qwen3.6-35B ($-10.3$) and Qwen3.5-35B ($-11.7$), holding after Holm; no difference shown for the two larger models.
+  \item RQ2: the right tool called in 72.0--100\% of trials; lowest for the two 35B models on solve (77.3, 72.0\%) and validate\_plan (88.3, 87.9\%; no call in 350 and 363 of 3{,}000 trials); the two larger models 93.7--100\%. On solve only 12.0--27.0\% call the planner and nothing else.
+  \item RQ3: tool right and answer wrong in 0.0--2.6\% on the three validation tasks, 6.7--14.1\% on solve, 63.9--77.0\% on simulate; on simulate 124--144 of the lost answers per model ended with no room left in the window.
+  \item Hosted Qwen3.6-35B beside the cluster run of the same model (descriptive, 5-point margin): criterion met in 6 of 10 task-and-arm cells, unresolved in 3; simulate with tools $-6.0$ $[-10.7, -1.3]$ (not after Holm).
+\end{itemize}
+% TODO(Omer): where this block sits is yours (here, or a subsection of its own). The rows
+% are never pooled or ranked with the frontier models or with the cluster runs.
+% Figures: development/NUMBERS.md, block "Hosted open models"; generator
+% tools/reanalysis/hosted_open_runs_tex.py.
 
 \noindent\textbf{Note for discussion: the output cap (post hoc, 2026-12-03).}
 \begin{itemize}
   \item The frontier rows ran with room to think: up to 16{,}384 thinking tokens per response beside the answer cap. The open-weight rows ran with thinking off under the answer cap alone (8{,}192 tokens on solve, 6{,}144 elsewhere).
-  \item PlanBench, the same four models (not in the paper yet), as run: 96.0--100.0\% right without tools in both domains.
+  \item PlanBench, the same four models (Table~\ref{tab:pb-frontier}), as run: 96.0--100.0\% right without tools in both domains.
   \item The same answers recounted under a cap of 4{,}096 output tokens per response (thinking and answer together), Mystery, right of 600. No tools: GPT 600, Sonnet 597, Haiku 453, Gemini 300. With tools: GPT 600, Sonnet 599, Haiku 594, Gemini 585.
   \item Median thinking tokens per unaided Mystery answer: GPT 105, Sonnet 874, Haiku 2{,}419, Gemini 4{,}070.
   \item Single-task, unaided trials with a response over 4{,}096 output tokens: simulate 35--71\% for all four; Gemini 10--31\% on the other four tasks; Haiku 17\% on solve; otherwise under 6\%.
@@ -573,6 +592,72 @@ being counted wrong. Each model is its own corpus: the rows are not ranked again
 other or against the open-weight models.}
 \label{tab:frontier}
 \end{table*}
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Delivered right (\%)}} & \textbf{Paired difference} &
+\multicolumn{2}{c}{\textbf{Right tool (\%)}} & \multicolumn{2}{c}{\textbf{Tool right,}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+\textbf{Model} & \textbf{Task} & \textbf{no-tools} & \textbf{+tool} &
+\textbf{+tool $-$ no-tools} & \textbf{called} & \textbf{alone} &
+\multicolumn{2}{c}{\textbf{answer wrong (\%)}} \\
+\midrule
+% rows generated by tools/reanalysis/hosted_open_runs_tex.py (tex/hosted_open_runs_main.tex)
+% from the outputs of the two frozen analyses of the hosted runs (package hashes
+% 8353f75e... for Qwen3.6-35B and 729e7e61... for the others). Never edit a number by hand.
+% The two note rows are written by the generator for the runs that are not complete; run
+% the frozen analysis and the generator again when they are, and paste again.
+Qwen3.6-35B & \emph{solve} & $68.3$ {\scriptsize$[56.0,\,79.7]$} & $75.7$ {\scriptsize$[69.0,\,82.3]$} & $+7.3$ {\scriptsize$[-0.7,\,+15.7]$} & $77.3$ {\scriptsize$[69.3,\,85.0]$} & $24.0$ & $32$ / $227$ & $14.1$ \\
+ & \emph{validate\_domain} & $77.5$ {\scriptsize$[69.2,\,85.3]$} & $98.9$ {\scriptsize$[97.5,\,100.0]$} & $+21.4$ {\scriptsize$[+13.3,\,+30.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $2$ / $358$ & $0.6$ \\
+ & \emph{validate\_problem} & $72.8$ {\scriptsize$[68.0,\,77.0]$} & $94.8$ {\scriptsize$[92.5,\,96.8]$} & $+22.0$ {\scriptsize$[+18.5,\,+25.7]$} & $95.0$ {\scriptsize$[93.0,\,96.8]$} & $91.5$ & $13$ / $556$ & $2.3$ \\
+ & \emph{validate\_plan} & $90.0$ {\scriptsize$[87.0,\,93.0]$} & $98.1$ {\scriptsize$[97.1,\,99.0]$} & $+8.1$ {\scriptsize$[+5.2,\,+11.1]$} & $88.3$ {\scriptsize$[80.6,\,94.1]$} & $87.7$ & $4$ / $2610$ & $0.2$ \\
+ & \emph{simulate} & $34.7$ {\scriptsize$[20.7,\,49.7]$} & $24.3$ {\scriptsize$[14.0,\,35.7]$} & $-10.3$ {\scriptsize$[-17.0,\,-3.7]$} & $91.3$ {\scriptsize$[87.7,\,94.7]$} & $86.0$ & $199$ / $259$ & $76.8$ \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $69.7$ {\scriptsize$[57.0,\,81.0]$} & $74.3$ {\scriptsize$[65.0,\,83.0]$} & $+4.7$ {\scriptsize$[-3.7,\,+12.7]$} & $72.0$ {\scriptsize$[62.0,\,82.0]$} & $27.0$ & $21$ / $214$ & $9.8$ \\
+ & \emph{validate\_domain} & $75.6$ {\scriptsize$[66.1,\,84.2]$} & $96.4$ {\scriptsize$[91.9,\,99.4]$} & $+20.8$ {\scriptsize$[+11.1,\,+31.1]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $6$ / $353$ & $1.7$ \\
+ & \emph{validate\_problem} & $73.5$ {\scriptsize$[69.3,\,77.2]$} & $95.3$ {\scriptsize$[93.3,\,97.2]$} & $+21.8$ {\scriptsize$[+18.8,\,+25.2]$} & $96.5$ {\scriptsize$[95.2,\,97.8]$} & $93.2$ & $15$ / $568$ & $2.6$ \\
+ & \emph{validate\_plan} & $90.0$ {\scriptsize$[86.6,\,93.1]$} & $98.4$ {\scriptsize$[97.1,\,99.3]$} & $+8.4$ {\scriptsize$[+5.4,\,+11.8]$} & $87.9$ {\scriptsize$[80.0,\,93.6]$} & $87.2$ & $2$ / $2605$ & $0.1$ \\
+ & \emph{simulate} & $35.7$ {\scriptsize$[21.3,\,50.7]$} & $24.0$ {\scriptsize$[15.3,\,33.3]$} & $-11.7$ {\scriptsize$[-20.7,\,-3.3]$} & $91.7$ {\scriptsize$[88.0,\,95.0]$} & $85.0$ & $198$ / $257$ & $77.0$ \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $71.7$ {\scriptsize$[59.0,\,83.0]$} & $88.3$ {\scriptsize$[81.0,\,94.7]$} & $+16.7$ {\scriptsize$[+8.3,\,+26.3]$} & $93.7$ {\scriptsize$[82.7,\,100.0]$} & $12.0$ & $35$ / $300$ & $11.7$ \\
+ & \emph{validate\_domain} & $38.1$ {\scriptsize$[24.7,\,52.5]$} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $+61.7$ {\scriptsize$[+47.2,\,+74.7]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $1$ / $360$ & $0.3$ \\
+ & \emph{validate\_problem} & $66.3$ {\scriptsize$[59.8,\,72.7]$} & $96.3$ {\scriptsize$[94.3,\,98.2]$} & $+30.0$ {\scriptsize$[+22.5,\,+37.5]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ & $1$ / $579$ & $0.2$ \\
+ & \emph{validate\_plan} & $91.7$ {\scriptsize$[88.3,\,94.7]$} & $99.6$ {\scriptsize$[99.1,\,100.0]$} & $+7.9$ {\scriptsize$[+4.9,\,+11.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $0$ / $2989$ & $0.0$ \\
+ & \emph{simulate} & $32.3$ {\scriptsize$[18.3,\,47.7]$} & $25.7$ {\scriptsize$[17.0,\,34.3]$} & $-6.7$ {\scriptsize$[-20.0,\,+6.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.3$ & $213$ / $290$ & $73.4$ \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $86.3$ {\scriptsize$[78.0,\,93.3]$} & $93.3$ {\scriptsize$[87.7,\,98.0]$} & $+7.0$ {\scriptsize$[-1.0,\,+15.7]$} & $94.7$ {\scriptsize$[84.3,\,100.0]$} & $17.3$ & $20$ / $300$ & $6.7$ \\
+ & \emph{validate\_domain} & $57.2$ {\scriptsize$[42.5,\,71.7]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+42.8$ {\scriptsize$[+28.3,\,+57.5]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $0$ / $360$ & $0.0$ \\
+ & \emph{validate\_problem} & $71.0$ {\scriptsize$[66.5,\,75.2]$} & $97.3$ {\scriptsize$[95.8,\,98.7]$} & $+26.3$ {\scriptsize$[+21.7,\,+31.2]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $97.3$ & $9$ / $593$ & $1.5$ \\
+ & \emph{validate\_plan} & $94.0$ {\scriptsize$[90.9,\,96.6]$} & $99.2$ {\scriptsize$[98.1,\,99.9]$} & $+5.2$ {\scriptsize$[+2.8,\,+7.9]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $98.9$ & $4$ / $2979$ & $0.1$ \\
+ & \emph{simulate} & $35.0$ {\scriptsize$[21.3,\,50.0]$} & $35.3$ {\scriptsize$[24.0,\,47.3]$} & $+0.3$ {\scriptsize$[-10.0,\,+9.7]$} & $99.3$ {\scriptsize$[98.0,\,100.0]$} & $99.3$ & $188$ / $294$ & $63.9$ \\
+\addlinespace
+\multicolumn{9}{@{}l}{Qwen3.6-27B: \emph{trials are still being collected; the rows are added when both arms are complete}} \\
+\addlinespace
+\multicolumn{9}{@{}l}{Nemotron-3-Nano-30B: \emph{trials are still being collected; the rows are added when both arms are complete}} \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption is factual and minimal; the wording of the conditions is yours.
+\caption{Open-weight models served by a host, on the five tasks (delivered final
+answers). Each model was run in two arms, without tools and with the seven tools offered
+under the three plain wordings, on the same $4{,}560$ trials in each arm as in
+Table~\ref{tab:frontier}. \emph{Delivered right}, \emph{Paired difference} and \emph{Tool
+right, answer wrong} are as in Table~\ref{tab:frontier}. \emph{Right tool, called}: share
+of the tool-arm trials that called the task's tool, alone or with others; \emph{alone}:
+share that called it and no other, the measure Table~\ref{tab:frontier} shows. Brackets
+are 95\% domain-cluster bootstrap intervals. No row carries a $\dagger$: every interval
+that excludes zero also holds after the Holm adjustment across the five tasks of a model.
+The models were reached through the same inference gateway, at the settings of the
+open-weight rows of the other tables: thinking off, temperature 0, a $16{,}384$-token
+window, and an answer cap of $8{,}192$ tokens on \emph{solve} and $6{,}144$ on the other
+tasks. The host does not state the build or the precision of the weights. Two models of
+the group are not complete, and their rows are added when their trials are. Each model
+is its own corpus: the rows are not ranked against each other, against the frontier
+models or against the open-weight models run on our cluster.}
+\label{tab:hosted-open}
+\end{table*}
 
 \section{External Check on PlanBench}
 \label{sec:planbench}
@@ -581,6 +666,71 @@ other or against the open-weight models.}
   \item The gain comes from the tools, not from the added instructions.
   \item The registered PlanBench study as filed; the instruction ladder and distortion analysis go to the supplement.
 \end{itemize}
+
+\noindent\textbf{PlanBench with the four frontier models (read 2026-12-03).}
+\begin{itemize}
+  \item The same four models as in Frontier Models, through the same gateway at their single-task settings: plan generation, Blocksworld and Mystery Blocksworld, 600 instances per domain and arm, tools against matched no tools (Table~\ref{tab:pb-frontier}).
+  \item No tools: 96.0--100.0\% of instances right in both domains for all four.
+  \item With tools: 99.0--100.0\%.
+  \item One difference holds after Holm: Haiku on Mystery, $+3.7$ $[+2.0, +5.3]$ (96.0 $\to$ 99.7\%). Haiku on Blocksworld $+0.8$ $[+0.1, +1.6]$, not after Holm. No difference shown in the other six cells.
+  \item The planner was called in 91.5--100\% of the tool-arm trials, except on Blocksworld for Gemini (47.0\%) and Sonnet (65.0\%).
+  \item The benchmark is at its ceiling for these models and leaves the tools no room to add.
+  \item The same answers recounted under a cap of 4{,}096 output tokens: note on the output cap in Frontier Models.
+  \item The hosted open-weight models have not been run on PlanBench.
+\end{itemize}
+% TODO(Omer): the three bullets at the top of this section and the two tables below
+% (the filed Haiku 4.5 study, the published GPT-4 row) describe the filed study and are
+% unchanged. Yours to decide: keep them as context, move them to the supplement, or drop
+% them. The filed study and this run are two experiments (the model generation, the
+% thinking setting and the output cap all differ): their rates are not set side by side
+% as one comparison. Figures: development/NUMBERS.md, block "PlanBench through the
+% gateway"; generator tools/reanalysis/planbench_hub_tex.py.
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Right (\%)}} & \textbf{Paired difference} &
+\textbf{One arm only} & \textbf{$p$} & \textbf{Planner} \\
+\cmidrule(lr){3-4}
+\textbf{Model} & \textbf{Domain} & \textbf{no-tools} & \textbf{+tool} &
+\textbf{+tool $-$ no-tools} & \textbf{+tool / no-tools} & \textbf{(Holm)} &
+\textbf{called (\%)} \\
+\midrule
+% rows generated by tools/reanalysis/planbench_hub_tex.py (tex/planbench_hub_main.tex) from
+% the output of the frozen analysis of PlanBench through the gateway (package hash
+% 5f508e9c...). Never edit a number by hand.
+GPT~6.2 Sol & Blocksworld & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $100.0$ \\
+ & Mystery & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $100.0$ \\
+\addlinespace
+Gemini~3.1 Pro & Blocksworld & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $47.0$ \\
+ & Mystery & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $99.0$ {\scriptsize$[97.8,\,99.5]$} & $-0.7$ {\scriptsize$[-1.6,\,+0.3]$} & $2$ / $6$ & $0.58$ & $91.5$ \\
+\addlinespace
+Claude Haiku~5.5 & Blocksworld & $99.2$ {\scriptsize$[98.1,\,99.6]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.8$ {\scriptsize$[+0.1,\,+1.6]$}$^{\dagger}$ & $5$ / $0$ & $0.062$ & $96.0$ \\
+ & Mystery & $96.0$ {\scriptsize$[94.1,\,97.3]$} & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $+3.7$ {\scriptsize$[+2.0,\,+5.3]$} & $24$ / $2$ & $2.1\times10^{-5}$ & $95.7$ \\
+\addlinespace
+Claude Sonnet~5.5 & Blocksworld & $99.5$ {\scriptsize$[98.5,\,99.8]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.5$ {\scriptsize$[-0.1,\,+1.1]$} & $3$ / $0$ & $0.5$ & $65.0$ \\
+ & Mystery & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $99.8$ {\scriptsize$[99.1,\,100.0]$} & $+0.2$ {\scriptsize$[-0.4,\,+0.7]$} & $2$ / $1$ & $1$ & $94.3$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{The hosted open-weight models have not been run on PlanBench.}} \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption is factual and minimal; the wording of the conditions is yours.
+\caption{PlanBench plan generation with the four frontier models, tools against matched
+no tools \citep{valmeekam2023planbench}. Cells are the percentage of the $600$ instances
+of a domain whose delivered plan validates, with Wilson 95\% intervals, graded by the
+benchmark's script using VAL \citep{howey2004val}. \emph{Paired difference}: tools minus
+no tools, paired on the instance, in points, with a 95\% interval. \emph{One arm only}:
+instances right with tools and wrong without, and the reverse. \emph{$p$ (Holm)}:
+exact McNemar test, Holm-adjusted across the two domains of a model. $\dagger$: the
+interval excludes zero and the adjusted $p$ is $0.05$ or more. \emph{Planner called}:
+share of the tool-arm trials that called the planner. Each model ran at its single-task
+settings, through the same gateway, and is its own corpus: the rows are not ranked
+against each other or set against the earlier study of Claude Haiku~4.5
+(Tables~\ref{tab:pb-nt} and~\ref{tab:pb-wt}).}
+\label{tab:pb-frontier}
+\end{table*}
 \begin{table}[t]
 \centering
 \small

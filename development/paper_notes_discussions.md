@@ -1845,3 +1845,22 @@
   window. The right tool is called in 72 to 100% of trials (lowest on solve for the two
   35B models). Still collecting: Qwen3.6-27B (13 no-tools rows to fill after its tools
   arm) and Nemotron-3-Nano. Not in the paper file yet.
+- **Completed hosted results put into the paper file (2026-12-05, a new main session;
+  branch `paper/hosted-open-planbench`).** Omer's Overleaf edits of 2026-12-05 were pulled
+  first (an abstract draft in prose with XX placeholders, comments in Introduction and
+  Related Work). Added, as generated rows with results bullets and `% TODO(Omer)` marks,
+  no paragraph written or changed: (1) Table `tab:hosted-open` in Frontier Models, the
+  four complete hosted open models (Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B,
+  Qwen3.5-397B), with a note row each for Qwen3.6-27B and Nemotron-3-Nano-30B and no
+  number of theirs; generator `tools/reanalysis/hosted_open_runs_tex.py`, all 20 rows
+  compared with `NUMBERS.md` figure by figure. The table shows the right tool called
+  (with its interval) and called alone, because on solve the two differ widely (called
+  72.0 to 94.7%, alone 12.0 to 27.0%). (2) Table `tab:pb-frontier` in External Check on
+  PlanBench, the four frontier models, with a note row that the hosted open models are
+  not run; generator `tools/reanalysis/planbench_hub_tex.py`. The filed Haiku 4.5 tables
+  and the published GPT-4 row stand unchanged under a TODO. Asked of Omer, each built
+  with a default that is cheap to change: where the hosted open models sit (default:
+  in Frontier Models, their own table), what happens to the filed PlanBench tables
+  (default: left in place), whether the open models' PlanBench starts (default: not
+  started). Run state at 13:27 UTC: Qwen3.6-27B tools 4,332 and no-tools 4,547 of 4,560;
+  Nemotron tools 4,145, no-tools 4,560; both alive.
