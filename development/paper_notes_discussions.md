@@ -2033,3 +2033,42 @@
   branch `paper/nemotron`: six rows in Table `tab:pb-frontier` (generator extended; a
   note row names the three models still running), bullets, the `NUMBERS.md` block.
   Qwen3.5-397B, Qwen3.6-27B and Nemotron-3-Nano-30B are still in their tools arms.
+- **Narrative reworded (Omer, 2026-12-05, evening: "Reword").** Two results read after
+  the narrative was agreed did not fit its first wording: Nemotron-3-Nano-30B calls the
+  right validator and then keeps calling tools until the turn limit (verdicts with tools
+  41.1 to 79.2% right), and on PlanBench the hosted open models are weak alone and gain
+  nothing because they almost never call the planner (3, 2 and 0 of 1,200 trials).
+  Asked whether to reword the sentences or to name the exceptions beside them, Omer
+  asked for a suggestion and took it. Suggestion and reason: both cases are one
+  mechanism (the tool was right; the model did not call it or did not stop to answer),
+  which is what RQ2 and RQ3 measure, so the sentences say it and RQ1 depends on RQ2 and
+  RQ3 openly. **The wording the paper follows now.** The claim in one line: a correct
+  tool helps only as far as the model calls it and carries its result into the answer.
+  (1) Checking: when a model calls the validator and then answers, its verdict is right
+  (nine of the ten API models). (2) Planning: the tools add where the model is weak
+  alone and calls the planner; nothing at the frontier on problems this small, and
+  nothing where the model does not call. (3) Tracing: the tools do not help; a correct
+  tool result still has to reach the answer, and long results mostly do not. Changed on
+  branch `paper/narrative-reword`: the narrative comment at the top of `main.tex`, the
+  Introduction's RQ1 contribution, the lead of RQ1, the Discussion and the Conclusion
+  bullets; the two `% TODO(Omer)` marks on the sentences are resolved. No number, table
+  or figure changed. `paper_outline.md` holds both wordings.
+- **PlanBench, hosted open models: all six read (2026-12-05, about 22:45 UTC).** The
+  graded runs of Nemotron-3-Nano-30B (20:37 UTC), Qwen3.6-27B (21:17) and Qwen3.5-397B
+  (22:25) ended with 1,200 rows in each arm; each was checked, graded with the
+  benchmark's script and read with the frozen analysis, which reproduced the seven
+  models read before exactly. No hosted run is left running. **Calling differs by
+  model, and the gain follows it.** Qwen3.5-397B calls the planner in 34.0% of
+  Blocksworld and 56.2% of Mystery trials: Mystery 3.7 to 43.2% (+39.5 [+35.4, +43.6],
+  after Holm), Blocksworld no difference shown (+2.2 [-2.3, +6.7]; 61.7% alone).
+  Qwen3.6-27B calls in 21.5% and 7.3%: +5.5 [+1.5, +9.5] and +5.3 [+2.8, +7.8], both
+  after Holm. Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B and Nemotron call in 3, 2, 0 and 0
+  of 1,200 trials and gain nothing; for them Blocksworld is lower with the tools offered
+  (-4.3, -5.2, -7.0, -6.0, each after Holm), a difference between two system messages.
+  Nemotron: 7.2 to 1.2% on Blocksworld, 0.3% on Mystery in both arms. This is the
+  reworded narrative's second sentence on a public benchmark: weak alone and calling, a
+  gain; weak alone and not calling, none. In the paper on branch
+  `paper/narrative-reword` (pull request 169): twelve rows for the six models in Table
+  `tab:pb-frontier`, the section's bullets rewritten for six models, the three narrative
+  clauses that named "the open models on PlanBench" corrected (four of six do not call),
+  the `NUMBERS.md` block.

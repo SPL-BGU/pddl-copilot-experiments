@@ -22,6 +22,21 @@ frontier PlanBench were read; the bullets of `paper/main.tex` are revised to it)
 3. They do not help on traces: a correct tool result still has to reach the answer, and
    long results mostly do not.
 
+**Reworded the same evening (Omer: "Reword"), after Nemotron-3-Nano-30B and the open
+models' PlanBench were read.** The claim in one line: a correct tool helps only as far as
+the model calls it and carries its result into the answer.
+
+1. Checking: when a model calls the validator and then answers, its verdict is right
+   (nine of the ten API models; Nemotron-3-Nano-30B calls and does not stop).
+2. Planning: the tools add where the model is weak alone and calls the planner. They add
+   nothing at the frontier on problems this small, and nothing where the model does not
+   call (the open models on PlanBench).
+3. Tracing: the tools do not help. A correct tool result still has to reach the answer,
+   and long results mostly do not.
+
+The reworded sentences are the ones the paper follows; the three above them are the
+first wording.
+
 **Lead data changed on 2026-12-05 (Omer):** the Results lead with the runs made through
 the API (four frontier models, the hosted open-weight models); the three cluster models
 follow as a supporting block (the smaller models, the steered prompt, problem size).
