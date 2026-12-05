@@ -1772,6 +1772,16 @@
     ten and the no-tools arm of the rest).
   Whether the tools arm is run on the other thirty (about 15 dollars, nearly all GPT)
   is asked of Omer.
+- **ACPBench Hard ablation, hosted Qwen3.5-397B (ended 11:01 UTC on 2026-12-05; the
+  first ten dev questions per task, right of 80; no charge).** No tools with the
+  counting note: 46 (42 before the note; applicability 1 to 4, the rest unchanged, and
+  validation stays at 6). Tools with the recipe: 15, a tool in all 80 trials, 33 trials
+  without an answer (22 used up the ten rounds, 11 ran out of window). Recipe with 20
+  rounds and a 32,768-token window: 27, 18 trials without an answer. Its own domain
+  passes the validator at the first call in 30 to 34 of 80 under the firm and the
+  recipe wordings and at some call in 65 to 77. **For this model every tools set-up is
+  far below no tools: 46 without, then 25 (plainer), 19 (firm), 15 (recipe), 27 (recipe
+  with more room).** More room recovers part of the loss; the recipe does not.
 - **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
   per arm and were read with the frozen open-model analysis through the wrapper; no
   tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
