@@ -1690,7 +1690,7 @@
   better recipe and run it with GPT Sol too; perhaps reducing the thinking can help; I
   want an ablation pilot to see how we should tweak the benchmark; you are free to
   propose and launch your proposed set-ups, and afterwards we decide").** Launched
-  2026-12-05, 08:30 UTC, on the same 80 dev questions (10 per task), driver commit
+  2026-12-05, about 08:10 UTC, on the same 80 dev questions (10 per task), driver commit
   `5061f31`, results under `results/acpbench-ablation/`:
   - *Variant "recipe"* (both arms): both arms are told that positions in a sequence
     count from 0; the tools arm gets the writing steps in short and one recipe per kind
@@ -1703,6 +1703,14 @@
     ten rounds and the window).
   - *Money:* stops of 5 dollars per Haiku set-up and 12 per GPT set-up (estimate for
     GPT: about 13 dollars for both set-ups at list prices).
+  - *The low-thinking set-up was started twice.* The first start added the field where
+    the SDK call is assembled; the runner halts when the body on the wire is not the
+    request it built, so GPT's start stopped after 4 requests with no row (booked at the
+    worst case, 1.00 dollar; the real cost is cents) and Haiku's was stopped before it
+    sent any. The field is now added where the request is built (driver commit `44d791d`
+    in a second worktree, `hub-acpbench-b`, so that the code of the pilots in progress
+    is not touched). Its rows are under `acpbench-ablation/recipe-low/`; the folder
+    `recipe-lowthink/` holds the failed start and no row.
 - **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
   per arm and were read with the frozen open-model analysis through the wrapper; no
   tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
