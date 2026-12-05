@@ -2033,3 +2033,23 @@
   branch `paper/nemotron`: six rows in Table `tab:pb-frontier` (generator extended; a
   note row names the three models still running), bullets, the `NUMBERS.md` block.
   Qwen3.5-397B, Qwen3.6-27B and Nemotron-3-Nano-30B are still in their tools arms.
+- **Narrative reworded (Omer, 2026-12-05, evening: "Reword").** Two results read after
+  the narrative was agreed did not fit its first wording: Nemotron-3-Nano-30B calls the
+  right validator and then keeps calling tools until the turn limit (verdicts with tools
+  41.1 to 79.2% right), and on PlanBench the hosted open models are weak alone and gain
+  nothing because they almost never call the planner (3, 2 and 0 of 1,200 trials).
+  Asked whether to reword the sentences or to name the exceptions beside them, Omer
+  asked for a suggestion and took it. Suggestion and reason: both cases are one
+  mechanism (the tool was right; the model did not call it or did not stop to answer),
+  which is what RQ2 and RQ3 measure, so the sentences say it and RQ1 depends on RQ2 and
+  RQ3 openly. **The wording the paper follows now.** The claim in one line: a correct
+  tool helps only as far as the model calls it and carries its result into the answer.
+  (1) Checking: when a model calls the validator and then answers, its verdict is right
+  (nine of the ten API models). (2) Planning: the tools add where the model is weak
+  alone and calls the planner; nothing at the frontier on problems this small, and
+  nothing where the model does not call. (3) Tracing: the tools do not help; a correct
+  tool result still has to reach the answer, and long results mostly do not. Changed on
+  branch `paper/narrative-reword`: the narrative comment at the top of `main.tex`, the
+  Introduction's RQ1 contribution, the lead of RQ1, the Discussion and the Conclusion
+  bullets; the two `% TODO(Omer)` marks on the sentences are resolved. No number, table
+  or figure changed. `paper_outline.md` holds both wordings.
