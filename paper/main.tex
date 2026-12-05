@@ -78,6 +78,11 @@
 % distinct from Wilson intervals [a, b] by design; see the Metrics subsection.
 \newcommand{\cbnd}[2]{\ensuremath{\langle #1,\,#2\rangle}}
 
+% Outline mode: the tables and figures of a section are printed before the next section
+% starts, so that they stand next to their bullets. Before submission, make this macro
+% empty (\newcommand{\outlineflush}{}) and let the floats find their own places.
+\newcommand{\outlineflush}{\clearpage}
+
 \begin{document}
 
 \maketitle
@@ -278,6 +283,7 @@ domain-cluster bootstrap intervals.}
 \label{fig:rq1-verdicts}
 \end{figure*}
 
+\outlineflush
 \paragraph{Domain and problem validation.}
 \begin{itemize}
   \item Same question on the other two validation tasks (delivered rates not yet computed for the local models; decided not now, 2026-11-26).
@@ -372,6 +378,7 @@ hold between $36$ and $81$ trials.}
 \label{fig:rq1-solve}
 \end{figure*}
 
+\outlineflush
 \paragraph{Simulate.}
 \begin{itemize}
   \item On the task with long tool output, tools do not raise the share of correct answers (no model has tools ahead).
@@ -428,6 +435,7 @@ domain-cluster bootstrap intervals; bins hold between $30$ and $81$ trials.}
 \label{fig:rq1-simulate}
 \end{figure*}
 
+\outlineflush
 \subsection{RQ2: Does the Model Choose the Right Tool?}
 \label{sec:rq2}
 \begin{itemize}
@@ -484,6 +492,7 @@ rerun. Brackets are 95\% domain-cluster bootstrap intervals.}
 \label{tab:rq2-choice}
 \end{table*}
 
+\outlineflush
 \subsection{RQ3: Does the Model Use the Tool's Output?}
 \label{sec:rq3}
 \begin{itemize}
@@ -523,12 +532,14 @@ bootstrap intervals.}
 \label{tab:rq3-lost}
 \end{table*}
 
+\outlineflush
 \subsection{Frontier Models}
 \begin{itemize}
   \item Do the three answers hold for larger open-weight models and for frontier models, under conditions stated as different?
   \item RQ1 holds in its three parts. Checking: gains wherever the model errs alone (all five hosted open models on the three validation tasks; GPT and Haiku on domain and problem validation). Planning: tools ahead for two of the five hosted open models, and nothing added for the frontier models, which solve 98.0--99.7\% alone. Tracing: no model has tools ahead.
   \item RQ2 holds: the right tool when a call is made; whether a call is made varies.
   \item RQ3 holds: the loss grows from verdicts to plans to traces in both blocks.
+  \item Figure~\ref{fig:hosted-by-task}: both arms of every model of the two blocks, per task (the three parts of RQ1 side by side).
   \item Four models through one gateway: GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5; 4{,}560 trials per arm and model, all on 2026-12-02.
   \item RQ1, no tools: 97.1--99.7\% right on solve and validate\_plan for all four; simulate 48.0--70.3\%.
   \item RQ1, tools minus no tools, holding after Holm: GPT validate\_problem $+11.2$; Haiku validate\_domain $+10.6$ and validate\_problem $+5.8$.
@@ -574,6 +585,22 @@ bootstrap intervals.}
 % same stored answers; a model given a smaller budget might have answered differently).
 % Figures: development/NUMBERS.md, block "Output cap and response time"; generator
 % tools/reanalysis/hosted_cap_latency.py.
+\begin{figure*}[t]
+\centering
+% drawn by tools/reanalysis/hosted_runs_figure.py from the outputs of the two frozen
+% analyses of the hosted runs (the figures of Tables frontier and hosted-open). The line of
+% a model whose run is not complete is written by the generator; run the frozen analysis
+% and the generator again when it is.
+\includegraphics[width=\textwidth]{figures/hosted_runs_by_task.pdf}
+% TODO(Omer): caption is factual and minimal; the wording is yours.
+\caption{Delivered final answers that are right, without tools and with the seven tools
+offered, per task, for the four frontier models and the hosted open-weight models. Each
+mark is a rate of Table~\ref{tab:frontier} or Table~\ref{tab:hosted-open} with its 95\%
+domain-cluster bootstrap interval; the bar joins the two arms of a model. The run of
+Nemotron-3-Nano-30B is not complete, and its line is added when its trials are. Each model
+is its own corpus: the lines are in the order of the tables, which is not a ranking.}
+\label{fig:hosted-by-task}
+\end{figure*}
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -709,6 +736,7 @@ models or against the open-weight models run on our cluster.}
 \label{tab:hosted-open}
 \end{table*}
 
+\outlineflush
 \section{External Check on PlanBench}
 \label{sec:planbench}
 \begin{itemize}
@@ -840,6 +868,7 @@ the primary result. No published figures appear in this table.}
 \label{tab:pb-wt}
 \end{table}
 
+\outlineflush
 \section{Discussion}
 \begin{itemize}
   \item The three answers as one picture: the planner is not the bottleneck on these problems; the model's decision to call and its ability to carry the result are.

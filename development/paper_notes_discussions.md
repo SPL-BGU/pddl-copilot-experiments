@@ -1912,3 +1912,18 @@
   requests each, from the worktree at the frozen commit `773941b`. The calibration
   record is kept outside that worktree until the graded runs are done. Qwen3.5-397B's
   calibration was still running; Qwen3.6-27B and Nemotron follow when their turn comes.
+- **A figure of the recent single-task runs, and tables next to their sections (Omer,
+  2026-12-05).** Omer asked why he did not see the new plots and results of the frontier
+  models in the paper. Found: the paper had no figure of the frontier or hosted models
+  (its three figures show the three local models), and their wide tables were printed 6
+  to 8 pages after their text. Omer: yes to a figure and to keeping each table next to
+  its section, and "we should show the recent single task of open and frontier models"
+  that were completed recently, a model that did not complete being added when it
+  does. Done on branch `paper/hosted-27b`: Figure `fig:hosted-by-task` in Frontier
+  Models (both arms per task for the four frontier models and the hosted open models;
+  Nemotron-3-Nano-30B has its name and "being collected"; generator
+  `tools/reanalysis/hosted_runs_figure.py`, which reads only the two frozen outputs),
+  and a macro `\outlineflush` that prints a section's tables and figures before the next
+  section starts (to be emptied before submission). "Hosted" in the paper's bullets and
+  tables means the open-weight models reached through the gateway's API, as opposed to
+  the three models run on the cluster.
