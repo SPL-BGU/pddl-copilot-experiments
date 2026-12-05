@@ -12,6 +12,26 @@ The line the paper follows: clean results first; the earlier runs, the prompt fa
 the registered deviations in the supplement in full, with one sentence in the body that
 points there.
 
+**Narrative agreed with Omer on 2026-12-05** (after the hosted open models and the
+frontier PlanBench were read; the bullets of `paper/main.tex` are revised to it):
+
+1. The tools make checking reliable (the three validation tasks), when the model calls
+   them.
+2. They add to planning where the model is weak alone, and add nothing at the frontier
+   on problems this small.
+3. They do not help on traces: a correct tool result still has to reach the answer, and
+   long results mostly do not.
+
+RQ1 is answered in these three parts (checking, planning, tracing); RQ2 and RQ3 keep
+their answers and hold in the hosted open and frontier blocks too. PlanBench no longer
+carries "the direction of RQ1 holds on a public benchmark" for the current frontier
+models, which are right on 96.0 to 100.0% alone. The output-cap recount is a statement
+about effort ("the frontier models reach their unaided score by thinking a lot, and
+with tools they reach the same score with little thinking"), post hoc, a count over
+stored answers. It is not an RQ1 claim: no model was run under a smaller cap. The
+sections below keep their numbers of 2026-11-26 and 2026-12-02; where they differ from
+this narrative, the narrative and `main.tex` hold.
+
 ---
 
 ## 1. Introduction
