@@ -3329,6 +3329,8 @@ Per run and task, never pooled over runs or tasks. Trials per arm: solve 300, va
 
 ## Hosted open models — Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B and Qwen3.5-397B, tools against no tools (added 2026-12-04, two models added 2026-12-05; registered, `reference/hosted_gpt_qwen_prereg.md` sections 1 to 9 and 14)
 
+> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:hosted-open` with results bullets in Frontier Models (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/hosted_open_runs_tex.py`; all 20 rows were compared with the two tables below, figure by figure, with no mismatch. Qwen3.6-27B and Nemotron-3-Nano-30B have a note row in the table and no number.
+
 Provenance: the two frozen analyses, run on the complete runs. Hosted Qwen3.6-35B is Run B of
 `tools/reanalysis/hosted_runs.py` (package hash `8353f75e…`, run 2026-12-04); Qwen3.5-35B, Qwen3.5-122B
 and Qwen3.5-397B are Runs I, J and K of `tools/reanalysis/hosted_open_runs.py` (package hash
@@ -3424,6 +3426,8 @@ ahead for Qwen3.6-35B and Qwen3.5-35B.
 
 
 ## PlanBench through the gateway — GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5, tools against matched no tools (added 2026-12-03; registered, `reference/planbench_hub_prereg.md` on the local runner branch; in no tex yet)
+
+> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:pb-frontier` with results bullets in External Check on PlanBench (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/planbench_hub_tex.py`, compared with the table below. The tables of the filed study (Haiku 4.5) and the published GPT-4 row are unchanged in the tex until Omer decides on them.
 
 Provenance: the frozen analysis of PlanBench through the gateway at package hash
 `5f508e9c…` (frozen 2026-12-02 before any graded request; code and output kept outside

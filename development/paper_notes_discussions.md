@@ -1845,3 +1845,45 @@
   window. The right tool is called in 72 to 100% of trials (lowest on solve for the two
   35B models). Still collecting: Qwen3.6-27B (13 no-tools rows to fill after its tools
   arm) and Nemotron-3-Nano. Not in the paper file yet.
+- **Completed hosted results put into the paper file (2026-12-05, a new main session;
+  branch `paper/hosted-open-planbench`).** Omer's Overleaf edits of 2026-12-05 were pulled
+  first (an abstract draft in prose with XX placeholders, comments in Introduction and
+  Related Work). Added, as generated rows with results bullets and `% TODO(Omer)` marks,
+  no paragraph written or changed: (1) Table `tab:hosted-open` in Frontier Models, the
+  four complete hosted open models (Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B,
+  Qwen3.5-397B), with a note row each for Qwen3.6-27B and Nemotron-3-Nano-30B and no
+  number of theirs; generator `tools/reanalysis/hosted_open_runs_tex.py`, all 20 rows
+  compared with `NUMBERS.md` figure by figure. The table shows the right tool called
+  (with its interval) and called alone, because on solve the two differ widely (called
+  72.0 to 94.7%, alone 12.0 to 27.0%). (2) Table `tab:pb-frontier` in External Check on
+  PlanBench, the four frontier models, with a note row that the hosted open models are
+  not run; generator `tools/reanalysis/planbench_hub_tex.py`. The filed Haiku 4.5 tables
+  and the published GPT-4 row stand unchanged under a TODO. Asked of Omer, each built
+  with a default that is cheap to change: where the hosted open models sit (default:
+  in Frontier Models, their own table), what happens to the filed PlanBench tables
+  (default: left in place), whether the open models' PlanBench starts (default: not
+  started). Run state at 13:27 UTC: Qwen3.6-27B tools 4,332 and no-tools 4,547 of 4,560;
+  Nemotron tools 4,145, no-tools 4,560; both alive.
+- **Narrative agreed (Omer, 2026-12-05: "sounds fine to me"; on the session reading it
+  as agreement with the three sentences: "exactly").** (1) The tools make checking
+  reliable, when the model calls them. (2) They add to planning where the model is weak
+  alone, and add nothing at the frontier on problems this small. (3) They do not help on
+  traces: a correct tool result still has to reach the answer, and long results mostly
+  do not. RQ1 is answered in these three parts; RQ2 and RQ3 keep their answers and hold
+  in the hosted open and frontier blocks. **The cap (Omer asked whether the narrative
+  now says the tools help under a cap): no.** As run, the frontier models are right on
+  96.0 to 100.0% of PlanBench alone and the tools add nothing. The recount under 4,096
+  tokens is a count over the same stored answers; no model was run under a smaller cap,
+  so "under a cap the tools help" is not supported. What it supports, in the wording
+  Omer called excellent: "the frontier models reach their unaided score by thinking a
+  lot, and with tools they reach the same score with little thinking", a statement about
+  effort, post hoc. It stays a note for discussion and is not an RQ1 claim. A firm claim
+  would need a run under a real cap, which is a new experiment and Omer's call.
+  **Bullets revised to the narrative** in `paper/main.tex` (same branch and pull
+  request, #164): the Introduction's contribution list, a lead list in RQ1 and one line
+  per RQ paragraph for the other two blocks, RQ2, RQ3, Frontier Models, the top of the
+  PlanBench section (the filed study's three bullets kept under their own heading),
+  Discussion, Scope and Conclusion; a comment under the abstract gives the values for
+  its XX placeholders. No paragraph of Omer's and none of his comments was changed.
+  Still open: where the hosted open models sit, the filed PlanBench tables, whether the
+  open models' PlanBench starts.

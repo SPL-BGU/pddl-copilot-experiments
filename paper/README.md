@@ -28,6 +28,11 @@ This directory holds the paper.
   `rq1_control_metrics.py`, `control_prompt_fix_tex.py`, `rq3_context_pilot.py`,
   `rq3_simulate_regrade.py`, `rq1_layout_regrade.py`, `json_constraint_pilot.py`,
   `frontier55_tex.py` (Table claude, the new Claude run, from `out/frontier55.json`),
+  `hosted_runs_tex.py` (Table frontier, the four frontier models through the gateway),
+  `hosted_open_runs_tex.py` (Table hosted-open, the hosted open-weight models; a model
+  whose run is not complete gets a note row and no number) and `planbench_hub_tex.py`
+  (Table pb-frontier, PlanBench with the four frontier models); these three read frozen
+  analysis outputs that are kept outside the repository and are named on the command line,
   `open_weight_tex.py` (the verdict, tool-choice and lost-result tables and the
   verdict-error figure without the earlier Claude rows), and
   `rq1_figures.py` for figures. `paper/figures/make_paper_figures.py` draws the funnel
