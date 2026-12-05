@@ -1967,3 +1967,20 @@
   (outside git until the graded runs are done). The gateway throttles while these run
   beside Nemotron's single-task run; a start that meets a rate-limit reply is retried by
   the launcher.
+- **The Results lead with the API runs (Omer, 2026-12-05: "lead with api runs").** Omer
+  downloaded the Overleaf PDF and still saw the cluster models' diagrams first, with all
+  other models far down. He asked why the cluster runs are needed when similar models
+  are reachable through the API. Answer given: not as the main evidence; they keep a
+  supporting place for three things the API runs do not have: the two small models
+  (Qwen3.5-9B and Gemma-26B have no API run; they are where the tools add most to
+  planning, +50.3 and +36.0 points), the steered prompt (one added sentence moves
+  calling from 20.0 to 93.1%; the API runs used the plain wording only), and known
+  weights and serving software. Done on branch `paper/lead-with-api-runs`: RQ1, RQ2 and
+  RQ3 are answered first from the nine API models (the figure and the two tables come
+  right after RQ1's bullets), Token Consumption follows, and the cluster material is one
+  subsection, "Local Models: Smaller Models, a Steered Prompt, Problem Size", with its
+  bullets, tables and figures unchanged but for the lines that pointed at the API runs.
+  The Introduction, the Setup and the Scope bullets follow the new order. No table row
+  or figure changed. Which of the cluster block's tables and figures stay in the body
+  is marked as Omer's. `CLAUDE.md`, `STATUS.md` and `paper_outline.md` say which data
+  lead.

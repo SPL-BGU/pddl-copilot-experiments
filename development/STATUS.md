@@ -24,6 +24,14 @@ his advisors. The paper is also Omer's thesis.
 
 ## Which data answers what
 
+**Changed on 2026-12-05 (Omer): the Results lead with the API runs.** RQ1, RQ2 and RQ3 are
+answered first from the nine models run through the gateway on the same trials (four
+frontier, five hosted open-weight, Nemotron-3-Nano-30B when it completes; `NUMBERS.md`,
+"Hosted frontier runs" and "Hosted open models"). The cluster runs of the table below
+are now a supporting block of the Results (subsection Local Models): the smaller models,
+the steered prompt and the breakdown by problem size. The table is the state before this
+change and still says which cluster run carries which of those analyses.
+
 | question | data | state |
 |---|---|---|
 | RQ2, RQ3 | the October rerun, tool arms (`results/delivered-rerun`) | final |

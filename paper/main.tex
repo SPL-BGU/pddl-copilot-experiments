@@ -106,6 +106,11 @@
 %      and long results mostly do not.
 % The output-cap recount is a note for discussion: a count over stored answers. It is not
 % an RQ1 claim, because no model was run under a smaller cap.
+%
+% LEAD DATA (Omer, 2026-12-05). The Results lead with the runs made through the API: four
+% frontier models and the open-weight models served by a host, all on the same trials.
+% The three models run on our cluster follow as a supporting block (Local Models): the
+% smaller models, the steered prompt and the breakdown by problem size.
 % =====================================================================
 
 
@@ -135,17 +140,17 @@ Classical planning with PDDL relies on deterministic symbolic tools: planners th
 perhaps taalk about the recent vs latest frontiuer models evaluation }
 \omer{ latest frontier models needs a more recent unfamilliar benchmark then planbech. maybe i can set it up quickly to show it.}
   \item The three questions: RQ1 (benefit), RQ2 (choice), RQ3 (use).
-  \item What is measured: the delivered answer; five tasks; with and without tools; three open-weight models run locally; hosted open-weight models and four frontier models beside them, each block read by itself.
+  \item What is measured: the delivered answer; five tasks; with and without tools; nine models reached through one API route on the same trials (four frontier, five open-weight served by a host, a sixth being collected); three smaller open-weight models run locally as a supporting block.
   \item Contributions, one finding per question:
   \begin{itemize} 
     \item RQ1: the answer depends on the task.
     \begin{itemize}
       \item Checking (the three validation tasks): the tools make the verdict reliable when the model calls them. Hosted open models: 94.8--100.0\% right with tools against 38.1--94.8\% alone; GPT and Haiku gain on domain and problem validation; plan-verdict errors fall for the two local Qwen models.
-      \item Planning: the tools add where the model is weak alone. Local models: a valid plan in 79--95\% of trials against 41--68\% alone (matched run). Hosted open models: tools ahead for two of five. Frontier models: 98.0--99.7\% alone, nothing added.
+      \item Planning: the tools add where the model is weak alone. Frontier models: 98.0--99.7\% alone, nothing added. Hosted open models (68.3--86.3\% alone): tools ahead for two of five. Smaller local models: a valid plan in 79--95\% of trials against 41--68\% alone.
       \item Tracing: no model in any block does better with the tools.
     \end{itemize}\omer{Not up to date. we wait till tomorrow to recieve a full open models results and update it to the latest trials that ran on stable environment}
-    \item RQ2: a model that calls picks the right tool; \emph{whether} it calls is what varies, and one added sentence moves it (Gemma-26B: 20.0\% $\to$ 93.1\%). The same in the hosted open and frontier blocks.
-    \item RQ3: verdicts reach the answer, plans mostly do, state traces mostly do not. The same order in every block (right traces lost: 69.9--91.2\% local, 57.0--77.0\% hosted open, 27.1--50.0\% frontier).
+    \item RQ2: a model that calls picks the right tool; \emph{whether} it calls is what varies, in the frontier and the hosted open models alike; one added sentence moves it (local models; Gemma-26B: 20.0\% $\to$ 93.1\%).
+    \item RQ3: verdicts reach the answer, plans mostly do, state traces mostly do not. The same order in every block (right traces lost: 27.1--50.0\% frontier, 57.0--77.0\% hosted open, 69.9--91.2\% local).
   \end{itemize}
   \item Optional: a small schematic of question $\to$ tool call $\to$ tool result $\to$ final answer (also a map of the Results).
 \end{itemize}
@@ -199,16 +204,17 @@ task has a single relevant, correct-by-construction tool per instance
 
 \subsection{Models}
 \begin{itemize}
-  \item Qwen3.5-9B, Gemma-26B, Qwen3.6-35B; served locally; thinking off; 16,384-token window.
-  \item Constraint: Gemma-26B and Qwen3.6-35B are 4-bit quantized.
-  \item Hosted open-weight models: Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B (Nemotron-3-Nano-30B still being collected); served by a host and reached through the same gateway, at the settings of the local models; the host does not state the build or the precision; their own block, never pooled or ranked with the local models.
-  \item Frontier: GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5 and Claude Sonnet 5.5, reached through one inference gateway; one sentence on what differs (provider default temperature and thinking, hosted weights, cap on the visible answer); never pooled or ranked with the open models.
+  \item Lead runs, through one API route (a unified API server that routes requests), every model on the same trials.
+  \item Frontier: GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5 and Claude Sonnet 5.5; provider default temperature and thinking; a cap on the visible answer.
+  \item Hosted open-weight models (served by a host through the same route, not on our cluster): Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B (Nemotron-3-Nano-30B still being collected); thinking off, temperature 0, a 16{,}384-token window; the host does not state the build or the precision.
+  \item Local models, a supporting block: Qwen3.5-9B, Gemma-26B, Qwen3.6-35B; served on our cluster; thinking off; 16{,}384-token window; Gemma-26B and Qwen3.6-35B are 4-bit quantized.
+  \item No model is pooled with or ranked against another.
   \item Reproducibility (asked by ICAPS): GPU, serving software and version, tool-suite commit, validator release, model identifiers.
 \end{itemize}
 
 \subsection{The Three Arms}
 \begin{itemize}
-  \item No tools; tools with the plain wording; tools with one added sentence naming the tool (steered).
+  \item No tools; tools with the plain wording. The local models have a third arm: tools with one added sentence naming the tool (steered).
   \item Three paraphrased wordings per arm.
   \item The no-tools system message states the answer format in plain words.
 \end{itemize}
@@ -217,7 +223,7 @@ task has a single relevant, correct-by-construction tool per instance
 \begin{itemize}
   \item What counts: the final delivered answer, graded the same way in every arm (solve: plan passes the validator; simulate: trace equals the reference; validation: right verdict).
   \item Paired differences on the same trial; 95\% intervals by bootstrap over the 20 domains; no pooling across models.
-  \item Small table of data sources: matched run (RQ1 solve, simulate), October run (RQ1 validation tasks, RQ2, RQ3), hosted open runs, frontier runs, PlanBench with the frontier models; trial counts and dates.
+  \item Small table of data sources: the API runs (frontier, hosted open; the lead of RQ1 to RQ3), PlanBench with the frontier models, and for the local models the matched run (solve, simulate) and the October run (validation tasks, tool choice, use of the result); trial counts and dates.
   \item One pointer sentence: earlier runs, the earlier no-tools prompt fault and all registered deviations are in the supplement.
 \end{itemize}
 
@@ -226,365 +232,20 @@ task has a single relevant, correct-by-construction tool per instance
 \subsection{RQ1: Do the Tools Help?}
 \label{sec:rq1}
 \begin{itemize}
+  \item Lead data: nine models reached through one API route, each on the same $4{,}560$ trials per arm: four frontier models and five open-weight models served by a host (a sixth, Nemotron-3-Nano-30B, is being collected). Figure~\ref{fig:hosted-by-task}; Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. Each model is its own corpus.
   \item The answer depends on the task, in three parts: checking, planning, tracing.
-  \item Checking: the tools make the verdict reliable when the model calls them.
-  \item Planning: the tools add where the model is weak alone.
-  \item Tracing: the tools do not help.
-  \item The paragraphs below are the local open-weight models (the lead data). The hosted open and frontier blocks show the same three parts (Frontier Models; Tables~\ref{tab:hosted-open} and~\ref{tab:frontier}).
+  \item Checking (the three validation tasks), hosted open models: tools ahead for all five on all three tasks, holding after Holm; validate\_domain $+20.8$ to $+61.7$, validate\_problem $+18.5$ to $+30.0$, validate\_plan $+4.1$ to $+8.4$; with tools 94.8--100.0\% right against 38.1--94.8\% alone.
+  \item Checking, frontier models: gains where the model errs alone. Holding after Holm: GPT validate\_problem $+11.2$; Haiku validate\_domain $+10.6$ and validate\_problem $+5.8$. Interval excludes zero but not after Holm: GPT validate\_domain $+22.8$; Gemini validate\_domain $+7.2$; Sonnet validate\_problem $+1.5$. On validate\_plan they are right in 97.1--99.5\% alone. With tools 97.4--100.0\% right on the three tasks.
+  \item Planning (solve), hosted open models (68.3--86.3\% alone): tools ahead, holding after Holm, for Qwen3.5-122B ($+16.7$ $[+8.3, +26.3]$) and Qwen3.6-27B ($+13.0$ $[+4.7, +23.0]$); no difference shown for the other three ($+4.7$ to $+7.3$, intervals reaching zero).
+  \item Planning, frontier models (98.0--99.7\% alone): no difference shown for any ($-3.3$ to $+0.0$); the same on PlanBench (96.0--100.0\% alone; Table~\ref{tab:pb-frontier}).
+  \item Tracing (simulate): no model has tools ahead. Alone, 48.0--70.3\% (frontier) and 32.3--40.7\% (hosted open). The unaided arm is ahead for Qwen3.6-35B ($-10.3$) and Qwen3.5-35B ($-11.7$), holding after Holm; no difference shown for the other seven.
+  \item Simulate, frontier answers over the visible cap (counted wrong), no tools / tools, of 300: GPT 66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72.
+  \item Where the tools add most to planning: the smaller local models (Local Models below).
 \end{itemize}
-
-\paragraph{Plan verdicts (validate\_plan).}
-\begin{itemize}
-  \item Unaided, open models reject 8.5--25.7\% of valid plans and accept 7.8--11.1\% of broken ones.
-  \item With tools both error kinds fall for the two Qwen models (Qwen3.5-9B: $-20.1$ and $-9.3$ points).
-  \item Gemma-26B: no change, because it rarely calls (pointer to RQ2); with the steering sentence its rates drop to 2.8\% and 2.9\%.
-\end{itemize}
-\begin{table*}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}llrrrr@{}}
-\toprule
-\textbf{Model} & \textbf{Arm} & \textbf{False negatives (\%)} & \textbf{False positives (\%)} &
-\textbf{No verdict} & \textbf{Verdict right (\%)} \\
-\midrule
-% rows generated by tools/reanalysis/rq1_tex.py (rq1_verdicts.tex); Claude rows left out by
-% tools/reanalysis/open_weight_tex.py (rq1_verdicts_open.tex)
-Qwen3.5-9B & no-tools & $25.7$ {\scriptsize$[15.4,\,36.6]$} & $11.1$ {\scriptsize$[7.3,\,15.1]$} & $54$ / $3000$ & $79.8$ {\scriptsize$[74.0,\,85.5]$} \\
- & +tool (plain) & $5.7$ {\scriptsize$[1.9,\,10.5]$} & $1.7$ {\scriptsize$[0.0,\,5.1]$} & $68$ / $3000$ & $94.0$ {\scriptsize$[89.4,\,97.6]$} \\
- & +tool (steered) & $4.1$ {\scriptsize$[1.1,\,7.6]$} & $1.9$ {\scriptsize$[0.0,\,5.5]$} & $33$ / $3000$ & $95.9$ {\scriptsize$[92.1,\,98.8]$} \\
-\addlinespace
-Gemma-MoE-26B & no-tools & $13.7$ {\scriptsize$[8.1,\,19.9]$} & $9.0$ {\scriptsize$[6.1,\,12.2]$} & $11$ / $3000$ & $88.3$ {\scriptsize$[84.1,\,92.0]$} \\
- & +tool (plain) & $10.3$ {\scriptsize$[6.1,\,14.9]$} & $9.8$ {\scriptsize$[5.6,\,14.7]$} & $23$ / $3000$ & $89.2$ {\scriptsize$[84.6,\,93.1]$} \\
- & +tool (steered) & $2.8$ {\scriptsize$[0.4,\,6.2]$} & $2.9$ {\scriptsize$[0.9,\,5.7]$} & $16$ / $3000$ & $96.6$ {\scriptsize$[93.1,\,98.9]$} \\
-\addlinespace
-Qwen3.6-35B & no-tools & $8.5$ {\scriptsize$[3.8,\,13.6]$} & $7.8$ {\scriptsize$[5.3,\,10.3]$} & $43$ / $3000$ & $90.4$ {\scriptsize$[87.3,\,93.3]$} \\
- & +tool (plain) & $0.9$ {\scriptsize$[0.1,\,2.1]$} & $2.2$ {\scriptsize$[1.0,\,3.5]$} & $18$ / $3000$ & $97.8$ {\scriptsize$[96.7,\,98.9]$} \\
- & +tool (steered) & $0.7$ {\scriptsize$[0.0,\,1.7]$} & $0.9$ {\scriptsize$[0.2,\,1.9]$} & $17$ / $3000$ & $98.6$ {\scriptsize$[97.8,\,99.4]$} \\
-\bottomrule
-\end{tabular}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, plan verdicts on \emph{validate\_plan} (delivered final answers,
-\emph{think}=off). Each problem contributes five valid and five broken plans. False
-negatives are valid plans the model rejected, as a share of the valid plans; false
-positives are broken plans it accepted, as a share of the broken plans. \emph{No
-verdict} counts final answers that state no readable verdict, out of all trials of the
-cell; they enter neither error rate. The rows are the pre-registered rerun. Brackets
-are 95\% domain-cluster bootstrap intervals.}
-\label{tab:rq1-verdicts}
-\end{table*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.86\textwidth]{figures/rq1_validate_plan_errors_open.pdf}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, verdict errors on \emph{validate\_plan} by model and arm
-(Table~\ref{tab:rq1-verdicts}). Grey: no-tools. Blue: tools offered, plain prompt.
-Orange: tools offered, steered prompt. Whiskers are 95\%
-domain-cluster bootstrap intervals.}
-\label{fig:rq1-verdicts}
-\end{figure*}
-
-\outlineflush
-\paragraph{Domain and problem validation.}
-\begin{itemize}
-  \item Same question on the other two validation tasks (delivered rates not yet computed for the local models; decided not now, 2026-11-26).
-  \item The other two blocks have these rates. Hosted open models: tools ahead for all five on both tasks (validate\_domain $+20.8$ to $+61.7$, validate\_problem $+18.5$ to $+30.0$; Table~\ref{tab:hosted-open}). Frontier: tools ahead for GPT and Haiku (Table~\ref{tab:frontier}).
-\end{itemize}
-
-\paragraph{Solve.}
-\begin{itemize}
-  \item How much the tools add per model: unaided 41.3 / 58.0 / 68.3\%; tools (plain) 91.7 / 94.0 / 79.3\%; tool named 90.3 / 94.7 / 90.0\%.
-  \item Qwen3.6-35B's plain gain (+11.0) does not survive Holm; naming the tool helps it, because its plain arm makes no call in 36 of 300 trials (pointer to RQ2).
-  \item Dependence on problem size: on reference plans over 40 actions the gain shrinks.
-  \item One sentence on plan length: a plan delivered with tools is the planner's plan (table in the supplement).
-  \item The other two blocks: the gain appears where the model is weak alone. Hosted open models (68.3--86.3\% alone): tools ahead for Qwen3.5-122B ($+16.7$) and Qwen3.6-27B ($+13.0$); no difference shown for the other three. Frontier models (98.0--99.7\% alone): no difference shown for any; the same on PlanBench (96.0--100.0\% alone; Table~\ref{tab:pb-frontier}).
-\end{itemize}
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-& \multicolumn{3}{c}{\textbf{Delivered right (\%)}} &
-\multicolumn{3}{c}{\textbf{Paired difference (points)}} \\
-\cmidrule(lr){2-4} \cmidrule(l){5-7}
-\textbf{Model} & \textbf{no-tools} & \textbf{+tool (plain)} & \textbf{+tool (steered)} &
-\textbf{plain $-$ no-tools} & \textbf{steered $-$ no-tools} & \textbf{steered $-$ plain} \\
-\midrule
-% rows generated by tools/reanalysis/rq1_matched_metrics.py (tex/rq1m_contrasts.tex)
-\multicolumn{7}{@{}l}{\emph{solve}} \\
-Qwen3.5-9B & $41.3$ {\scriptsize$[31.0,\,51.7]$} & $91.7$ {\scriptsize$[85.0,\,97.3]$} & $90.3$ {\scriptsize$[83.0,\,96.7]$} & $+50.3$ {\scriptsize$[+37.3,\,+63.3]$} & $+49.0$ {\scriptsize$[+36.0,\,+61.7]$} & $-1.3$ {\scriptsize$[-3.7,\,+0.7]$} \\
-Gemma-MoE-26B & $58.0$ {\scriptsize$[44.3,\,71.3]$} & $94.0$ {\scriptsize$[90.0,\,97.3]$} & $94.7$ {\scriptsize$[90.7,\,98.0]$} & $+36.0$ {\scriptsize$[+23.0,\,+49.7]$} & $+36.7$ {\scriptsize$[+23.3,\,+51.0]$} & $+0.7$ {\scriptsize$[-1.3,\,+3.0]$} \\
-Qwen3.6-35B & $68.3$ {\scriptsize$[55.3,\,80.7]$} & $79.3$ {\scriptsize$[70.7,\,87.3]$} & $90.0$ {\scriptsize$[85.0,\,94.7]$} & $+11.0$ {\scriptsize$[+2.3,\,+19.7]$}$^{\dagger}$ & $+21.7$ {\scriptsize$[+11.0,\,+33.7]$} & $+10.7$ {\scriptsize$[+4.0,\,+17.7]$}$^{\dagger}$ \\
-\addlinespace
-\multicolumn{7}{@{}l}{\emph{simulate}} \\
-Qwen3.5-9B & $12.7$ {\scriptsize$[5.3,\,21.7]$} & $19.7$ {\scriptsize$[10.3,\,30.3]$} & $16.0$ {\scriptsize$[7.7,\,25.7]$} & $+7.0$ {\scriptsize$[-1.3,\,+15.7]$} & $+3.3$ {\scriptsize$[-4.0,\,+10.3]$} & $-3.7$ {\scriptsize$[-7.7,\,-0.7]$}$^{\dagger}$ \\
-Gemma-MoE-26B & $31.7$ {\scriptsize$[18.3,\,45.7]$} & $17.7$ {\scriptsize$[9.7,\,26.3]$} & $16.0$ {\scriptsize$[8.0,\,25.7]$} & $-14.0$ {\scriptsize$[-25.3,\,-3.7]$}$^{\dagger}$ & $-15.7$ {\scriptsize$[-28.0,\,-4.3]$}$^{\dagger}$ & $-1.7$ {\scriptsize$[-4.7,\,+1.3]$} \\
-Qwen3.6-35B & $35.3$ {\scriptsize$[21.7,\,49.7]$} & $30.3$ {\scriptsize$[18.7,\,43.3]$} & $32.3$ {\scriptsize$[20.0,\,45.3]$} & $-5.0$ {\scriptsize$[-13.3,\,+3.3]$} & $-3.0$ {\scriptsize$[-11.3,\,+4.7]$} & $+2.0$ {\scriptsize$[-1.0,\,+5.7]$} \\
-\bottomrule
-\end{tabular}
-\caption{RQ1, \emph{solve} and \emph{simulate} for the three open-weight models
-(delivered final answers, \emph{think}=off). The three arms were collected together in
-one run: no tools, tools offered under the plain wordings, and tools offered under the
-steered wordings. Each rate is over $n = 300$ trials. The differences are paired on the
-trial and are in points. Brackets are 95\% domain-cluster bootstrap intervals.
-$\dagger$: the interval excludes zero, and the $p$-value of the exact sign-flip test
-over the domains, Holm-adjusted across the six differences of a column, is $0.05$ or
-more.}
-\label{tab:rq1-matched}
-\end{table*}
-\begin{table*}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}llrrrr@{}}
-\toprule
-& & & \multicolumn{3}{c}{\textbf{Spearman $\boldsymbol{\rho}$ of success with}} \\
-\cmidrule(l){4-6}
-\textbf{Model} & \textbf{Arm} & \textbf{Solved (\%)} & \textbf{plan length} &
-\textbf{object count} & \textbf{planner runtime} \\
-\midrule
-% rows generated by tools/reanalysis/rq1_matched_metrics.py --open-only (tex/rq1m_solve.tex)
-Qwen3.5-9B & no-tools & $41.3$ {\scriptsize$[31.0,\,51.7]$} & $-0.44$ & $-0.41$ & $-0.09$ \\
- & +tool (plain) & $91.7$ {\scriptsize$[85.0,\,97.3]$} & $-0.49$ & $+0.10$ & $-0.29$ \\
- & +tool (steered) & $90.3$ {\scriptsize$[83.0,\,96.7]$} & $-0.44$ & $+0.11$ & $-0.21$ \\
-\addlinespace
-Gemma-MoE-26B & no-tools & $58.0$ {\scriptsize$[44.3,\,71.3]$} & $-0.44$ & $-0.48$ & $-0.00$ \\
- & +tool (plain) & $94.0$ {\scriptsize$[90.0,\,97.3]$} & $-0.40$ & $-0.23$ & $-0.31$ \\
- & +tool (steered) & $94.7$ {\scriptsize$[90.7,\,98.0]$} & $-0.25$ & $-0.18$ & $-0.35$ \\
-\addlinespace
-Qwen3.6-35B & no-tools & $68.3$ {\scriptsize$[55.3,\,80.7]$} & $-0.49$ & $-0.37$ & $-0.15$ \\
- & +tool (plain) & $79.3$ {\scriptsize$[70.7,\,87.3]$} & $-0.48$ & $-0.22$ & $-0.11$ \\
- & +tool (steered) & $90.0$ {\scriptsize$[85.0,\,94.7]$} & $-0.45$ & $-0.11$ & $-0.32$ \\
-\bottomrule
-\end{tabular}
-% TODO(Omer): caption clause on the data source reworded 2026-11-26 for the matched run; your wording
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, \emph{solve} (delivered final answers, \emph{think}=off, $100$
-problems). For the open-weight models the three arms were collected together in one run
-and are graded by one grade fixed before that run. \emph{Solved}: the delivered plan is valid. The three right-hand columns
-are Spearman correlations, over the $100$ problems, between a problem's share of
-solved trials and three measures of its hardness: the length of the reference plan,
-the number of objects, and the planner's own runtime on it. Brackets are 95\%
-domain-cluster bootstrap intervals.}
-\label{tab:rq1-solve}
-\end{table*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/rq1m_solve_by_length.pdf}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, share of problems solved against the length of the reference plan (rows
-as in Table~\ref{tab:rq1-solve}). Grey dashed: no-tools. Blue: tools offered, plain prompt. Orange: tools offered,
-steered prompt. Whiskers are 95\% domain-cluster bootstrap intervals; bins
-hold between $36$ and $81$ trials.}
-\label{fig:rq1-solve}
-\end{figure*}
-
-\outlineflush
-\paragraph{Simulate.}
-\begin{itemize}
-  \item On the task with long tool output, tools do not raise the share of correct answers (no model has tools ahead).
-  \item Both arms degrade with trace length; beyond 40 actions no arm delivers an exact trace.
-  \item With tools, about half the final turns had no room left in the window (pointer to RQ3); unaided, many answers stop at the output cap.
-  \item Strict score in the body; the lenient score as one sentence.
-  \item The other two blocks: no model has tools ahead; the unaided arm is ahead for two hosted open models (Qwen3.6-35B $-10.3$, Qwen3.5-35B $-11.7$).
-\end{itemize}
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-\textbf{Model} & \textbf{Arm} & \textbf{Exact trace (\%)} & \textbf{States, strict (\%)} &
-\textbf{States, lenient (\%)} & \textbf{No trace} & $\boldsymbol{\rho}$ \\
-\midrule
-% rows generated by tools/reanalysis/rq1_matched_metrics.py --open-only (tex/rq1m_simulate.tex)
-Qwen3.5-9B & no-tools & $13.5$ {\scriptsize$[5.7,\,22.8]$} & $17.0$ {\scriptsize$[9.2,\,26.1]$} & $20.9$ {\scriptsize$[13.1,\,29.8]$} & $106$ / $282$ & $-0.26$ \\
- & +tool (plain) & $20.9$ {\scriptsize$[11.0,\,31.9]$} & $31.0$ {\scriptsize$[19.9,\,42.9]$} & $31.2$ {\scriptsize$[20.1,\,43.3]$} & $129$ / $282$ & $-0.66$ \\
- & +tool (steered) & $17.0$ {\scriptsize$[8.5,\,27.2]$} & $21.7$ {\scriptsize$[13.0,\,32.0]$} & $21.9$ {\scriptsize$[13.1,\,32.3]$} & $184$ / $282$ & $-0.57$ \\
-\addlinespace
-Gemma-MoE-26B & no-tools & $33.7$ {\scriptsize$[20.2,\,47.9]$} & $40.1$ {\scriptsize$[26.7,\,54.1]$} & $56.7$ {\scriptsize$[42.0,\,71.0]$} & $124$ / $282$ & $-0.36$ \\
- & +tool (plain) & $18.8$ {\scriptsize$[10.9,\,27.7]$} & $24.5$ {\scriptsize$[15.7,\,33.5]$} & $25.0$ {\scriptsize$[15.9,\,34.3]$} & $178$ / $282$ & $-0.49$ \\
- & +tool (steered) & $17.0$ {\scriptsize$[8.8,\,27.0]$} & $23.3$ {\scriptsize$[14.2,\,33.1]$} & $23.5$ {\scriptsize$[14.3,\,33.3]$} & $170$ / $282$ & $-0.54$ \\
-\addlinespace
-Qwen3.6-35B & no-tools & $37.6$ {\scriptsize$[23.9,\,52.0]$} & $43.7$ {\scriptsize$[29.5,\,58.6]$} & $56.7$ {\scriptsize$[43.7,\,70.0]$} & $127$ / $282$ & $-0.63$ \\
- & +tool (plain) & $32.3$ {\scriptsize$[20.4,\,45.7]$} & $38.9$ {\scriptsize$[26.5,\,51.9]$} & $39.7$ {\scriptsize$[27.2,\,52.5]$} & $148$ / $282$ & $-0.72$ \\
- & +tool (steered) & $34.4$ {\scriptsize$[21.9,\,48.0]$} & $42.1$ {\scriptsize$[29.5,\,55.0]$} & $42.3$ {\scriptsize$[29.6,\,55.2]$} & $135$ / $282$ & $-0.74$ \\
-\bottomrule
-\end{tabular}
-% TODO(Omer): caption clause on the data source reworded 2026-11-26 for the matched run; your wording
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, \emph{simulate} (delivered final answers, \emph{think}=off, $94$
-problems). For the open-weight models the three arms were collected together in one run
-and are graded by one grade fixed before that run. \emph{Exact trace}: every state equals the oracle's.
-\emph{States, strict}: mean share of the oracle's states that the answer
-reproduces at the same position. \emph{Lenient}: the same, also reading the complete
-leading steps of an answer that was cut off mid-trace. \emph{No trace} counts
-answers from which the grader reads no trace, out of the cell's trials. $\rho$ is the
-Spearman correlation between the strict state share and the number of actions in the
-trace. Brackets are 95\% domain-cluster bootstrap intervals.}
-\label{tab:rq1-simulate}
-\end{table*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/rq1m_simulate_by_length.pdf}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, share of states right on \emph{simulate} against the length of the
-trace, strict score (top) and lenient score (bottom); see
-Table~\ref{tab:rq1-simulate} for the definitions and the rows. Grey dashed: no-tools. Blue: tools
-offered, plain prompt. Orange: tools offered, steered prompt. Whiskers are 95\%
-domain-cluster bootstrap intervals; bins hold between $30$ and $81$ trials.}
-\label{fig:rq1-simulate}
-\end{figure*}
-
-\outlineflush
-\subsection{RQ2: Does the Model Choose the Right Tool?}
-\label{sec:rq2}
-\begin{itemize}
-  \item On four of five tasks, a model that calls, calls the right tool and nothing else (other tools in at most 13.0\% of trials).
-  \item What varies is whether it calls; one sentence in the prompt moves it (plain vs.\ steered: Gemma plan validator 20.0 $\to$ 93.1\%).
-  \item On solve the models call more than they need (right planner 82.7--100\%, but only 22.3--39.0\% call it alone).
-  \item The other two blocks agree: the right tool when a call is made, and extra calls on solve (hosted open: right planner 72.0--94.7\%, alone 12.0--27.0\%).
-  \item Whether a model calls still varies there: no call in 350 and 363 of 3{,}000 validate\_plan trials for the two hosted 35B models, and in 450 of 3{,}000 for Gemini; on PlanBench Blocksworld Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, both at 100.0\% right.
-\end{itemize}
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-\textbf{Model} & \textbf{Prompt} & \textbf{\emph{validate\_domain}} &
-\textbf{\emph{validate\_problem}} & \textbf{\emph{validate\_plan}} & \textbf{\emph{solve}} &
-\textbf{\emph{simulate}} \\
-\midrule
-% rows generated by tools/reanalysis/rq23_tex.py (rq2_choice.tex); Claude rows left out by
-% tools/reanalysis/open_weight_tex.py (rq2_choice_open.tex)
-\multicolumn{7}{@{}l}{\emph{Exactly the right tool and no other (\%)}} \\
-Qwen3.5-9B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.3$ {\scriptsize$[98.3,\,100.0]$} & $95.4$ {\scriptsize$[91.0,\,98.9]$} & $39.0$ {\scriptsize$[22.3,\,56.7]$} & $68.3$ {\scriptsize$[58.7,\,76.7]$} \\
- & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.5$ {\scriptsize$[98.5,\,100.0]$} & $47.7$ {\scriptsize$[29.0,\,66.7]$} & $87.7$ {\scriptsize$[76.0,\,96.7]$} \\
-Gemma-MoE-26B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $91.8$ {\scriptsize$[88.7,\,95.0]$} & $20.0$ {\scriptsize$[8.5,\,33.0]$} & $28.7$ {\scriptsize$[17.3,\,41.0]$} & $91.0$ {\scriptsize$[84.3,\,96.7]$} \\
- & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $95.0$ {\scriptsize$[92.5,\,97.3]$} & $93.1$ {\scriptsize$[82.9,\,99.9]$} & $44.0$ {\scriptsize$[30.7,\,57.3]$} & $93.0$ {\scriptsize$[87.0,\,98.0]$} \\
-Qwen3.6-35B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $97.2$ {\scriptsize$[95.8,\,98.5]$} & $82.7$ {\scriptsize$[71.6,\,91.9]$} & $22.3$ {\scriptsize$[15.0,\,30.0]$} & $95.3$ {\scriptsize$[91.0,\,98.7]$} \\
- & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $43.0$ {\scriptsize$[31.0,\,55.7]$} & $97.7$ {\scriptsize$[95.3,\,99.7]$} \\
-\addlinespace
-\multicolumn{7}{@{}l}{\emph{The right tool was called (\%)}} \\
-Qwen3.5-9B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $97.8$ {\scriptsize$[94.5,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $80.7$ {\scriptsize$[76.0,\,85.3]$} \\
- & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} \\
-Gemma-MoE-26B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $20.0$ {\scriptsize$[8.5,\,33.1]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ {\scriptsize$[99.0,\,100.0]$} \\
- & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $93.1$ {\scriptsize$[82.9,\,99.9]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} \\
-Qwen3.6-35B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.3$ {\scriptsize$[98.7,\,99.8]$} & $83.1$ {\scriptsize$[71.8,\,92.4]$} & $82.7$ {\scriptsize$[75.7,\,89.3]$} & $99.7$ {\scriptsize$[99.0,\,100.0]$} \\
- & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $98.3$ {\scriptsize$[96.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} \\
-\addlinespace
-\multicolumn{7}{@{}l}{\emph{Another tool was called (\%)}} \\
-Qwen3.5-9B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.7$ {\scriptsize$[0.0,\,1.7]$} & $2.5$ {\scriptsize$[0.2,\,6.2]$} & $61.0$ {\scriptsize$[43.3,\,77.7]$} & $13.0$ {\scriptsize$[5.7,\,22.3]$} \\
- & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.5$ {\scriptsize$[0.0,\,1.5]$} & $52.3$ {\scriptsize$[33.3,\,71.0]$} & $12.3$ {\scriptsize$[3.3,\,24.0]$} \\
-Gemma-MoE-26B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $8.2$ {\scriptsize$[5.0,\,11.3]$} & $0.0$ {\scriptsize$[0.0,\,0.1]$} & $71.3$ {\scriptsize$[59.0,\,82.7]$} & $8.7$ {\scriptsize$[3.0,\,15.3]$} \\
- & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $5.0$ {\scriptsize$[2.7,\,7.5]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $56.0$ {\scriptsize$[42.7,\,69.3]$} & $7.0$ {\scriptsize$[2.0,\,13.0]$} \\
-Qwen3.6-35B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $2.2$ {\scriptsize$[0.8,\,3.5]$} & $0.4$ {\scriptsize$[0.0,\,0.9]$} & $65.3$ {\scriptsize$[58.3,\,72.7]$} & $4.3$ {\scriptsize$[1.0,\,8.7]$} \\
- & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.3$ {\scriptsize$[0.0,\,0.8]$} & $56.7$ {\scriptsize$[44.0,\,68.3]$} & $2.3$ {\scriptsize$[0.3,\,4.7]$} \\
-\bottomrule
-\end{tabular}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ2, tool choice with all seven tools offered (\emph{think}=off). Shares of
-the cell's trials. The first panel counts trials that called only the right tool; the
-second, trials that called the right tool, alone or with others; the third, trials
-that called some other tool, with or without the right one. On \emph{solve} the right
-tool is the planner that fits the domain. The rows are the pre-registered
-rerun. Brackets are 95\% domain-cluster bootstrap intervals.}
-\label{tab:rq2-choice}
-\end{table*}
-
-\outlineflush
-\subsection{RQ3: Does the Model Use the Tool's Output?}
-\label{sec:rq3}
-\begin{itemize}
-  \item The loss between a correct tool result and the final answer grows with the size of what has to be carried.
-  \item Verdicts: at most 1.7\% lost. Plans: 4.7--13.4\%. Traces: 69.9--91.2\% (registered; one clause with the 65.9--80.5\% reading).
-  \item Two observed causes for traces: the context window fills; the answer needs a conversion of the tool's notation.
-  \item Larger-window pilot: empty answers mostly disappear, but the loss falls much less.
-  \item The same order in the other two blocks (verdicts / plans / traces lost): hosted open 0.0--2.6\% / 6.7--14.1\% / 57.0--77.0\%; frontier 0.0--0.8\% / 0.4--5.8\% / 27.1--50.0\%.
-  \item Hosted open models: 124--144 of the lost traces per model ended with no room left in the window. Frontier models ran without that window and still lose 27.1--50.0\% of the right traces (50--72 of 300 tool-arm answers over the visible cap).
-\end{itemize}
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-\textbf{Model} & \textbf{Prompt} & \textbf{\emph{validate\_domain}} &
-\textbf{\emph{validate\_problem}} & \textbf{\emph{validate\_plan}} & \textbf{\emph{solve}} &
-\textbf{\emph{simulate}} \\
-\midrule
-% rows generated by tools/reanalysis/rq23_tex.py (rq3_lost.tex); Claude rows left out by
-% tools/reanalysis/open_weight_tex.py (rq3_lost_open.tex)
-Qwen3.5-9B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.7$ {\scriptsize$[0.1,\,1.7]$} & $11.3$ {\scriptsize$[5.3,\,18.0]$} & $74.5$ {\scriptsize$[60.4,\,87.7]$} \\
- & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.4$ {\scriptsize$[0.0,\,0.9]$} & $0.2$ {\scriptsize$[0.0,\,0.7]$} & $11.0$ {\scriptsize$[5.7,\,17.3]$} & $81.2$ {\scriptsize$[70.5,\,90.4]$} \\
-Gemma-MoE-26B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $6.4$ {\scriptsize$[2.1,\,11.2]$} & $90.8$ {\scriptsize$[85.4,\,95.5]$} \\
- & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.3$ {\scriptsize$[0.0,\,0.8]$} & $0.1$ {\scriptsize$[0.0,\,0.3]$} & $4.7$ {\scriptsize$[1.3,\,8.7]$} & $91.2$ {\scriptsize$[86.0,\,95.8]$} \\
-Qwen3.6-35B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $1.7$ {\scriptsize$[0.5,\,3.1]$} & $0.7$ {\scriptsize$[0.0,\,1.4]$} & $13.4$ {\scriptsize$[7.6,\,19.8]$} & $69.9$ {\scriptsize$[56.5,\,82.4]$} \\
- & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.5$ {\scriptsize$[0.1,\,1.1]$} & $12.1$ {\scriptsize$[6.8,\,17.8]$} & $73.2$ {\scriptsize$[61.3,\,84.2]$} \\
-\bottomrule
-\end{tabular}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ3, share of correct tool results that do not reach the final answer (\%,
-\emph{think}=off). The base of each cell is its trials in which the right tool
-returned the right result; the cell is the share of those whose delivered final answer
-is wrong. The rows are the pre-registered rerun. Brackets are 95\% domain-cluster
-bootstrap intervals.}
-\label{tab:rq3-lost}
-\end{table*}
-
-\outlineflush
-\subsection{Frontier Models}
-\begin{itemize}
-  \item Do the three answers hold for larger open-weight models and for frontier models, under conditions stated as different?
-  \item RQ1 holds in its three parts. Checking: gains wherever the model errs alone (all five hosted open models on the three validation tasks; GPT and Haiku on domain and problem validation). Planning: tools ahead for two of the five hosted open models, and nothing added for the frontier models, which solve 98.0--99.7\% alone. Tracing: no model has tools ahead.
-  \item RQ2 holds: the right tool when a call is made; whether a call is made varies.
-  \item RQ3 holds: the loss grows from verdicts to plans to traces in both blocks.
-  \item Figure~\ref{fig:hosted-by-task}: both arms of every model of the two blocks, per task (the three parts of RQ1 side by side).
-  \item Four models through one gateway: GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5; 4{,}560 trials per arm and model, all on 2026-12-02.
-  \item RQ1, no tools: 97.1--99.7\% right on solve and validate\_plan for all four; simulate 48.0--70.3\%.
-  \item RQ1, tools minus no tools, holding after Holm: GPT validate\_problem $+11.2$; Haiku validate\_domain $+10.6$ and validate\_problem $+5.8$.
-  \item RQ1, interval excludes zero but not after Holm: GPT validate\_domain $+22.8$; Gemini validate\_domain $+7.2$; Sonnet validate\_problem $+1.5$.
-  \item RQ1, no difference shown on the other 14 of 20, among them solve and simulate for all four.
-  \item RQ2: exactly the right tool in 95.6--100\% of trials, except solve (71.3--89.0\%), Haiku validate\_problem (69.0\%) and Gemini validate\_plan (85.0\%; no call in 450 of 3{,}000 trials).
-  \item RQ3: tool right and answer wrong in 0.0--5.8\% on four tasks; on simulate 27.1\% (Gemini), 33.6\% (GPT), 49.8\% (Haiku), 50.0\% (Sonnet).
-  \item Simulate, answers over the visible cap (counted wrong), no tools / tools, of 300: GPT 66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72.
-\end{itemize}
-% TODO(Omer): conclude when the open models complete too. Five of the six hosted
-% open-weight models are complete and read (Table hosted-open, bullets below);
-% Nemotron-3-Nano-30B is still being collected, and its rows join the table when its
-% frozen analysis is run.
-
-\noindent\textbf{Hosted open-weight models (five of six complete, 2026-12-05).}
-\begin{itemize}
-  \item Six open-weight models served by a host and reached through the same gateway, at the settings of the open-weight rows: thinking off, temperature 0, the 16{,}384-token window, the answer cap alone (8{,}192 tokens on solve, 6{,}144 elsewhere); 4{,}560 trials per arm and model.
-  \item Complete and read: Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B, Qwen3.6-27B (Table~\ref{tab:hosted-open}). Still being collected: Nemotron-3-Nano-30B.
-  \item RQ1, no tools: solve 68.3--86.3\%; validate\_domain 38.1--77.5\%; validate\_problem 66.3--80.3\%; validate\_plan 90.0--94.8\%; simulate 32.3--40.7\%.
-  \item RQ1, the three validation tasks: tools ahead for all five, holding after Holm; validate\_domain $+20.8$ to $+61.7$, validate\_problem $+18.5$ to $+30.0$, validate\_plan $+4.1$ to $+8.4$; with tools 94.8--100.0\% right.
-  \item RQ1, solve: tools ahead, holding after Holm, for Qwen3.5-122B ($+16.7$ $[+8.3, +26.3]$) and Qwen3.6-27B ($+13.0$ $[+4.7, +23.0]$); no difference shown for the other three ($+4.7$ to $+7.3$, intervals reaching zero).
-  \item RQ1, simulate: no model has tools ahead; the unaided arm is ahead for Qwen3.6-35B ($-10.3$) and Qwen3.5-35B ($-11.7$), holding after Holm; no difference shown for the other three.
-  \item RQ2: the right tool called in 72.0--100\% of trials; lowest for the two 35B models on solve (77.3, 72.0\%) and validate\_plan (88.3, 87.9\%; no call in 350 and 363 of 3{,}000 trials); the other three models 93.7--100\%. On solve only 12.0--27.0\% call the planner and nothing else.
-  \item RQ3: tool right and answer wrong in 0.0--2.6\% on the three validation tasks, 6.7--14.1\% on solve, 57.0--77.0\% on simulate; on simulate 124--144 of the lost answers per model ended with no room left in the window.
-  \item Hosted Qwen3.6-35B beside the cluster run of the same model (descriptive, 5-point margin): criterion met in 6 of 10 task-and-arm cells, unresolved in 3; simulate with tools $-6.0$ $[-10.7, -1.3]$ (not after Holm).
-\end{itemize}
-% TODO(Omer): where this block sits is yours (here, or a subsection of its own). The rows
-% are never pooled or ranked with the frontier models or with the cluster runs.
-% Figures: development/NUMBERS.md, block "Hosted open models"; generator
-% tools/reanalysis/hosted_open_runs_tex.py.
-
-\noindent\textbf{Note for discussion: the output cap (post hoc, 2026-12-03).}
-\begin{itemize}
-  \item The frontier rows ran with room to think: up to 16{,}384 thinking tokens per response beside the answer cap. The open-weight rows ran with thinking off under the answer cap alone (8{,}192 tokens on solve, 6{,}144 elsewhere).
-  \item PlanBench, the same four models (Table~\ref{tab:pb-frontier}), as run: 96.0--100.0\% right without tools in both domains.
-  \item The same answers recounted under a cap of 4{,}096 output tokens per response (thinking and answer together), Mystery, right of 600. No tools: GPT 600, Sonnet 597, Haiku 453, Gemini 300. With tools: GPT 600, Sonnet 599, Haiku 594, Gemini 585.
-  \item Median thinking tokens per unaided Mystery answer: GPT 105, Sonnet 874, Haiku 2{,}419, Gemini 4{,}070.
-  \item Single-task, unaided trials with a response over 4{,}096 output tokens: simulate 35--71\% for all four; Gemini 10--31\% on the other four tasks; Haiku 17\% on solve; otherwise under 6\%.
-  \item Model time per trial is recorded. Median seconds on validate\_plan, no tools / tools: GPT 2.2 / 15.9; Gemini 19.6 / 17.9; Haiku 6.1 / 8.6; Sonnet 4.6 / 9.4.
-  \item Consider showing the cap effect: right answers against the cap, per model and arm (one small table or figure).
-\end{itemize}
-% TODO(Omer): decide whether and where the cap is discussed. The recount is post hoc (the
-% same stored answers; a model given a smaller budget might have answered differently).
-% Figures: development/NUMBERS.md, block "Output cap and response time"; generator
-% tools/reanalysis/hosted_cap_latency.py.
+% TODO(Omer): the lead data of the Results are the API runs since 2026-12-05 (your decision).
+% Nemotron-3-Nano-30B joins the figure and the table when its frozen analysis is run.
+% Figures: development/NUMBERS.md, blocks "Hosted frontier runs" and "Hosted open models";
+% generators tools/reanalysis/hosted_runs_tex.py, hosted_open_runs_tex.py, hosted_runs_figure.py.
 \begin{figure*}[t]
 \centering
 % drawn by tools/reanalysis/hosted_runs_figure.py from the outputs of the two frozen
@@ -736,7 +397,29 @@ models or against the open-weight models run on our cluster.}
 \label{tab:hosted-open}
 \end{table*}
 
+
 \outlineflush
+\subsection{RQ2: Does the Model Choose the Right Tool?}
+\label{sec:rq2}
+\begin{itemize}
+  \item A model that calls, calls the right tool. Frontier: exactly the right tool in 95.6--100\% of trials, except solve (71.3--89.0\%), Haiku validate\_problem (69.0\%) and Gemini validate\_plan (85.0\%). Hosted open: the right tool called in 72.0--100\% of trials; 93.7--100\% for Qwen3.6-27B, Qwen3.5-122B and Qwen3.5-397B.
+  \item What varies is whether it calls. No call in 350 and 363 of 3{,}000 validate\_plan trials and in 40 and 50 of 300 solve trials for the two 35B models; in 450 of 3{,}000 validate\_plan trials for Gemini. On PlanBench Blocksworld Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, both at 100.0\% right.
+  \item On solve the models call more than they need: hosted open, the right planner in 72.0--94.7\% of trials and alone in 12.0--27.0\%.
+  \item One added sentence moves the calling: measured on the local models only (Gemma-26B plan validator 20.0 $\to$ 93.1\%; Local Models below). The API runs used the plain wording.
+  \item The columns are in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}.
+\end{itemize}
+
+\subsection{RQ3: Does the Model Use the Tool's Output?}
+\label{sec:rq3}
+\begin{itemize}
+  \item The loss between a correct tool result and the final answer grows with the size of what has to be carried.
+  \item Verdicts / plans / traces lost: frontier 0.0--0.8\% / 0.4--5.8\% / 27.1--50.0\%; hosted open 0.0--2.6\% / 6.7--14.1\% / 57.0--77.0\%.
+  \item Traces, per frontier model: 27.1\% (Gemini), 33.6\% (GPT), 49.8\% (Haiku), 50.0\% (Sonnet).
+  \item Hosted open models: 124--144 of the lost traces per model ended with no room left in the 16{,}384-token window. Frontier models ran without that window and still lose 27.1--50.0\% of the right traces (50--72 of 300 tool-arm answers over the visible cap).
+  \item The same order in the local models (at most 1.7\% / 4.7--13.4\% / 69.9--91.2\%), where the two causes were examined: the window, and the conversion of the tool's notation (Local Models below).
+  \item The columns are in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}.
+\end{itemize}
+
 \subsection{Token Consumption}
 \label{sec:tokens}
 \begin{itemize}
@@ -752,6 +435,20 @@ models or against the open-weight models run on our cluster.}
 % registered figure. Figures: development/NUMBERS.md, block "Token consumption of the
 % hosted runs"; generators tools/reanalysis/hosted_token_consumption.py and
 % tools/reanalysis/hosted_token_consumption_tex.py.
+\noindent\textbf{Note for discussion: the output cap (post hoc, 2026-12-03).}
+\begin{itemize}
+  \item The frontier rows ran with room to think: up to 16{,}384 thinking tokens per response beside the answer cap. The open-weight rows ran with thinking off under the answer cap alone (8{,}192 tokens on solve, 6{,}144 elsewhere).
+  \item PlanBench, the same four models (Table~\ref{tab:pb-frontier}), as run: 96.0--100.0\% right without tools in both domains.
+  \item The same answers recounted under a cap of 4{,}096 output tokens per response (thinking and answer together), Mystery, right of 600. No tools: GPT 600, Sonnet 597, Haiku 453, Gemini 300. With tools: GPT 600, Sonnet 599, Haiku 594, Gemini 585.
+  \item Median thinking tokens per unaided Mystery answer: GPT 105, Sonnet 874, Haiku 2{,}419, Gemini 4{,}070.
+  \item Single-task, unaided trials with a response over 4{,}096 output tokens: simulate 35--71\% for all four; Gemini 10--31\% on the other four tasks; Haiku 17\% on solve; otherwise under 6\%.
+  \item Model time per trial is recorded. Median seconds on validate\_plan, no tools / tools: GPT 2.2 / 15.9; Gemini 19.6 / 17.9; Haiku 6.1 / 8.6; Sonnet 4.6 / 9.4.
+  \item Consider showing the cap effect: right answers against the cap, per model and arm (one small table or figure).
+\end{itemize}
+% TODO(Omer): decide whether and where the cap is discussed. The recount is post hoc (the
+% same stored answers; a model given a smaller budget might have answered differently).
+% Figures: development/NUMBERS.md, block "Output cap and response time"; generator
+% tools/reanalysis/hosted_cap_latency.py.
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -840,23 +537,329 @@ the rows are not ranked against each other.}
 \label{tab:tokens}
 \end{table*}
 
+
+\outlineflush
+\subsection{Local Models: Smaller Models, a Steered Prompt, Problem Size}
+\label{sec:local}
+\begin{itemize}
+  \item Three open-weight models run on our cluster: Qwen3.5-9B, Gemma-26B, Qwen3.6-35B; thinking off; the weights and the serving software are known (two are 4-bit quantized).
+  \item What this block adds to the API runs: models that are weak alone, where the tools add most to planning (41.3 / 58.0 / 68.3\% alone; 91.7 / 94.0 / 79.3\% with tools); a third arm with one added sentence that names the tool; the breakdown by problem size.
+  \item The same model in both blocks: hosted Qwen3.6-35B beside its cluster run (descriptive, 5-point margin): criterion met in 6 of 10 task-and-arm cells, unresolved in 3; simulate with tools $-6.0$ $[-10.7, -1.3]$ (not after Holm).
+\end{itemize}
+% TODO(Omer): this block was the lead of the Results until 2026-12-05. Which of its tables
+% and figures stay in the body and which go to the supplement is yours. Its bullets below
+% are unchanged but for the lines that pointed at the API runs.
+
+\paragraph{Plan verdicts (validate\_plan).}
+\begin{itemize}
+  \item Unaided, open models reject 8.5--25.7\% of valid plans and accept 7.8--11.1\% of broken ones.
+  \item With tools both error kinds fall for the two Qwen models (Qwen3.5-9B: $-20.1$ and $-9.3$ points).
+  \item Gemma-26B: no change, because it rarely calls (pointer to RQ2); with the steering sentence its rates drop to 2.8\% and 2.9\%.
+\end{itemize}
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Arm} & \textbf{False negatives (\%)} & \textbf{False positives (\%)} &
+\textbf{No verdict} & \textbf{Verdict right (\%)} \\
+\midrule
+% rows generated by tools/reanalysis/rq1_tex.py (rq1_verdicts.tex); Claude rows left out by
+% tools/reanalysis/open_weight_tex.py (rq1_verdicts_open.tex)
+Qwen3.5-9B & no-tools & $25.7$ {\scriptsize$[15.4,\,36.6]$} & $11.1$ {\scriptsize$[7.3,\,15.1]$} & $54$ / $3000$ & $79.8$ {\scriptsize$[74.0,\,85.5]$} \\
+ & +tool (plain) & $5.7$ {\scriptsize$[1.9,\,10.5]$} & $1.7$ {\scriptsize$[0.0,\,5.1]$} & $68$ / $3000$ & $94.0$ {\scriptsize$[89.4,\,97.6]$} \\
+ & +tool (steered) & $4.1$ {\scriptsize$[1.1,\,7.6]$} & $1.9$ {\scriptsize$[0.0,\,5.5]$} & $33$ / $3000$ & $95.9$ {\scriptsize$[92.1,\,98.8]$} \\
+\addlinespace
+Gemma-MoE-26B & no-tools & $13.7$ {\scriptsize$[8.1,\,19.9]$} & $9.0$ {\scriptsize$[6.1,\,12.2]$} & $11$ / $3000$ & $88.3$ {\scriptsize$[84.1,\,92.0]$} \\
+ & +tool (plain) & $10.3$ {\scriptsize$[6.1,\,14.9]$} & $9.8$ {\scriptsize$[5.6,\,14.7]$} & $23$ / $3000$ & $89.2$ {\scriptsize$[84.6,\,93.1]$} \\
+ & +tool (steered) & $2.8$ {\scriptsize$[0.4,\,6.2]$} & $2.9$ {\scriptsize$[0.9,\,5.7]$} & $16$ / $3000$ & $96.6$ {\scriptsize$[93.1,\,98.9]$} \\
+\addlinespace
+Qwen3.6-35B & no-tools & $8.5$ {\scriptsize$[3.8,\,13.6]$} & $7.8$ {\scriptsize$[5.3,\,10.3]$} & $43$ / $3000$ & $90.4$ {\scriptsize$[87.3,\,93.3]$} \\
+ & +tool (plain) & $0.9$ {\scriptsize$[0.1,\,2.1]$} & $2.2$ {\scriptsize$[1.0,\,3.5]$} & $18$ / $3000$ & $97.8$ {\scriptsize$[96.7,\,98.9]$} \\
+ & +tool (steered) & $0.7$ {\scriptsize$[0.0,\,1.7]$} & $0.9$ {\scriptsize$[0.2,\,1.9]$} & $17$ / $3000$ & $98.6$ {\scriptsize$[97.8,\,99.4]$} \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ1, plan verdicts on \emph{validate\_plan} (delivered final answers,
+\emph{think}=off). Each problem contributes five valid and five broken plans. False
+negatives are valid plans the model rejected, as a share of the valid plans; false
+positives are broken plans it accepted, as a share of the broken plans. \emph{No
+verdict} counts final answers that state no readable verdict, out of all trials of the
+cell; they enter neither error rate. The rows are the pre-registered rerun. Brackets
+are 95\% domain-cluster bootstrap intervals.}
+\label{tab:rq1-verdicts}
+\end{table*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/rq1_validate_plan_errors_open.pdf}
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ1, verdict errors on \emph{validate\_plan} by model and arm
+(Table~\ref{tab:rq1-verdicts}). Grey: no-tools. Blue: tools offered, plain prompt.
+Orange: tools offered, steered prompt. Whiskers are 95\%
+domain-cluster bootstrap intervals.}
+\label{fig:rq1-verdicts}
+\end{figure*}
+
+\outlineflush
+\paragraph{Domain and problem validation.}
+\begin{itemize}
+  \item Same question on the other two validation tasks (delivered rates not yet computed for the local models; decided not now, 2026-11-26).
+\end{itemize}
+
+\paragraph{Solve.}
+\begin{itemize}
+  \item How much the tools add per model: unaided 41.3 / 58.0 / 68.3\%; tools (plain) 91.7 / 94.0 / 79.3\%; tool named 90.3 / 94.7 / 90.0\%.
+  \item Qwen3.6-35B's plain gain (+11.0) does not survive Holm; naming the tool helps it, because its plain arm makes no call in 36 of 300 trials (pointer to RQ2).
+  \item Dependence on problem size: on reference plans over 40 actions the gain shrinks.
+  \item One sentence on plan length: a plan delivered with tools is the planner's plan (table in the supplement).
+\end{itemize}
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Delivered right (\%)}} &
+\multicolumn{3}{c}{\textbf{Paired difference (points)}} \\
+\cmidrule(lr){2-4} \cmidrule(l){5-7}
+\textbf{Model} & \textbf{no-tools} & \textbf{+tool (plain)} & \textbf{+tool (steered)} &
+\textbf{plain $-$ no-tools} & \textbf{steered $-$ no-tools} & \textbf{steered $-$ plain} \\
+\midrule
+% rows generated by tools/reanalysis/rq1_matched_metrics.py (tex/rq1m_contrasts.tex)
+\multicolumn{7}{@{}l}{\emph{solve}} \\
+Qwen3.5-9B & $41.3$ {\scriptsize$[31.0,\,51.7]$} & $91.7$ {\scriptsize$[85.0,\,97.3]$} & $90.3$ {\scriptsize$[83.0,\,96.7]$} & $+50.3$ {\scriptsize$[+37.3,\,+63.3]$} & $+49.0$ {\scriptsize$[+36.0,\,+61.7]$} & $-1.3$ {\scriptsize$[-3.7,\,+0.7]$} \\
+Gemma-MoE-26B & $58.0$ {\scriptsize$[44.3,\,71.3]$} & $94.0$ {\scriptsize$[90.0,\,97.3]$} & $94.7$ {\scriptsize$[90.7,\,98.0]$} & $+36.0$ {\scriptsize$[+23.0,\,+49.7]$} & $+36.7$ {\scriptsize$[+23.3,\,+51.0]$} & $+0.7$ {\scriptsize$[-1.3,\,+3.0]$} \\
+Qwen3.6-35B & $68.3$ {\scriptsize$[55.3,\,80.7]$} & $79.3$ {\scriptsize$[70.7,\,87.3]$} & $90.0$ {\scriptsize$[85.0,\,94.7]$} & $+11.0$ {\scriptsize$[+2.3,\,+19.7]$}$^{\dagger}$ & $+21.7$ {\scriptsize$[+11.0,\,+33.7]$} & $+10.7$ {\scriptsize$[+4.0,\,+17.7]$}$^{\dagger}$ \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{simulate}} \\
+Qwen3.5-9B & $12.7$ {\scriptsize$[5.3,\,21.7]$} & $19.7$ {\scriptsize$[10.3,\,30.3]$} & $16.0$ {\scriptsize$[7.7,\,25.7]$} & $+7.0$ {\scriptsize$[-1.3,\,+15.7]$} & $+3.3$ {\scriptsize$[-4.0,\,+10.3]$} & $-3.7$ {\scriptsize$[-7.7,\,-0.7]$}$^{\dagger}$ \\
+Gemma-MoE-26B & $31.7$ {\scriptsize$[18.3,\,45.7]$} & $17.7$ {\scriptsize$[9.7,\,26.3]$} & $16.0$ {\scriptsize$[8.0,\,25.7]$} & $-14.0$ {\scriptsize$[-25.3,\,-3.7]$}$^{\dagger}$ & $-15.7$ {\scriptsize$[-28.0,\,-4.3]$}$^{\dagger}$ & $-1.7$ {\scriptsize$[-4.7,\,+1.3]$} \\
+Qwen3.6-35B & $35.3$ {\scriptsize$[21.7,\,49.7]$} & $30.3$ {\scriptsize$[18.7,\,43.3]$} & $32.3$ {\scriptsize$[20.0,\,45.3]$} & $-5.0$ {\scriptsize$[-13.3,\,+3.3]$} & $-3.0$ {\scriptsize$[-11.3,\,+4.7]$} & $+2.0$ {\scriptsize$[-1.0,\,+5.7]$} \\
+\bottomrule
+\end{tabular}
+\caption{RQ1, \emph{solve} and \emph{simulate} for the three open-weight models
+(delivered final answers, \emph{think}=off). The three arms were collected together in
+one run: no tools, tools offered under the plain wordings, and tools offered under the
+steered wordings. Each rate is over $n = 300$ trials. The differences are paired on the
+trial and are in points. Brackets are 95\% domain-cluster bootstrap intervals.
+$\dagger$: the interval excludes zero, and the $p$-value of the exact sign-flip test
+over the domains, Holm-adjusted across the six differences of a column, is $0.05$ or
+more.}
+\label{tab:rq1-matched}
+\end{table*}
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{\textbf{Spearman $\boldsymbol{\rho}$ of success with}} \\
+\cmidrule(l){4-6}
+\textbf{Model} & \textbf{Arm} & \textbf{Solved (\%)} & \textbf{plan length} &
+\textbf{object count} & \textbf{planner runtime} \\
+\midrule
+% rows generated by tools/reanalysis/rq1_matched_metrics.py --open-only (tex/rq1m_solve.tex)
+Qwen3.5-9B & no-tools & $41.3$ {\scriptsize$[31.0,\,51.7]$} & $-0.44$ & $-0.41$ & $-0.09$ \\
+ & +tool (plain) & $91.7$ {\scriptsize$[85.0,\,97.3]$} & $-0.49$ & $+0.10$ & $-0.29$ \\
+ & +tool (steered) & $90.3$ {\scriptsize$[83.0,\,96.7]$} & $-0.44$ & $+0.11$ & $-0.21$ \\
+\addlinespace
+Gemma-MoE-26B & no-tools & $58.0$ {\scriptsize$[44.3,\,71.3]$} & $-0.44$ & $-0.48$ & $-0.00$ \\
+ & +tool (plain) & $94.0$ {\scriptsize$[90.0,\,97.3]$} & $-0.40$ & $-0.23$ & $-0.31$ \\
+ & +tool (steered) & $94.7$ {\scriptsize$[90.7,\,98.0]$} & $-0.25$ & $-0.18$ & $-0.35$ \\
+\addlinespace
+Qwen3.6-35B & no-tools & $68.3$ {\scriptsize$[55.3,\,80.7]$} & $-0.49$ & $-0.37$ & $-0.15$ \\
+ & +tool (plain) & $79.3$ {\scriptsize$[70.7,\,87.3]$} & $-0.48$ & $-0.22$ & $-0.11$ \\
+ & +tool (steered) & $90.0$ {\scriptsize$[85.0,\,94.7]$} & $-0.45$ & $-0.11$ & $-0.32$ \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption clause on the data source reworded 2026-11-26 for the matched run; your wording
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ1, \emph{solve} (delivered final answers, \emph{think}=off, $100$
+problems). For the open-weight models the three arms were collected together in one run
+and are graded by one grade fixed before that run. \emph{Solved}: the delivered plan is valid. The three right-hand columns
+are Spearman correlations, over the $100$ problems, between a problem's share of
+solved trials and three measures of its hardness: the length of the reference plan,
+the number of objects, and the planner's own runtime on it. Brackets are 95\%
+domain-cluster bootstrap intervals.}
+\label{tab:rq1-solve}
+\end{table*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/rq1m_solve_by_length.pdf}
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ1, share of problems solved against the length of the reference plan (rows
+as in Table~\ref{tab:rq1-solve}). Grey dashed: no-tools. Blue: tools offered, plain prompt. Orange: tools offered,
+steered prompt. Whiskers are 95\% domain-cluster bootstrap intervals; bins
+hold between $36$ and $81$ trials.}
+\label{fig:rq1-solve}
+\end{figure*}
+
+\outlineflush
+\paragraph{Simulate.}
+\begin{itemize}
+  \item On the task with long tool output, tools do not raise the share of correct answers (no model has tools ahead).
+  \item Both arms degrade with trace length; beyond 40 actions no arm delivers an exact trace.
+  \item With tools, about half the final turns had no room left in the window (pointer to RQ3); unaided, many answers stop at the output cap.
+  \item Strict score in the body; the lenient score as one sentence.
+\end{itemize}
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Arm} & \textbf{Exact trace (\%)} & \textbf{States, strict (\%)} &
+\textbf{States, lenient (\%)} & \textbf{No trace} & $\boldsymbol{\rho}$ \\
+\midrule
+% rows generated by tools/reanalysis/rq1_matched_metrics.py --open-only (tex/rq1m_simulate.tex)
+Qwen3.5-9B & no-tools & $13.5$ {\scriptsize$[5.7,\,22.8]$} & $17.0$ {\scriptsize$[9.2,\,26.1]$} & $20.9$ {\scriptsize$[13.1,\,29.8]$} & $106$ / $282$ & $-0.26$ \\
+ & +tool (plain) & $20.9$ {\scriptsize$[11.0,\,31.9]$} & $31.0$ {\scriptsize$[19.9,\,42.9]$} & $31.2$ {\scriptsize$[20.1,\,43.3]$} & $129$ / $282$ & $-0.66$ \\
+ & +tool (steered) & $17.0$ {\scriptsize$[8.5,\,27.2]$} & $21.7$ {\scriptsize$[13.0,\,32.0]$} & $21.9$ {\scriptsize$[13.1,\,32.3]$} & $184$ / $282$ & $-0.57$ \\
+\addlinespace
+Gemma-MoE-26B & no-tools & $33.7$ {\scriptsize$[20.2,\,47.9]$} & $40.1$ {\scriptsize$[26.7,\,54.1]$} & $56.7$ {\scriptsize$[42.0,\,71.0]$} & $124$ / $282$ & $-0.36$ \\
+ & +tool (plain) & $18.8$ {\scriptsize$[10.9,\,27.7]$} & $24.5$ {\scriptsize$[15.7,\,33.5]$} & $25.0$ {\scriptsize$[15.9,\,34.3]$} & $178$ / $282$ & $-0.49$ \\
+ & +tool (steered) & $17.0$ {\scriptsize$[8.8,\,27.0]$} & $23.3$ {\scriptsize$[14.2,\,33.1]$} & $23.5$ {\scriptsize$[14.3,\,33.3]$} & $170$ / $282$ & $-0.54$ \\
+\addlinespace
+Qwen3.6-35B & no-tools & $37.6$ {\scriptsize$[23.9,\,52.0]$} & $43.7$ {\scriptsize$[29.5,\,58.6]$} & $56.7$ {\scriptsize$[43.7,\,70.0]$} & $127$ / $282$ & $-0.63$ \\
+ & +tool (plain) & $32.3$ {\scriptsize$[20.4,\,45.7]$} & $38.9$ {\scriptsize$[26.5,\,51.9]$} & $39.7$ {\scriptsize$[27.2,\,52.5]$} & $148$ / $282$ & $-0.72$ \\
+ & +tool (steered) & $34.4$ {\scriptsize$[21.9,\,48.0]$} & $42.1$ {\scriptsize$[29.5,\,55.0]$} & $42.3$ {\scriptsize$[29.6,\,55.2]$} & $135$ / $282$ & $-0.74$ \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption clause on the data source reworded 2026-11-26 for the matched run; your wording
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ1, \emph{simulate} (delivered final answers, \emph{think}=off, $94$
+problems). For the open-weight models the three arms were collected together in one run
+and are graded by one grade fixed before that run. \emph{Exact trace}: every state equals the oracle's.
+\emph{States, strict}: mean share of the oracle's states that the answer
+reproduces at the same position. \emph{Lenient}: the same, also reading the complete
+leading steps of an answer that was cut off mid-trace. \emph{No trace} counts
+answers from which the grader reads no trace, out of the cell's trials. $\rho$ is the
+Spearman correlation between the strict state share and the number of actions in the
+trace. Brackets are 95\% domain-cluster bootstrap intervals.}
+\label{tab:rq1-simulate}
+\end{table*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/rq1m_simulate_by_length.pdf}
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ1, share of states right on \emph{simulate} against the length of the
+trace, strict score (top) and lenient score (bottom); see
+Table~\ref{tab:rq1-simulate} for the definitions and the rows. Grey dashed: no-tools. Blue: tools
+offered, plain prompt. Orange: tools offered, steered prompt. Whiskers are 95\%
+domain-cluster bootstrap intervals; bins hold between $30$ and $81$ trials.}
+\label{fig:rq1-simulate}
+\end{figure*}
+
+
+\outlineflush
+\paragraph{Tool choice and the steered prompt (RQ2).}
+\begin{itemize}
+  \item On four of five tasks, a model that calls, calls the right tool and nothing else (other tools in at most 13.0\% of trials).
+  \item What varies is whether it calls; one sentence in the prompt moves it (plain vs.\ steered: Gemma plan validator 20.0 $\to$ 93.1\%).
+  \item On solve the models call more than they need (right planner 82.7--100\%, but only 22.3--39.0\% call it alone).
+\end{itemize}
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Prompt} & \textbf{\emph{validate\_domain}} &
+\textbf{\emph{validate\_problem}} & \textbf{\emph{validate\_plan}} & \textbf{\emph{solve}} &
+\textbf{\emph{simulate}} \\
+\midrule
+% rows generated by tools/reanalysis/rq23_tex.py (rq2_choice.tex); Claude rows left out by
+% tools/reanalysis/open_weight_tex.py (rq2_choice_open.tex)
+\multicolumn{7}{@{}l}{\emph{Exactly the right tool and no other (\%)}} \\
+Qwen3.5-9B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.3$ {\scriptsize$[98.3,\,100.0]$} & $95.4$ {\scriptsize$[91.0,\,98.9]$} & $39.0$ {\scriptsize$[22.3,\,56.7]$} & $68.3$ {\scriptsize$[58.7,\,76.7]$} \\
+ & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.5$ {\scriptsize$[98.5,\,100.0]$} & $47.7$ {\scriptsize$[29.0,\,66.7]$} & $87.7$ {\scriptsize$[76.0,\,96.7]$} \\
+Gemma-MoE-26B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $91.8$ {\scriptsize$[88.7,\,95.0]$} & $20.0$ {\scriptsize$[8.5,\,33.0]$} & $28.7$ {\scriptsize$[17.3,\,41.0]$} & $91.0$ {\scriptsize$[84.3,\,96.7]$} \\
+ & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $95.0$ {\scriptsize$[92.5,\,97.3]$} & $93.1$ {\scriptsize$[82.9,\,99.9]$} & $44.0$ {\scriptsize$[30.7,\,57.3]$} & $93.0$ {\scriptsize$[87.0,\,98.0]$} \\
+Qwen3.6-35B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $97.2$ {\scriptsize$[95.8,\,98.5]$} & $82.7$ {\scriptsize$[71.6,\,91.9]$} & $22.3$ {\scriptsize$[15.0,\,30.0]$} & $95.3$ {\scriptsize$[91.0,\,98.7]$} \\
+ & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $43.0$ {\scriptsize$[31.0,\,55.7]$} & $97.7$ {\scriptsize$[95.3,\,99.7]$} \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{The right tool was called (\%)}} \\
+Qwen3.5-9B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $97.8$ {\scriptsize$[94.5,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $80.7$ {\scriptsize$[76.0,\,85.3]$} \\
+ & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} \\
+Gemma-MoE-26B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $20.0$ {\scriptsize$[8.5,\,33.1]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ {\scriptsize$[99.0,\,100.0]$} \\
+ & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $93.1$ {\scriptsize$[82.9,\,99.9]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} \\
+Qwen3.6-35B & plain & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.3$ {\scriptsize$[98.7,\,99.8]$} & $83.1$ {\scriptsize$[71.8,\,92.4]$} & $82.7$ {\scriptsize$[75.7,\,89.3]$} & $99.7$ {\scriptsize$[99.0,\,100.0]$} \\
+ & steered & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $98.3$ {\scriptsize$[96.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Another tool was called (\%)}} \\
+Qwen3.5-9B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.7$ {\scriptsize$[0.0,\,1.7]$} & $2.5$ {\scriptsize$[0.2,\,6.2]$} & $61.0$ {\scriptsize$[43.3,\,77.7]$} & $13.0$ {\scriptsize$[5.7,\,22.3]$} \\
+ & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.5$ {\scriptsize$[0.0,\,1.5]$} & $52.3$ {\scriptsize$[33.3,\,71.0]$} & $12.3$ {\scriptsize$[3.3,\,24.0]$} \\
+Gemma-MoE-26B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $8.2$ {\scriptsize$[5.0,\,11.3]$} & $0.0$ {\scriptsize$[0.0,\,0.1]$} & $71.3$ {\scriptsize$[59.0,\,82.7]$} & $8.7$ {\scriptsize$[3.0,\,15.3]$} \\
+ & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $5.0$ {\scriptsize$[2.7,\,7.5]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $56.0$ {\scriptsize$[42.7,\,69.3]$} & $7.0$ {\scriptsize$[2.0,\,13.0]$} \\
+Qwen3.6-35B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $2.2$ {\scriptsize$[0.8,\,3.5]$} & $0.4$ {\scriptsize$[0.0,\,0.9]$} & $65.3$ {\scriptsize$[58.3,\,72.7]$} & $4.3$ {\scriptsize$[1.0,\,8.7]$} \\
+ & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.3$ {\scriptsize$[0.0,\,0.8]$} & $56.7$ {\scriptsize$[44.0,\,68.3]$} & $2.3$ {\scriptsize$[0.3,\,4.7]$} \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ2, tool choice with all seven tools offered (\emph{think}=off). Shares of
+the cell's trials. The first panel counts trials that called only the right tool; the
+second, trials that called the right tool, alone or with others; the third, trials
+that called some other tool, with or without the right one. On \emph{solve} the right
+tool is the planner that fits the domain. The rows are the pre-registered
+rerun. Brackets are 95\% domain-cluster bootstrap intervals.}
+\label{tab:rq2-choice}
+\end{table*}
+
+
+\outlineflush
+\paragraph{Use of the tool's result (RQ3).}
+\begin{itemize}
+  \item The loss between a correct tool result and the final answer grows with the size of what has to be carried.
+  \item Verdicts: at most 1.7\% lost. Plans: 4.7--13.4\%. Traces: 69.9--91.2\% (registered; one clause with the 65.9--80.5\% reading).
+  \item Two observed causes for traces: the context window fills; the answer needs a conversion of the tool's notation.
+  \item Larger-window pilot: empty answers mostly disappear, but the loss falls much less.
+\end{itemize}
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Prompt} & \textbf{\emph{validate\_domain}} &
+\textbf{\emph{validate\_problem}} & \textbf{\emph{validate\_plan}} & \textbf{\emph{solve}} &
+\textbf{\emph{simulate}} \\
+\midrule
+% rows generated by tools/reanalysis/rq23_tex.py (rq3_lost.tex); Claude rows left out by
+% tools/reanalysis/open_weight_tex.py (rq3_lost_open.tex)
+Qwen3.5-9B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.7$ {\scriptsize$[0.1,\,1.7]$} & $11.3$ {\scriptsize$[5.3,\,18.0]$} & $74.5$ {\scriptsize$[60.4,\,87.7]$} \\
+ & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.4$ {\scriptsize$[0.0,\,0.9]$} & $0.2$ {\scriptsize$[0.0,\,0.7]$} & $11.0$ {\scriptsize$[5.7,\,17.3]$} & $81.2$ {\scriptsize$[70.5,\,90.4]$} \\
+Gemma-MoE-26B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $6.4$ {\scriptsize$[2.1,\,11.2]$} & $90.8$ {\scriptsize$[85.4,\,95.5]$} \\
+ & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.3$ {\scriptsize$[0.0,\,0.8]$} & $0.1$ {\scriptsize$[0.0,\,0.3]$} & $4.7$ {\scriptsize$[1.3,\,8.7]$} & $91.2$ {\scriptsize$[86.0,\,95.8]$} \\
+Qwen3.6-35B & plain & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $1.7$ {\scriptsize$[0.5,\,3.1]$} & $0.7$ {\scriptsize$[0.0,\,1.4]$} & $13.4$ {\scriptsize$[7.6,\,19.8]$} & $69.9$ {\scriptsize$[56.5,\,82.4]$} \\
+ & steered & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.5$ {\scriptsize$[0.1,\,1.1]$} & $12.1$ {\scriptsize$[6.8,\,17.8]$} & $73.2$ {\scriptsize$[61.3,\,84.2]$} \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+\caption{RQ3, share of correct tool results that do not reach the final answer (\%,
+\emph{think}=off). The base of each cell is its trials in which the right tool
+returned the right result; the cell is the share of those whose delivered final answer
+is wrong. The rows are the pre-registered rerun. Brackets are 95\% domain-cluster
+bootstrap intervals.}
+\label{tab:rq3-lost}
+\end{table*}
+
+
 \outlineflush
 \section{External Check on PlanBench}
 \label{sec:planbench}
 \begin{itemize}
   \item What PlanBench shows for the current frontier models: they are right on 96.0--100.0\% of instances alone, so the benchmark gives the tools nothing to add \citep{valmeekam2023planbench}. This agrees with solve in Table~\ref{tab:frontier}.
-  \item For discussion, the effort behind that score (post hoc): the long-thinking models reach it by thinking a lot, and with tools they reach it with little thinking (note on the output cap in Frontier Models). A count over stored answers; no model was run under a smaller cap.
+  \item For discussion, the effort behind that score (post hoc): the long-thinking models reach it by thinking a lot, and with tools they reach it with little thinking (note on the output cap in Token Consumption). A count over stored answers; no model was run under a smaller cap.
 \end{itemize}
 
 \noindent\textbf{PlanBench with the four frontier models (read 2026-12-03).}
 \begin{itemize}
-  \item The same four models as in Frontier Models, through the same gateway at their single-task settings: plan generation, Blocksworld and Mystery Blocksworld, 600 instances per domain and arm, tools against matched no tools (Table~\ref{tab:pb-frontier}).
+  \item The four frontier models of the Results, through the same gateway at their single-task settings: plan generation, Blocksworld and Mystery Blocksworld, 600 instances per domain and arm, tools against matched no tools (Table~\ref{tab:pb-frontier}).
   \item No tools: 96.0--100.0\% of instances right in both domains for all four.
   \item With tools: 99.0--100.0\%.
   \item One difference holds after Holm: Haiku on Mystery, $+3.7$ $[+2.0, +5.3]$ (96.0 $\to$ 99.7\%). Haiku on Blocksworld $+0.8$ $[+0.1, +1.6]$, not after Holm. No difference shown in the other six cells.
   \item The planner was called in 91.5--100\% of the tool-arm trials, except on Blocksworld for Gemini (47.0\%) and Sonnet (65.0\%).
   \item The benchmark is at its ceiling for these models and leaves the tools no room to add.
-  \item The same answers recounted under a cap of 4{,}096 output tokens: note on the output cap in Frontier Models.
+  \item The same answers recounted under a cap of 4{,}096 output tokens: note on the output cap in Token Consumption.
   \item The hosted open-weight models are being run on PlanBench (started 2026-12-05); their rows join the table when the runs are complete and read.
 \end{itemize}
 % The earlier PlanBench study (Claude Haiku 4.5) and the published GPT-4 row were dropped
@@ -926,10 +929,10 @@ against each other.}
 \begin{itemize}
   \item Small, solvable problems: the frontier models solve nearly all of them alone, so the paper does not say what the tools add on problems they cannot solve.
   \item The simulate tool's notation and the 16K window.
-  \item Two quantized models.
-  \item The frontier models' different conditions.
-  \item The output cap: the frontier rows allow long thinking, and some unaided results depend on it (note in Frontier Models).
-  \item Three local open models from two families; thinking off; one tool suite.
+  \item The local models: two of the three are 4-bit quantized.
+  \item The frontier models run at their providers' default temperature and thinking; the open-weight models with thinking off at temperature 0.
+  \item The output cap: the frontier rows allow long thinking, and some unaided results depend on it (note in Token Consumption).
+  \item One tool suite. The steered prompt and the breakdown by problem size were run on the three local models only.
   \item The hosted open-weight models: the host does not state the build or the precision; read as their own block.
   \item The output-cap recount is a count over stored answers; no model was run under a smaller cap.
 \end{itemize}
