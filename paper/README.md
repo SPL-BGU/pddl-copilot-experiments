@@ -32,7 +32,9 @@ This directory holds the paper.
   `hosted_open_runs_tex.py` (Table hosted-open, the hosted open-weight models; a model
   whose run is not complete gets a note row and no number) and `planbench_hub_tex.py`
   (Table pb-frontier, PlanBench with the four frontier models), with `hosted_runs_figure.py`
-  (the figure of both arms per task for the frontier and hosted open models); these read frozen
+  (the figure of both arms per task for the frontier and hosted open models) and
+  `hosted_token_consumption_tex.py` (Table tokens, from the output of the post hoc script
+  `hosted_token_consumption.py`); these read frozen
   analysis outputs that are kept outside the repository and are named on the command line,
   `open_weight_tex.py` (the verdict, tool-choice and lost-result tables and the
   verdict-error figure without the earlier Claude rows), and
