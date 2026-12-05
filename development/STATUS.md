@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-12-05 for the hosted runs (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
+*Content last refreshed: 2026-12-05 for the hosted runs and the paper file (PR #164) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
 analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
 `paper_notes_discussions.md`.*
 
@@ -30,7 +30,7 @@ his advisors. The paper is also Omer's thesis.
 | RQ1 on validate_domain, validate_problem, validate_plan | the October rerun, tool arms against its own no-tools arm | final |
 | RQ1 on solve and simulate | **the matched run** (below) | complete and analysed 2026-11-26; readout with Omer |
 | Frontier rows | a new Claude run (below) | Haiku 5.5 and Sonnet 5.5; complete and analysed 2026-11-26; readout with Omer (PR #155, merged 2026-11-29) |
-| PlanBench | its own registered study | final, left as it is |
+| PlanBench | its own registered study (Haiku 4.5), and since 2026-12-05 the four frontier models through the gateway (Table `tab:pb-frontier`) | the filed study is final; what happens to its tables is Omer's call |
 
 Supplement material, in full, with one pointer sentence in the body: the May sweep
 (`sweep5v2-live`, `sweep6-live`), the corrected-prompt control, the pilots, the old
@@ -244,6 +244,23 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   consumption of the hosted runs is evaluated for six models and waits for the rest
   before it enters `NUMBERS.md`. Details: `paper_notes_discussions.md`, entries of
   2026-12-04 and 2026-12-05.
+  **In the paper since 2026-12-05 (PR #164, merged by Omer).** Table `tab:hosted-open`
+  in Frontier Models: the four complete hosted open models, with a note row each for
+  Qwen3.6-27B and Nemotron-3-Nano-30B (generator
+  `tools/reanalysis/hosted_open_runs_tex.py`; when a run completes: frozen analysis,
+  generator, paste, `NUMBERS.md`). Table `tab:pb-frontier` in the PlanBench section: the
+  four frontier models, with a note row that the hosted open models are not run
+  (generator `tools/reanalysis/planbench_hub_tex.py`). **Narrative agreed with Omer the
+  same day, and the bullets revised to it:** the tools make checking reliable when the
+  model calls them; they add to planning where the model is weak alone and nothing at
+  the frontier on problems this small; they do not help on traces. The output-cap
+  recount is a statement about effort, post hoc, and is not an RQ1 claim (no model was
+  run under a smaller cap). **Overleaf does not hold this yet:** the sync Action stopped
+  on its guard, because the newest Overleaf commit is Omer's edit of 2026-12-05 (which
+  is in the merge, checked file by file); the push that passes the guard is Omer's to
+  run or approve. **Open with Omer:** where the hosted open models sit, the filed
+  PlanBench tables and the GPT-4 row, whether the open models' PlanBench starts,
+  whether token consumption (eight runs evaluated, kept locally) enters the paper.
   **Settled (Omer, 2026-12-01):** the paper's Claude rows come from the new gateway
   run, at the provider's default thinking setting; the direct-API Claude run goes to
   the supplement as a check. **Open:** facts about the gateway (limits, billing,
@@ -363,6 +380,9 @@ RQ1 solve and simulate tables and figures rebuilt on the matched run), #156 (the
 table in a subsection of its own and the earlier Claude rows out of the body; it held
 #155, the Claude run, which came in with it), and #158 (the token-consumption analysis,
 kept as an analysis and out of the paper; it held #157, which came in with it).
+On 2026-12-02 and 2026-12-03: #160 to #162 (the frontier table and the output-cap note). On
+2026-12-05: #164 (the hosted open models, PlanBench with the frontier models, the
+bullets revised to the agreed narrative).
 Closed: #132, #137 (branches kept).
 
 Closed without merging (state checked 2026-11-26):
