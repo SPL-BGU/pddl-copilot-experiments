@@ -1686,3 +1686,33 @@
   use and not the number right: Haiku 55 without, 52 plainer, 48 firm; Qwen3.5-397B 42,
   25, 19.** Counts of 10 per task on the dev set; the test set is unread and unrun.
   The decision to run the test set on this design or to change benchmark is with Omer.
+- **ACPBench Hard, ablation pilot (Omer, 2026-12-04, late: "run the pilot again with a
+  better recipe and run it with GPT Sol too; perhaps reducing the thinking can help; I
+  want an ablation pilot to see how we should tweak the benchmark; you are free to
+  propose and launch your proposed set-ups, and afterwards we decide").** Launched
+  2026-12-05, 08:30 UTC, on the same 80 dev questions (10 per task), driver commit
+  `5061f31`, results under `results/acpbench-ablation/`:
+  - *Variant "recipe"* (both arms): both arms are told that positions in a sequence
+    count from 0; the tools arm gets the writing steps in short and one recipe per kind
+    of question (which tool, what to pass, what in its result is the answer; for
+    example that the simulator numbers steps from 1 and the answer counts from 0).
+  - *Set-ups:* recipe at the default thinking (Haiku 5.5, GPT 6.2 Sol, Qwen3.5-397B);
+    recipe with a low reasoning effort in both arms (Haiku, GPT; whether fewer thinking
+    tokens leave the no-tools arm behind); recipe with 20 tool rounds and a 32,768-token
+    window (Qwen3.5-397B, tools arm; the firm-wording pilot lost 26 of 80 trials to the
+    ten rounds and the window).
+  - *Money:* stops of 5 dollars per Haiku set-up and 12 per GPT set-up (estimate for
+    GPT: about 13 dollars for both set-ups at list prices).
+- **Hosted Qwen3.5-35B and Qwen3.5-122B read (2026-12-05).** Both completed 4,560 trials
+  per arm and were read with the frozen open-model analysis through the wrapper; no
+  tripwire; the run reproduced Qwen3.5-397B's figures exactly. In `NUMBERS.md`, block
+  "Hosted open models", now four models. In short: with tools all four are ahead on the
+  three validation tasks (after Holm): domain +20.8 to +61.7 points, problem +21.8 to
+  +30.0, plan +5.2 to +8.4. On solve tools are ahead for Qwen3.5-122B only (+16.7
+  [+8.3, +26.3]); for the other three the difference is +4.7 to +7.3 with an interval
+  that reaches zero. On simulate no model has tools ahead; the unaided arm is ahead for
+  Qwen3.6-35B (-10.3) and Qwen3.5-35B (-11.7), and 64 to 77% of the trials in which the
+  tool returned the right trace lose the answer, mostly with no room left in the
+  window. The right tool is called in 72 to 100% of trials (lowest on solve for the two
+  35B models). Still collecting: Qwen3.6-27B (13 no-tools rows to fill after its tools
+  arm) and Nemotron-3-Nano. Not in the paper file yet.
