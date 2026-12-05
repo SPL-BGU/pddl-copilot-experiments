@@ -1984,3 +1984,34 @@
   or figure changed. Which of the cluster block's tables and figures stay in the body
   is marked as Omer's. `CLAUDE.md`, `STATUS.md` and `paper_outline.md` say which data
   lead.
+- **Hosted Nemotron-3-Nano-30B complete and read; the group of six hosted open models is
+  complete (2026-12-05, evening).** Its single-task run ended at 17:27 UTC with 4,560
+  rows in both arms. **A tripwire fired** in the frozen open-model analysis (T4: 88 of
+  its 300 unaided solve answers were answers no reader read; the line is 15), so the
+  analysis halted before any figure. Audited before any readout sentence: the 88 hold
+  grounded action schemas (45), a `(:plan ...)` list (8) or other PDDL text with no
+  action list (35); read generously (post hoc) 4 would be valid plans, all on
+  zenotravel-numeric, so 5 right of 300 against 1 registered; the cell's 211 other wrong
+  answers were read by the grader and are invalid plans. The registered figure stands;
+  the analysis was run again with the audit note in its output, and it reproduced the
+  four other models exactly. **Reading:** Nemotron is unlike the five Qwen models.
+  Tools ahead on solve (0.3 to 22.7%, +22.3 [+12.0, +34.0]) and on validate_domain
+  (54.4 to 79.2%), both after Holm; on validate_problem the unaided arm is ahead (-11.0
+  [-21.2, -1.2], not after Holm; 65.0 to 54.0%); validate_plan no difference shown
+  (53.1 to 41.1%); simulate 2.3 to 0.3%. It calls a tool in every trial and the right
+  tool in 91.7 to 100% on four tasks, but with the right verdict returned it often goes
+  on calling tools until the ten-turn limit and gives no answer (107 of its 128 lost
+  results on validate_problem, 597 of 688 on validate_plan). **This is an exception to
+  sentence 1 of the narrative agreed the same day** ("the tools make checking reliable,
+  when the model calls them"): the bullets state it as an exception and a `% TODO(Omer)`
+  at the top of `main.tex` asks whether the sentence is reworded ("and then answers") or
+  the exception is named. It is also a third way of losing a correct tool result, beside
+  the window and the conversion: not stopping. In the paper on branch `paper/nemotron`:
+  its rows in Table `tab:hosted-open` and Table `tab:tokens`, its line in the figure,
+  the bullets (the ranges quoted for "hosted open models" are now said of the five Qwen
+  models, and Nemotron is stated separately so that one model does not stretch a
+  range), `NUMBERS.md` (both blocks). Token consumption, ten models: Nemotron's
+  tool-arm trials use 16.5 to 47.5 times the tokens of its unaided trials (2.3 to 8.7
+  requests per trial). Its PlanBench calibration passed (no tool call in 40 tool-arm
+  trials) and its graded run started at 17:51 UTC; all six open models are in graded
+  PlanBench runs.

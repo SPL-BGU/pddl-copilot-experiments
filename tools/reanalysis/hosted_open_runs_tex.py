@@ -57,8 +57,16 @@ FROZEN_OPEN = "729e7e61428388f8e1656dd848bc0f7d2ded25c61c7cf08551c06cdbf7e7d89f"
 GROUP = (("B", "Qwen3.6-35B", "3.6-35b"), ("I", "Qwen3.5-35B", "3.5-35b"),
          ("J", "Qwen3.5-122B", "122b"), ("K", "Qwen3.5-397B", "397b"),
          ("H", "Qwen3.6-27B", "3.6-27b"), ("N", "Nemotron-3-Nano-30B", "nemotron"))
+# A name too long for the first column is set on two lines (the first two task rows).
+TEX_NAME_LINES = {"N": ("Nemotron-3-", "Nano-30B")}
 TASKS = ("solve", "validate_domain", "validate_problem", "validate_plan", "simulate")
 ARMS = ("no-tools", "tools")
+
+
+def name_cell(run: str, name: str, ti: int) -> str:
+    """The first cell of a model's row for its task number `ti`."""
+    lines = TEX_NAME_LINES.get(run, (name,))
+    return lines[ti] if ti < len(lines) else ""
 BLOCKS = ("rates", "contrasts", "tool_choice", "tool_right_answer_wrong")
 # A note row spans the table, so that a pending model's name does not widen the first column.
 PENDING = (r"\multicolumn{9}{@{}l}{%s: \emph{trials are still being collected; the rows "
@@ -93,7 +101,7 @@ def _has_cells(res: dict, run: str) -> bool:
     return any(x["run"] == run for name in BLOCKS for x in res[name])
 
 
-def _model_rows(name: str, c: dict) -> list:
+def _model_rows(run: str, name: str, c: dict) -> list:
     out = []
     for ti, t in enumerate(TASKS):
         con, ch, w = c["contrasts"][t], c["tool_choice"][t], c["tool_right_answer_wrong"][t]
@@ -101,7 +109,7 @@ def _model_rows(name: str, c: dict) -> list:
             raise Halt(f"{name}/{t}: the share of wrong answers is not over the tool-right "
                        f"trials")
         out.append(" & ".join([
-            name if ti == 0 else "", task_tex(t),
+            name_cell(run, name, ti), task_tex(t),
             ci(c["rates"][(t, "no-tools")]), ci(c["rates"][(t, "tools")]),
             diff(con) + ("$^{\\dagger}$" if not_after_holm(con) else ""),
             ci(ch["right_called"]), f"${ch['exactly_right']['est']:.1f}$",
@@ -123,7 +131,7 @@ def rows(res_open: dict, res_b: dict) -> str:
         if run not in listed or part not in listed[run].lower():
             raise Halt(f"Run {run} is not {name} in the output")
         if run in analysed:
-            out.extend(_model_rows(name, _cells(res, run)))
+            out.extend(_model_rows(run, name, _cells(res, run)))
         else:
             if _has_cells(res, run):
                 raise Halt(f"Run {run} is not analysed and the output holds cells of it")

@@ -97,7 +97,7 @@ def draw(res_open: dict, res_b: dict, out: Path) -> None:
                 ax.plot(r["est"], y + dy, mk, color=col, ms=5.5, markeredgecolor="white",
                         markeredgewidth=0.8, zorder=3)
         ax.set_title(task, style="italic")
-        ax.set_xlim(0, 103)
+        ax.set_xlim(-3, 103)
         ax.set_xticks((0, 25, 50, 75, 100))
         ax.set_ylim(-0.7, len(rows) - 0.3)
         ax.grid(axis="x")

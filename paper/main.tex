@@ -106,6 +106,10 @@
 %      and long results mostly do not.
 % The output-cap recount is a note for discussion: a count over stored answers. It is not
 % an RQ1 claim, because no model was run under a smaller cap.
+% TODO(Omer): Nemotron-3-Nano-30B (read 2026-12-05, after the narrative was agreed) does
+% not fit sentence 1 as worded: it calls the right validator and then keeps calling tools
+% until the turn limit, so its verdicts with tools are 41.1--79.2% right. The bullets state
+% it as an exception. Sentence 1 may need "and stops to answer", or the exception named.
 %
 % LEAD DATA (Omer, 2026-12-05). The Results lead with the runs made through the API: four
 % frontier models and the open-weight models served by a host, all on the same trials.
@@ -121,10 +125,10 @@ Classical planning with PDDL relies on deterministic symbolic tools: planners th
 % each block is its own corpus, so a range is over the models of one block).
 %   frontier, no tools, valid plan: 98.0--99.7; plan verdict right: 97.1--99.5
 %   open-weight, no tools, valid plan: 41.3--68.3 (three local models, matched run);
-%     68.3--86.3 (four hosted models)
+%     68.3--86.3 (five hosted Qwen models); 0.3 (hosted Nemotron-3-Nano-30B)
 %   frontier, no tools, exact trace: 48.0--70.3
 %   open-weight, with tools, valid plan: 79.3--94.0 (local, plain wording); 74.3--93.3
-%     (hosted; tools ahead for two of the five read so far)
+%     (five hosted Qwen models; tools ahead for two); 22.7 (hosted Nemotron-3-Nano-30B)
 %   frontier, domain validation: 76.4--99.7 to 99.2--100.0; problem validation:
 %     88.7--98.3 to 99.2--99.8
 %   frontier, with tools, exact trace: 48.0--72.0
@@ -140,17 +144,17 @@ Classical planning with PDDL relies on deterministic symbolic tools: planners th
 perhaps taalk about the recent vs latest frontiuer models evaluation }
 \omer{ latest frontier models needs a more recent unfamilliar benchmark then planbech. maybe i can set it up quickly to show it.}
   \item The three questions: RQ1 (benefit), RQ2 (choice), RQ3 (use).
-  \item What is measured: the delivered answer; five tasks; with and without tools; nine models reached through one API route on the same trials (four frontier, five open-weight served by a host, a sixth being collected); three smaller open-weight models run locally as a supporting block.
+  \item What is measured: the delivered answer; five tasks; with and without tools; ten models reached through one API route on the same trials (four frontier, six open-weight served by a host); three smaller open-weight models run locally as a supporting block.
   \item Contributions, one finding per question:
   \begin{itemize} 
     \item RQ1: the answer depends on the task.
     \begin{itemize}
-      \item Checking (the three validation tasks): the tools make the verdict reliable when the model calls them. Hosted open models: 94.8--100.0\% right with tools against 38.1--94.8\% alone; GPT and Haiku gain on domain and problem validation; plan-verdict errors fall for the two local Qwen models.
-      \item Planning: the tools add where the model is weak alone. Frontier models: 98.0--99.7\% alone, nothing added. Hosted open models (68.3--86.3\% alone): tools ahead for two of five. Smaller local models: a valid plan in 79--95\% of trials against 41--68\% alone.
+      \item Checking (the three validation tasks): the tools make the verdict reliable when the model calls them. The five hosted Qwen models: 94.8--100.0\% right with tools against 38.1--94.8\% alone; GPT and Haiku gain on domain and problem validation; Nemotron-3-Nano-30B is the exception (it calls the tool and keeps calling until the turn limit: 41.1--79.2\% right with tools); plan-verdict errors fall for the two local Qwen models.
+      \item Planning: the tools add where the model is weak alone. Frontier models: 98.0--99.7\% alone, nothing added. Hosted Qwen models (68.3--86.3\% alone): tools ahead for two of five. Hosted Nemotron-3-Nano-30B: 0.3\% alone, 22.7\% with tools. Smaller local models: a valid plan in 79--95\% of trials against 41--68\% alone.
       \item Tracing: no model in any block does better with the tools.
     \end{itemize}\omer{Not up to date. we wait till tomorrow to recieve a full open models results and update it to the latest trials that ran on stable environment}
     \item RQ2: a model that calls picks the right tool; \emph{whether} it calls is what varies, in the frontier and the hosted open models alike; one added sentence moves it (local models; Gemma-26B: 20.0\% $\to$ 93.1\%).
-    \item RQ3: verdicts reach the answer, plans mostly do, state traces mostly do not. The same order in every block (right traces lost: 27.1--50.0\% frontier, 57.0--77.0\% hosted open, 69.9--91.2\% local).
+    \item RQ3: verdicts reach the answer, plans mostly do, state traces mostly do not. The same order in every block (right traces lost: 27.1--50.0\% frontier, 57.0--98.8\% hosted open, 69.9--91.2\% local).
   \end{itemize}
   \item Optional: a small schematic of question $\to$ tool call $\to$ tool result $\to$ final answer (also a map of the Results).
 \end{itemize}
@@ -206,7 +210,7 @@ task has a single relevant, correct-by-construction tool per instance
 \begin{itemize}
   \item Lead runs, through one API route (a unified API server that routes requests), every model on the same trials.
   \item Frontier: GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5 and Claude Sonnet 5.5; provider default temperature and thinking; a cap on the visible answer.
-  \item Hosted open-weight models (served by a host through the same route, not on our cluster): Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B (Nemotron-3-Nano-30B still being collected); thinking off, temperature 0, a 16{,}384-token window; the host does not state the build or the precision.
+  \item Hosted open-weight models (served by a host through the same route, not on our cluster): Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B and Nemotron-3-Nano-30B; thinking off, temperature 0, a 16{,}384-token window; the host does not state the build or the precision.
   \item Local models, a supporting block: Qwen3.5-9B, Gemma-26B, Qwen3.6-35B; served on our cluster; thinking off; 16{,}384-token window; Gemma-26B and Qwen3.6-35B are 4-bit quantized.
   \item No model is pooled with or ranked against another.
   \item Reproducibility (asked by ICAPS): GPU, serving software and version, tool-suite commit, validator release, model identifiers.
@@ -232,18 +236,21 @@ task has a single relevant, correct-by-construction tool per instance
 \subsection{RQ1: Do the Tools Help?}
 \label{sec:rq1}
 \begin{itemize}
-  \item Lead data: nine models reached through one API route, each on the same $4{,}560$ trials per arm: four frontier models and five open-weight models served by a host (a sixth, Nemotron-3-Nano-30B, is being collected). Figure~\ref{fig:hosted-by-task}; Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. Each model is its own corpus.
+  \item Lead data: ten models reached through one API route, each on the same $4{,}560$ trials per arm: four frontier models and six open-weight models served by a host (five Qwen models and Nemotron-3-Nano-30B). Figure~\ref{fig:hosted-by-task}; Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. Each model is its own corpus.
   \item The answer depends on the task, in three parts: checking, planning, tracing.
-  \item Checking (the three validation tasks), hosted open models: tools ahead for all five on all three tasks, holding after Holm; validate\_domain $+20.8$ to $+61.7$, validate\_problem $+18.5$ to $+30.0$, validate\_plan $+4.1$ to $+8.4$; with tools 94.8--100.0\% right against 38.1--94.8\% alone.
+  \item Checking (the three validation tasks), the five hosted Qwen models: tools ahead for all five on all three tasks, holding after Holm; validate\_domain $+20.8$ to $+61.7$, validate\_problem $+18.5$ to $+30.0$, validate\_plan $+4.1$ to $+8.4$; with tools 94.8--100.0\% right against 38.1--94.8\% alone.
   \item Checking, frontier models: gains where the model errs alone. Holding after Holm: GPT validate\_problem $+11.2$; Haiku validate\_domain $+10.6$ and validate\_problem $+5.8$. Interval excludes zero but not after Holm: GPT validate\_domain $+22.8$; Gemini validate\_domain $+7.2$; Sonnet validate\_problem $+1.5$. On validate\_plan they are right in 97.1--99.5\% alone. With tools 97.4--100.0\% right on the three tasks.
-  \item Planning (solve), hosted open models (68.3--86.3\% alone): tools ahead, holding after Holm, for Qwen3.5-122B ($+16.7$ $[+8.3, +26.3]$) and Qwen3.6-27B ($+13.0$ $[+4.7, +23.0]$); no difference shown for the other three ($+4.7$ to $+7.3$, intervals reaching zero).
+  \item Checking, Nemotron-3-Nano-30B, the exception: tools ahead on validate\_domain only ($+24.7$ $[+7.5, +40.6]$; 54.4 $\to$ 79.2\%). On validate\_problem the unaided arm is ahead ($-11.0$ $[-21.2, -1.2]$, not after Holm; 65.0 $\to$ 54.0\%); on validate\_plan no difference shown ($-12.0$ $[-26.7, +3.0]$; 53.1 $\to$ 41.1\%). It calls the right validator (94.5--100\% of trials) and then keeps calling tools until the turn limit (RQ3).
+  \item Planning (solve), the five hosted Qwen models (68.3--86.3\% alone): tools ahead, holding after Holm, for Qwen3.5-122B ($+16.7$ $[+8.3, +26.3]$) and Qwen3.6-27B ($+13.0$ $[+4.7, +23.0]$); no difference shown for the other three ($+4.7$ to $+7.3$, intervals reaching zero).
+  \item Planning, Nemotron-3-Nano-30B: 0.3\% alone (1 of 300), 22.7\% with tools; tools ahead ($+22.3$ $[+12.0, +34.0]$, holding after Holm). Alone, 88 of its 300 answers hold action definitions or other PDDL text in place of a plan; read generously, 4 of them would be valid plans (audited, post hoc).
   \item Planning, frontier models (98.0--99.7\% alone): no difference shown for any ($-3.3$ to $+0.0$); the same on PlanBench (96.0--100.0\% alone; Table~\ref{tab:pb-frontier}).
-  \item Tracing (simulate): no model has tools ahead. Alone, 48.0--70.3\% (frontier) and 32.3--40.7\% (hosted open). The unaided arm is ahead for Qwen3.6-35B ($-10.3$) and Qwen3.5-35B ($-11.7$), holding after Holm; no difference shown for the other seven.
+  \item Tracing (simulate): no model has tools ahead. Alone, 48.0--70.3\% (frontier), 32.3--40.7\% (hosted Qwen models) and 2.3\% (Nemotron). The unaided arm is ahead for Qwen3.6-35B ($-10.3$) and Qwen3.5-35B ($-11.7$), holding after Holm, and for Nemotron ($-2.0$ $[-3.7, -0.7]$, not after Holm); no difference shown for the other seven.
   \item Simulate, frontier answers over the visible cap (counted wrong), no tools / tools, of 300: GPT 66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72.
   \item Where the tools add most to planning: the smaller local models (Local Models below).
 \end{itemize}
 % TODO(Omer): the lead data of the Results are the API runs since 2026-12-05 (your decision).
-% Nemotron-3-Nano-30B joins the figure and the table when its frozen analysis is run.
+% Nemotron-3-Nano-30B was read on 2026-12-05 after an audited tripwire (88 unaided solve
+% answers that no reader read): a short note for Methods or the supplement is yours to place.
 % Figures: development/NUMBERS.md, blocks "Hosted frontier runs" and "Hosted open models";
 % generators tools/reanalysis/hosted_runs_tex.py, hosted_open_runs_tex.py, hosted_runs_figure.py.
 \begin{figure*}[t]
@@ -257,8 +264,7 @@ task has a single relevant, correct-by-construction tool per instance
 \caption{Delivered final answers that are right, without tools and with the seven tools
 offered, per task, for the four frontier models and the hosted open-weight models. Each
 mark is a rate of Table~\ref{tab:frontier} or Table~\ref{tab:hosted-open} with its 95\%
-domain-cluster bootstrap interval; the bar joins the two arms of a model. The run of
-Nemotron-3-Nano-30B is not complete, and its line is added when its trials are. Each model
+domain-cluster bootstrap interval; the bar joins the two arms of a model. Each model
 is its own corpus: the lines are in the order of the tables, which is not a ranking.}
 \label{fig:hosted-by-task}
 \end{figure*}
@@ -374,7 +380,11 @@ Qwen3.6-27B & \emph{solve} & $79.7$ {\scriptsize$[69.7,\,88.7]$} & $92.7$ {\scri
  & \emph{validate\_plan} & $94.8$ {\scriptsize$[92.0,\,97.4]$} & $99.0$ {\scriptsize$[97.6,\,100.0]$} & $+4.1$ {\scriptsize$[+1.6,\,+7.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $1$ / $2970$ & $0.0$ \\
  & \emph{simulate} & $40.7$ {\scriptsize$[25.0,\,57.0]$} & $42.0$ {\scriptsize$[28.0,\,56.0]$} & $+1.3$ {\scriptsize$[-12.0,\,+16.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ & $167$ / $293$ & $57.0$ \\
 \addlinespace
-\multicolumn{9}{@{}l}{Nemotron-3-Nano-30B: \emph{trials are still being collected; the rows are added when both arms are complete}} \\
+Nemotron-3- & \emph{solve} & $0.3$ {\scriptsize$[0.0,\,1.0]$} & $22.7$ {\scriptsize$[12.3,\,34.3]$} & $+22.3$ {\scriptsize$[+12.0,\,+34.0]$} & $59.3$ {\scriptsize$[45.0,\,73.3]$} & $8.3$ & $70$ / $138$ & $50.7$ \\
+Nano-30B & \emph{validate\_domain} & $54.4$ {\scriptsize$[40.0,\,68.9]$} & $79.2$ {\scriptsize$[66.9,\,89.2]$} & $+24.7$ {\scriptsize$[+7.5,\,+40.6]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $7$ / $292$ & $2.4$ \\
+ & \emph{validate\_problem} & $65.0$ {\scriptsize$[58.7,\,71.0]$} & $54.0$ {\scriptsize$[44.7,\,62.8]$} & $-11.0$ {\scriptsize$[-21.2,\,-1.2]$}$^{\dagger}$ & $94.5$ {\scriptsize$[90.7,\,97.5]$} & $54.5$ & $128$ / $450$ & $28.4$ \\
+ & \emph{validate\_plan} & $53.1$ {\scriptsize$[50.8,\,55.8]$} & $41.1$ {\scriptsize$[25.7,\,57.1]$} & $-12.0$ {\scriptsize$[-26.7,\,+3.0]$} & $100.0$ {\scriptsize$[99.9,\,100.0]$} & $58.5$ & $688$ / $1920$ & $35.8$ \\
+ & \emph{simulate} & $2.3$ {\scriptsize$[0.7,\,4.3]$} & $0.3$ {\scriptsize$[0.0,\,1.0]$} & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$}$^{\dagger}$ & $91.7$ {\scriptsize$[84.3,\,97.7]$} & $30.3$ & $79$ / $80$ & $98.8$ \\
 \bottomrule
 \end{tabular}
 % TODO(Omer): caption is factual and minimal; the wording of the conditions is yours.
@@ -385,13 +395,11 @@ Table~\ref{tab:frontier}. \emph{Delivered right}, \emph{Paired difference} and \
 right, answer wrong} are as in Table~\ref{tab:frontier}. \emph{Right tool, called}: share
 of the tool-arm trials that called the task's tool, alone or with others; \emph{alone}:
 share that called it and no other, the measure Table~\ref{tab:frontier} shows. Brackets
-are 95\% domain-cluster bootstrap intervals. No row carries a $\dagger$: every interval
-that excludes zero also holds after the Holm adjustment across the five tasks of a model.
+are 95\% domain-cluster bootstrap intervals. $\dagger$ is as in Table~\ref{tab:frontier}.
 The models were reached through the same inference gateway, at the settings of the
 open-weight rows of the other tables: thinking off, temperature 0, a $16{,}384$-token
 window, and an answer cap of $8{,}192$ tokens on \emph{solve} and $6{,}144$ on the other
-tasks. The host does not state the build or the precision of the weights. One model of
-the group is not complete, and its rows are added when its trials are. Each model
+tasks. The host does not state the build or the precision of the weights. Each model
 is its own corpus: the rows are not ranked against each other, against the frontier
 models or against the open-weight models run on our cluster.}
 \label{tab:hosted-open}
@@ -402,9 +410,9 @@ models or against the open-weight models run on our cluster.}
 \subsection{RQ2: Does the Model Choose the Right Tool?}
 \label{sec:rq2}
 \begin{itemize}
-  \item A model that calls, calls the right tool. Frontier: exactly the right tool in 95.6--100\% of trials, except solve (71.3--89.0\%), Haiku validate\_problem (69.0\%) and Gemini validate\_plan (85.0\%). Hosted open: the right tool called in 72.0--100\% of trials; 93.7--100\% for Qwen3.6-27B, Qwen3.5-122B and Qwen3.5-397B.
+  \item A model that calls, calls the right tool. Frontier: exactly the right tool in 95.6--100\% of trials, except solve (71.3--89.0\%), Haiku validate\_problem (69.0\%) and Gemini validate\_plan (85.0\%). Hosted Qwen models: the right tool called in 72.0--100\% of trials; 93.7--100\% for Qwen3.6-27B, Qwen3.5-122B and Qwen3.5-397B. Nemotron-3-Nano-30B: a call in every trial, the right tool in 91.7--100\% on four tasks and 59.3\% on solve.
   \item What varies is whether it calls. No call in 350 and 363 of 3{,}000 validate\_plan trials and in 40 and 50 of 300 solve trials for the two 35B models; in 450 of 3{,}000 validate\_plan trials for Gemini. On PlanBench Blocksworld Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, both at 100.0\% right.
-  \item On solve the models call more than they need: hosted open, the right planner in 72.0--94.7\% of trials and alone in 12.0--27.0\%.
+  \item On solve the models call more than they need: hosted Qwen models, the right planner in 72.0--94.7\% of trials and alone in 12.0--27.0\%. Nemotron adds other tools on four tasks (the right tool alone in 8.3--58.5\% of trials outside validate\_domain).
   \item One added sentence moves the calling: measured on the local models only (Gemma-26B plan validator 20.0 $\to$ 93.1\%; Local Models below). The API runs used the plain wording.
   \item The columns are in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}.
 \end{itemize}
@@ -413,9 +421,11 @@ models or against the open-weight models run on our cluster.}
 \label{sec:rq3}
 \begin{itemize}
   \item The loss between a correct tool result and the final answer grows with the size of what has to be carried.
-  \item Verdicts / plans / traces lost: frontier 0.0--0.8\% / 0.4--5.8\% / 27.1--50.0\%; hosted open 0.0--2.6\% / 6.7--14.1\% / 57.0--77.0\%.
+  \item Verdicts / plans / traces lost: frontier 0.0--0.8\% / 0.4--5.8\% / 27.1--50.0\%; hosted Qwen models 0.0--2.6\% / 6.7--14.1\% / 57.0--77.0\%.
   \item Traces, per frontier model: 27.1\% (Gemini), 33.6\% (GPT), 49.8\% (Haiku), 50.0\% (Sonnet).
-  \item Hosted open models: 124--144 of the lost traces per model ended with no room left in the 16{,}384-token window. Frontier models ran without that window and still lose 27.1--50.0\% of the right traces (50--72 of 300 tool-arm answers over the visible cap).
+  \item Nemotron-3-Nano-30B loses more at every size: verdicts 2.4\% (validate\_domain), 28.4\% (validate\_problem) and 35.8\% (validate\_plan); plans 50.7\%; traces 98.8\% (79 of 80).
+  \item A third way to lose a correct result, beside the window and the conversion: not stopping. With the right verdict returned, Nemotron goes on calling tools until the ten-turn limit and gives no answer (5 of its 7 lost verdicts on validate\_domain, 107 of 128 on validate\_problem, 597 of 688 on validate\_plan; 41 of 70 lost plans).
+  \item Hosted Qwen models: 124--144 of the lost traces per model ended with no room left in the 16{,}384-token window. Frontier models ran without that window and still lose 27.1--50.0\% of the right traces (50--72 of 300 tool-arm answers over the visible cap).
   \item The same order in the local models (at most 1.7\% / 4.7--13.4\% / 69.9--91.2\%), where the two causes were examined: the window, and the conversion of the tool's notation (Local Models below).
   \item The columns are in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}.
 \end{itemize}
@@ -423,11 +433,11 @@ models or against the open-weight models run on our cluster.}
 \subsection{Token Consumption}
 \label{sec:tokens}
 \begin{itemize}
-  \item What is counted, per trial: input tokens (summed over the trial's requests), thinking tokens and answer tokens, as the providers report them; nine models (four frontier, five hosted open-weight; Table~\ref{tab:tokens}). Tokens, not money. Post hoc and descriptive.
-  \item All tokens: a trial with tools uses 1.97--9.65 times the tokens of a trial without, in all 45 model-and-task cells (every interval above 1). The input alone is 6.7--26.8 times larger: every request sends the conversation again, with the tool list and the tool results.
+  \item What is counted, per trial: input tokens (summed over the trial's requests), thinking tokens and answer tokens, as the providers report them; ten models (four frontier, six hosted open-weight; Table~\ref{tab:tokens}). Tokens, not money. Post hoc and descriptive.
+  \item All tokens: a trial with tools uses more tokens than a trial without in all 50 model-and-task cells (every interval above 1): 1.97--9.65 times for nine models, 16.47--47.49 times for Nemotron-3-Nano-30B, whose tool-arm trials run to 2.3--8.7 requests. The input alone is 6.7--26.8 times larger for the nine (16.5--69.6 for Nemotron): every request sends the conversation again, with the tool list and the tool results.
   \item Thinking: with tools the four frontier models think less. On the four tasks other than simulate, 0.03--0.51 times the unaided thinking tokens (interval below 1 in 15 of 16 cells; Sonnet on validate\_problem 0.46 $[0.21, 1.05]$); on simulate 0.19--0.76.
-  \item Generated tokens (thinking and answer together): fewer with tools in 17 of the 45 cells (Gemini on solve, validate\_domain and validate\_plan; validate\_plan and simulate for all five hosted open models) and more in 17 (GPT and Sonnet on the four tasks other than simulate, where the model writes the PDDL into its tool call; validate\_problem for all five hosted open models).
-  \item A range of prices: with an output token priced at five times an input token, the tools arm costs less per trial in one cell whose interval is below 1 (Qwen3.5-397B on simulate, 0.82 $[0.69, 0.97]$) and up to 8.7 times more elsewhere. The tools are not cheaper in tokens.
+  \item Generated tokens (thinking and answer together): fewer with tools in 17 of the 50 cells (Gemini on solve, validate\_domain and validate\_plan; validate\_plan and simulate for all five hosted Qwen models) and more in 22 (GPT and Sonnet on the four tasks other than simulate, where the model writes the PDDL into its tool call; validate\_problem for all five hosted Qwen models; all five tasks for Nemotron).
+  \item A range of prices: with an output token priced at five times an input token, the tools arm costs less per trial in one cell whose interval is below 1 (Qwen3.5-397B on simulate, 0.82 $[0.69, 0.97]$) and more elsewhere: up to 8.7 times for nine models, up to 65 times for Nemotron. The tools are not cheaper in tokens.
   \item The same answers recounted under a cap of 4{,}096 output tokens per response: the unaided arm loses right answers where it thinks or writes at length, and the tools arm mostly keeps them. Solve, right of 300, no tools / tools: Gemini 208 / 295 (as run 299 / 299); Qwen3.5-122B 139 / 265 (as run 215 / 265); Qwen3.6-27B 191 / 278 (as run 239 / 278). A count over stored answers; no model was run under that cap.
 \end{itemize}
 % TODO(Omer): where this sits is yours (here, in the Discussion, or in the supplement); you
@@ -463,8 +473,7 @@ models or against the open-weight models run on our cluster.}
 \midrule
 % rows generated by tools/reanalysis/hosted_token_consumption_tex.py
 % (tex/hosted_token_consumption_main.tex) from the output of the post hoc script
-% tools/reanalysis/hosted_token_consumption.py. Never edit a number by hand. The note row
-% is written by the generator for the run that is not complete.
+% tools/reanalysis/hosted_token_consumption.py. Never edit a number by hand.
 GPT~6.2 Sol & \emph{solve} & $1{,}293$ & $10{,}460$ & $8.09$ {\scriptsize$[7.16,\,9.24]$} & $0.51$ {\scriptsize$[0.27,\,0.76]$} & $5.66$ {\scriptsize$[4.92,\,6.62]$} & $299$ & $298$ \\
  & \emph{validate\_domain} & $846$ & $8{,}164$ & $9.65$ {\scriptsize$[8.79,\,10.68]$} & $0.03$ {\scriptsize$[0.00,\,0.08]$} & $6.85$ {\scriptsize$[4.89,\,9.17]$} & $275$ & $357$ \\
  & \emph{validate\_problem} & $1{,}166$ & $9{,}072$ & $7.78$ {\scriptsize$[7.24,\,8.48]$} & $0.03$ {\scriptsize$[0.00,\,0.06]$} & $8.67$ {\scriptsize$[6.82,\,11.28]$} & $532$ & $599$ \\
@@ -519,7 +528,11 @@ Qwen3.6-27B & \emph{solve} & $4{,}522$ & $20{,}974$ & $4.64$ {\scriptsize$[4.19,
  & \emph{validate\_plan} & $3{,}253$ & $13{,}208$ & $4.06$ {\scriptsize$[3.71,\,4.47]$} & -- & $0.71$ {\scriptsize$[0.63,\,0.81]$} & $2735$ & $2969$ \\
  & \emph{simulate} & $5{,}908$ & $11{,}875$ & $2.01$ {\scriptsize$[1.62,\,2.50]$} & -- & $0.45$ {\scriptsize$[0.39,\,0.53]$} & $98$ & $124$ \\
 \addlinespace
-\multicolumn{9}{@{}l}{Nemotron-3-Nano-30B: \emph{trials are still being collected; the rows are added when both arms are complete}} \\
+Nemotron-3- & \emph{solve} & $3{,}424$ & $87{,}421$ & $25.53$ {\scriptsize$[19.23,\,35.14]$} & -- & $3.39$ {\scriptsize$[2.26,\,5.85]$} & $1$ & $68$ \\
+Nano-30B & \emph{validate\_domain} & $787$ & $13{,}833$ & $17.58$ {\scriptsize$[14.40,\,21.60]$} & -- & $142.64$ {\scriptsize$[94.88,\,199.81]$} & $196$ & $285$ \\
+ & \emph{validate\_problem} & $1{,}123$ & $42{,}217$ & $37.59$ {\scriptsize$[32.75,\,42.91]$} & -- & $512.64$ {\scriptsize$[386.54,\,642.50]$} & $390$ & $323$ \\
+ & \emph{validate\_plan} & $1{,}319$ & $62{,}648$ & $47.49$ {\scriptsize$[36.63,\,59.36]$} & -- & $902.43$ {\scriptsize$[630.71,\,1202.50]$} & $1593$ & $1222$ \\
+ & \emph{simulate} & $4{,}395$ & $72{,}369$ & $16.47$ {\scriptsize$[13.20,\,20.15]$} & -- & $2.62$ {\scriptsize$[1.88,\,3.58]$} & $6$ & $1$ \\
 \bottomrule
 \end{tabular}
 % TODO(Omer): caption is factual and minimal; the wording is yours.
@@ -917,7 +930,7 @@ against each other.}
 \section{Discussion}
 \begin{itemize}
   \item The three answers as one picture: the planner is not the bottleneck on these problems; the model's decision to call and its ability to carry the result are.
-  \item What the tools add depends on the task and on the model alone. Checking: reliable verdicts for every block. Planning: a gain for the models that are weak alone, none for the frontier models on problems this small. Tracing: none.
+  \item What the tools add depends on the task and on the model alone. Checking: reliable verdicts in every block, with one exception (Nemotron-3-Nano-30B, which calls the validator and does not stop calling). Planning: a gain for the models that are weak alone, none for the frontier models on problems this small. Tracing: none.
   \item Why checking gains even for strong models: alone, GPT is right on 76.4\% of domains and the hosted Qwen3.5-122B on 38.1\%; with the tool both are at 99\% or more.
   \item Where tools help most (short outputs: verdicts, plans) and where not (long outputs: traces). The order is the same in all three blocks.
   \item In the frontier block a model that skips the tool is still right, and a right trace is still lost in 27.1--50.0\% of trials.
@@ -941,7 +954,7 @@ against each other.}
 \begin{itemize}
   \item The three answers in three sentences:
   \begin{itemize}
-    \item The tools make checking reliable for every model that calls them.
+    \item The tools make checking reliable for every model that calls them and then answers (nine of ten API models; Nemotron-3-Nano-30B calls and does not stop).
     \item They add to planning where the model is weak alone, and add nothing at the frontier on problems this small.
     \item They do not help on traces: a correct tool result still has to reach the answer, and long results mostly do not.
   \end{itemize}
