@@ -105,7 +105,7 @@
 %      (nine of the ten API models; Nemotron-3-Nano-30B calls and does not stop).
 %   2. Planning: the tools add where the model is weak alone and calls the planner. They
 %      add nothing at the frontier on problems this small, and nothing where the model
-%      does not call (the open models on PlanBench).
+%      does not call (four of the six open models on PlanBench; the two that call gain).
 %   3. Tracing: the tools do not help. A correct tool result still has to reach the
 %      answer, and long results mostly do not.
 % The output-cap recount is a note for discussion: a count over stored answers. It is not
@@ -150,7 +150,7 @@ perhaps taalk about the recent vs latest frontiuer models evaluation }
     \item RQ1: a correct tool helps only as far as the model calls it and carries its result into the answer; how far depends on the task.
     \begin{itemize}
       \item Checking (the three validation tasks): when a model calls the validator and then answers, its verdict is right. The five hosted Qwen models: 94.8--100.0\% right with tools against 38.1--94.8\% alone; GPT and Haiku gain on domain and problem validation; Nemotron-3-Nano-30B is the exception (it calls the tool and keeps calling until the turn limit: 41.1--79.2\% right with tools); plan-verdict errors fall for the two local Qwen models.
-      \item Planning: the tools add where the model is weak alone and calls the planner. Frontier models: 98.0--99.7\% alone, nothing added. Hosted Qwen models (68.3--86.3\% alone): tools ahead for two of five. Hosted Nemotron-3-Nano-30B: 0.3\% alone, 22.7\% with tools. Smaller local models: a valid plan in 79--95\% of trials against 41--68\% alone. On PlanBench, where the task is in words, the hosted open models read so far are weak alone and do not call the planner: nothing added.
+      \item Planning: the tools add where the model is weak alone and calls the planner. Frontier models: 98.0--99.7\% alone, nothing added. Hosted Qwen models (68.3--86.3\% alone): tools ahead for two of five. Hosted Nemotron-3-Nano-30B: 0.3\% alone, 22.7\% with tools. Smaller local models: a valid plan in 79--95\% of trials against 41--68\% alone. On PlanBench, where the task is in words, four of the six hosted open models do not call the planner and gain nothing; the two that call gain (Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\%).
       \item Tracing: the tools do not help; no model in any block does better with them, because a long result mostly does not reach the answer.
     \end{itemize}\omer{Not up to date. we wait till tomorrow to recieve a full open models results and update it to the latest trials that ran on stable environment}
     \item RQ2: a model that calls picks the right tool; \emph{whether} it calls is what varies, in the frontier and the hosted open models alike; one added sentence moves it (local models; Gemma-26B: 20.0\% $\to$ 93.1\%).
@@ -861,7 +861,7 @@ bootstrap intervals.}
 \label{sec:planbench}
 \begin{itemize}
   \item What PlanBench shows for the current frontier models: they are right on 96.0--100.0\% of instances alone, so the benchmark gives the tools nothing to add \citep{valmeekam2023planbench}. This agrees with solve in Table~\ref{tab:frontier}.
-  \item What it shows for the hosted open models read so far (three of six): the benchmark leaves them room (25.8--42.0\% right alone on Blocksworld, 1.2--4.8\% on Mystery), and with the tools offered they almost never call the planner (0 to 3 of 1{,}200 trials per model). The task is given in words; calling the planner means writing the PDDL first.
+  \item What it shows for the six hosted open models: the benchmark leaves them room (7.2--61.7\% right alone on Blocksworld, 0.3--4.8\% on Mystery), and what the tools add follows the calling. Four of the six almost never call the planner and gain nothing; the two that call it gain (Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\%). The task is given in words; calling the planner means writing the PDDL first.
   \item For discussion, the effort behind that score (post hoc): the long-thinking models reach it by thinking a lot, and with tools they reach it with little thinking (note on the output cap in Token Consumption). A count over stored answers; no model was run under a smaller cap.
 \end{itemize}
 
@@ -876,16 +876,18 @@ bootstrap intervals.}
   \item The same answers recounted under a cap of 4{,}096 output tokens: note on the output cap in Token Consumption.
 \end{itemize}
 
-\noindent\textbf{PlanBench with the hosted open models (three of six read, 2026-12-05).}
+\noindent\textbf{PlanBench with the six hosted open models (read 2026-12-05).}
 \begin{itemize}
-  \item Read: Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, at their single-task settings (thinking off, the 16{,}384-token window). Still being collected: Qwen3.5-397B, Qwen3.6-27B, Nemotron-3-Nano-30B.
-  \item No tools: Blocksworld 25.8, 26.8 and 42.0\% right; Mystery 1.2, 1.2 and 4.8\%.
-  \item The planner is called in 0.0--0.5\% of the tool-arm trials (3, 2 and 0 of 1{,}200). On solve, where the problem is given in PDDL, the same three models call the planner in 72.0--93.7\% of trials.
-  \item So the two arms differ in their system message and tool list, hardly in tool use. With tools offered, Blocksworld is lower for all three ($-4.3$, $-5.2$, $-7.0$, each holding after Holm); Mystery is higher for the two 35B models ($+1.5$, $+1.8$, holding after Holm; 16 and 18 of 600 right) and no difference is shown for Qwen3.5-122B ($-0.7$ $[-2.4, +1.1]$).
+  \item At their single-task settings (thinking off, the 16{,}384-token window), 600 instances per domain and arm.
+  \item No tools: Blocksworld 7.2\% (Nemotron-3-Nano-30B) and 25.8--61.7\% (the five Qwen models); Mystery 0.3--4.8\%.
+  \item Whether the planner is called differs by model. Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B and Nemotron-3-Nano-30B: 3, 2, 0 and 0 of 1{,}200 tool-arm trials. Qwen3.6-27B: 21.5\% of trials on Blocksworld and 7.3\% on Mystery. Qwen3.5-397B: 34.0\% and 56.2\%.
+  \item The two models that call gain. Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\% ($+39.5$ $[+35.4, +43.6]$, holding after Holm); on Blocksworld no difference shown ($+2.2$ $[-2.3, +6.7]$; 61.7\% alone). Qwen3.6-27B: $+5.5$ $[+1.5, +9.5]$ on Blocksworld and $+5.3$ $[+2.8, +7.8]$ on Mystery, both holding after Holm.
+  \item The four that do not call gain nothing; their two arms differ in the system message and the tool list, hardly in tool use. Blocksworld is lower with the tools offered ($-4.3$, $-5.2$, $-7.0$ for the three Qwen models and $-6.0$ for Nemotron, each holding after Holm); Mystery is higher for the two 35B models ($+1.5$, $+1.8$, holding after Holm; 16 and 18 of 600 right), with no difference shown for Qwen3.5-122B and Nemotron.
+  \item On solve, where the problem is given in PDDL, the same six models call the planner in 59.3--94.7\% of trials.
   \item For RQ2: whether the model calls decides here too. The frontier models called the planner in 47.0--100\% of these trials.
 \end{itemize}
-% For the narrative: on PlanBench the open models are weak alone and gain nothing, because
-% they do not call. This is the "calls the planner" clause of sentence 2.
+% For the narrative: this is the "calls the planner" clause of sentence 2, on a public
+% benchmark: weak alone and calling, a gain; weak alone and not calling, none.
 % The earlier PlanBench study (Claude Haiku 4.5) and the published GPT-4 row were dropped
 % from the paper on 2026-12-05 (Omer). Its two tables are kept word for word in
 % paper/draft_prose_2026-12-01.tex and its figures in development/NUMBERS.md.
@@ -928,7 +930,14 @@ Qwen3.5-35B & Blocksworld & $26.8$ {\scriptsize$[23.4,\,30.5]$} & $21.7$ {\scrip
 Qwen3.5-122B & Blocksworld & $42.0$ {\scriptsize$[38.1,\,46.0]$} & $35.0$ {\scriptsize$[31.3,\,38.9]$} & $-7.0$ {\scriptsize$[-10.4,\,-3.6]$} & $34$ / $76$ & $1.5\times10^{-4}$ & $0.0$ \\
  & Mystery & $4.8$ {\scriptsize$[3.4,\,6.9]$} & $4.2$ {\scriptsize$[2.8,\,6.1]$} & $-0.7$ {\scriptsize$[-2.4,\,+1.1]$} & $12$ / $16$ & $0.57$ & $0.0$ \\
 \addlinespace
-\multicolumn{8}{@{}l}{\emph{Qwen3.5-397B, Qwen3.6-27B, Nemotron-3-Nano-30B: runs are being collected; the rows are added when they are complete}} \\
+Qwen3.5-397B & Blocksworld & $61.7$ {\scriptsize$[57.7,\,65.5]$} & $63.8$ {\scriptsize$[59.9,\,67.6]$} & $+2.2$ {\scriptsize$[-2.3,\,+6.7]$} & $102$ / $89$ & $0.39$ & $34.0$ \\
+ & Mystery & $3.7$ {\scriptsize$[2.4,\,5.5]$} & $43.2$ {\scriptsize$[39.3,\,47.2]$} & $+39.5$ {\scriptsize$[+35.4,\,+43.6]$} & $244$ / $7$ & $1.3\times10^{-62}$ & $56.2$ \\
+\addlinespace
+Qwen3.6-27B & Blocksworld & $40.0$ {\scriptsize$[36.2,\,44.0]$} & $45.5$ {\scriptsize$[41.6,\,49.5]$} & $+5.5$ {\scriptsize$[+1.5,\,+9.5]$} & $94$ / $61$ & $0.0099$ & $21.5$ \\
+ & Mystery & $4.7$ {\scriptsize$[3.2,\,6.7]$} & $10.0$ {\scriptsize$[7.8,\,12.7]$} & $+5.3$ {\scriptsize$[+2.8,\,+7.8]$} & $46$ / $14$ & $8.4\times10^{-5}$ & $7.3$ \\
+\addlinespace
+Nemotron-3- & Blocksworld & $7.2$ {\scriptsize$[5.4,\,9.5]$} & $1.2$ {\scriptsize$[0.6,\,2.4]$} & $-6.0$ {\scriptsize$[-8.0,\,-4.0]$} & $2$ / $38$ & $3.0\times10^{-9}$ & $0.0$ \\
+Nano-30B & Mystery & $0.3$ {\scriptsize$[0.1,\,1.2]$} & $0.3$ {\scriptsize$[0.1,\,1.2]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $0.0$ \\
 \bottomrule
 \end{tabular}
 % TODO(Omer): caption is factual and minimal; the wording of the conditions is yours.
@@ -951,7 +960,7 @@ against each other.}
 \section{Discussion}
 \begin{itemize}
   \item The three answers as one picture: the planner is not the bottleneck on these problems; the model's decision to call and its ability to carry the result are.
-  \item A correct tool helps only as far as the model calls it and carries its result into the answer. Checking: a right verdict when the model calls the validator and then answers (nine of ten API models; Nemotron-3-Nano-30B calls and does not stop). Planning: a gain for the models that are weak alone and call the planner; none for the frontier models on problems this small; none on PlanBench for the open models, which do not call. Tracing: none.
+  \item A correct tool helps only as far as the model calls it and carries its result into the answer. Checking: a right verdict when the model calls the validator and then answers (nine of ten API models; Nemotron-3-Nano-30B calls and does not stop). Planning: a gain for the models that are weak alone and call the planner; none for the frontier models on problems this small; on PlanBench a gain for the two open models that call the planner and none for the four that do not. Tracing: none.
   \item Why checking gains even for strong models: alone, GPT is right on 76.4\% of domains and the hosted Qwen3.5-122B on 38.1\%; with the tool both are at 99\% or more.
   \item Where tools help most (short outputs: verdicts, plans) and where not (long outputs: traces). The order is the same in all three blocks.
   \item In the frontier block a model that skips the tool is still right, and a right trace is still lost in 27.1--50.0\% of trials.
