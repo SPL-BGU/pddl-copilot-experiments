@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
+*Content last refreshed: 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
 analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
 `paper_notes_discussions.md`.*
 
@@ -61,8 +61,21 @@ things that are done.
 - **Open with Omer:** which of the cluster block's tables and figures stay in the body;
   where Token Consumption finally sits; the supplement's material from the filed
   PlanBench study; the prose (his). **Open for the session:** the open models' PlanBench
-  calibration record into the registration on the local runner branch (on Omer's word);
-  the token and output-cap counts for the open models' PlanBench runs are not computed.
+  calibration record into the registration on the local runner branch (on Omer's word).
+- **Check of 2026-12-06 (after the Overleaf pull of that day).** All 20 single-task arms
+  hold 4,560 rows and all 40 PlanBench cells 600; no data file is newer than the analysis
+  that read it. The rows of Tables `tab:frontier`, `tab:hosted-open`, `tab:tokens` and
+  `tab:pb-frontier` and the figure were generated again from the frozen outputs and equal
+  the paper's; every figure of the API runs in the bullets (Introduction, RQ1 to RQ3, Token
+  Consumption, the output-cap note, PlanBench, Discussion) was checked against those
+  outputs. The bullets of the Local Models block were not part of this check. Two token bullets were made exact (they listed part of the cells). The open
+  models' PlanBench cap recount and token counts are now computed (`NUMBERS.md`, "Output
+  cap and response time", added 2026-12-06): no cell changes under a 4,096-token cap. The
+  abstract and title that came from Overleaf were not edited; two of the abstract's
+  figures are marked for Omer in a comment under it ("2-8 times" against 2.1 to 9.7 in
+  Table `tab:tokens`; "improve domain and problem validation" does not hold for Nemotron
+  on problem validation). The IPC 2026 numeric run is another session's and is not
+  complete; nothing of it was read.
 - **The gateway key** was due to expire on 2026-12-08; Omer said it can be extended. No
   run needs it now.
 

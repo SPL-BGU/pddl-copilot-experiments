@@ -31,7 +31,9 @@ This directory holds the paper.
   `hosted_runs_tex.py` (Table frontier, the four frontier models through the gateway),
   `hosted_open_runs_tex.py` (Table hosted-open, the hosted open-weight models; a model
   whose run is not complete gets a note row and no number) and `planbench_hub_tex.py`
-  (Table pb-frontier, PlanBench with the four frontier models), with `hosted_runs_figure.py`
+  (Table pb-frontier, PlanBench with the four frontier and the six hosted open-weight
+  models; the open models' output-cap recount and token counts quoted in that section come
+  from the post hoc script `planbench_hub_open_cap_tokens.py`), with `hosted_runs_figure.py`
   (the figure of both arms per task for the frontier and hosted open models) and
   `hosted_token_consumption_tex.py` (Table tokens, from the output of the post hoc script
   `hosted_token_consumption.py`); these read frozen
