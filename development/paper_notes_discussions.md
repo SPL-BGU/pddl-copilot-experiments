@@ -2072,3 +2072,264 @@
   `tab:pb-frontier`, the section's bullets rewritten for six models, the three narrative
   clauses that named "the open models on PlanBench" corrected (four of six do not call),
   the `NUMBERS.md` block.
+- **ACPBench Hard pilots investigated; the benchmark is out of the paper entirely (Omer,
+  2026-12-05, evening).** A separate session read every wrong tools-arm trial (eight
+  readers) and checked the grading with the benchmark's own evaluators
+  (`results/acpbench-pilot-summary/FINDINGS.md` and `investigation/`, not in git). In
+  short: Qwen3.5-397B's loss with tools is real and mostly operational (20 of 80 trials
+  stuck on the plural keywords `:preconditions` / `:effects`, 10 on a full window after
+  a tool result of over 20,000 characters, 11 right answers lost to extra text). The
+  frontier models' tie is largely a grading effect: action reachability accepts one
+  stored action, gripper answers need object names the question never gives, five plans
+  are printed in upper case and compared case-sensitively, and the landmark list of
+  grid-visit-all is empty. Read without those effects (a diagnostic, not a benchmark
+  score) GPT is at about 95% in both arms. So the pilots do not support "tools do not
+  help" for the frontier models. **Decided by Omer:** no retry, no number, no sentence
+  in Scope and nothing in the supplement. The test set stays unread and unrun.
+- **The extra benchmark is a size ladder on solve (Omer, 2026-12-05, evening: "yes").**
+  Reason agreed: every small-problem set tried is at the top for this year's frontier
+  models (PlanBench 96.0 to 100.0% unaided, our solve, ACPBench Hard once read without
+  its grading effects), so what a new benchmark needs is room, and problem size gives
+  it. It measures the narrative's own hedge ("nothing at the frontier on problems this
+  small"). The result on combined tasks (the model writing its own PDDL) is not sought
+  for the ICAPS version. Omer asked for a set newer than IPC 2023 if one exists, else
+  IPC 2023 (the 120 problems of D5b, ground truth built 2026-11-09). Found the same
+  evening: IPC 2026 (ICAPS 2026, Dublin) ran a numeric and an epistemic track only, no
+  classical one; its numeric set is public (`github.com/ipc2026-numeric/ipc2026-dataset`,
+  13 domains, 20 instances each, seven domains new in 2026, PDDL 2.1 level 2, no licence
+  file, no reference plans, no generators; overview arXiv 2612.01395, read by a
+  sub-agent). The other 2026 sets found give the task in words (NL-PDDL-Bench,
+  NL-pddlgym, BlocksWorld-XXL of Jiang et al., arXiv 2603.23844, which gives the domain
+  in PDDL and the problem in words): the ACPBench class. Which of the two IPC sets is
+  run: see the next entry when Omer has answered.
+- **The gateway key can be extended past 2026-12-08 (Omer, 2026-12-05).**
+- **The two IPC sets measured for fit (2026-12-05, evening; no model request, nothing
+  downloaded but the IPC 2026 file listing).** The planner tool takes the PDDL as text,
+  so in the tools arm the model types the problem into its call, and both arms must
+  hold the problem in the prompt. (1) IPC 2023 ladder (D5b): our present classical
+  problems are 188 to 3,709 bytes; the ladder's are 382 to 13,355 (easy), 1,591 to
+  886,108 (medium) and 7,023 to 6,959,731 bytes (hard; rovers median 3.6 MB, miconic
+  0.2 MB). Up to 32,000 bytes: 85 of 120 (easy 40, medium 29, hard 16: blocksworld 10
+  and satellite 6). Plans of the default strategy: 4 to 228 steps (easy), 79 to 816
+  (medium). So the ladder cannot be run whole; a size rule stated before any model run
+  is needed. (2) IPC 2026 numeric: 16 folders (13 domains, three with separate
+  optimal and satisficing sets), 20 instances each; every instance file is at most
+  22,048 bytes and most are under 8,000, so all fit. Not known: how many the plugin's
+  numeric planner (ENHSP, 120 s) solves, plan lengths, and whether our validator reads
+  every domain; the competition's best satisficing planner scored 177.86 of 260 at 30
+  minutes (sub-agent's summary of the overview, not re-read). Related work to cite for
+  the size question: Jiang, Huang, Sabharwal and Zhang, arXiv 2603.23844 (v1 reports
+  models as planners at 20% or less from 30 blocks; read by a sub-agent, v1 only), and
+  Corrêa et al. Proposed to Omer: a planner-only check of the IPC 2026 numeric set
+  first, then the choice between the two sets on its numbers. Not decided.
+- **IPC 2026 numeric is taken as the numeric set (Omer, 2026-12-05, evening: "Numeric
+  benchmark is good. It's probably where tools might help most").** Downloaded on his
+  word (commit `85195db`, into `external/ipc2026-numeric/`, not in git). The pinned
+  validator tool accepts all 16 domain files and all 320 instances. A planner-only pass
+  (the numeric planner tool, ENHSP, 120 s, called with file paths, five at once on the
+  laptop) is running; scripts and records under `external/ipc2026-numeric/check/` and
+  `runs/`. No model request. Omer's two points for the run: a classical set is wanted
+  beside it, and the tools must run where Java is present. Java: on the laptop the
+  plugin finds the Homebrew OpenJDK by itself (this pass is the proof); on the cluster
+  the conda environment installs OpenJDK 17 (`cluster-experimenting/setup_env.sh`).
+  Classical candidates measured by file size only: the IPC 2023 learning-track ladder
+  (D5b, 85 of 120 up to 32,000 bytes, ground truth built) and the IPC 2023 classical
+  track (`github.com/ipc2023-classical/ipc2023-dataset`, seven domains new in 2023, 20
+  instances each, reference plans included; satisficing set 91 of 120 up to 32,000
+  bytes, none of ricochet-robots). Which classical set: not decided.
+- **IPC 2026 numeric, the planner-only pass at 120 s (2026-12-05, ended 18:28 local;
+  laptop, five runs at once; the pinned numeric planner tool, which runs ENHSP-20 0.15.0
+  with `-h hadd -s gbfs` through up-enhsp 0.1.1).** Solved 132 of 320 instance files, 99
+  of 260 on the 13 domains with their satisficing sets; every other record is "Planner
+  timed out after 120s" (no parse error, no planner failure). Solved of 20 per set: 2048
+  20, forestfire 20, rainbowttles-opt 17, onlycraft-opt 16, gear-car 11, onlycraft-sat
+  11, line-exchange-snp 9, coins 7, ztalloc-sum 7, rainbowttles-sat 6, settlers-snp 4,
+  expedition 2, factory-robot 2, petri-net 0, sailing-wind-opt 0, sailing-wind-sat 0. Of
+  the 132 solved, 125 were solved within 60 s and 88 within 10 s. Plan lengths: 35 plans
+  over 200 steps and 16 over 500 (2048: 343 to 1,323 steps; forestfire up to 1,799
+  steps, 63,661 characters). Validation of the plans: running. A run near the limit can
+  fall on either side (shared cores).
+- **IPC 2026 numeric, the published records (sub-agent, 2026-12-05; raw files read, not
+  re-read by the session).** Competition hardware: Intel Xeon Gold 6138 2.00 GHz, one
+  core, 8 GB, Apptainer; 5 minutes (agile, CPU time) and 30 minutes (satisficing,
+  optimal). No per-instance runtime and no raw log is published; per-domain scores and
+  total coverage only (slides in the track's website repository; arXiv 2612.01395,
+  Tables 7 to 11). ENHSP did not compete; two ENHSP baselines ran (ENHSP-25, ENHSP-NM),
+  neither with our tool's configuration. The one same-configuration comparison of the
+  two limits: ENHSP-NM 147 solved at 300 s and 164 at 1,800 s, of 260. petri-net: 0 for
+  ENHSP-NM at both limits, all 20 for Count Downward and Patty; sailing-wind: 10 of 20
+  solved by any planner. Total coverage of the winners: Panino 169 (agile), Panino-anytime
+  188 (satisficing).
+- **IPC 2026 numeric, the plans validated (2026-12-05, 18:32 local).** The pinned
+  validator tool (`validate_plan`, pddl-pyvalidator 0.1.5) accepts all 132 plans the
+  planner found; the slowest check took 69 s (forestfire, 1,799 steps). Table per set:
+  `external/ipc2026-numeric/report.txt` (not in git). Open with Omer: whether a pass
+  with a longer planner limit is run (recommended: no, the 120 s of the paper's runs).
+- **IPC 2026 numeric: the planner limit stays at the tool's 120 s (Omer, 2026-12-05:
+  "Yes, keep 120 s").** No pass with a longer limit. The pass above is the planner
+  ground truth of the set. Measured for the design of a model run, on the 13 domains
+  with their satisficing sets (260 instances, 99 with a plan from the tool): 29 of the
+  99 plans are over 8,000 characters, 20 over 16,000 and 11 over 28,000 (2048: 9,
+  forestfire: 2), which is about the size of the 8,192-token answer cap; a tool call
+  has to carry the domain and the problem, 2,332 to 25,859 bytes (2048: about 20,100
+  in every instance). Omer on the classical set: the numeric set first, "I may find it
+  enough"; no classical set is downloaded or checked.
+- **IPC 2026 numeric, the design of the model run (Omer, 2026-12-05, evening).** (1) The
+  260 instances of the 13 domains with their satisficing sets; the three optimal
+  folders are left out. (2) The four frontier models through the gateway (GPT 6.2 Sol,
+  Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5), each at its single-task
+  settings. (3) One prompt wording, on the condition that both arms are run (without
+  and with tools) and that the prompt is identical in the two. (4) The output cap may
+  be raised for this set where the paper's cap is not enough: a plan that cannot fit
+  means neither arm can reach 100%, "an error in the benchmark's design (which we
+  own)". So the cap of this run is set so that the longest plan the tool returns fits
+  (1,799 steps, 63,661 characters), the same in both arms, as a setting of this corpus
+  only; the registered runs keep theirs. The itemized cost and a pilot come before any
+  graded request, each on his word. The wiring is being built on the local branch
+  `frontier/hub-ipc26` (from `frontier/hub-open`), no request sent.
+- **IPC 2026 numeric: the runner is wired, draft, local branch only, no request sent
+  (2026-12-05, night).** Branch `frontier/hub-ipc26` (worktree `hub-ipc26`, from
+  `frontier/hub-open` at `091277b`), five commits `a3d6ac2` to `abb5420`, built by a
+  sub-agent and checked by the session: only new files (entry point
+  `tools/hosted_runs/ipc26.py`, loader, a manifest with the sha256 of every file of the
+  set and the planner-only results) and one line in `tests/verify.sh`; the runner's own
+  tests 1,370 of 1,370 and the new tests 137 of 137 when the session ran them; the
+  registered runs' files and dry run are pinned by a test. Read from the sub-agent's
+  report, not re-checked: the user message is byte-identical in the two arms; the arms
+  differ in the system text, the tool list and the loop (one request against up to ten
+  rounds), as in the registered solve trials; the tools arm is offered seven tools,
+  both planners among them; the registered row of the tools arm is right when a plan
+  returned by a planner call validates, so the final answer is graded separately (a
+  delivered field is being added). Under the registered cap (8,192 on the answer) a
+  planner call cannot carry the PDDL in 1, 2 and 37 of 260 instances (GPT, Gemini,
+  Claude) and 11 to 17 of the 99 tool plans cannot be repeated, which is why the cap
+  is a setting of this set. Estimated size of the longest plan: 19,900 (GPT), 23,600
+  (Gemini), 30,300 tokens (Claude); Gemini accepts at most 49,152 on the answer with
+  its thinking allowance. The two tools checkouts hold the same package versions
+  (unified-planning 1.3.0, up-enhsp 0.1.1, pddl-pyvalidator 0.1.5). Still being built:
+  a request timeout as a setting of this set (600 s may cut the longest answers), the
+  delivered field, a pilot check that reads counts only, a cost estimate.
+- **IPC 2026 numeric: second round of the wiring, and a cost estimate (2026-12-05,
+  night; no request sent).** Branch `frontier/hub-ipc26` at `a4e7215`: request time
+  limit as a setting of this set, explicit instance lists, a delivered reading beside
+  the registered grade (both arms), a pilot check that reads counts only, a cost
+  command; 166 of 166 and 1,370 of 1,370 tests when the session ran them. The exact
+  system texts of the registered solve trials were read: no tools is the format-stated
+  text, tools is the steered text ("Use the available planner tool to produce the
+  plan"), and the bare text of the matched run's plain arm exists in the harness.
+  Proposed to Omer, not decided: three arms as in the matched run (no tools, tools
+  plain, tools steered) and one answer cap of 49,152 for the four models. Omer asked
+  whether the cap can be set per instance from a map of the known plan lengths ("don't
+  do it yet") and for the cost first. Measured dollars per trial at list prices
+  (PlanBench no tools / tools; single-task solve no tools / tools), in cents: GPT 0.28 /
+  1.83; 0.42 / 3.02. Gemini 4.02 / 4.14; 4.54 / 4.42. Haiku 0.11 / 0.22; 0.14 / 0.31.
+  Sonnet 0.86 / 3.50; 1.36 / 5.48. Estimate for the 260 instances, from the dry run's
+  prompt sizes and the planner-only plan lengths, low (thinking as in the paper's solve
+  trials) to high (the full thinking allowance wherever the model has to plan alone):
+  all four models, three arms, 190 to 546 dollars at a cap of 49,152 and 182 to 538 at
+  8,192; so the higher cap adds about 8 dollars, since only 11 to 17 of the 99 tool
+  plans pass 8,192 tokens. Bound if every response filled its cap: 1,459 dollars at
+  8,192 and 3,882 at 49,152. An estimate with stated assumptions, not a measurement;
+  the pilot measures.
+- **IPC 2026 numeric: one flat answer cap of 49,152 tokens for the four models (Omer,
+  2026-12-05, night: "Fix cap as you proposed").** No cap per instance. Being built as
+  a constant of this set, with a request time limit of 1,800 s (nothing is streamed, so
+  the limit bounds the wait for a whole answer) and the plain tools arm as a third arm
+  that a switch selects. Not decided yet: two arms or three; the pilot.
+- **IPC 2026 numeric: three arms, and the pilot approved (Omer, 2026-12-05, night:
+  "Three arms", in answer to the pilot as proposed).** Arms: no tools (the format-stated
+  text), tools plain (the bare text), tools steered, as in the matched run. Pilot: 15
+  instances (the first of each of the 13 domains, plus `forestfire/prob20` and
+  `2048/pfile25`, the two longest plans), the four frontier models, three arms, 180
+  trials; spend stops of 15 dollars each for GPT, Gemini and Sonnet and 3 for Haiku;
+  counts only, no outcome read. It starts when the third round of the wiring is in and
+  checked.
+- **IPC 2026 numeric: third round of the wiring checked; pilot launched (2026-12-05,
+  19:25 UTC).** Branch `frontier/hub-ipc26` at `bc5e266`: the answer cap (49,152) and
+  the request time limit (1,800 s) as constants of the set, the third arm `tools-plain`
+  with the harness's own bare text (sha256 `ac3254fe…`); 197 of 197 and 1,370 of 1,370
+  tests when the session ran them. The free self-check on the 15 pilot instances with
+  the registered tools checkout: the 13 tool plans graded right in both tool arms, cut
+  plans graded wrong, no disagreement; grading the 1,799-step plan took 65 s. Launch
+  script `results/hosted-logs/ipc26_pilot.sh` (one model: the three arms one after
+  another; the tool arms one trial at a time, so at most four planner runs at once over
+  the four models), logs `ipc26_pilot_<model>.log`, rows in
+  `results/ipc26-numeric-pilot/`. A first launch at 19:24 UTC stopped on a path mistake
+  of the launch script before any request. At the second, the gateway's model listing
+  answered HTTP 429 for all four models (other runs are using it); the retry wrapper
+  waits and starts again by itself. Not verified before the pilot: whether the Claude
+  models accept a request cap of 65,536.
+- **IPC 2026 numeric: the pilot, counts only (2026-12-05, 19:25 to 22:49 UTC; no
+  outcome read).** Four models, three arms, 15 instances: all 180 rows present, no error
+  row, no response stopped at the request cap (65,536), none over the answer cap
+  (49,152), no request ran into the time limit (1,800 s); the Claude models accept the
+  cap. One trial ended without a final answer (Haiku, tools plain, ten rounds used up).
+  Trials of the plain arm with no tool call: GPT 15 of 15, Sonnet 2, Gemini 0, Haiku 0;
+  none in the steered arm. Largest output of one response: 63,874 tokens (Haiku, no
+  tools, of which 8,304 visible), so with the request cap at 65,536 a model can think
+  far more than the 16,384 allowance when its answer is short; largest visible answer
+  24,495 tokens (Gemini). Spend at list prices 20.40 dollars (GPT 2.15, Gemini 9.78,
+  Haiku 0.62, Sonnet 7.85; the ledger shows 1.00 more for Gemini). Projection of the
+  full run from the pilot's tokens per trial (`ipc26 cost`): GPT 37, Gemini 170, Haiku
+  11, Sonnet 136, together 354 dollars. Time: an arm of 15 trials took 20 to 43 minutes
+  without tools (three at once) and 36 to 101 minutes with tools (one at a time, the
+  waits on the gateway's HTTP 429 included); the gateway's model listing answered 429
+  at most starts and the wrapper resumed. Not decided: the full run.
+- **IPC 2026 numeric: the full run started (Omer, 2026-12-06: "Yes, start it"; 05:41
+  UTC).** 260 instances, wording v11, four frontier models, three arms one after another
+  per model (no tools six at once; the tool arms one trial at a time), runner branch
+  `frontier/hub-ipc26` at `bc5e266`, answer cap 49,152, request time limit 1,800 s.
+  Spend stops over a model's three arms: GPT 60, Gemini 250, Haiku 20, Sonnet 200
+  dollars. Launch script `results/hosted-logs/ipc26_full.sh`, logs
+  `ipc26_full_<model>.log`, rows in `results/ipc26-numeric/` (not in git). All four
+  started at the first try. Expected to take about two days. Still to do before any
+  outcome is read: a short registration of the design and the analysis, frozen.
+- **IPC 2026 numeric: registration draft and analysis written and reviewed twice, not
+  frozen (2026-12-06).** On `frontier/hub-ipc26` at `70a3ab5`:
+  `development/reference/ipc26_numeric_prereg.md`, `tools/reanalysis/ipc26_numeric.py`,
+  81 of 81 tests on planted rows when the session ran them; no row of the pilot or of the
+  run was read. An independent review found two blockers (the planner load check could
+  never fire, since it matched the tool call to the files byte for byte; a missing
+  validator verdict could pass in the tool grade) and smaller points; the second review
+  of the fixes: "fit to freeze", once Omer has confirmed the open points and a tool-arm
+  manifest of the full run has passed the manifest check. Stated limits: the runner does
+  not record whether the validator answered (such rows are counted per arm; the
+  delivered reading is not touched), and the planner's 120 s limit is the plugin's
+  default and is not in the run's records. Waiting for Omer: the delivered answer as the
+  main reading in the three arms, a response over the cap and an error row as wrong, the
+  PlanBench interval, Holm over a model's two tests, the load check as an audit flag
+  (more than 5 misses among the trials that called the planner on the 99), a fault in an
+  arm voiding the model.
+- **IPC 2026 numeric: the registration's open points confirmed (Omer, 2026-12-06: "Yes
+  to all").** The delivered answer is the main reading in the three arms with the tool
+  grade beside it; a response over the cap and an error row count as wrong; the
+  PlanBench interval; Holm over a model's two tests, none across models; the planner
+  load check is an audit flag; a fault in an arm voids the model. The freeze follows
+  when a tool arm of the full run has started and its manifest passes the check.
+- **Abstract rephrased to the narrative of 2026-12-05, without percentages (Omer,
+  2026-12-06: "No need to keep the explicit percentage").** It now states the gap (a
+  correct tool still has to be called and its result carried to the answer), the three
+  questions, the setup (frontier and open-weight models, 20 domains, five tasks, both
+  arms, the delivered answer graded) and the three-part answer to RQ1 with one sentence
+  each for RQ2 and RQ3. The XX placeholders are gone; the comment under the abstract
+  keeps the values for reference. PlanBench and the IPC 2026 numeric run are not
+  mentioned (the second is not read yet).
+- **The abstract was written from a stale checkout; corrected (2026-12-06).** The local
+  `main` was 12 commits behind GitHub (PRs 166 to 169), so the session wrote the abstract
+  from the narrative before its rewording. Omer pasted that text into Overleaf by hand.
+  After `sync_overleaf.sh pull`, Overleaf equals `origin/main` plus the abstract and
+  nothing else. Two clauses then changed to the reworded narrative, on branch
+  `paper/abstract-narrative` (local, not pushed): checking is reliable "once the model
+  calls the validator and then answers" (Nemotron-3-Nano-30B calls and does not stop),
+  and on planning the tools help the models that are weak alone "and call the planner".
+  Overleaf still shows the first version of these two clauses until the branch is merged
+  or Omer pastes them. The entries of this file written on the stale checkout (from the
+  ACPBench entry on) were appended after GitHub's entries, unchanged.
+- **Corrected abstract pushed to Overleaf (Omer, 2026-12-06: "Update overleaf while you
+  at it").** `sync_overleaf.sh push` from branch `paper/abstract-narrative` at `6a308c6`.
+  The guard stopped on Omer's own web commit (`50a67f5`, the pasted abstract); it was
+  already pulled and the only difference from the repo was the abstract line and the two
+  comment lines under it, so the push was repeated with the override. The branch itself
+  is not on GitHub yet.
+- **Abstract merged to `main` (Omer, 2026-12-06: "Merge update main on gh too"; PR 170).**
+  GitHub's `main` and Overleaf now hold the same paper.
