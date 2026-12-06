@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-12-05 for the hosted runs and the paper file (PR #164) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
+*Content last refreshed: 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
 analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
 `paper_notes_discussions.md`.*
 
@@ -21,6 +21,50 @@ his advisors. The paper is also Omer's thesis.
   (`paper_outline.md`), and checks numbers.
 - **The paper asks three questions.** RQ1: do the tools help? RQ2: does the model pick
   the right tool? RQ3: does it use what the tool returns?
+
+## State on 2026-12-06: every hosted run is finished and in the paper
+
+This section is the current state. The long paragraphs further down ("The frontier
+models") are the record of how it was reached and say "running" or "not started" for
+things that are done.
+
+- **Runs.** Nothing is running. Through the gateway, on the same trials: four frontier
+  models (GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5) and six
+  hosted open-weight models (Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B,
+  Qwen3.5-397B, Nemotron-3-Nano-30B), each complete in both arms and read with its
+  frozen analysis. PlanBench through the gateway: the same ten models, graded and read.
+  The dropped models stay out (Qwen3.5-9B, Llama-3.3-70B, Gemma-4-31B, GLM-5.3-Flash,
+  DeepSeek); Opus is not run.
+- **One tripwire fired and was audited:** Nemotron's unaided solve arm, 88 answers no
+  reader read. The registered figure stands (`NUMBERS.md`, "Hosted open models").
+- **Lead data (Omer, 2026-12-05).** The Results lead with these API runs; the three
+  cluster models are a supporting block (subsection Local Models).
+- **Narrative, as reworded on 2026-12-05 (Omer).** A correct tool helps only as far as
+  the model calls it and carries its result into the answer. Checking: when a model
+  calls the validator and then answers, its verdict is right (nine of the ten API
+  models; Nemotron calls and does not stop). Planning: the tools add where the model is
+  weak alone and calls the planner; nothing at the frontier on problems this small, and
+  nothing where the model does not call (on PlanBench four of the six open models do
+  not call, and the two that call gain). Tracing: the tools do not help.
+- **In `paper/main.tex` and on Overleaf (PRs #164 to #169, all merged):** the figure of
+  both arms per task (ten models), Table `tab:frontier`, Table `tab:hosted-open` (six
+  models), Table `tab:tokens` (token consumption, ten models, post hoc), Table
+  `tab:pb-frontier` (PlanBench, ten models), the bullets in the reworded narrative, and
+  each section's floats printed next to it (`\outlineflush`, to be emptied before
+  submission). The filed PlanBench study (Haiku 4.5) and the published GPT-4 row are out
+  of the paper. ACPBench Hard is out of the paper (Omer; another session's record).
+- **Generators** (they read frozen outputs kept outside the repository):
+  `hosted_runs_tex.py`, `hosted_open_runs_tex.py`, `hosted_runs_figure.py`,
+  `hosted_token_consumption.py` with `hosted_token_consumption_tex.py`,
+  `planbench_hub_tex.py`, all under `tools/reanalysis/`. A rerun of the open-model
+  analysis needs the audit options for Nemotron's tripwire (notes log, 2026-12-05).
+- **Open with Omer:** which of the cluster block's tables and figures stay in the body;
+  where Token Consumption finally sits; the supplement's material from the filed
+  PlanBench study; the prose (his). **Open for the session:** the open models' PlanBench
+  calibration record into the registration on the local runner branch (on Omer's word);
+  the token and output-cap counts for the open models' PlanBench runs are not computed.
+- **The gateway key** was due to expire on 2026-12-08; Omer said it can be extended. No
+  run needs it now.
 
 ## Which data answers what
 
