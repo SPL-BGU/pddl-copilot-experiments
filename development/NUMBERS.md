@@ -3468,7 +3468,7 @@ out in 5 of 7 (validate_domain), 107 of 128 (validate_problem), 597 of 688 (vali
 
 ## PlanBench through the gateway — GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5, tools against matched no tools (added 2026-12-03; registered, `reference/planbench_hub_prereg.md` on the local runner branch; in no tex yet)
 
-> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:pb-frontier` with results bullets in External Check on PlanBench (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/planbench_hub_tex.py`, compared with the table below. The tables of the filed study (Haiku 4.5) and the published GPT-4 row are unchanged in the tex until Omer decides on them. **Decided 2026-12-05 (Omer): dropped.** They left `paper/main.tex` on branch `paper/drop-filed-planbench`; the filed study's figures stay in this file as the record of that study. **Hosted open models, first three read 2026-12-05 (about 19:56 UTC):** rows added to the table below and to Table `tab:pb-frontier` (branch `paper/nemotron`).
+> **Mark added 2026-12-05 (nothing below is rewritten):** in tex as Table `tab:pb-frontier` with results bullets in External Check on PlanBench (branch `paper/hosted-open-planbench`). Rows from `tools/reanalysis/planbench_hub_tex.py`, compared with the table below. The tables of the filed study (Haiku 4.5) and the published GPT-4 row are unchanged in the tex until Omer decides on them. **Decided 2026-12-05 (Omer): dropped.** They left `paper/main.tex` on branch `paper/drop-filed-planbench`; the filed study's figures stay in this file as the record of that study. **Hosted open models, first three read 2026-12-05 (about 19:56 UTC):** rows added to the table below and to Table `tab:pb-frontier` (branch `paper/nemotron`). **The last three read the same night (about 22:45 UTC):** rows added (branch `paper/narrative-reword`); all six hosted open models are read.
 
 Provenance: the frozen analysis of PlanBench through the gateway at package hash
 `5f508e9c…` (frozen 2026-12-02 before any graded request; code and output kept outside
@@ -3497,17 +3497,26 @@ model. The open models and Opus are not run yet.
 | Qwen3.5-35B (hosted) | Mystery | 7, 1.2 [0.6, 2.4] | 18, 3.0 [1.9, 4.7] | +1.8 [+0.8, +2.9] | 11 / 0 | 0.000977 | 0.00195 | 0.3% |
 | Qwen3.5-122B (hosted) | Blocksworld | 252, 42.0 [38.1, 46.0] | 210, 35.0 [31.3, 38.9] | -7.0 [-10.4, -3.6] | 34 / 76 | 7.69e-05 | 0.000154 | 0.0% |
 | Qwen3.5-122B (hosted) | Mystery | 29, 4.8 [3.4, 6.9] | 25, 4.2 [2.8, 6.1] | -0.7 [-2.4, +1.1] | 12 / 16 | 0.572 | 0.572 | 0.0% |
+| Qwen3.5-397B (hosted) | Blocksworld | 370, 61.7 [57.7, 65.5] | 383, 63.8 [59.9, 67.6] | +2.2 [-2.3, +6.7] | 102 / 89 | 0.385 | 0.385 | 34.0% |
+| Qwen3.5-397B (hosted) | Mystery | 22, 3.7 [2.4, 5.5] | 259, 43.2 [39.3, 47.2] | +39.5 [+35.4, +43.6] | 244 / 7 | 6.51e-63 | 1.3e-62 | 56.2% |
+| Qwen3.6-27B (hosted) | Blocksworld | 240, 40.0 [36.2, 44.0] | 273, 45.5 [41.6, 49.5] | +5.5 [+1.5, +9.5] | 94 / 61 | 0.00993 | 0.00993 | 21.5% |
+| Qwen3.6-27B (hosted) | Mystery | 28, 4.7 [3.2, 6.7] | 60, 10.0 [7.8, 12.7] | +5.3 [+2.8, +7.8] | 46 / 14 | 4.22e-05 | 8.45e-05 | 7.3% |
+| Nemotron-3-Nano-30B (hosted) | Blocksworld | 43, 7.2 [5.4, 9.5] | 7, 1.2 [0.6, 2.4] | -6.0 [-8.0, -4.0] | 2 / 38 | 1.49e-09 | 2.99e-09 | 0.0% |
+| Nemotron-3-Nano-30B (hosted) | Mystery | 2, 0.3 [0.1, 1.2] | 2, 0.3 [0.1, 1.2] | +0.0 [+0.0, +0.0] | 0 / 0 | 1 | 1 | 0.0% |
 
-- **Hosted open models (three read on 2026-12-05; thinking off, temperature 0, the 16,384
-  window; free of charge; calibrations passed, record kept locally):** unaided they are
-  right on 25.8 to 42.0% of Blocksworld and 1.2 to 4.8% of Mystery, and with the tools
-  offered they almost never call the planner (3, 2 and 0 of 1,200 tool-arm trials). The
-  two arms therefore differ in the system message and the tool list, hardly in tool use:
-  Blocksworld is lower with tools for all three (after Holm), Mystery higher for the two
-  35B models (after Holm, 16 and 18 of 600 right). Do NOT read these differences as the
-  effect of calling a planner. The frozen analysis of 2026-12-05 reproduced the four
-  frontier models exactly. Qwen3.5-397B, Qwen3.6-27B and Nemotron-3-Nano-30B were still
-  running.
+- **Hosted open models (all six read on 2026-12-05; thinking off, temperature 0, the 16,384
+  window; free of charge; every calibration passed, record kept locally).** Unaided they
+  are right on 7.2% (Nemotron-3-Nano-30B) and 25.8 to 61.7% (the five Qwen models) of
+  Blocksworld and on 0.3 to 4.8% of Mystery. **Whether the planner is called differs by
+  model:** 3, 2, 0 and 0 of 1,200 tool-arm trials for Qwen3.6-35B, Qwen3.5-35B,
+  Qwen3.5-122B and Nemotron; 21.5% (Blocksworld) and 7.3% (Mystery) for Qwen3.6-27B; 34.0%
+  and 56.2% for Qwen3.5-397B. **The two that call gain:** Qwen3.5-397B on Mystery 3.7 to
+  43.2% (+39.5 [+35.4, +43.6]) and no difference shown on Blocksworld; Qwen3.6-27B +5.5 and
+  +5.3, all three after Holm. **The four that do not call gain nothing:** their arms differ
+  in the system message and the tool list, hardly in tool use (Blocksworld lower for all
+  four, after Holm; Mystery higher for the two 35B models). Do NOT read the differences of
+  those four as the effect of calling a planner. Each run of the frozen analysis
+  reproduced the models read before it exactly.
 - **Quote this:** all four models are right on 96.0 to 100.0% of instances without tools
   in both domains; the one difference that holds after Holm is Haiku on Mystery (+3.7
   points). The benchmark leaves these models no room for the tools to add.
