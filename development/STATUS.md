@@ -69,8 +69,8 @@ things that are done.
 ## Which data answers what
 
 **Changed on 2026-12-05 (Omer): the Results lead with the API runs.** RQ1, RQ2 and RQ3 are
-answered first from the nine models run through the gateway on the same trials (four
-frontier, five hosted open-weight, Nemotron-3-Nano-30B when it completes; `NUMBERS.md`,
+answered first from the ten models run through the gateway on the same trials (four
+frontier, six hosted open-weight, all complete and read; `NUMBERS.md`,
 "Hosted frontier runs" and "Hosted open models"). The cluster runs of the table below
 are now a supporting block of the Results (subsection Local Models): the smaller models,
 the steered prompt and the breakdown by problem size. The table is the state before this
@@ -82,7 +82,7 @@ change and still says which cluster run carries which of those analyses.
 | RQ1 on validate_domain, validate_problem, validate_plan | the October rerun, tool arms against its own no-tools arm | final |
 | RQ1 on solve and simulate | **the matched run** (below) | complete and analysed 2026-11-26; readout with Omer |
 | Frontier rows | a new Claude run (below) | Haiku 5.5 and Sonnet 5.5; complete and analysed 2026-11-26; readout with Omer (PR #155, merged 2026-11-29) |
-| PlanBench | its own registered study (Haiku 4.5), and since 2026-12-05 the four frontier models through the gateway (Table `tab:pb-frontier`) | the filed study is final and was dropped from the paper on 2026-12-05 (Omer; its tables are kept in `paper/draft_prose_2026-12-01.tex`); the hosted open models' PlanBench is running since 2026-12-05 |
+| PlanBench | its own registered study (Haiku 4.5), and since 2026-12-05 the ten models through the gateway, four frontier and six hosted open (Table `tab:pb-frontier`) | the filed study is final and was dropped from the paper on 2026-12-05 (Omer; its tables are kept in `paper/draft_prose_2026-12-01.tex`); the hosted open models' PlanBench is complete, read and in the table since 2026-12-05 |
 
 Supplement material, in full, with one pointer sentence in the body: the May sweep
 (`sweep5v2-live`, `sweep6-live`), the corrected-prompt control, the pilots, the old

@@ -321,8 +321,9 @@ frontier runs"; these replace the direct-API Claude run, Omer 2026-12-02)
   Sonnet 597, Haiku 453, Gemini 300 (as run: 600, 598, 576, 598); with tools 600, 599,
   594, 585. Consider one small table or figure of right answers against the cap. Model
   time per trial is also recorded. `NUMBERS.md`, block "Output cap and response time".
-- **TODO (Omer): conclude when the open models complete too.** The ten hosted
-  open-weight models are still running; their numbers join this section then.
+- **The six hosted open-weight models are complete and read (2026-12-05).** Their numbers
+  are in Table `tab:hosted-open` and `NUMBERS.md`, block "Hosted open models"; the
+  conclusion over all ten API models follows the narrative of 2026-12-05 (top of this file).
 
 **Table:** `tab:frontier` (four models by five tasks: right per arm, the paired
 difference, exactly the right tool, tool right and answer wrong).
