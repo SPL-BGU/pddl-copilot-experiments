@@ -51,7 +51,7 @@
 % Title is NOT anonymized (only authors are). Title Case (Chicago) required.
 % Working title, kept for now (Omer, 2026-11-22). The earlier title, "Invocation Is the Bottleneck", was
 % retired by the rerun's registered reading. Candidates: development/reference/weakness_consolidated.md, Q6.
-\title{Do PDDL Tools Help a Language Model Plan? Tool Benefit, Tool Choice, and Tool Use}
+\title{Do PDDL Tools Help LLMs on Planning Tasks? Benefit, Choice, and Output Use}
 
 % Anonymous submission: sole "author" is "Anonymous Submission"; affiliations empty.
 % De-anonymize (real authors/affiliations) only at camera-ready via CameraReady2027.tex.
@@ -117,11 +117,49 @@
 % smaller models, the steered prompt and the breakdown by problem size.
 % =====================================================================
 
+\begin{abstract}
+Large Language Models (LLMs) can now solve many symbolic planning problems, but their reliability still varies with model size and task complexity. We study whether deterministic planning tools help LLMs perform planning tasks more accurately and efficiently. We evaluate ten LLMs (four frontier, six open-weight) on problems from 20 PDDL domains across three task categories: validation (domain, problem, and plan validation), plan generation, and plan simulation (computing the sequence of states reached when executing a plan). Each model is tested with and without callable planners, validators, and a plan simulator, measuring final-answer accuracy, tool choice, and token usage. For frontier models, tools give no statistically significant gain on plan generation or plan validation, where standalone accuracy already exceeds 97\% on this benchmark, though they do improve domain and problem validation where those models err alone. For open-weight models, tools raise plan-validation accuracy for five of six models to over 98\%, improve domain and problem validation even more, and raise plan-generation accuracy for three of six by roughly 13-22 percentage points. On plan simulation, no model improves significantly: frontier models succeed in 48-70\% of trials alone compared to 48-72\% with the simulator. Although the simulator returns the correct state sequence in over 95\% of trials, the model must carry that full sequence into its final answer, and 27-50\% of those answers fail due to transcription errors or length limits. Across tasks, models that call a tool almost always pick the right one; what varies is whether they choose to call at all. Tool use also reduces frontier models' reasoning tokens, but increases total token consumption by 2-8 times because each tool call resends the conversation history. In short, deterministic planning tools improve accuracy when the model is weak on its own, chooses to call the tool, and receives a short output. For long state traces, interfaces need to pass tool outputs directly rather than through the LLM's final response.
+\end{abstract}
 
 \begin{abstract}
-Classical planning with PDDL relies on sound symbolic tools: planners that generate plans, validators that check domains, problems, and plans, and simulators that trace plan execution. A large language model (LLM) that is given these tools can hand them the parts of a planning task it handles unreliably alone. Yet a correct tool does not by itself make the answer the user receives correct: the model has to decide to call the tool, and then carry its result into the final answer. We ask three questions: whether tool access improves the delivered answer, whether models choose to call the right tool, and whether a correct tool result reaches the answer. We evaluate frontier and open-weight LLMs on 20 PDDL domains and five tasks (plan generation, domain validation, problem validation, plan validation, and plan simulation), each model with and without access to the tools, and grade the final answer against a deterministic oracle. The benefit depends on the task. On the validation tasks, the verdict is reliable once the model calls the validator and then answers. On plan generation, the tools help the models that are weak alone and call the planner, while frontier models already return a valid plan for nearly every problem of this size and gain nothing. On plan simulation, no model does better with the simulator. A model that calls a tool almost always picks the right one; what varies is whether it calls at all, and a single added sentence in the prompt can change that. Short tool results such as verdicts reach the answer and plans mostly do, but long state traces are mostly lost on the way, so on plan simulation a correct tool call often still ends in a wrong answer.
+Classical planning with PDDL relies on sound symbolic tools: 
+planners that generate plans, validators that check domains, problems, and plans, and simulators that trace plan execution. 
+\roni{1. No such thing as a symbolic tool. 
+2. when talking about validators, no need to talk about validating domains and problems, focus only on validating plans.}
+A large language model (LLM) that is given these tools can hand them the parts of a planning task it handles unreliably alone. Yet having a correct tool does not by itself make the answer the user receives correct: the model has to decide to call the tool, and then carry its result into the final answer. 
+We ask three questions: whether tool access 
+\roni{need to clarify what you mean by "tool access"}
+improves the delivered answer \roni{answer to which questions?}, whether models choose to call the right tool, and whether a correct tool result reaches the answer. 
+We evaluate frontier and open-weight LLMs on 20 PDDL domains and five tasks (plan generation, domain validation, problem validation, plan validation, and plan simulation \roni{plan simulation is an ambiguous, not well-known term. Need to explain what you mean by this}), each model with and without access to the tools, and grade the final answer against a deterministic oracle. The benefit \roni{of what?} depends on the task. On the validation tasks, the verdict is reliable once the model calls the validator and then answers. \roni{what does it mean that "the verdict is reliable"?} 
+On plan generation, the tools help the models that are weak alone and call the planner, while frontier models already return a valid plan for nearly every problem of this size and gain nothing. 
+On plan simulation, no model does better with the simulator\roni{surprising results. Were the simulations long}. 
+A model that calls a tool almost always picks the right one; what varies is whether it calls at all, and a single added sentence in the prompt can change that \roni{not clear what the last part of the sentence means}. Short tool \roni{what is a "short tool"?} results such as verdicts \roni{not sure what you mean by "verdict" in this context} reach the answer and plans mostly do \roni{do what?}, but long state traces are mostly lost on the way \roni{lost on the way to what? be more accurate in your text}, so on plan simulation a correct tool call often still ends in a wrong answer.\roni{didn't you say above that LLMs simulate perfectly and don't need a tool?}
+
+\roni{General comment: (1) still reads like an LLM-generated text, with ambiguous terms and not fully coherent sentences. My recommendation: read the abstract to yourself and see which parts you understand fully and which parts sound Ok but are not \textbf{perfectly} clear to you. Remove the latter ones. 
+(2) I would start with this: ``Recently, Large Language Models (LLMs) have demonstrated surprising ability to solve planning problems that are defined by symbolic models. In this work, we explore if deterministic tools that were designed by the planning community over the years can help LLMs to perform a range of planning-related tasks more efficiently. 
+Specifically, we consider the following tasks: plan validation, plan generation, and plan simulation (i.e., computing the sequence of states encountered when executing a plan). 
+Our results show ..}
+
 \end{abstract}
-% The abstract carries no percentages (Omer, 2026-12-06). The values behind its statements, for
+
+% The first abstract above (pulled from Overleaf on 2026-12-06) carries percentages. Each was
+% checked on 2026-12-06 against Tables frontier, hosted-open and tokens; the text was not edited.
+%   in agreement: over 97 (frontier alone: valid plan 98.0--99.7, plan verdict 97.1--99.5);
+%     over 98 for five of six (plan verdict with tools 98.1--99.6; Nemotron-3-Nano-30B 41.1);
+%     13--22 points for three of six (+13.0, +16.7, +22.3, each holding after Holm);
+%     48--70 and 48--72 (frontier exact trace, 48.0--70.3 alone and 48.0--72.0 with tools);
+%     over 95 (frontier only: the simulator returned the right trace in 287--298 of 300 trials);
+%     27--50 (frontier only: right traces lost, 27.1--50.0).
+%   TODO(Omer), two points:
+%     1. "2-8 times" for all tokens: Table tokens gives 2.1--9.7 for the four frontier models
+%        (GPT 6.6--9.7, Gemini 2.1--3.7, Haiku 5.1--6.5, Sonnet 6.2--8.4) and 2.0--9.7 for the
+%        nine models other than Nemotron-3-Nano-30B (16.5--47.5).
+%     2. "improve domain and problem validation even more" holds for the five Qwen models. For
+%        Nemotron-3-Nano-30B domain validation rises (+24.7) and problem validation falls
+%        ($-11.0$, not after Holm). "Over 95" and "27-50" are the frontier models' figures: for
+%        the hosted Qwen models the simulator returned the right trace in 257--294 of 300
+%        trials and 57.0--77.0\% of those are lost.
+% The values behind the statements of the earlier abstract, for
 % reference (development/NUMBERS.md; each block is its own corpus, so a range is over the models of one block).
 %   frontier, no tools, valid plan: 98.0--99.7; plan verdict right: 97.1--99.5
 %   open-weight, no tools, valid plan: 41.3--68.3 (three local models, matched run);
@@ -169,7 +207,7 @@ Fix the citation list: correa2025frontier sits in bullet 3, but it is a no-tools
 Planetarium (zuo2025planetarium): a file that passes a check can still be wrong. This motivates grading the delivered answer.}
   \item Tool use and the decision to call: most benchmarks assume the call happens \citep{schick2023toolformer, bfcl2025, ross2025when2call, huang2024metatool, luo2025mcpuniverse}. \noindent\omer{A few benchmarks test whether to call, but with the right choice fixed in advance and the call itself scored. In our tasks a sound tool is always relevant, yet answering alone is possible, and we grade the final answer.}
   \item Positioning: this paper measures benefit, choice and use separately, on the delivered answer.\omer{Three gaps lead to RQ1 (same model, with and without freely callable tools), RQ2 (a free choice among 7 tools), and RQ3 (a correct tool result lost before the answer. literature thin, closest is T-Eval). The answer format is stated in words with no decoder constraint, because format restrictions lower reasoning (Tam 2024); our one-model pilot saw the same direction. Important: this is a real issue we faced in our experimenting so perhaps we can use history to streghten that claim}
-  \item Relation to the group's earlier study \citep{benyamin2025copilot}, in the third person (anonymity).\omer{how should i phrase this, since yarin is a writer here too?}
+  \item Relation to the group's earlier study \citep{benyamin2025copilot}, in the third person (anonymity).\omer{how should i phrase this, since yarin is a writer here too?}\yarin{I think we probably shouldn't mention this work at all, since it is basically an earlier version of the same paper rather than a separate prior study.}
 \end{itemize}
 
 \section{Experimental Setup}
@@ -227,7 +265,7 @@ task has a single relevant, correct-by-construction tool per instance
 \begin{itemize}
   \item What counts: the final delivered answer, graded the same way in every arm (solve: plan passes the validator; simulate: trace equals the reference; validation: right verdict).
   \item Paired differences on the same trial; 95\% intervals by bootstrap over the 20 domains; no pooling across models.
-  \item Small table of data sources: the API runs (frontier, hosted open; the lead of RQ1 to RQ3), PlanBench with the frontier models, and for the local models the matched run (solve, simulate) and the October run (validation tasks, tool choice, use of the result); trial counts and dates.
+  \item Small table of data sources: the API runs (frontier, hosted open; the lead of RQ1 to RQ3), PlanBench with the same ten models, and for the local models the matched run (solve, simulate) and the October run (validation tasks, tool choice, use of the result); trial counts and dates.
   \item One pointer sentence: earlier runs, the earlier no-tools prompt fault and all registered deviations are in the supplement.
 \end{itemize}
 
@@ -436,8 +474,8 @@ models or against the open-weight models run on our cluster.}
   \item What is counted, per trial: input tokens (summed over the trial's requests), thinking tokens and answer tokens, as the providers report them; ten models (four frontier, six hosted open-weight; Table~\ref{tab:tokens}). Tokens, not money. Post hoc and descriptive.
   \item All tokens: a trial with tools uses more tokens than a trial without in all 50 model-and-task cells (every interval above 1): 1.97--9.65 times for nine models, 16.47--47.49 times for Nemotron-3-Nano-30B, whose tool-arm trials run to 2.3--8.7 requests. The input alone is 6.7--26.8 times larger for the nine (16.5--69.6 for Nemotron): every request sends the conversation again, with the tool list and the tool results.
   \item Thinking: with tools the four frontier models think less. On the four tasks other than simulate, 0.03--0.51 times the unaided thinking tokens (interval below 1 in 15 of 16 cells; Sonnet on validate\_problem 0.46 $[0.21, 1.05]$); on simulate 0.19--0.76.
-  \item Generated tokens (thinking and answer together): fewer with tools in 17 of the 50 cells (Gemini on solve, validate\_domain and validate\_plan; validate\_plan and simulate for all five hosted Qwen models) and more in 22 (GPT and Sonnet on the four tasks other than simulate, where the model writes the PDDL into its tool call; validate\_problem for all five hosted Qwen models; all five tasks for Nemotron).
-  \item A range of prices: with an output token priced at five times an input token, the tools arm costs less per trial in one cell whose interval is below 1 (Qwen3.5-397B on simulate, 0.82 $[0.69, 0.97]$) and more elsewhere: up to 8.7 times for nine models, up to 65 times for Nemotron. The tools are not cheaper in tokens.
+  \item Generated tokens (thinking and answer together): fewer with tools in 17 of the 50 cells (Gemini on solve, validate\_domain and validate\_plan; validate\_plan and simulate for all five hosted Qwen models; validate\_domain for Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B; solve for Qwen3.6-27B) and more in 22 (GPT and Sonnet on the four tasks other than simulate, where the model writes the PDDL into its tool call; Haiku on validate\_problem and validate\_plan; validate\_problem for all five hosted Qwen models; solve for the two 35B models; all five tasks for Nemotron). No difference shown in the other 11.
+  \item A range of prices: with an output token priced at five times an input token, the tools arm costs less per trial in one cell whose interval is below 1 (Qwen3.5-397B on simulate, 0.82 $[0.69, 0.97]$), shows no difference in six (Gemini on solve and validate\_domain; simulate for the other four hosted Qwen models; 0.78--1.07) and costs more in the other 43: up to 8.7 times for nine models, up to 65 times for Nemotron. The tools are not cheaper in tokens.
   \item The same answers recounted under a cap of 4{,}096 output tokens per response: the unaided arm loses right answers where it thinks or writes at length, and the tools arm mostly keeps them. Solve, right of 300, no tools / tools: Gemini 208 / 295 (as run 299 / 299); Qwen3.5-122B 139 / 265 (as run 215 / 265); Qwen3.6-27B 191 / 278 (as run 239 / 278). A count over stored answers; no model was run under that cap.
 \end{itemize}
 % TODO(Omer): where this sits is yours (here, in the Discussion, or in the supplement); you
@@ -884,6 +922,8 @@ bootstrap intervals.}
   \item The two models that call gain. Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\% ($+39.5$ $[+35.4, +43.6]$, holding after Holm); on Blocksworld no difference shown ($+2.2$ $[-2.3, +6.7]$; 61.7\% alone). Qwen3.6-27B: $+5.5$ $[+1.5, +9.5]$ on Blocksworld and $+5.3$ $[+2.8, +7.8]$ on Mystery, both holding after Holm.
   \item The four that do not call gain nothing; their two arms differ in the system message and the tool list, hardly in tool use. Blocksworld is lower with the tools offered ($-4.3$, $-5.2$, $-7.0$ for the three Qwen models and $-6.0$ for Nemotron, each holding after Holm); Mystery is higher for the two 35B models ($+1.5$, $+1.8$, holding after Holm; 16 and 18 of 600 right), with no difference shown for Qwen3.5-122B and Nemotron.
   \item On solve, where the problem is given in PDDL, the same six models call the planner in 59.3--94.7\% of trials.
+  \item The output cap does not enter here (post hoc): recounted under a cap of 4{,}096 output tokens per response, no cell of the six models changes. Thinking is off and the answers are short (a median of 6--98 output tokens per trial in 23 of the 24 cells; 1{,}259 for Qwen3.5-397B on Mystery with tools, where it writes the PDDL into its tool calls).
+  \item Tokens per trial, tools over no tools (post hoc): 4.11--5.95 times for the four models that do not call the planner, at about one request per trial (the tool list is sent with the request); 6.03--26.56 times for the two that call (Qwen3.5-397B on Mystery: 3.3 requests per trial).
   \item For RQ2: whether the model calls decides here too. The frontier models called the planner in 47.0--100\% of these trials.
 \end{itemize}
 % For the narrative: this is the "calls the planner" clause of sentence 2, on a public
@@ -892,7 +932,9 @@ bootstrap intervals.}
 % from the paper on 2026-12-05 (Omer). Its two tables are kept word for word in
 % paper/draft_prose_2026-12-01.tex and its figures in development/NUMBERS.md.
 % Figures of the table below: development/NUMBERS.md, block "PlanBench through the
-% gateway"; generator tools/reanalysis/planbench_hub_tex.py.
+% gateway"; generator tools/reanalysis/planbench_hub_tex.py. The open models' cap recount
+% and token counts: block "Output cap and response time", added 2026-12-06; generator
+% tools/reanalysis/planbench_hub_open_cap_tokens.py.
 \begin{table*}[t]
 \centering
 \footnotesize
