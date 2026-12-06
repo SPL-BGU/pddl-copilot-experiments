@@ -49,9 +49,10 @@
 
 % ============================ Title & Authors ============================
 % Title is NOT anonymized (only authors are). Title Case (Chicago) required.
-% Working title, kept for now (Omer, 2026-11-22). The earlier title, "Invocation Is the Bottleneck", was
+% Title set by Omer on 2026-12-06. Before it: "Do PDDL Tools Help LLMs on Planning Tasks? Benefit, Choice,
+% and Output Use" (from Overleaf, 2026-12-06). The earlier title, "Invocation Is the Bottleneck", was
 % retired by the rerun's registered reading. Candidates: development/reference/weakness_consolidated.md, Q6.
-\title{Do PDDL Tools Help LLMs on Planning Tasks? Benefit, Choice, and Output Use}
+\title{When Do PDDL Tools Help LLMs on Planning Tasks?}
 
 % Anonymous submission: sole "author" is "Anonymous Submission"; affiliations empty.
 % De-anonymize (real authors/affiliations) only at camera-ready via CameraReady2027.tex.
@@ -118,7 +119,11 @@
 % =====================================================================
 
 \begin{abstract}
-Large Language Models (LLMs) can now solve many symbolic planning problems, but their reliability still varies with model size and task complexity. We study whether deterministic planning tools help LLMs perform planning tasks more accurately and efficiently. We evaluate ten LLMs (four frontier, six open-weight) on problems from 20 PDDL domains across three task categories: validation (domain, problem, and plan validation), plan generation, and plan simulation (computing the sequence of states reached when executing a plan). Each model is tested with and without callable planners, validators, and a plan simulator, measuring final-answer accuracy, tool choice, and token usage. For frontier models, tools give no statistically significant gain on plan generation or plan validation, where standalone accuracy already exceeds 97\% on this benchmark, though they do improve domain and problem validation where those models err alone. For open-weight models, tools raise plan-validation accuracy for five of six models to over 98\%, improve domain and problem validation even more, and raise plan-generation accuracy for three of six by roughly 13-22 percentage points. On plan simulation, no model improves significantly: frontier models succeed in 48-70\% of trials alone compared to 48-72\% with the simulator. Although the simulator returns the correct state sequence in over 95\% of trials, the model must carry that full sequence into its final answer, and 27-50\% of those answers fail due to transcription errors or length limits. Across tasks, models that call a tool almost always pick the right one; what varies is whether they choose to call at all. Tool use also reduces frontier models' reasoning tokens, but increases total token consumption by 2-8 times because each tool call resends the conversation history. In short, deterministic planning tools improve accuracy when the model is weak on its own, chooses to call the tool, and receives a short output. For long state traces, interfaces need to pass tool outputs directly rather than through the LLM's final response.
+We compare ten large language models (LLMs), four frontier and six open-weight, with and without access to deterministic planning tools. Across 20 PDDL domains, we test five tasks: domain checking, problem checking, plan validation, plan generation, and plan simulation. We also test natural-language plan generation separately on PlanBench.
+
+On the PDDL benchmark, frontier models already exceed 97\% accuracy on plan generation and plan validation without tools. Tool access yields no statistically significant gain on either task, although two of the four frontier models improve on both domain and problem checking. Among the six open-weight models, five reach over 98\% accuracy on plan validation with tools, and three gain 13--22 percentage points on plan generation. When models call a tool, they almost always select the appropriate one. They differ in how often they call one at all. On PlanBench, most open-weight models never call the planner, while those that do improve their plan-generation accuracy.
+
+Tool access yields no statistically significant gain in plan simulation for any model. Depending on the frontier model, the simulator returns the correct state sequence in 287--298 of 300 trials. Yet 27--50\% of those trials end in a wrong answer. The model must convert the sequence into the required notation and write it out in full. A natural next experiment is to have the interface perform that conversion and return the trace directly. Across the five PDDL tasks, frontier models use fewer reasoning tokens with tools, but resending the conversation history brings total token usage to 2.1--9.7 times the unaided total.
 \end{abstract}
 
 \begin{abstract}
@@ -142,23 +147,24 @@ Our results show ..}
 
 \end{abstract}
 
-% The first abstract above (pulled from Overleaf on 2026-12-06) carries percentages. Each was
-% checked on 2026-12-06 against Tables frontier, hosted-open and tokens; the text was not edited.
+% The first abstract above is Omer's (2026-12-06); it replaces the one pulled from Overleaf that day.
+% Its figures were checked on 2026-12-06 against development/NUMBERS.md (Tables frontier, hosted-open,
+% pb-frontier and tokens); the text was not edited.
 %   in agreement: over 97 (frontier alone: valid plan 98.0--99.7, plan verdict 97.1--99.5);
+%     no gain shown for the frontier models on plan generation, plan validation or simulation;
 %     over 98 for five of six (plan verdict with tools 98.1--99.6; Nemotron-3-Nano-30B 41.1);
 %     13--22 points for three of six (+13.0, +16.7, +22.3, each holding after Holm);
-%     48--70 and 48--72 (frontier exact trace, 48.0--70.3 alone and 48.0--72.0 with tools);
-%     over 95 (frontier only: the simulator returned the right trace in 287--298 of 300 trials);
-%     27--50 (frontier only: right traces lost, 27.1--50.0).
-%   TODO(Omer), two points:
-%     1. "2-8 times" for all tokens: Table tokens gives 2.1--9.7 for the four frontier models
-%        (GPT 6.6--9.7, Gemini 2.1--3.7, Haiku 5.1--6.5, Sonnet 6.2--8.4) and 2.0--9.7 for the
-%        nine models other than Nemotron-3-Nano-30B (16.5--47.5).
-%     2. "improve domain and problem validation even more" holds for the five Qwen models. For
-%        Nemotron-3-Nano-30B domain validation rises (+24.7) and problem validation falls
-%        ($-11.0$, not after Holm). "Over 95" and "27-50" are the frontier models' figures: for
-%        the hosted Qwen models the simulator returned the right trace in 257--294 of 300
-%        trials and 57.0--77.0\% of those are lost.
+%     no model with tools ahead on simulation (ten models);
+%     287--298 of 300 and 27--50 (frontier: right traces returned, and lost, 27.1--50.0);
+%     2.1--9.7 (all tokens, four frontier models, Table tokens).
+%   TODO(Omer), three points of wording:
+%     1. "two of the four frontier models improve on both domain and problem checking": after Holm
+%        this holds for Haiku on both (+10.6, +5.8) and for GPT on problem checking (+11.2); GPT on
+%        domain checking is +22.8 with an interval above zero, not after Holm (p 0.094).
+%     2. "most open-weight models never call the planner": four of six; two of the four made
+%        3 and 2 calls in 1,200 trials, the other two none.
+%     3. "those that do improve": Qwen3.6-27B in both PlanBench domains; Qwen3.5-397B on Mystery
+%        (+39.5), with no difference shown on Blocksworld.
 % The values behind the statements of the earlier abstract, for
 % reference (development/NUMBERS.md; each block is its own corpus, so a range is over the models of one block).
 %   frontier, no tools, valid plan: 98.0--99.7; plan verdict right: 97.1--99.5
