@@ -2396,3 +2396,8 @@
   simulate moves toward the no-tools arm or stays (0.0 to -4.3 points, post hoc). The
   Results keep the registered figures. Still open: whether the simulator should report
   the fluent.
+- **Simulate on the exact trace merged to `main` and on Overleaf (Omer, 2026-12-07: "pull
+  overleafe changes. sync and push to main"; PR 173, merge `670cd57`).** Overleaf held no
+  coauthor edit since the sync of 2026-12-06, so nothing was pulled in. The sync Action
+  pushed the paper after the merge; Overleaf's `main.tex` and the simulate figure equal
+  `main`.
