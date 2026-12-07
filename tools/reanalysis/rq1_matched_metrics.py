@@ -24,6 +24,16 @@ the plan that grade read. On simulate the per-state scores read the line trace a
 more candidate (`rq1_control_metrics.best_state_score_second`), as section 6 rule 4
 registers.
 
+Simulate in the paper is the exact trace only (Omer, 2026-12-07): the rows of
+`rq1m_simulate.tex` and the figure `rq1m_simulate_by_length` hold the exact-trace grade,
+with the Spearman correlation between an exact trace and the trace length
+(`rho_exact`, computed here). The per-state scores (share of states right, strict and
+lenient) are kept as a separate analysis for a later discussion of how far into a trace
+an answer stays right: the markdown and json tables keep their columns, and the rows
+and the figure are written under their own names (`rq1m_simulate_states.tex`,
+`rq1m_simulate_states_by_length`). They are not what the paper's simulate table or
+figure shows.
+
 Problem facts (reference plan length, trace length, planner runtime, the problems left
 out of the simulate tables) are read from the matched run's own rows for the
 open-weight rows, as the frozen `matched_run.breakdowns` does, and from the rerun's
@@ -45,12 +55,13 @@ only. Before anything is written the script checks, and halts on any difference:
 
 Writes `out/rq1_matched_metrics.{json,md}`, the table rows in `out/tex/rq1m_*.tex`
 (`rq1m_contrasts.tex` is built from `out/matched_run.json` alone, with no
-recomputation) and the two by-length figures in `out/figs/` under the names `rq1m_*`.
+recomputation) and the by-length figures in `out/figs/` under the names `rq1m_*` (solve;
+simulate on the exact trace; simulate on the per-state scores, for the later discussion).
 With --numbers the markdown is spliced into development/NUMBERS.md (tag
 RQ1-MATCHED-METRICS).
 
 With --open-only the Claude rows are left out of everything written: the json, the
-markdown, the three `rq1m_` row files and the two figures, which then have three panels.
+markdown, the `rq1m_` row files of the measures and the figures, which then have three panels.
 The Claude rows are not loaded and their check is not run; every check on the
 open-weight rows runs as before, and those rows come out as without the option. The
 paper has used this form since 2026-11-26, when the rows of the earlier Claude runs
@@ -278,11 +289,16 @@ def model_rows(cells: list[dict], fmt, open_only: bool = False) -> str:
 
 def write_tex(res: dict, filed: dict, tex: Path, open_only: bool = False) -> None:
     tex.mkdir(parents=True, exist_ok=True)
+    def exact(c: dict) -> str:
+        return TEX.ci(c["exact"]) + ("" if c["exact_known"] == c["n"]
+                                     else f"$^{{\\ddagger{c['n'] - c['exact_known']}}}$")
+    # The paper's simulate table: the exact trace only.
     (tex / "rq1m_simulate.tex").write_text(model_rows(res["m2"]["overall"], lambda c: [
-        TEX.ci(c["exact"]) + ("" if c["exact_known"] == c["n"]
-                              else f"$^{{\\ddagger{c['n'] - c['exact_known']}}}$"),
-        TEX.ci(c["states"]), TEX.ci(c["states_salvaged"]), f"${c['no_trace']}$ / ${c['n']}$",
-        TEX.rho(c["rho_states"])], open_only))
+        exact(c), f"${c['no_trace']}$ / ${c['n']}$", TEX.rho(c["rho_exact"])], open_only))
+    # The per-state scores, kept for the later discussion; not the paper's simulate table.
+    (tex / "rq1m_simulate_states.tex").write_text(model_rows(res["m2"]["overall"], lambda c: [
+        exact(c), TEX.ci(c["states"]), TEX.ci(c["states_salvaged"]),
+        f"${c['no_trace']}$ / ${c['n']}$", TEX.rho(c["rho_states"])], open_only))
     (tex / "rq1m_solve.tex").write_text(model_rows(res["m3"]["corr"], lambda c: [
         TEX.ci(c["solved"]), TEX.rho(c["rho_len"]), TEX.rho(c["rho_obj"]),
         TEX.rho(c["rho_time"])], open_only))
@@ -299,13 +315,31 @@ def write_tex(res: dict, filed: dict, tex: Path, open_only: bool = False) -> Non
 OPEN = tuple(model_name(m) for m in MR.MODEL_ORDER)
 
 
+def fig_simulate_exact(res: dict, out: Path, models: tuple[str, ...]) -> None:
+    """The paper's simulate figure: share of exact traces against the trace length, one
+    panel per model of `models` (the leading models of `rq1_figures.MODELS`)."""
+    plt, n = FIG.plt, len(models)
+    fig, axes = plt.subplots(1, n, figsize=(8.6 if n == 3 else 13.4, 3.0), sharey=True)
+    FIG.line_panels(axes, res["m2"]["cells"], "exact")
+    for ax, m in zip(axes, models):
+        ax.set_title(m)
+        ax.set_xlabel("trace length (actions)")
+    axes[0].set_ylabel("exact traces (%)")
+    FIG.legend(fig)
+    fig.subplots_adjust(top=0.80, wspace=0.08)
+    FIG.save(fig, out, "rq1m_simulate_by_length")
+
+
 def fig_open(res: dict, out: Path) -> None:
-    """The two by-length figures with the three open-weight panels only, under the
-    `rq1m_` names. The panels are drawn by `rq1_figures.line_panels`, which fills the
-    axes it is given in the order of its model list; that list starts with the three
-    open-weight models, so three axes take exactly those."""
+    """The by-length figures with the three open-weight panels only, under the `rq1m_`
+    names: simulate on the exact trace (the paper's figure), simulate on the per-state
+    scores (kept for the later discussion, under its own name) and solve. The panels are
+    drawn by `rq1_figures.line_panels`, which fills the axes it is given in the order of
+    its model list; that list starts with the three open-weight models, so three axes
+    take exactly those."""
     if tuple(FIG.MODELS[:len(OPEN)]) != OPEN:
         raise Halt("rq1_figures no longer lists the open-weight models first")
+    fig_simulate_exact(res, out, OPEN)
     plt, n = FIG.plt, len(OPEN)
     fig, axes = plt.subplots(2, n, figsize=(8.6, 5.2), sharey=True, sharex=True)
     for row, (field, label) in enumerate((("states", "states right, strict (%)"),
@@ -318,7 +352,7 @@ def fig_open(res: dict, out: Path) -> None:
         ax.set_xlabel("trace length (actions)")
     FIG.legend(fig)
     fig.subplots_adjust(top=0.88, hspace=0.12, wspace=0.08)
-    FIG.save(fig, out, "rq1m_simulate_by_length")
+    FIG.save(fig, out, "rq1m_simulate_states_by_length")
 
     fig, axes = plt.subplots(1, n, figsize=(8.6, 3.0), sharey=True)
     FIG.line_panels(axes, res["m3"]["by_length"], "solved")
@@ -385,6 +419,23 @@ def problem_facts(rows: list[dict], gt_cache: dict, domains_dir: Path) -> dict:
     return facts
 
 
+def add_rho_exact(m2: dict, rows: list[dict], facts: dict) -> None:
+    """Adds `rho_exact` to every overall simulate cell of `m2`: the Spearman correlation
+    between an exact trace (right under the registered grade, 1 or 0) and the number of
+    actions in the trace, over the trials `rq1_metrics.metric2` scores (the problems it
+    leaves out are left out here too). Halts if the trials are not the cell's."""
+    by = dict(R1.groups(rows, "simulate"))
+    for c in m2["overall"]:
+        rs = [r for r in by[(c["model"], c["arm"])]
+              if not facts[(r["domain"], r["problem"])]["sim_plan_differs"]]
+        right = [r["ok"] is True for r in rs]
+        if len(rs) != c["n"] or abs(100 * sum(right) / len(rs) - c["exact"]["est"]) > 1e-9:
+            raise Halt(f"simulate {c['model']}/{c['arm']}: the trials of rho_exact are not "
+                       f"the trials of the cell")
+        c["rho_exact"] = R1.spearman(
+            [facts[(r["domain"], r["problem"])]["trace_actions"] for r in rs], right)
+
+
 def measures(rows: list[dict], claude: list[dict] | None, gt_cache: dict, facts: dict,
              facts_claude: dict | None) -> dict:
     """m2, m3 and m4 of the open-weight rows (line trace as one more candidate on
@@ -396,6 +447,7 @@ def measures(rows: list[dict], claude: list[dict] | None, gt_cache: dict, facts:
         m2 = R1.metric2(rows, gt_cache, facts)
     finally:
         R1.best_state_score = frozen_best
+    add_rho_exact(m2, rows, facts)
     m3, m4 = R1.metric3(rows, facts), R1.metric4(rows, facts)
     open_only = {"m2": {k: list(v) for k, v in m2.items()},
                  "m3": {"by_length": list(m3["by_length"]), "corr": list(m3["corr"])}}
@@ -404,6 +456,7 @@ def measures(rows: list[dict], claude: list[dict] | None, gt_cache: dict, facts:
               "by_time_open_weight": m3["by_time"], "by_objects_open_weight": m3["by_objects"]}
         return {"m2": m2, "m3": m3, "m4": {"cells": m4["cells"]}, "open_only": open_only}
     m2c = R1.metric2(claude, gt_cache, facts_claude)
+    add_rho_exact(m2c, claude, facts_claude)
     if (m2c["skipped_problems"], m2c["undetermined_problems"]) != (
             m2["skipped_problems"], m2["undetermined_problems"]):
         raise Halt("the two simulate passes leave out different problems")
@@ -463,11 +516,19 @@ def render(res: dict) -> str:
                  f"{R1.cell(c['solved'])} |")
     L += ["", f"#### Simulate ({res['problems'] - len(res['m2']['skipped_problems'])} problems; "
           f"left out: {', '.join(res['m2']['skipped_problems'])})", "",
-          "| model | arm | trials | exact trace | states, strict | states, lenient | no trace | "
-          "rho (strict, trace length) |", "|---|---|---|---|---|---|---|---|"]
+          "The paper's simulate grade is the exact trace (Omer, 2026-12-07): quote \"exact "
+          "trace\" and \"rho (exact, trace length)\". The two \"states\" columns (share of "
+          "the answer key's states right at the same position; lenient also reads the "
+          "complete leading steps of a cut-off answer) and \"rho (strict, trace length)\" "
+          "belong to a separate analysis kept for a later discussion; they are not the "
+          "simulate grade and are in no body table or figure.", "",
+          "| model | arm | trials | exact trace | no trace | rho (exact, trace length) | "
+          "states, strict | states, lenient | rho (strict, trace length) |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for c in res["m2"]["overall"]:
         L.append(f"| {c['model']} | {R1.ARM_NAMES[c['arm']]} | {c['n']} | {R1.cell(c['exact'])} | "
-                 f"{R1.cell(c['states'])} | {R1.cell(c['states_salvaged'])} | {c['no_trace']} | "
+                 f"{c['no_trace']} | {R1.rho_cell(c['rho_exact'])} | "
+                 f"{R1.cell(c['states'])} | {R1.cell(c['states_salvaged'])} | "
                  f"{R1.rho_cell(c['rho_states'])} |")
     L += ["", "#### Simulate: by trace length", "",
           "| model | arm | bin | trials | exact trace | states, strict | states, lenient |",
@@ -544,18 +605,23 @@ def main(argv=None) -> int:
     (args.out / "rq1_matched_metrics.md").write_text(md)
     write_tex(res, filed, args.out / "tex", args.open_only)
 
-    # Figures: the functions of rq1_figures, written under the rq1m_ names. With
-    # --open-only, three panels drawn here from the same panel function.
+    # Figures: written under the rq1m_ names. With --open-only, three panels drawn here
+    # from the panel function of rq1_figures.
     if args.open_only:
         fig_open(res, args.figs)
     else:
+        # `rq1_figures.fig_simulate` draws the per-state scores: saved under the name of
+        # that analysis. The paper's simulate figure (exact trace) is drawn here.
         save = FIG.save
-        FIG.save = lambda fig, out, name: save(fig, out, name.replace("rq1_", "rq1m_"))
+        names = {"rq1_simulate_by_length": "rq1m_simulate_states_by_length",
+                 "rq1_solve_by_length": "rq1m_solve_by_length"}
+        FIG.save = lambda fig, out, name: save(fig, out, names[name])
         try:
             FIG.fig_simulate(res, args.figs)
             FIG.fig_solve(res, args.figs)
         finally:
             FIG.save = save
+        fig_simulate_exact(res, args.figs, tuple(FIG.MODELS))
     print(f"checked {len(counts)} cells, {n_breakdown} breakdown cells, "
           + ("Claude rows left out" if args.open_only else f"{n_claude} Claude cells"))
     print(f"wrote {args.out}/rq1_matched_metrics.{{json,md}} and {args.out}/tex/rq1m_*.tex")

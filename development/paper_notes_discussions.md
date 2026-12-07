@@ -2333,3 +2333,66 @@
   is not on GitHub yet.
 - **Abstract merged to `main` (Omer, 2026-12-06: "Merge update main on gh too"; PR 170).**
   GitHub's `main` and Overleaf now hold the same paper.
+- **Simulate is graded on the exact trace only (Omer, 2026-12-07: "Yes, roll back").** The
+  per-state scores (share of the answer key's states right at the same position, strict
+  and lenient) left Table rq1-simulate and its by-length figure; both were rebuilt on
+  the exact trace by `rq1_matched_metrics.py --open-only` (all frozen checks passed: 18
+  cells, 108 breakdown cells). The table's correlation column is now the Spearman
+  correlation of an exact trace with the trace length (new on this date, -0.26 to
+  -0.65). Why: on the matched run the strict per-state score lifts every cell by 4 to 10
+  points and changes no direction between arms, it is within about 2 points of "right
+  until the first wrong state", the lenient score adds 13 to 17 points to two unaided
+  cells and under 1 to any tool cell (it reads answers cut at the output cap), and the
+  lead tables never used it. Every other simulate figure in `main.tex` was already the
+  exact trace: the ten hosted rows were compared with the frozen grades and are equal to
+  the printed decimal.
+- **The per-state analysis is kept for a later discussion, and was run on the hosted
+  runs (Omer, 2026-12-07: "later we'll show the soft analysis so it can also be
+  discussed", for the model's "horizon"; "run this analysis on the hosted runs ... not
+  the cluster run which is legacy").** New post hoc script
+  `tools/reanalysis/hosted_simulate_states.py`, ten models, 300 trials per arm, every
+  frozen count reproduced; `NUMBERS.md`, block "Hosted simulate, the answers that are not
+  an exact trace"; in no tex. Reading: no model has tools ahead under exact, strict or
+  lenient. A frontier answer that starts right rarely goes wrong later (1 to 10 of 300
+  per cell); the frontier misses are answers with every state right that are over the
+  visible cap (29 to 63) and answers whose initial state differs (12 to 74, of which 11
+  to 65 in the numeric values alone). The hosted Qwen models without tools end early
+  with every state right in 55 to 86 answers (about 8 actions covered) and go wrong at a
+  later state in 4 to 59 (first wrong state after 2 to 3.5 actions); with tools 150 to
+  194 answers hold no readable trace. Under the strict per-state score Sonnet 5.5 has
+  the unaided arm ahead (-17.6 [-28.9, -4.5]; exact trace -7.3 [-15.0, +3.3]).
+- **Open, Omer's decision: `total-cost` on parking (found 2026-12-07, scratch count, in
+  no table).** The parking problems declare `(total-cost)` with value 0 and no action
+  changes it; the simulator's trace, and so the answer key, holds no numeric value for
+  it. An answer that writes `total-cost` in its states is wrong under the exact trace.
+  Trials graded wrong whose every state is right once `total-cost` is ignored, of the 15
+  parking trials per arm, no tools / tools: GPT 15 / 11, Gemini 13 / 0, Haiku 12 / 0,
+  Sonnet 15 / 4, Qwen3.6-35B 2 / 1, Qwen3.6-27B 7 / 0, Qwen3.5-35B 4 / 0, Qwen3.5-122B
+  4 / 0, Qwen3.5-397B 4 / 0, Nemotron 0 / 0. Counted right, the frontier differences
+  would read about -5.7, +3.0, -4.0 and -11.0 (registered -4.3, +7.3, +0.0, -7.3); no
+  interval was computed and no grade was changed (a scratch count; the measured check
+  is the entry after the next).
+- **Not touched:** `tests/test_open_weight_tex.py` fails on the plan-length rows, which
+  left `main.tex` earlier; it failed the same way before this change.
+- **`total-cost` on parking, measured (Omer, 2026-12-07: "Yes, measure it"); it replaces
+  the scratch count of the entry above.** New post hoc script
+  `tools/reanalysis/hosted_simulate_total_cost.py` (with tests): it rebuilds the
+  registered simulate grade from the stored answers (equal to the exported grade on all
+  6,000 trials of the ten hosted runs) and regrades with the fluent dropped from the
+  answer; nothing else is relaxed. `NUMBERS.md`, block "Hosted simulate with `total-cost`
+  ignored"; in no tex; no grade changed. Parking is the only case among the 100 problems.
+  Tools minus no tools, registered then ignored: GPT -4.3 [-9.0, +0.7] to -5.7 [-9.7,
+  -2.0]; Gemini +7.3 [-0.3, +18.0] to +3.0 [-1.7, +7.7]; Haiku +0.0 [-7.3, +9.3] to -4.0
+  [-9.0, +1.3]; Sonnet -7.3 [-15.0, +3.3] to -11.0 [-15.3, -6.7]; the six open models
+  move by 0.0 to -2.3 and keep their reading. Every change is toward the unaided arm:
+  without tools the frontier models write the fluent the problem defines, and with tools
+  an answer copied from the simulator does not hold it. No test and no Holm adjustment
+  were run on the second grade. Open, Omer: whether the paper says this in a sentence
+  (Methods or Limitations), and whether the simulator should report the fluent (a change
+  in the tools repository, after the runs). Not measured: the cluster runs.
+- **The parking `total-cost` gap is named in the paper (Omer, 2026-12-07: "add it").**
+  One bullet in Grading and Statistics of `main.tex` and of the outline (section 3.5):
+  the gap, the 15 trials per arm, and that with the fluent ignored every difference on
+  simulate moves toward the no-tools arm or stays (0.0 to -4.3 points, post hoc). The
+  Results keep the registered figures. Still open: whether the simulator should report
+  the fluent.

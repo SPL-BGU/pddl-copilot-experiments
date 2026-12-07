@@ -17,6 +17,8 @@ was made on the old paper branch. That branch was merged into `main` by PR #101
 (2026-09-18, merge commit, not squashed) and deleted, so every such hash is reachable on
 `main`. Docs cited by bare name moved on 2026-09-18; `MOVES.md` "Third wave" resolves them.
 
+*Simulate, 2026-12-07 (Omer): the simulate grade is the exact trace in every table and figure of the paper. A "states" figure (share of states right, strict or lenient) is never a simulate score; the blocks that carry such columns are marked, and for the hosted runs the description of the answers that are not exact is the block "Hosted simulate, the answers that are not an exact trace".*
+
 *Last refreshed: 2026-11-09 (three generated additions, in no tex yet: call-state flips between the main sweep and the rerun, T8c; Haiku 4.5 tool arm on the renamed corpus, frontier contamination block; KCL VAL on the Claude solve plans, next to the C1 VAL block, which finds a case fault in the answer key; then plan step C3: two generated sub-blocks, the Study 1 breakdowns by `tools/reanalysis/s1_breakdowns_md.py` and the Study 2 part 1 tables by `tools/reanalysis/s2_gen_md.py`; no existing row changed; later the same day, generated post hoc ISS-028 and ISS-029 lines beside the delivered-rerun readout, both run on the laptop with the pinned ground-truth cache and the raw Haiku trials). Before that: 2026-11-08 (frontier contamination block, Sonnet 4.6 by the T7 method; T7 marked as in the tex). Before that: 2026-10-27 (VAL cross-check block, plan step C1; Study 1 block: main-sweep calling, tool-verified, unaided and contamination figures, the clustered tests and the mixed-model refit, and the replication table; plan step C2). Before that: 2026-10-09 (delivered-rerun readout block). Before that: 2026-10-03 (PlanBench equivalence + post hoc regrade rows; consistency-read figures; Gemma-prefix warning). Before that: 2026-09-18 (doc cleanup: provenance paths repointed after the moves, the note above added, the budget-probe row now names its readout; no figure changed). Earlier the same day (abstract cross-check block added: the four abstract figures + the Gemma invocation counts, verified for `paper/aaai27` `b27ef23`). 2026-09-14 (serving-environment block: tex pushed + Overleaf-synced, disclosure kept per Omer). 2026-09-13 (housekeeping: the "Single-tool suite — per-cell figures" block replaces the "to be pinned as Job 2 writes" placeholder; Job 2 tex note updated to pushed. Earlier the same day — nt-ster block: tex cross-check rows + factorial row extended as Job 3 landed and was pushed; frontier budget probe row frozen).*
 
 ## PlanBench — with-tools arm (CLOSED 2026-08-06/11; Act 4)
@@ -1309,6 +1311,8 @@ Gap rows = the tool returned the right result but the delivered answer is graded
 Solve WRONG_FACTS in S2-E: most of these rows are a correct plan followed by the goal facts, not copying errors. The split is the post hoc ISS-028 line under "Delivered rerun — readout" above; the frozen E4 column stays the record.
 
 ## RQ1 metrics — the advisors' four metrics (added 2026-11-22; post hoc, exploratory; in no tex yet)
+
+> **Mark added 2026-12-07 (Omer; nothing above or below is rewritten):** the simulate grade in the paper is the exact trace, in every table and figure. The "states" columns of this block (share of states right, strict and lenient) are a separate description of the answers that are not exact, kept for a later discussion; since this date they are in no body table or figure and are not quoted as a simulate score.
 
 > **Mark added 2026-11-25 (clean-up; nothing above or below is rewritten):** the header's "in no tex yet" is out of date. These figures entered `paper/main.tex` with PR #139 (merged 2026-11-22). Since PR #150 (2026-11-25) the open models' solve and simulate rows in the body come from the block "RQ1 solve and simulate on the control baseline" below, and the matched run will replace those.
 
@@ -2630,6 +2634,8 @@ Rows per cell folder as read by the frozen loader. n = 300 trials per model, tas
 <!-- END GENERATED: CONTROL-PROMPT-FIX -->
 
 ## RQ1 solve and simulate on the control baseline — tables rq1-solve, rq1-simulate, rq1-planlen and the two by-length figures (added 2026-11-25; descriptive; in tex, PR #150, merged 2026-11-25)
+
+> **Mark added 2026-12-07 (Omer; nothing above or below is rewritten):** the simulate grade in the paper is the exact trace, in every table and figure. The "states" columns of this block (share of states right, strict and lenient) are a separate description of the answers that are not exact, kept for a later discussion; since this date they are in no body table or figure and are not quoted as a simulate score.
 
 > **Mark added 2026-11-26 (nothing above or below is rewritten):** since the rebuild on the matched run (branch `paper/rq1-matched-run`) the body's solve, simulate and plan-length tables and the two by-length figures come from the block "RQ1 solve and simulate on the matched run" below.
 
@@ -4149,7 +4155,299 @@ The cap counts thinking and answer together, per response. A recount of the same
 | Nemotron-3-Nano-30B | simulate | no tools | 300 | 7 | 7 | 6 | 5 |
 | Nemotron-3-Nano-30B | simulate | tools | 300 | 1 | 1 | 1 | 1 |
 
+## Hosted simulate, the answers that are not an exact trace — ten models (added 2026-12-07; post hoc, descriptive, not registered; in no tex)
+
+Provenance: `tools/reanalysis/hosted_simulate_states.py` on the simulate trials of the ten
+complete hosted runs (Runs A, C, D, E, B, H, I, J, K, N; 300 trials per arm). "Right" is
+the registered grade of the frozen analyses (`8353f75e…`, `729e7e61…`), exported per trial
+from the frozen code; the script reproduces the trial and right counts of every simulate
+cell and halts on a difference. Nothing is graded again. Asked by Omer on 2026-12-07: the
+simulate grade is the exact trace everywhere in the paper, and the per-state description is
+kept as a separate analysis to discuss later (how far into a trace an answer stays right).
+The outputs are kept locally and are not in git.
+
+- **The simulate grade is the exact trace.** Quote the column "exact trace" (it equals the
+  hosted blocks above). The "states" and "right start" columns are **not** a simulate score
+  and are in no table or figure of the paper.
+- **No model has tools ahead under any of the three scores** (exact trace, states strict,
+  states lenient): no paired interval lies above zero. Intervals below zero: exact trace
+  for Qwen3.6-35B, Qwen3.5-35B and Nemotron (as in the hosted blocks); states strict also
+  for Sonnet 5.5 (-17.6 [-28.9, -4.5]); states lenient also for GPT (-7.2 [-12.5, -1.5]).
+- **Frontier models, the answers that are not exact (of 300 per cell):** 29 to 63 hold
+  every state right and are wrong by the registered rule on the visible answer's length;
+  12 to 74 differ from the key at the initial state (11 to 65 of them in the numeric
+  values alone, the predicates being the key's); 1 to 10 have a right initial state and a
+  wrong later state. An answer of a frontier model that starts right rarely goes wrong
+  later.
+- **Hosted Qwen models without tools (of 300 per cell):** 55 to 86 answers end early with
+  every state they hold right (median 7.5 to 8 actions covered); 4 to 59 go wrong at a
+  later state (median first wrong state after 2 to 3.5 actions); 37 to 88 differ at the
+  initial state (27 to 84 in the numeric values alone). With tools 150 to 194 answers
+  hold no readable trace.
+- **Part of "initial state differs" is one fixture fact:** on parking the problem gives
+  `(total-cost)` a value and the answer key's trace holds none, so an answer that writes
+  it differs at the initial state. Measured in the next block ("Hosted simulate with
+  `total-cost` ignored").
+- **Do NOT** quote a "states" figure as the simulate result, and never without the exact
+  trace beside it. Do NOT pool or rank the models. The lenient score reads answers cut off
+  by the output cap, which the unaided arm has and a tool-arm answer with no room left in
+  the window does not: its size depends on the cap.
+
+<!-- BEGIN GENERATED: HOSTED-SIMULATE-STATES (do not edit by hand; rerun the generator) -->
+*Generated by `tools/reanalysis/hosted_simulate_states.py`. Post hoc and descriptive (Omer, 2026-12-07); not registered. **The simulate grade is the exact trace** (the registered grade of the frozen analyses; every cell's trial and right counts reproduced). The other columns describe the answers that are not an exact trace and are never quoted as the simulate score. "States" = mean share of the answer key's states right at the same position; "lenient" also reads the complete leading steps of an answer cut off mid-trace; "right start" = mean share of the trace right before the first wrong or missing state. Intervals: 95% domain-cluster bootstrap. Each model is its own corpus; nothing is pooled or ranked. Problems left out (in every run the plan sent to the simulator is not the answer key's plan): none. Problems where one model's own calls sent another plan are kept (Claude Haiku 5.5 1; Qwen3.6-35B 1; Qwen3.6-27B 1; Qwen3.5-122B 1; Qwen3.5-397B 1; Nemotron-3-Nano-30B 8).*
+
+#### Hosted simulate: exact trace and the per-state description
+
+| model | arm | trials | exact trace | states, strict | states, lenient | right start, lenient | no trace (strict) | over the visible cap |
+|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 300 | 70.3 [56.0, 83.3] | 86.2 [73.9, 95.3] | 88.4 [76.4, 97.1] | 88.3 [76.3, 97.0] | 11 | 66 |
+| GPT 6.2 Sol | tools | 300 | 66.0 [53.7, 78.3] | 80.9 [70.9, 90.0] | 81.2 [71.3, 90.2] | 81.1 [71.3, 90.0] | 16 | 50 |
+| Gemini 3.1 Pro | no tools | 300 | 64.7 [51.3, 78.0] | 80.5 [67.8, 91.7] | 87.0 [76.4, 95.5] | 86.9 [76.2, 95.4] | 41 | 80 |
+| Gemini 3.1 Pro | tools | 300 | 72.0 [60.7, 83.3] | 87.6 [80.7, 93.6] | 88.7 [82.2, 94.2] | 88.7 [82.2, 94.2] | 9 | 62 |
+| Claude Haiku 5.5 | no tools | 300 | 48.0 [34.0, 62.7] | 68.2 [54.8, 80.9] | 69.2 [55.5, 82.0] | 68.6 [55.2, 81.3] | 8 | 92 |
+| Claude Haiku 5.5 | tools | 300 | 48.0 [34.3, 62.3] | 60.2 [49.4, 71.5] | 60.2 [49.4, 71.5] | 60.1 [49.3, 71.3] | 67 | 61 |
+| Claude Sonnet 5.5 | no tools | 300 | 56.7 [42.3, 70.3] | 83.1 [70.4, 93.2] | 83.1 [70.4, 93.2] | 82.9 [70.3, 93.1] | 2 | 102 |
+| Claude Sonnet 5.5 | tools | 300 | 49.3 [36.7, 62.7] | 65.5 [56.5, 74.7] | 65.5 [56.5, 74.7] | 65.4 [56.5, 74.6] | 17 | 72 |
+| Qwen3.6-35B | no tools | 300 | 34.7 [20.7, 49.7] | 40.2 [26.0, 54.9] | 52.0 [38.0, 65.5] | 50.1 [35.9, 63.9] | 138 | 0 |
+| Qwen3.6-35B | tools | 300 | 24.3 [14.0, 35.7] | 29.3 [19.3, 40.0] | 30.2 [20.2, 40.9] | 29.3 [19.4, 39.9] | 188 | 0 |
+| Qwen3.6-27B | no tools | 300 | 40.7 [25.0, 57.0] | 41.9 [26.6, 58.1] | 54.5 [40.4, 68.7] | 54.5 [40.4, 68.7] | 126 | 0 |
+| Qwen3.6-27B | tools | 300 | 42.0 [28.0, 56.0] | 44.6 [30.6, 58.3] | 45.6 [31.6, 59.5] | 45.4 [31.5, 59.2] | 161 | 0 |
+| Qwen3.5-35B | no tools | 300 | 35.7 [21.3, 50.7] | 41.3 [26.8, 56.5] | 53.9 [39.4, 68.1] | 51.3 [36.6, 65.9] | 137 | 0 |
+| Qwen3.5-35B | tools | 300 | 24.0 [15.3, 33.3] | 27.4 [18.6, 36.5] | 27.9 [19.2, 37.0] | 27.6 [18.9, 36.6] | 195 | 0 |
+| Qwen3.5-122B | no tools | 300 | 32.3 [18.3, 47.7] | 37.0 [22.5, 52.7] | 46.2 [31.8, 61.3] | 44.2 [29.8, 59.4] | 125 | 0 |
+| Qwen3.5-122B | tools | 300 | 25.7 [17.0, 34.3] | 30.2 [20.7, 39.5] | 30.5 [21.0, 39.9] | 29.7 [20.2, 38.9] | 198 | 0 |
+| Qwen3.5-397B | no tools | 300 | 35.0 [21.3, 50.0] | 36.9 [23.2, 51.9] | 47.7 [34.1, 62.2] | 47.1 [33.4, 61.5] | 115 | 0 |
+| Qwen3.5-397B | tools | 300 | 35.3 [24.0, 47.3] | 38.7 [26.4, 51.5] | 40.4 [27.9, 53.3] | 39.9 [27.7, 52.4] | 161 | 0 |
+| Nemotron-3-Nano-30B | no tools | 300 | 2.3 [0.7, 4.3] | 8.9 [4.9, 13.7] | 9.4 [5.4, 14.2] | 8.7 [4.9, 13.3] | 87 | 0 |
+| Nemotron-3-Nano-30B | tools | 300 | 0.3 [0.0, 1.0] | 0.7 [0.0, 1.7] | 1.0 [0.0, 2.1] | 0.7 [0.0, 1.7] | 294 | 0 |
+
+#### Hosted simulate: tools minus no tools, same problem and wording (points)
+
+| model | pairs | exact trace | states, strict | states, lenient | right start, lenient |
+|---|---|---|---|---|---|
+| GPT 6.2 Sol | 300 | -4.3 [-9.0, +0.7] | -5.3 [-10.5, +0.1] | -7.2 [-12.5, -1.5] | -7.1 [-12.4, -1.5] |
+| Gemini 3.1 Pro | 300 | +7.3 [-0.3, +18.0] | +7.2 [-1.9, +18.8] | +1.7 [-6.2, +13.1] | +1.8 [-6.0, +13.2] |
+| Claude Haiku 5.5 | 300 | +0.0 [-7.3, +9.3] | -8.0 [-18.0, +3.4] | -9.0 [-18.8, +2.5] | -8.5 [-18.3, +2.9] |
+| Claude Sonnet 5.5 | 300 | -7.3 [-15.0, +3.3] | -17.6 [-28.9, -4.5] | -17.6 [-28.9, -4.5] | -17.5 [-28.8, -4.3] |
+| Qwen3.6-35B | 300 | -10.3 [-17.0, -3.7] | -10.9 [-19.0, -3.2] | -21.7 [-30.7, -12.5] | -20.8 [-29.4, -12.0] |
+| Qwen3.6-27B | 300 | +1.3 [-12.0, +16.3] | +2.6 [-11.1, +18.2] | -8.9 [-24.5, +8.5] | -9.1 [-24.7, +8.4] |
+| Qwen3.5-35B | 300 | -11.7 [-20.7, -3.3] | -14.0 [-23.8, -5.0] | -26.0 [-36.0, -15.8] | -23.7 [-33.8, -13.4] |
+| Qwen3.5-122B | 300 | -6.7 [-20.0, +6.3] | -6.8 [-21.3, +8.0] | -15.6 [-31.6, +1.0] | -14.5 [-30.4, +1.8] |
+| Qwen3.5-397B | 300 | +0.3 [-10.0, +9.7] | +1.8 [-9.0, +12.1] | -7.3 [-20.5, +5.5] | -7.2 [-20.2, +5.3] |
+| Nemotron-3-Nano-30B | 300 | -2.0 [-3.7, -0.7] | -8.1 [-13.1, -4.1] | -8.4 [-12.6, -4.6] | -8.0 [-11.9, -4.7] |
+
+#### Hosted simulate: how the answers end (lenient read; trials)
+
+"All right, over cap": every state right, wrong by the registered rule on the visible answer's length. "First wrong state" (answers whose first state is right and a later one is not) and "actions covered" (answers that end early) are medians, in actions from the start of the plan. "Numeric only": of the answers whose initial state differs, those whose predicates in that state are the key's, so only the numeric values differ.
+
+| model | arm | trials | exact | all right, over cap | all right, other | ends early, right so far | initial state differs | wrong state later | no trace | initial state: numeric only | first wrong state (median) | actions covered when ending early (median) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 300 | 211 | 47 | 0 | 9 | 27 | 4 | 2 | 27 | 1 | 26 |
+| GPT 6.2 Sol | tools | 300 | 198 | 44 | 0 | 1 | 41 | 1 | 15 | 41 | 38 | 26 |
+| Gemini 3.1 Pro | no tools | 300 | 194 | 46 | 0 | 45 | 14 | 1 | 0 | 14 | 5 | 18 |
+| Gemini 3.1 Pro | tools | 300 | 216 | 36 | 0 | 25 | 12 | 8 | 3 | 11 | 27 | 17 |
+| Claude Haiku 5.5 | no tools | 300 | 144 | 41 | 5 | 22 | 73 | 10 | 5 | 65 | 18 | 14 |
+| Claude Haiku 5.5 | tools | 300 | 144 | 29 | 0 | 10 | 47 | 3 | 67 | 29 | 7 | 21 |
+| Claude Sonnet 5.5 | no tools | 300 | 170 | 63 | 0 | 22 | 38 | 5 | 2 | 37 | 37 | 28 |
+| Claude Sonnet 5.5 | tools | 300 | 148 | 35 | 0 | 20 | 74 | 6 | 17 | 53 | 1 | 33.5 |
+| Qwen3.6-35B | no tools | 300 | 104 | 0 | 2 | 63 | 37 | 59 | 35 | 27 | 2 | 8 |
+| Qwen3.6-35B | tools | 300 | 73 | 0 | 1 | 17 | 12 | 14 | 183 | 11 | 3.5 | 4 |
+| Qwen3.6-27B | no tools | 300 | 122 | 0 | 0 | 86 | 54 | 4 | 34 | 54 | 3.5 | 8 |
+| Qwen3.6-27B | tools | 300 | 126 | 0 | 0 | 19 | 1 | 1 | 153 | 1 | 3 | 13 |
+| Qwen3.5-35B | no tools | 300 | 107 | 0 | 3 | 64 | 44 | 49 | 33 | 34 | 2 | 8 |
+| Qwen3.5-35B | tools | 300 | 72 | 0 | 0 | 10 | 14 | 14 | 190 | 13 | 3.5 | 3 |
+| Qwen3.5-122B | no tools | 300 | 97 | 0 | 1 | 55 | 88 | 26 | 33 | 84 | 3 | 8 |
+| Qwen3.5-122B | tools | 300 | 77 | 0 | 0 | 15 | 3 | 11 | 194 | 2 | 2 | 12 |
+| Qwen3.5-397B | no tools | 300 | 105 | 0 | 0 | 68 | 82 | 21 | 24 | 79 | 3 | 7.5 |
+| Qwen3.5-397B | tools | 300 | 106 | 0 | 0 | 19 | 18 | 7 | 150 | 18 | 2 | 12 |
+| Nemotron-3-Nano-30B | no tools | 300 | 7 | 0 | 0 | 3 | 193 | 88 | 9 | 34 | 1 | 0 |
+| Nemotron-3-Nano-30B | tools | 300 | 1 | 0 | 1 | 1 | 4 | 0 | 293 | 0 | – | 0 |
+
+#### Hosted simulate: by trace length
+
+| model | arm | bin (actions) | trials | exact trace | states, strict | states, lenient | all right, over cap | ends early | initial state differs | wrong state later | no trace |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 1–5 | 63 | 81.0 [50.0, 100.0] | 81.0 [50.0, 100.0] | 81.0 [50.0, 100.0] | 0 | 0 | 12 | 0 | 0 |
+| GPT 6.2 Sol | no tools | 6–10 | 81 | 91.4 [79.6, 100.0] | 91.4 [79.6, 100.0] | 91.4 [79.6, 100.0] | 0 | 0 | 7 | 0 | 0 |
+| GPT 6.2 Sol | no tools | 11–20 | 63 | 84.1 [69.7, 98.1] | 98.4 [94.4, 100.0] | 98.4 [94.4, 100.0] | 9 | 0 | 1 | 0 | 0 |
+| GPT 6.2 Sol | no tools | 21–40 | 57 | 42.1 [14.0, 70.7] | 80.7 [58.3, 98.0] | 92.5 [84.8, 98.2] | 22 | 8 | 2 | 1 | 0 |
+| GPT 6.2 Sol | no tools | 41+ | 36 | 25.0 [0.0, 53.3] | 70.9 [36.4, 95.6] | 70.9 [36.4, 95.6] | 16 | 1 | 5 | 3 | 2 |
+| GPT 6.2 Sol | tools | 1–5 | 63 | 79.4 [57.1, 98.1] | 79.4 [57.1, 98.1] | 79.4 [57.1, 98.1] | 0 | 0 | 13 | 0 | 0 |
+| GPT 6.2 Sol | tools | 6–10 | 81 | 92.6 [83.3, 100.0] | 92.6 [83.3, 100.0] | 92.6 [83.3, 100.0] | 0 | 0 | 6 | 0 | 0 |
+| GPT 6.2 Sol | tools | 11–20 | 63 | 77.8 [65.3, 91.2] | 93.7 [86.3, 98.6] | 93.7 [86.3, 98.6] | 10 | 0 | 4 | 0 | 0 |
+| GPT 6.2 Sol | tools | 21–40 | 57 | 33.3 [10.0, 57.6] | 68.4 [49.2, 84.2] | 70.1 [54.7, 84.2] | 20 | 1 | 9 | 0 | 8 |
+| GPT 6.2 Sol | tools | 41+ | 36 | 13.9 [0.0, 31.0] | 54.8 [24.7, 77.0] | 54.8 [24.7, 77.0] | 14 | 0 | 9 | 1 | 7 |
+| Gemini 3.1 Pro | no tools | 1–5 | 63 | 84.1 [58.3, 100.0] | 84.1 [58.3, 100.0] | 84.1 [58.3, 100.0] | 0 | 0 | 10 | 0 | 0 |
+| Gemini 3.1 Pro | no tools | 6–10 | 81 | 96.3 [86.4, 100.0] | 96.3 [86.4, 100.0] | 96.3 [86.4, 100.0] | 0 | 0 | 3 | 0 | 0 |
+| Gemini 3.1 Pro | no tools | 11–20 | 63 | 76.2 [55.2, 100.0] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 15 | 0 | 0 | 0 | 0 |
+| Gemini 3.1 Pro | no tools | 21–40 | 57 | 19.3 [0.0, 38.1] | 60.3 [33.9, 87.0] | 82.6 [70.3, 94.5] | 22 | 23 | 0 | 1 | 0 |
+| Gemini 3.1 Pro | no tools | 41+ | 36 | 11.1 [0.0, 28.6] | 36.3 [2.9, 73.8] | 55.6 [25.4, 84.2] | 9 | 22 | 1 | 0 | 0 |
+| Gemini 3.1 Pro | tools | 1–5 | 63 | 96.8 [92.2, 100.0] | 96.8 [92.2, 100.0] | 96.8 [92.2, 100.0] | 0 | 0 | 2 | 0 | 0 |
+| Gemini 3.1 Pro | tools | 6–10 | 81 | 96.3 [90.7, 100.0] | 96.3 [90.7, 100.0] | 96.3 [90.7, 100.0] | 0 | 0 | 3 | 0 | 0 |
+| Gemini 3.1 Pro | tools | 11–20 | 63 | 84.1 [72.2, 96.3] | 96.8 [92.1, 100.0] | 96.8 [92.1, 100.0] | 8 | 0 | 1 | 0 | 1 |
+| Gemini 3.1 Pro | tools | 21–40 | 57 | 33.3 [10.6, 57.9] | 75.4 [58.9, 91.9] | 77.8 [63.9, 92.3] | 18 | 14 | 1 | 4 | 1 |
+| Gemini 3.1 Pro | tools | 41+ | 36 | 13.9 [0.0, 35.7] | 55.5 [27.5, 77.0] | 60.6 [33.5, 79.6] | 10 | 11 | 5 | 4 | 1 |
+| Claude Haiku 5.5 | no tools | 1–5 | 63 | 73.0 [48.0, 95.2] | 73.0 [48.0, 95.2] | 73.0 [48.0, 95.2] | 0 | 0 | 17 | 0 | 0 |
+| Claude Haiku 5.5 | no tools | 6–10 | 81 | 77.8 [58.9, 92.9] | 82.6 [63.3, 96.8] | 83.8 [64.0, 98.1] | 3 | 0 | 13 | 1 | 0 |
+| Claude Haiku 5.5 | no tools | 11–20 | 63 | 49.2 [26.9, 74.6] | 79.7 [67.6, 90.3] | 82.8 [71.5, 92.4] | 20 | 0 | 10 | 1 | 0 |
+| Claude Haiku 5.5 | no tools | 21–40 | 57 | 7.0 [0.0, 20.0] | 56.7 [42.9, 71.6] | 56.7 [42.9, 71.6] | 14 | 16 | 17 | 4 | 0 |
+| Claude Haiku 5.5 | no tools | 41+ | 36 | 0.0 [0.0, 0.0] | 25.2 [6.8, 43.5] | 25.2 [6.8, 43.5] | 4 | 6 | 16 | 4 | 5 |
+| Claude Haiku 5.5 | tools | 1–5 | 63 | 81.0 [72.9, 88.9] | 81.0 [72.9, 88.9] | 81.0 [72.9, 88.9] | 0 | 0 | 5 | 0 | 7 |
+| Claude Haiku 5.5 | tools | 6–10 | 81 | 74.1 [55.6, 88.5] | 79.0 [66.7, 89.9] | 79.0 [66.7, 89.9] | 4 | 0 | 9 | 0 | 8 |
+| Claude Haiku 5.5 | tools | 11–20 | 63 | 44.4 [22.7, 69.7] | 63.6 [45.2, 79.6] | 63.6 [45.2, 79.6] | 12 | 1 | 6 | 0 | 16 |
+| Claude Haiku 5.5 | tools | 21–40 | 57 | 5.3 [0.0, 12.3] | 36.6 [23.1, 51.2] | 36.6 [23.1, 51.2] | 12 | 7 | 19 | 2 | 14 |
+| Claude Haiku 5.5 | tools | 41+ | 36 | 5.6 [0.0, 14.3] | 13.2 [2.4, 23.9] | 13.2 [2.4, 23.9] | 1 | 2 | 8 | 1 | 22 |
+| Claude Sonnet 5.5 | no tools | 1–5 | 63 | 79.4 [48.6, 100.0] | 79.4 [48.6, 100.0] | 79.4 [48.6, 100.0] | 0 | 0 | 13 | 0 | 0 |
+| Claude Sonnet 5.5 | no tools | 6–10 | 81 | 88.9 [76.4, 98.0] | 90.1 [77.3, 100.0] | 90.1 [77.3, 100.0] | 1 | 0 | 8 | 0 | 0 |
+| Claude Sonnet 5.5 | no tools | 11–20 | 63 | 57.1 [32.1, 85.2] | 96.5 [91.2, 100.0] | 96.5 [91.2, 100.0] | 24 | 0 | 2 | 1 | 0 |
+| Claude Sonnet 5.5 | no tools | 21–40 | 57 | 15.8 [0.0, 36.8] | 81.2 [66.2, 94.1] | 81.2 [66.2, 94.1] | 31 | 11 | 6 | 0 | 0 |
+| Claude Sonnet 5.5 | no tools | 41+ | 36 | 8.3 [0.0, 21.4] | 53.7 [21.7, 80.2] | 53.7 [21.7, 80.2] | 7 | 11 | 9 | 4 | 2 |
+| Claude Sonnet 5.5 | tools | 1–5 | 63 | 82.5 [75.8, 90.9] | 82.5 [75.8, 90.9] | 82.5 [75.8, 90.9] | 0 | 0 | 10 | 0 | 1 |
+| Claude Sonnet 5.5 | tools | 6–10 | 81 | 74.1 [58.3, 87.0] | 74.2 [58.7, 87.0] | 74.2 [58.7, 87.0] | 0 | 0 | 18 | 1 | 2 |
+| Claude Sonnet 5.5 | tools | 11–20 | 63 | 46.0 [24.6, 70.6] | 63.7 [47.7, 78.0] | 63.7 [47.7, 78.0] | 11 | 0 | 15 | 2 | 6 |
+| Claude Sonnet 5.5 | tools | 21–40 | 57 | 8.8 [0.0, 21.7] | 55.3 [42.8, 66.6] | 55.3 [42.8, 66.6] | 22 | 9 | 15 | 2 | 4 |
+| Claude Sonnet 5.5 | tools | 41+ | 36 | 5.6 [0.0, 14.3] | 35.6 [12.7, 51.9] | 35.6 [12.7, 51.9] | 2 | 11 | 16 | 1 | 4 |
+| Qwen3.6-35B | no tools | 1–5 | 63 | 63.5 [37.5, 88.3] | 71.0 [44.0, 93.7] | 71.0 [44.0, 93.7] | 0 | 0 | 14 | 8 | 1 |
+| Qwen3.6-35B | no tools | 6–10 | 81 | 60.5 [36.2, 79.2] | 68.2 [48.6, 83.6] | 74.3 [58.3, 86.5] | 0 | 6 | 9 | 13 | 2 |
+| Qwen3.6-35B | no tools | 11–20 | 63 | 20.6 [6.7, 36.5] | 29.5 [12.3, 48.7] | 59.3 [45.4, 71.9] | 0 | 26 | 3 | 20 | 1 |
+| Qwen3.6-35B | no tools | 21–40 | 57 | 3.5 [0.0, 8.3] | 3.5 [0.0, 8.3] | 17.1 [5.2, 34.4] | 0 | 20 | 8 | 16 | 11 |
+| Qwen3.6-35B | no tools | 41+ | 36 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 10.8 [0.5, 26.0] | 0 | 11 | 3 | 2 | 20 |
+| Qwen3.6-35B | tools | 1–5 | 63 | 61.9 [40.0, 83.3] | 64.4 [43.9, 84.8] | 65.8 [45.4, 85.7] | 0 | 2 | 2 | 4 | 16 |
+| Qwen3.6-35B | tools | 6–10 | 81 | 40.7 [21.4, 56.2] | 50.5 [35.2, 62.4] | 51.2 [36.4, 62.6] | 0 | 3 | 5 | 10 | 30 |
+| Qwen3.6-35B | tools | 11–20 | 63 | 1.6 [0.0, 5.6] | 4.9 [0.4, 12.6] | 6.9 [1.5, 15.4] | 0 | 8 | 3 | 0 | 51 |
+| Qwen3.6-35B | tools | 21–40 | 57 | 0.0 [0.0, 0.0] | 4.2 [0.0, 10.5] | 4.2 [0.0, 10.5] | 0 | 4 | 2 | 0 | 51 |
+| Qwen3.6-35B | tools | 41+ | 36 | 0.0 [0.0, 0.0] | 2.8 [0.0, 7.1] | 2.8 [0.0, 7.1] | 0 | 0 | 0 | 0 | 35 |
+| Qwen3.6-27B | no tools | 1–5 | 63 | 68.3 [38.7, 100.0] | 68.3 [38.7, 100.0] | 68.3 [38.7, 100.0] | 0 | 0 | 18 | 0 | 2 |
+| Qwen3.6-27B | no tools | 6–10 | 81 | 74.1 [52.2, 89.3] | 74.7 [53.0, 89.9] | 81.2 [65.2, 92.5] | 0 | 6 | 10 | 1 | 4 |
+| Qwen3.6-27B | no tools | 11–20 | 63 | 30.2 [10.0, 54.4] | 31.2 [11.1, 55.1] | 67.1 [53.3, 80.8] | 0 | 36 | 7 | 1 | 0 |
+| Qwen3.6-27B | no tools | 21–40 | 57 | 0.0 [0.0, 0.0] | 3.5 [0.0, 12.9] | 16.9 [9.1, 27.4] | 0 | 34 | 12 | 2 | 9 |
+| Qwen3.6-27B | no tools | 41+ | 36 | 0.0 [0.0, 0.0] | 1.9 [0.4, 3.8] | 7.7 [0.6, 17.1] | 0 | 10 | 7 | 0 | 19 |
+| Qwen3.6-27B | tools | 1–5 | 63 | 98.4 [94.7, 100.0] | 98.4 [94.7, 100.0] | 98.4 [94.7, 100.0] | 0 | 0 | 0 | 0 | 1 |
+| Qwen3.6-27B | tools | 6–10 | 81 | 74.1 [48.8, 94.7] | 75.8 [51.4, 95.9] | 76.6 [53.3, 95.9] | 0 | 2 | 1 | 1 | 17 |
+| Qwen3.6-27B | tools | 11–20 | 63 | 6.3 [0.0, 17.5] | 6.7 [0.0, 17.5] | 10.6 [0.9, 26.1] | 0 | 8 | 0 | 0 | 51 |
+| Qwen3.6-27B | tools | 21–40 | 57 | 0.0 [0.0, 0.0] | 10.7 [0.0, 25.1] | 10.7 [0.0, 25.1] | 0 | 9 | 0 | 0 | 48 |
+| Qwen3.6-27B | tools | 41+ | 36 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 0 | 36 |
+| Qwen3.5-35B | no tools | 1–5 | 63 | 69.8 [40.6, 95.5] | 74.1 [45.8, 97.7] | 74.1 [45.8, 97.7] | 0 | 0 | 13 | 5 | 1 |
+| Qwen3.5-35B | no tools | 6–10 | 81 | 63.0 [39.1, 80.7] | 73.8 [56.0, 87.2] | 79.3 [64.9, 90.1] | 0 | 5 | 10 | 14 | 0 |
+| Qwen3.5-35B | no tools | 11–20 | 63 | 15.9 [6.1, 26.7] | 24.7 [10.5, 42.6] | 56.5 [42.3, 68.4] | 0 | 26 | 6 | 18 | 2 |
+| Qwen3.5-35B | no tools | 21–40 | 57 | 3.5 [0.0, 13.3] | 3.5 [0.0, 13.3] | 20.5 [6.7, 38.6] | 0 | 24 | 8 | 12 | 10 |
+| Qwen3.5-35B | no tools | 41+ | 36 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 9.5 [0.3, 23.3] | 0 | 9 | 7 | 0 | 20 |
+| Qwen3.5-35B | tools | 1–5 | 63 | 54.0 [35.6, 75.0] | 57.2 [38.8, 77.9] | 57.2 [38.8, 77.9] | 0 | 0 | 3 | 4 | 22 |
+| Qwen3.5-35B | tools | 6–10 | 81 | 42.0 [26.7, 56.2] | 49.3 [36.1, 62.5] | 50.0 [37.4, 62.5] | 0 | 3 | 5 | 8 | 31 |
+| Qwen3.5-35B | tools | 11–20 | 63 | 4.8 [0.0, 13.3] | 5.3 [0.3, 14.0] | 6.0 [0.8, 14.7] | 0 | 3 | 2 | 1 | 54 |
+| Qwen3.5-35B | tools | 21–40 | 57 | 1.8 [0.0, 6.7] | 4.8 [0.0, 16.1] | 6.0 [0.0, 16.5] | 0 | 4 | 4 | 0 | 48 |
+| Qwen3.5-35B | tools | 41+ | 36 | 0.0 [0.0, 0.0] | 0.2 [0.0, 0.5] | 0.2 [0.0, 0.5] | 0 | 0 | 0 | 1 | 35 |
+| Qwen3.5-122B | no tools | 1–5 | 63 | 52.4 [28.8, 77.8] | 55.6 [30.8, 81.6] | 55.6 [30.8, 81.6] | 0 | 0 | 23 | 3 | 3 |
+| Qwen3.5-122B | no tools | 6–10 | 81 | 58.0 [31.9, 78.1] | 64.8 [40.3, 83.5] | 72.7 [50.6, 88.9] | 0 | 7 | 19 | 7 | 1 |
+| Qwen3.5-122B | no tools | 11–20 | 63 | 25.4 [5.6, 48.6] | 31.6 [11.4, 55.1] | 52.8 [34.1, 69.2] | 0 | 21 | 15 | 11 | 0 |
+| Qwen3.5-122B | no tools | 21–40 | 57 | 1.8 [0.0, 6.7] | 1.8 [0.0, 6.7] | 10.8 [5.2, 18.5] | 0 | 20 | 20 | 3 | 13 |
+| Qwen3.5-122B | no tools | 41+ | 36 | 0.0 [0.0, 0.0] | 7.3 [0.4, 14.8] | 14.4 [0.7, 31.2] | 0 | 7 | 11 | 2 | 16 |
+| Qwen3.5-122B | tools | 1–5 | 63 | 71.4 [64.3, 80.3] | 72.2 [65.8, 80.4] | 72.2 [65.8, 80.4] | 0 | 0 | 1 | 1 | 16 |
+| Qwen3.5-122B | tools | 6–10 | 81 | 33.3 [17.5, 47.1] | 42.5 [29.1, 53.7] | 43.1 [30.5, 53.7] | 0 | 3 | 2 | 10 | 39 |
+| Qwen3.5-122B | tools | 11–20 | 63 | 7.9 [0.0, 21.7] | 8.2 [0.0, 22.1] | 9.0 [0.6, 23.1] | 0 | 4 | 0 | 0 | 54 |
+| Qwen3.5-122B | tools | 21–40 | 57 | 0.0 [0.0, 0.0] | 9.8 [0.0, 23.4] | 9.8 [0.0, 23.4] | 0 | 8 | 0 | 0 | 49 |
+| Qwen3.5-122B | tools | 41+ | 36 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 0 | 36 |
+| Qwen3.5-397B | no tools | 1–5 | 63 | 58.7 [39.6, 77.8] | 59.0 [39.9, 78.0] | 59.0 [39.9, 78.0] | 0 | 0 | 23 | 1 | 2 |
+| Qwen3.5-397B | no tools | 6–10 | 81 | 67.9 [45.3, 85.4] | 69.2 [46.7, 86.6] | 74.2 [53.9, 89.3] | 0 | 5 | 17 | 2 | 2 |
+| Qwen3.5-397B | no tools | 11–20 | 63 | 17.5 [3.0, 34.9] | 23.6 [9.5, 40.0] | 51.4 [33.3, 66.7] | 0 | 30 | 15 | 7 | 0 |
+| Qwen3.5-397B | no tools | 21–40 | 57 | 1.8 [0.0, 6.7] | 1.8 [0.0, 6.7] | 19.1 [8.9, 31.4] | 0 | 30 | 11 | 9 | 6 |
+| Qwen3.5-397B | no tools | 41+ | 36 | 2.8 [0.0, 7.1] | 4.6 [0.0, 10.6] | 7.0 [0.0, 16.7] | 0 | 3 | 16 | 2 | 14 |
+| Qwen3.5-397B | tools | 1–5 | 63 | 77.8 [69.7, 88.3] | 82.1 [73.0, 90.9] | 82.1 [73.0, 90.9] | 0 | 0 | 10 | 4 | 0 |
+| Qwen3.5-397B | tools | 6–10 | 81 | 66.7 [43.2, 86.7] | 70.4 [48.4, 89.5] | 71.8 [51.6, 89.6] | 0 | 3 | 6 | 3 | 15 |
+| Qwen3.5-397B | tools | 11–20 | 63 | 4.8 [0.0, 13.7] | 5.1 [0.0, 14.0] | 8.8 [0.7, 22.0] | 0 | 7 | 2 | 0 | 51 |
+| Qwen3.5-397B | tools | 21–40 | 57 | 0.0 [0.0, 0.0] | 7.5 [0.0, 17.6] | 10.1 [0.0, 23.8] | 0 | 9 | 0 | 0 | 48 |
+| Qwen3.5-397B | tools | 41+ | 36 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 0 | 36 |
+| Nemotron-3-Nano-30B | no tools | 1–5 | 63 | 3.2 [0.0, 7.2] | 16.1 [10.6, 23.4] | 16.1 [10.6, 23.4] | 0 | 0 | 37 | 22 | 2 |
+| Nemotron-3-Nano-30B | no tools | 6–10 | 81 | 3.7 [0.0, 8.6] | 12.2 [4.5, 21.0] | 12.2 [4.5, 21.0] | 0 | 3 | 46 | 28 | 1 |
+| Nemotron-3-Nano-30B | no tools | 11–20 | 63 | 1.6 [0.0, 5.0] | 8.7 [3.8, 14.4] | 10.2 [5.0, 15.3] | 0 | 0 | 35 | 26 | 1 |
+| Nemotron-3-Nano-30B | no tools | 21–40 | 57 | 1.8 [0.0, 5.0] | 1.9 [0.1, 5.1] | 2.8 [0.6, 5.7] | 0 | 0 | 42 | 11 | 3 |
+| Nemotron-3-Nano-30B | no tools | 41+ | 36 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.6 [0.0, 2.5] | 0 | 0 | 33 | 1 | 2 |
+| Nemotron-3-Nano-30B | tools | 1–5 | 63 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 0 | 63 |
+| Nemotron-3-Nano-30B | tools | 6–10 | 81 | 1.2 [0.0, 4.5] | 2.6 [0.0, 6.3] | 3.9 [0.3, 7.5] | 0 | 1 | 4 | 0 | 74 |
+| Nemotron-3-Nano-30B | tools | 11–20 | 63 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 0 | 63 |
+| Nemotron-3-Nano-30B | tools | 21–40 | 57 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 0 | 57 |
+| Nemotron-3-Nano-30B | tools | 41+ | 36 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 | 0 | 0 | 0 | 36 |
+<!-- END GENERATED: HOSTED-SIMULATE-STATES -->
+
+## Hosted simulate with `total-cost` ignored — sensitivity check, ten models (added 2026-12-07; post hoc, not registered; in no tex)
+
+Provenance: `tools/reanalysis/hosted_simulate_total_cost.py` on the simulate trials of the
+ten complete hosted runs. The five parking problems give `(total-cost)` the value 0 in
+`:init` and no action changes it; the simulator's trace, and so the answer key, holds no
+numeric value for it. An answer that writes `total-cost` in its states differs from the
+key in every state and is wrong under the exact trace. The script finds such fluents from
+the problem files and the key (parking is the only case among the 100 problems), rebuilds
+the registered grade from the stored answers (equal to the exported grade on all 6,000
+trials) and regrades with the fluent dropped from the answer. Asked by Omer on 2026-12-07.
+The outputs are kept locally and are not in git.
+
+- **The registered figures stand.** This block changes no grade. Quote a figure from it
+  only as "with `total-cost` ignored", beside the registered figure.
+- **Who is affected:** the 15 parking trials of an arm (5% of the task). Without tools the
+  four frontier models write the fluent in 12 to 15 of them and are right in 0 to 3; with
+  it ignored all 15 are right for each. With tools: GPT writes it in 11, Sonnet in 4,
+  Gemini and Haiku in none.
+- **Direction of the change:** every difference moves toward the unaided arm or stays (0.0
+  to -4.3 points); none moves toward the tools. "No model has tools ahead" holds either
+  way.
+- **Intervals that cross a line (no test, no Holm adjustment on this grade):** with the
+  fluent ignored the interval is below zero for GPT (-5.7 [-9.7, -2.0]; registered -4.3
+  [-9.0, +0.7]) and Sonnet 5.5 (-11.0 [-15.3, -6.7]; registered -7.3 [-15.0, +3.3]).
+  Gemini goes from +7.3 [-0.3, +18.0] to +3.0 [-1.7, +7.7], Haiku from +0.0 [-7.3, +9.3]
+  to -4.0 [-9.0, +1.3].
+- **Do NOT** replace a registered simulate figure with an "ignored" one, and do NOT write
+  that the unaided arm is ahead for GPT or Sonnet on the registered grade. Not measured
+  here: the cluster runs.
+
+<!-- BEGIN GENERATED: HOSTED-SIMULATE-TOTAL-COST (do not edit by hand; rerun the generator) -->
+*Generated by `tools/reanalysis/hosted_simulate_total_cost.py`. Post hoc sensitivity check (Omer, 2026-12-07); not registered. **No grade is changed: the registered figures stand.** "Ignored" = the registered rule after the fluents the answer key lacks are dropped from the answer's states; nothing else is relaxed and an answer over the visible cap stays wrong. The registered grade is rebuilt from the stored answers and equals the exported grade on every trial. Intervals: 95% domain-cluster bootstrap; differences are tools minus no tools on the same problem and wording. No test and no Holm adjustment on the "ignored" grade. Each model is its own corpus.*
+
+Problems whose `:init` sets a numeric fluent that no state of the answer key holds, of the 100 simulate problems: parking/p01 (total-cost); parking/p02 (total-cost); parking/p03 (total-cost); parking/p04 (total-cost); parking/p05 (total-cost). Trials on them: 15 of 300 per arm.
+
+#### Hosted simulate: the trials on those problems (counts)
+
+| model | arm | trials | right, registered | answer writes the fluent | right, fluent ignored |
+|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 15 | 0 | 15 | 15 |
+| GPT 6.2 Sol | tools | 15 | 4 | 11 | 15 |
+| Gemini 3.1 Pro | no tools | 15 | 2 | 13 | 15 |
+| Gemini 3.1 Pro | tools | 15 | 15 | 0 | 15 |
+| Claude Haiku 5.5 | no tools | 15 | 3 | 12 | 15 |
+| Claude Haiku 5.5 | tools | 15 | 13 | 0 | 13 |
+| Claude Sonnet 5.5 | no tools | 15 | 0 | 15 | 15 |
+| Claude Sonnet 5.5 | tools | 15 | 11 | 4 | 15 |
+| Qwen3.6-35B | no tools | 15 | 1 | 9 | 3 |
+| Qwen3.6-35B | tools | 15 | 2 | 1 | 3 |
+| Qwen3.6-27B | no tools | 15 | 0 | 14 | 7 |
+| Qwen3.6-27B | tools | 15 | 15 | 0 | 15 |
+| Qwen3.5-35B | no tools | 15 | 1 | 12 | 5 |
+| Qwen3.5-35B | tools | 15 | 2 | 0 | 2 |
+| Qwen3.5-122B | no tools | 15 | 0 | 11 | 4 |
+| Qwen3.5-122B | tools | 15 | 7 | 0 | 7 |
+| Qwen3.5-397B | no tools | 15 | 7 | 6 | 11 |
+| Qwen3.5-397B | tools | 15 | 9 | 0 | 9 |
+| Nemotron-3-Nano-30B | no tools | 15 | 0 | 0 | 0 |
+| Nemotron-3-Nano-30B | tools | 15 | 0 | 0 | 0 |
+
+#### Hosted simulate: all 300 trials per arm, registered and with the fluent ignored
+
+| model | no tools, registered | tools, registered | difference, registered | no tools, ignored | tools, ignored | difference, ignored | change in the difference |
+|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | 70.3 [56.0, 83.3] | 66.0 [53.7, 78.3] | -4.3 [-9.0, +0.7] | 75.3 [63.0, 87.0] | 69.7 [57.7, 81.7] | -5.7 [-9.7, -2.0] | -1.3 |
+| Gemini 3.1 Pro | 64.7 [51.3, 78.0] | 72.0 [60.7, 83.3] | +7.3 [-0.3, +18.0] | 69.0 [56.0, 81.7] | 72.0 [60.7, 83.3] | +3.0 [-1.7, +7.7] | -4.3 |
+| Claude Haiku 5.5 | 48.0 [34.0, 62.7] | 48.0 [34.3, 62.3] | +0.0 [-7.3, +9.3] | 52.0 [37.0, 67.0] | 48.0 [34.3, 62.3] | -4.0 [-9.0, +1.3] | -4.0 |
+| Claude Sonnet 5.5 | 56.7 [42.3, 70.3] | 49.3 [36.7, 62.7] | -7.3 [-15.0, +3.3] | 61.7 [48.0, 74.7] | 50.7 [37.3, 64.7] | -11.0 [-15.3, -6.7] | -3.7 |
+| Qwen3.6-35B | 34.7 [20.7, 49.7] | 24.3 [14.0, 35.7] | -10.3 [-17.0, -3.7] | 35.3 [21.7, 50.0] | 24.7 [14.7, 35.7] | -10.7 [-17.3, -4.0] | -0.3 |
+| Qwen3.6-27B | 40.7 [25.0, 57.0] | 42.0 [28.0, 56.0] | +1.3 [-12.0, +16.3] | 43.0 [28.0, 58.7] | 42.0 [28.0, 56.0] | -1.0 [-12.3, +10.3] | -2.3 |
+| Qwen3.5-35B | 35.7 [21.3, 50.7] | 24.0 [15.3, 33.3] | -11.7 [-20.7, -3.3] | 37.0 [23.0, 51.7] | 24.0 [15.3, 33.3] | -13.0 [-22.0, -4.7] | -1.3 |
+| Qwen3.5-122B | 32.3 [18.3, 47.7] | 25.7 [17.0, 34.3] | -6.7 [-20.0, +6.3] | 33.7 [20.0, 48.7] | 25.7 [17.0, 34.3] | -8.0 [-20.7, +4.0] | -1.3 |
+| Qwen3.5-397B | 35.0 [21.3, 50.0] | 35.3 [24.0, 47.3] | +0.3 [-10.0, +9.7] | 36.3 [22.0, 51.7] | 35.3 [24.0, 47.3] | -1.0 [-11.0, +8.7] | -1.3 |
+| Nemotron-3-Nano-30B | 2.3 [0.7, 4.3] | 0.3 [0.0, 1.0] | -2.0 [-3.7, -0.7] | 2.3 [0.7, 4.3] | 0.3 [0.0, 1.0] | -2.0 [-3.7, -0.7] | +0.0 |
+<!-- END GENERATED: HOSTED-SIMULATE-TOTAL-COST -->
+
 ## Matched run — solve and simulate, no tools and both tool arms collected in one job (added 2026-11-26; registered, `reference/matched_run_prereg.md`; in no tex yet)
+
+> **Mark added 2026-12-07 (Omer; nothing above or below is rewritten):** the simulate grade in the paper is the exact trace, in every table and figure. The "states" columns of this block (share of states right, strict and lenient) are a separate description of the answers that are not exact, kept for a later discussion; since this date they are in no body table or figure and are not quoted as a simulate score.
 
 Provenance: `tools/reanalysis/matched_run.py` at package hash `1f3d0f84…`, run once on
 the complete run, on `results/matched-run/` (job 24502726, 2026-11-26 07:09 to 12:34
@@ -4615,6 +4913,8 @@ Rows per cell folder as read by the frozen loader. n = 300 trials per model, tas
 
 ## RQ1 solve and simulate on the matched run — tables rq1-matched, rq1-solve, rq1-simulate, rq1-planlen and the two by-length figures (added 2026-11-26; descriptive; in tex on branch `paper/rq1-matched-run`)
 
+> **Mark added 2026-12-07 (Omer; nothing above or below is rewritten):** the simulate grade in the paper is the exact trace, in every table and figure. The "states" columns of this block (share of states right, strict and lenient) are a separate description of the answers that are not exact, kept for a later discussion; since this date they are in no body table or figure and are not quoted as a simulate score. The paper's simulate table (rq1-simulate) and its by-length figure were rebuilt on the exact trace on this date: quote "exact trace" and "rho (exact, trace length)" of the simulate table below (the second is new on this date, computed by this generator).
+
 Provenance: `tools/reanalysis/rq1_matched_metrics.py` (not part of a frozen package; it
 imports the frozen functions of `matched_run.py`, package hash `1f3d0f84…`, and before
 writing checks the right count and the 300 trials of all 18 cells, and every by-length
@@ -4731,17 +5031,19 @@ Planner runtime of the open-weight rows: the median `solve_time` of the planner 
 
 #### Simulate (94 problems; left out: barman/p01, barman/p02, barman/p03, barman/p04, barman/p05, gripper/p03)
 
-| model | arm | trials | exact trace | states, strict | states, lenient | no trace | rho (strict, trace length) |
-|---|---|---|---|---|---|---|---|
-| Gemma-26B | no tools | 282 | 33.7 [20.2, 47.9] | 40.1 [26.7, 54.1] | 56.7 [42.0, 71.0] | 124 | -0.36 (p=0.000) |
-| Gemma-26B | tools, plain | 282 | 18.8 [10.9, 27.7] | 24.5 [15.7, 33.5] | 25.0 [15.9, 34.3] | 178 | -0.49 (p=0.000) |
-| Gemma-26B | tools, steered | 282 | 17.0 [8.8, 27.0] | 23.3 [14.2, 33.1] | 23.5 [14.3, 33.3] | 170 | -0.54 (p=0.000) |
-| Qwen3.5-9B | no tools | 282 | 13.5 [5.7, 22.8] | 17.0 [9.2, 26.1] | 20.9 [13.1, 29.8] | 106 | -0.26 (p=0.000) |
-| Qwen3.5-9B | tools, plain | 282 | 20.9 [11.0, 31.9] | 31.0 [19.9, 42.9] | 31.2 [20.1, 43.3] | 129 | -0.66 (p=0.000) |
-| Qwen3.5-9B | tools, steered | 282 | 17.0 [8.5, 27.2] | 21.7 [13.0, 32.0] | 21.9 [13.1, 32.3] | 184 | -0.57 (p=0.000) |
-| Qwen3.6-35B | no tools | 282 | 37.6 [23.9, 52.0] | 43.7 [29.5, 58.6] | 56.7 [43.7, 70.0] | 127 | -0.63 (p=0.000) |
-| Qwen3.6-35B | tools, plain | 282 | 32.3 [20.4, 45.7] | 38.9 [26.5, 51.9] | 39.7 [27.2, 52.5] | 148 | -0.72 (p=0.000) |
-| Qwen3.6-35B | tools, steered | 282 | 34.4 [21.9, 48.0] | 42.1 [29.5, 55.0] | 42.3 [29.6, 55.2] | 135 | -0.74 (p=0.000) |
+The paper's simulate grade is the exact trace (Omer, 2026-12-07): quote "exact trace" and "rho (exact, trace length)". The two "states" columns (share of the answer key's states right at the same position; lenient also reads the complete leading steps of a cut-off answer) and "rho (strict, trace length)" belong to a separate analysis kept for a later discussion; they are not the simulate grade and are in no body table or figure.
+
+| model | arm | trials | exact trace | no trace | rho (exact, trace length) | states, strict | states, lenient | rho (strict, trace length) |
+|---|---|---|---|---|---|---|---|---|
+| Gemma-26B | no tools | 282 | 33.7 [20.2, 47.9] | 124 | -0.35 (p=0.000) | 40.1 [26.7, 54.1] | 56.7 [42.0, 71.0] | -0.36 (p=0.000) |
+| Gemma-26B | tools, plain | 282 | 18.8 [10.9, 27.7] | 178 | -0.46 (p=0.000) | 24.5 [15.7, 33.5] | 25.0 [15.9, 34.3] | -0.49 (p=0.000) |
+| Gemma-26B | tools, steered | 282 | 17.0 [8.8, 27.0] | 170 | -0.44 (p=0.000) | 23.3 [14.2, 33.1] | 23.5 [14.3, 33.3] | -0.54 (p=0.000) |
+| Qwen3.5-9B | no tools | 282 | 13.5 [5.7, 22.8] | 106 | -0.26 (p=0.000) | 17.0 [9.2, 26.1] | 20.9 [13.1, 29.8] | -0.26 (p=0.000) |
+| Qwen3.5-9B | tools, plain | 282 | 20.9 [11.0, 31.9] | 129 | -0.49 (p=0.000) | 31.0 [19.9, 42.9] | 31.2 [20.1, 43.3] | -0.66 (p=0.000) |
+| Qwen3.5-9B | tools, steered | 282 | 17.0 [8.5, 27.2] | 184 | -0.42 (p=0.000) | 21.7 [13.0, 32.0] | 21.9 [13.1, 32.3] | -0.57 (p=0.000) |
+| Qwen3.6-35B | no tools | 282 | 37.6 [23.9, 52.0] | 127 | -0.59 (p=0.000) | 43.7 [29.5, 58.6] | 56.7 [43.7, 70.0] | -0.63 (p=0.000) |
+| Qwen3.6-35B | tools, plain | 282 | 32.3 [20.4, 45.7] | 148 | -0.63 (p=0.000) | 38.9 [26.5, 51.9] | 39.7 [27.2, 52.5] | -0.72 (p=0.000) |
+| Qwen3.6-35B | tools, steered | 282 | 34.4 [21.9, 48.0] | 135 | -0.65 (p=0.000) | 42.1 [29.5, 55.0] | 42.3 [29.6, 55.2] | -0.74 (p=0.000) |
 
 #### Simulate: by trace length
 

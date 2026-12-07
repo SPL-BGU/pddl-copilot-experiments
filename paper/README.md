@@ -24,7 +24,10 @@ This directory holds the paper.
 - **Tables and figures are generated.** Table rows are pasted from generators and never
   edited by hand. In `tools/reanalysis/`: `rq1_tex.py`, `rq23_tex.py`,
   `rq1_matched_metrics.py --open-only` (the RQ1 solve, simulate and plan-length tables,
-  Table rq1-matched and the two by-length figures, on the matched run),
+  Table rq1-matched and the two by-length figures, on the matched run; since 2026-12-07
+  the simulate table and figure show the exact trace only, and the per-state scores are
+  written apart as `rq1m_simulate_states.tex` and `rq1m_simulate_states_by_length`, which
+  the paper does not use),
   `rq1_control_metrics.py`, `control_prompt_fix_tex.py`, `rq3_context_pilot.py`,
   `rq3_simulate_regrade.py`, `rq1_layout_regrade.py`, `json_constraint_pilot.py`,
   `frontier55_tex.py` (Table claude, the new Claude run, from `out/frontier55.json`),

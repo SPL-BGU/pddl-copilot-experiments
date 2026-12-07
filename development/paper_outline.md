@@ -149,6 +149,13 @@ here, as facts about the setup, each once.
   on the validation tasks the verdict must be right.
 - Paired differences on the same trial; 95% intervals from a bootstrap over the 20
   domains; no pooling across models.
+- **One known gap in the simulate reference (added 2026-12-07, Omer: "add it").** The
+  five parking problems define `total-cost` (value 0, never changed) and the reference
+  trace, which is the simulator's output, does not list it, so an answer that lists it is
+  graded wrong (15 of 300 trials per arm). Graded with it ignored, every
+  tools-minus-no-tools difference on simulate moves toward the no-tools arm or stays (0.0
+  to -4.3 points, post hoc; `NUMBERS.md`, "Hosted simulate with `total-cost` ignored").
+  The reported figures use the registered grade. Keep it to this one sentence.
 - **Table (data):** a small table that says where each result comes from: the matched
   run (RQ1 on solve and simulate), the October run (RQ1 on the validation tasks, RQ2,
   RQ3), the frontier run. With trial counts and dates.
@@ -207,12 +214,32 @@ zero that does not survive the Holm adjustment (adjusted p = 0.105). Beyond 40 a
 no arm of any model delivers one exact trace. With tools, 142 to 168 of 300 final turns
 per cell had no room left in the window (forward pointer to RQ3); unaided, 97 to 145 of
 300 answers stop at the output cap.
-**Table:** simulate, three arms by three models (replaces `tab:rq1-simulate`).
-**Figure:** share of states right against trace length (`fig:rq1-simulate`, redrawn).
-The state-by-state and lenient scores: keep the strict score in the body, the lenient
-one as a sentence (many unaided answers are right as far as they go and end early:
-unaided lenient 56.7% against strict 40.1% for Gemma-26B and 56.7% against 43.7% for
-Qwen3.6-35B, on 94 problems; with tools the two scores are within one point).
+**Table:** simulate, three arms by three models (`tab:rq1-simulate`): exact trace, answers
+with no readable trace, and the correlation of an exact trace with the trace length.
+**Figure:** share of exact traces against trace length (`fig:rq1-simulate`, redrawn
+2026-12-07).
+**The grade is the exact trace (Omer, 2026-12-07).** Every simulate figure in the paper
+is the share of exact traces; the per-state scores (share of states right, strict and
+lenient) left the table and the figure. They are kept as a separate analysis for a later
+discussion of how far into a trace an answer stays right (Omer: the model's "horizon"),
+and since the lead data are the hosted runs that analysis was run on them
+(`NUMBERS.md`, block "Hosted simulate, the answers that are not an exact trace"; post
+hoc, in no tex). What it shows, for when it is discussed: a frontier answer that starts
+right rarely goes wrong later (1 to 10 of 300 per cell); its misses are answers over the
+visible cap with every state right (29 to 63) and answers whose initial state already
+differs, mostly in the numeric values (12 to 74). The hosted Qwen models without tools
+end early with every state right in 55 to 86 answers (about 8 actions covered) and go
+wrong at a later state in 4 to 59 (first wrong state after 2 to 3.5 actions). No model
+has tools ahead under any of the three scores.
+**Open (Omer): `total-cost` on parking.** The parking problems set `(total-cost)` to 0
+and the answer key holds no value for it, so an answer that writes it is wrong under the
+exact trace (15 trials per arm). Post hoc check on the hosted runs (`NUMBERS.md`, block
+"Hosted simulate with `total-cost` ignored"): with the fluent ignored every difference
+moves toward the unaided arm or stays (0.0 to -4.3 points), and the interval is below
+zero for GPT (-5.7 [-9.7, -2.0]) and Sonnet 5.5 (-11.0 [-15.3, -6.7]). The registered
+figures stand. **Decided (Omer, 2026-12-07): "add it".** One bullet in Grading and
+Statistics (section 3.5) names the gap and the direction of the change; the figures in
+the Results stay the registered ones.
 
 ---
 
