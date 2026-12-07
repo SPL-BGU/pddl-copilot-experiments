@@ -2370,7 +2370,23 @@
   Sonnet 15 / 4, Qwen3.6-35B 2 / 1, Qwen3.6-27B 7 / 0, Qwen3.5-35B 4 / 0, Qwen3.5-122B
   4 / 0, Qwen3.5-397B 4 / 0, Nemotron 0 / 0. Counted right, the frontier differences
   would read about -5.7, +3.0, -4.0 and -11.0 (registered -4.3, +7.3, +0.0, -7.3); no
-  interval was computed and no grade was changed. The check and its output are kept
-  beside the hosted outputs (`parking_total_cost_check.py`, not in git).
+  interval was computed and no grade was changed (a scratch count; the measured check
+  is the entry after the next).
 - **Not touched:** `tests/test_open_weight_tex.py` fails on the plan-length rows, which
   left `main.tex` earlier; it failed the same way before this change.
+- **`total-cost` on parking, measured (Omer, 2026-12-07: "Yes, measure it"); it replaces
+  the scratch count of the entry above.** New post hoc script
+  `tools/reanalysis/hosted_simulate_total_cost.py` (with tests): it rebuilds the
+  registered simulate grade from the stored answers (equal to the exported grade on all
+  6,000 trials of the ten hosted runs) and regrades with the fluent dropped from the
+  answer; nothing else is relaxed. `NUMBERS.md`, block "Hosted simulate with `total-cost`
+  ignored"; in no tex; no grade changed. Parking is the only case among the 100 problems.
+  Tools minus no tools, registered then ignored: GPT -4.3 [-9.0, +0.7] to -5.7 [-9.7,
+  -2.0]; Gemini +7.3 [-0.3, +18.0] to +3.0 [-1.7, +7.7]; Haiku +0.0 [-7.3, +9.3] to -4.0
+  [-9.0, +1.3]; Sonnet -7.3 [-15.0, +3.3] to -11.0 [-15.3, -6.7]; the six open models
+  move by 0.0 to -2.3 and keep their reading. Every change is toward the unaided arm:
+  without tools the frontier models write the fluent the problem defines, and with tools
+  an answer copied from the simulator does not hold it. No test and no Holm adjustment
+  were run on the second grade. Open, Omer: whether the paper says this in a sentence
+  (Methods or Limitations), and whether the simulator should report the fluent (a change
+  in the tools repository, after the runs). Not measured: the cluster runs.

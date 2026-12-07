@@ -224,6 +224,13 @@ differs, mostly in the numeric values (12 to 74). The hosted Qwen models without
 end early with every state right in 55 to 86 answers (about 8 actions covered) and go
 wrong at a later state in 4 to 59 (first wrong state after 2 to 3.5 actions). No model
 has tools ahead under any of the three scores.
+**Open (Omer): `total-cost` on parking.** The parking problems set `(total-cost)` to 0
+and the answer key holds no value for it, so an answer that writes it is wrong under the
+exact trace (15 trials per arm). Post hoc check on the hosted runs (`NUMBERS.md`, block
+"Hosted simulate with `total-cost` ignored"): with the fluent ignored every difference
+moves toward the unaided arm or stays (0.0 to -4.3 points), and the interval is below
+zero for GPT (-5.7 [-9.7, -2.0]) and Sonnet 5.5 (-11.0 [-15.3, -6.7]). The registered
+figures stand. To decide: whether Methods or Limitations says this in a sentence.
 
 ---
 

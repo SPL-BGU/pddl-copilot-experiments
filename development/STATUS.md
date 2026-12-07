@@ -60,8 +60,13 @@ things that are done.
   a later discussion. That analysis was run on the ten hosted runs, post hoc
   (`tools/reanalysis/hosted_simulate_states.py`; `NUMBERS.md`, block "Hosted simulate,
   the answers that are not an exact trace"; in no tex). Open, Omer's decision: on
-  parking the answer key holds no value for `(total-cost)`, which the problems declare,
-  so an answer that writes it is wrong under the exact trace (notes log, 2026-12-07).
+  parking the answer key holds no value for `(total-cost)`, which the problems set to 0,
+  so an answer that writes it is wrong under the exact trace. Measured post hoc on the
+  hosted runs (`hosted_simulate_total_cost.py`; `NUMBERS.md`, block "Hosted simulate with
+  `total-cost` ignored"): 15 trials per arm; with the fluent ignored every difference
+  moves toward the unaided arm or stays (0.0 to -4.3 points) and the interval is below
+  zero for GPT and Sonnet 5.5. The registered figures stand; whether the paper names
+  this is not decided.
 - **Generators** (they read frozen outputs kept outside the repository):
   `hosted_runs_tex.py`, `hosted_open_runs_tex.py`, `hosted_runs_figure.py`,
   `hosted_token_consumption.py` with `hosted_token_consumption_tex.py`,
