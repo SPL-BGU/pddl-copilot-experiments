@@ -2390,3 +2390,9 @@
   were run on the second grade. Open, Omer: whether the paper says this in a sentence
   (Methods or Limitations), and whether the simulator should report the fluent (a change
   in the tools repository, after the runs). Not measured: the cluster runs.
+- **The parking `total-cost` gap is named in the paper (Omer, 2026-12-07: "add it").**
+  One bullet in Grading and Statistics of `main.tex` and of the outline (section 3.5):
+  the gap, the 15 trials per arm, and that with the fluent ignored every difference on
+  simulate moves toward the no-tools arm or stays (0.0 to -4.3 points, post hoc). The
+  Results keep the registered figures. Still open: whether the simulator should report
+  the fluent.

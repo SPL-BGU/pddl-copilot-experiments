@@ -65,8 +65,8 @@ things that are done.
   hosted runs (`hosted_simulate_total_cost.py`; `NUMBERS.md`, block "Hosted simulate with
   `total-cost` ignored"): 15 trials per arm; with the fluent ignored every difference
   moves toward the unaided arm or stays (0.0 to -4.3 points) and the interval is below
-  zero for GPT and Sonnet 5.5. The registered figures stand; whether the paper names
-  this is not decided.
+  zero for GPT and Sonnet 5.5. The registered figures stand. In the paper as one bullet
+  in Grading and Statistics (Omer, 2026-12-07: "add it").
 - **Generators** (they read frozen outputs kept outside the repository):
   `hosted_runs_tex.py`, `hosted_open_runs_tex.py`, `hosted_runs_figure.py`,
   `hosted_token_consumption.py` with `hosted_token_consumption_tex.py`,

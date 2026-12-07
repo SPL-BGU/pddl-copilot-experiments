@@ -271,6 +271,7 @@ task has a single relevant, correct-by-construction tool per instance
 \begin{itemize}
   \item What counts: the final delivered answer, graded the same way in every arm (solve: plan passes the validator; simulate: trace equals the reference; validation: right verdict).
   \item Paired differences on the same trial; 95\% intervals by bootstrap over the 20 domains; no pooling across models.
+  \item One known gap in the simulate reference: the five parking problems define \texttt{total-cost} (value 0, never changed) and the reference trace, which is the simulator's output, does not list it; an answer that lists it is graded wrong (15 of 300 trials per arm). Graded with it ignored, every tools-minus-no-tools difference on simulate moves toward the no-tools arm or stays ($0.0$ to $-4.3$ points; post hoc). Reported figures use the registered grade.
   \item Small table of data sources: the API runs (frontier, hosted open; the lead of RQ1 to RQ3), PlanBench with the same ten models, and for the local models the matched run (solve, simulate) and the October run (validation tasks, tool choice, use of the result); trial counts and dates.
   \item One pointer sentence: earlier runs, the earlier no-tools prompt fault and all registered deviations are in the supplement.
 \end{itemize}

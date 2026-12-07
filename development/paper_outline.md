@@ -149,6 +149,13 @@ here, as facts about the setup, each once.
   on the validation tasks the verdict must be right.
 - Paired differences on the same trial; 95% intervals from a bootstrap over the 20
   domains; no pooling across models.
+- **One known gap in the simulate reference (added 2026-12-07, Omer: "add it").** The
+  five parking problems define `total-cost` (value 0, never changed) and the reference
+  trace, which is the simulator's output, does not list it, so an answer that lists it is
+  graded wrong (15 of 300 trials per arm). Graded with it ignored, every
+  tools-minus-no-tools difference on simulate moves toward the no-tools arm or stays (0.0
+  to -4.3 points, post hoc; `NUMBERS.md`, "Hosted simulate with `total-cost` ignored").
+  The reported figures use the registered grade. Keep it to this one sentence.
 - **Table (data):** a small table that says where each result comes from: the matched
   run (RQ1 on solve and simulate), the October run (RQ1 on the validation tasks, RQ2,
   RQ3), the frontier run. With trial counts and dates.
@@ -230,7 +237,9 @@ exact trace (15 trials per arm). Post hoc check on the hosted runs (`NUMBERS.md`
 "Hosted simulate with `total-cost` ignored"): with the fluent ignored every difference
 moves toward the unaided arm or stays (0.0 to -4.3 points), and the interval is below
 zero for GPT (-5.7 [-9.7, -2.0]) and Sonnet 5.5 (-11.0 [-15.3, -6.7]). The registered
-figures stand. To decide: whether Methods or Limitations says this in a sentence.
+figures stand. **Decided (Omer, 2026-12-07): "add it".** One bullet in Grading and
+Statistics (section 3.5) names the gap and the direction of the change; the figures in
+the Results stay the registered ones.
 
 ---
 
