@@ -91,17 +91,19 @@ Planner runtime of the open-weight rows: the median `solve_time` of the planner 
 
 #### Simulate (94 problems; left out: barman/p01, barman/p02, barman/p03, barman/p04, barman/p05, gripper/p03)
 
-| model | arm | trials | exact trace | states, strict | states, lenient | no trace | rho (strict, trace length) |
-|---|---|---|---|---|---|---|---|
-| Gemma-26B | no tools | 282 | 33.7 [20.2, 47.9] | 40.1 [26.7, 54.1] | 56.7 [42.0, 71.0] | 124 | -0.36 (p=0.000) |
-| Gemma-26B | tools, plain | 282 | 18.8 [10.9, 27.7] | 24.5 [15.7, 33.5] | 25.0 [15.9, 34.3] | 178 | -0.49 (p=0.000) |
-| Gemma-26B | tools, steered | 282 | 17.0 [8.8, 27.0] | 23.3 [14.2, 33.1] | 23.5 [14.3, 33.3] | 170 | -0.54 (p=0.000) |
-| Qwen3.5-9B | no tools | 282 | 13.5 [5.7, 22.8] | 17.0 [9.2, 26.1] | 20.9 [13.1, 29.8] | 106 | -0.26 (p=0.000) |
-| Qwen3.5-9B | tools, plain | 282 | 20.9 [11.0, 31.9] | 31.0 [19.9, 42.9] | 31.2 [20.1, 43.3] | 129 | -0.66 (p=0.000) |
-| Qwen3.5-9B | tools, steered | 282 | 17.0 [8.5, 27.2] | 21.7 [13.0, 32.0] | 21.9 [13.1, 32.3] | 184 | -0.57 (p=0.000) |
-| Qwen3.6-35B | no tools | 282 | 37.6 [23.9, 52.0] | 43.7 [29.5, 58.6] | 56.7 [43.7, 70.0] | 127 | -0.63 (p=0.000) |
-| Qwen3.6-35B | tools, plain | 282 | 32.3 [20.4, 45.7] | 38.9 [26.5, 51.9] | 39.7 [27.2, 52.5] | 148 | -0.72 (p=0.000) |
-| Qwen3.6-35B | tools, steered | 282 | 34.4 [21.9, 48.0] | 42.1 [29.5, 55.0] | 42.3 [29.6, 55.2] | 135 | -0.74 (p=0.000) |
+The paper's simulate grade is the exact trace (Omer, 2026-12-07): quote "exact trace" and "rho (exact, trace length)". The two "states" columns (share of the answer key's states right at the same position; lenient also reads the complete leading steps of a cut-off answer) and "rho (strict, trace length)" belong to a separate analysis kept for a later discussion; they are not the simulate grade and are in no body table or figure.
+
+| model | arm | trials | exact trace | no trace | rho (exact, trace length) | states, strict | states, lenient | rho (strict, trace length) |
+|---|---|---|---|---|---|---|---|---|
+| Gemma-26B | no tools | 282 | 33.7 [20.2, 47.9] | 124 | -0.35 (p=0.000) | 40.1 [26.7, 54.1] | 56.7 [42.0, 71.0] | -0.36 (p=0.000) |
+| Gemma-26B | tools, plain | 282 | 18.8 [10.9, 27.7] | 178 | -0.46 (p=0.000) | 24.5 [15.7, 33.5] | 25.0 [15.9, 34.3] | -0.49 (p=0.000) |
+| Gemma-26B | tools, steered | 282 | 17.0 [8.8, 27.0] | 170 | -0.44 (p=0.000) | 23.3 [14.2, 33.1] | 23.5 [14.3, 33.3] | -0.54 (p=0.000) |
+| Qwen3.5-9B | no tools | 282 | 13.5 [5.7, 22.8] | 106 | -0.26 (p=0.000) | 17.0 [9.2, 26.1] | 20.9 [13.1, 29.8] | -0.26 (p=0.000) |
+| Qwen3.5-9B | tools, plain | 282 | 20.9 [11.0, 31.9] | 129 | -0.49 (p=0.000) | 31.0 [19.9, 42.9] | 31.2 [20.1, 43.3] | -0.66 (p=0.000) |
+| Qwen3.5-9B | tools, steered | 282 | 17.0 [8.5, 27.2] | 184 | -0.42 (p=0.000) | 21.7 [13.0, 32.0] | 21.9 [13.1, 32.3] | -0.57 (p=0.000) |
+| Qwen3.6-35B | no tools | 282 | 37.6 [23.9, 52.0] | 127 | -0.59 (p=0.000) | 43.7 [29.5, 58.6] | 56.7 [43.7, 70.0] | -0.63 (p=0.000) |
+| Qwen3.6-35B | tools, plain | 282 | 32.3 [20.4, 45.7] | 148 | -0.63 (p=0.000) | 38.9 [26.5, 51.9] | 39.7 [27.2, 52.5] | -0.72 (p=0.000) |
+| Qwen3.6-35B | tools, steered | 282 | 34.4 [21.9, 48.0] | 135 | -0.65 (p=0.000) | 42.1 [29.5, 55.0] | 42.3 [29.6, 55.2] | -0.74 (p=0.000) |
 
 #### Simulate: by trace length
 

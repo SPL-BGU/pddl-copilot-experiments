@@ -207,12 +207,23 @@ zero that does not survive the Holm adjustment (adjusted p = 0.105). Beyond 40 a
 no arm of any model delivers one exact trace. With tools, 142 to 168 of 300 final turns
 per cell had no room left in the window (forward pointer to RQ3); unaided, 97 to 145 of
 300 answers stop at the output cap.
-**Table:** simulate, three arms by three models (replaces `tab:rq1-simulate`).
-**Figure:** share of states right against trace length (`fig:rq1-simulate`, redrawn).
-The state-by-state and lenient scores: keep the strict score in the body, the lenient
-one as a sentence (many unaided answers are right as far as they go and end early:
-unaided lenient 56.7% against strict 40.1% for Gemma-26B and 56.7% against 43.7% for
-Qwen3.6-35B, on 94 problems; with tools the two scores are within one point).
+**Table:** simulate, three arms by three models (`tab:rq1-simulate`): exact trace, answers
+with no readable trace, and the correlation of an exact trace with the trace length.
+**Figure:** share of exact traces against trace length (`fig:rq1-simulate`, redrawn
+2026-12-07).
+**The grade is the exact trace (Omer, 2026-12-07).** Every simulate figure in the paper
+is the share of exact traces; the per-state scores (share of states right, strict and
+lenient) left the table and the figure. They are kept as a separate analysis for a later
+discussion of how far into a trace an answer stays right (Omer: the model's "horizon"),
+and since the lead data are the hosted runs that analysis was run on them
+(`NUMBERS.md`, block "Hosted simulate, the answers that are not an exact trace"; post
+hoc, in no tex). What it shows, for when it is discussed: a frontier answer that starts
+right rarely goes wrong later (1 to 10 of 300 per cell); its misses are answers over the
+visible cap with every state right (29 to 63) and answers whose initial state already
+differs, mostly in the numeric values (12 to 74). The hosted Qwen models without tools
+end early with every state right in 55 to 86 answers (about 8 actions covered) and go
+wrong at a later state in 4 to 59 (first wrong state after 2 to 3.5 actions). No model
+has tools ahead under any of the three scores.
 
 ---
 

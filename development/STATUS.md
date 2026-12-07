@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
+*Content last refreshed: 2026-12-07 for the simulate grade (exact trace only; see the bullet "Simulate grade" below), 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
 analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
 `paper_notes_discussions.md`.*
 
@@ -53,6 +53,15 @@ things that are done.
   each section's floats printed next to it (`\outlineflush`, to be emptied before
   submission). The filed PlanBench study (Haiku 4.5) and the published GPT-4 row are out
   of the paper. ACPBench Hard is out of the paper (Omer; another session's record).
+- **Simulate grade (Omer, 2026-12-07).** The grade of simulate is the exact trace in
+  every table and figure. Table rq1-simulate and its by-length figure (the cluster
+  block) were rebuilt on it; the per-state scores (share of states right, strict and
+  lenient) are out of the paper's tables and figures and kept as a separate analysis for
+  a later discussion. That analysis was run on the ten hosted runs, post hoc
+  (`tools/reanalysis/hosted_simulate_states.py`; `NUMBERS.md`, block "Hosted simulate,
+  the answers that are not an exact trace"; in no tex). Open, Omer's decision: on
+  parking the answer key holds no value for `(total-cost)`, which the problems declare,
+  so an answer that writes it is wrong under the exact trace (notes log, 2026-12-07).
 - **Generators** (they read frozen outputs kept outside the repository):
   `hosted_runs_tex.py`, `hosted_open_runs_tex.py`, `hosted_runs_figure.py`,
   `hosted_token_consumption.py` with `hosted_token_consumption_tex.py`,
