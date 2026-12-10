@@ -29,7 +29,7 @@ Four files answer almost every question:
 | `STATUS.md` · `paper_outline.md` · `NUMBERS.md` · `MOVES.md` | the four above |
 | `CHANGELOG.md` · `OPEN_ISSUES.md` · `paper_notes_discussions.md` | logs. `CHANGELOG.md` and `paper_notes_discussions.md` are append-only; `OPEN_ISSUES.md` is closed in place and has a scannable index at its head |
 | `paper-git-overleaf-instructions.md` · `sync_overleaf.sh` · `make_overleaf_zip.sh` | the paper ↔ git ↔ Overleaf bridge. **Read the instructions before any sync** |
-| `unified_run_design.md` | what is left of the design form of 2026-11-25: section B, the new Claude run, with Omer's answers. The models are being confirmed |
+| `unified_run_design.md` | what is left of the design form of 2026-11-25: section B, the new Claude run, with Omer's answers. The Claude run it designed is complete (STATUS.md, "The frontier models"); the file stays at the root until Omer closes its open answers or it moves to reference/. |
 | `thesis_literature_review.md` | the literature review, first full draft (2026-11-22), with a reading list, a "to verify" list and questions for Omer. Waits for his read |
 
 ## `reference/`: stable, never a status
@@ -119,13 +119,15 @@ paper is edited on a short branch off `main` (`STATUS.md`, "Rules that bind ever
 
 - **Status goes in `STATUS.md`, edited in place.** Never a new dated status file.
 - **Numbers go in `NUMBERS.md`** before they go in prose. Verify each figure against
-  the corpus it belongs to: `results/delivered-rerun` (the October rerun),
-  `results/control-promptfix` (the control), the matched run's folder, and for the May
-  sweep `results/sweep5v2-live` + `*_sweep6` only. Any other sweep folder is a sync
+  the corpus it belongs to: `results/hosted-*` (the gateway runs, the paper's lead data
+  since 2026-12-05), `results/delivered-rerun` (the October rerun), `results/matched-run`
+  (the matched run), `results/control-promptfix` (the control), and for the May sweep
+  `results/sweep5v2-live` and `*_sweep6` only. Any other sweep folder is a sync
   mirror and gives wrong numbers (the old ones were moved out of the repo on
   2026-10-10, `MOVES.md`). The corpora are never pooled.
 - New **framework/methodology** change → `CHANGELOG.md`; new gap → `OPEN_ISSUES.md`
-  as `ISS-###`. See the `development-log` skill.
+  as `ISS-###`. The entry templates are in `.claude/skills/development-log/SKILL.md` (a
+  user-only skill, currently switched off; read the file directly).
 - A doc that stops being needed is **deleted** (`git rm`), and its last commit goes in
   `MOVES.md`. A finished doc that is still a source for numbers, code or decisions moves
   to `reference/`. Nothing stays at the root with a "superseded" banner.

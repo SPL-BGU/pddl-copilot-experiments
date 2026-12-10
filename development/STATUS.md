@@ -1,8 +1,6 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-12-10 for the review of the outline and the three items done that evening (see "State on 2026-12-10" below), 2026-12-07 for the simulate grade (exact trace only; see the bullet "Simulate grade" below), 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
-analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
-`paper_notes_discussions.md`.*
+*Last refreshed 2026-12-10 (the review of the outline). "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -396,7 +394,7 @@ context pilot, funnel, PlanBench ladder, domain sizes, the technical appendix) a
 Reproducibility Checklist are only in that file now. The older material is in
 `paper/supplement_source.tex`. Generators: `paper/README.md`.
 
-## Next steps
+## Next steps (as of 2026-12-10, finished items removed)
 
 **For Omer**
 
@@ -405,46 +403,22 @@ Reproducibility Checklist are only in that file now. The older material is in
    the earlier Claude runs.
 2. Say whether a second, descriptive reading of Haiku's prose traces on simulate is
    wanted (`reference/frontier55_readout.md`, section 5).
-3. For the hosted runs (GPT, hosted Qwen, possibly one more model): give the gateway's
-   address and set its key in the shell (not in chat or in a file); say yes or no to
-   GPT at reasoning "low" (it cannot be turned off); answer the draft's open questions
-   (GPT's output cap counts its hidden reasoning: keep 8,192 and 6,144 or raise them;
-   prompt caching off for GPT; what to do if the Qwen host refuses temperature 0);
-   say whether a Gemini model is added, and which.
-4. Write the text. Decided 2026-11-26: the Claude results stay in a small section of
+3. Write the text. Decided 2026-11-26: the Claude results stay in a small section of
    their own for now; RQ3 quotes the registered trace-loss range with the other
    reading in one clause; PlanBench stays in the body. The `% TODO(Omer)` marks in `main.tex` show where a sentence points
    at moved material.
-5. Read `thesis_literature_review.md`: its four questions and its nine "to verify"
+4. Read `thesis_literature_review.md`: its four questions and its nine "to verify"
    papers.
-6. Laptop, when convenient:
+5. Laptop, when convenient:
    `python3 tools/checkpoints/refresh_frontier_overlays.py --write --force` (until then
    `checkpoints/e2e-overlay/derived_reports.zip` holds the July table, 456 rows).
 
 **For the session**
 
-1. The matched run: done; PR #154 carried the tables and figures.
-2. The Claude run: done; PR #155, and its table in the paper in PR #156.
-   The token-consumption analysis Omer asked for on 2026-11-26 is done: PRs #157 and
-   #158 (report in `development/token_consumption/README.md`;
-   descriptive and post hoc). **Not in the ICAPS paper (Omer, 2026-11-29):** it is kept
-   as an analysis that was made, under its date of 2026-11-26, and may be added if a
-   full thesis is written. The optional section that stood in `paper/main.tex` since
-   2026-11-26 was taken out before the merge and is kept as
-   `development/token_consumption/section_for_thesis.tex`; nothing in `paper/` uses the
-   analysis. The two older cost claims it contradicts keep their dated marks
-   (`NUMBERS.md` S2-C; the supplement source's "What the Tool Costs"). Nothing is open
-   on it for the paper; before any later use, its three sources are to be verified.
-   `paper_outline.md` still lists "cost in tokens" among the supplement's items; that
-   line is older than this analysis and is Omer's to keep or drop.
-3. The GPT and hosted Qwen runs: review the runners, itemize the cost, pilot, run,
-   once the keys exist. Before any paid request the itemized cost goes to Omer; stop
-   and ask if an estimate passes 500 dollars.
-4. Now that the matched run is complete: remove the four extension models
+1. Now that the matched run is complete: remove the four extension models
    and the gpt-oss effort flags from `cluster-experimenting/`, and correct the script
    header comments.
-5. (Done 2026-12-01: the checklist left `paper/main.tex` with the outline-mode change.)
-6. Backup zips under `checkpoints/` for `results/control-promptfix`, the pilots,
+2. Backup zips under `checkpoints/` for `results/control-promptfix`, the pilots,
    `results/matched-run*` and `results/frontier55*`.
 
 **Before submission:** turn off the comment switch in `main.tex`; check the final PDF's
@@ -491,16 +465,7 @@ metadata; anything attached is an anonymous copy (PR #134, closed, holds the rel
 
 ## Pull requests
 
-Merged: #130, #133, #135, #136, #138 to #143 (2026-11-22), #145 to #148 (2026-11-23),
-#149, #150 and #151 (2026-11-25), #152 (the matched run's registration and frozen
-analysis) and #153 (the repository clean-up) on 2026-11-26. On 2026-11-29: #154 (the
-RQ1 solve and simulate tables and figures rebuilt on the matched run), #156 (the Claude
-table in a subsection of its own and the earlier Claude rows out of the body; it held
-#155, the Claude run, which came in with it), and #158 (the token-consumption analysis,
-kept as an analysis and out of the paper; it held #157, which came in with it).
-On 2026-12-02 and 2026-12-03: #160 to #162 (the frontier table and the output-cap note). On
-2026-12-05: #164 (the hosted open models, PlanBench with the frontier models, the
-bullets revised to the agreed narrative).
+Merged and open PRs: run `gh pr list --state all --limit 30`. The notes log records each merge.
 Closed: #132, #137 (branches kept).
 
 Closed without merging (state checked 2026-11-26):
@@ -510,8 +475,6 @@ Closed without merging (state checked 2026-11-26):
 - **#134** release files (licences, `CITATION.cff`), set aside while a submission is
   under anonymous review. Release terms are decided: code MIT, data CC BY 4.0, BGN
   Technologies as owner (confirm its exact legal name), Omer as author, lab SPL-BGU.
-
-Open: none (2026-11-29).
 
 ## Hygiene (Omer's to run)
 
