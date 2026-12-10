@@ -1,3 +1,5 @@
+> **Archived on 2026-12-10 (Omer).** This file was `.claude/skills/cluster-ops/cleanup.md` and is no longer loaded by sessions: it had not been used since 2026-11-26. It belongs to `cluster-ops.md` in this folder. To use it again, move it back to its old path (`development/MOVES.md`).
+
 # Cleanup recipes — cluster-ops
 
 Quarantine-then-prune is the recovery pattern when the corpus drifts from the

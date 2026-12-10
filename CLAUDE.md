@@ -44,7 +44,8 @@ Paper-related decisions and bottom-line conclusions from our discussions are log
 - Supporting block, from the cluster: the October rerun (`results/delivered-rerun`, its frozen readout) for tool choice, use of the result and the three validation tasks, and the matched run (`results/matched-run`, registration `development/reference/matched_run_prereg.md`) for solve and simulate. This block covers the smaller models, the steered prompt and the breakdown by problem size.
 - Supplement: the May sweep (`results/sweep5v2-live` and `*_sweep6`), the corrected-prompt control (`results/control-promptfix`), the pilots and the old Claude runs. For May-sweep numbers, any other sweep folder is a sync mirror and gives wrong numbers (the old mirrors were moved out on 2026-10-10, `development/MOVES.md`).
 - Never pool two of these corpora. Each ran under its own setup, so a pooled figure measures no single configuration.
-- Check for existing runs before recommending a rerun. Use `/verify-claims` before paper or outline edits that carry a number, and `/resume-verify` when picking up from a handoff doc.
+- Check for existing runs before recommending a rerun. Use `/verify-claims` before paper or outline edits that carry a number.
+- The cluster and May-sweep manuals are archived under `development/reference/archived_skills/` and are not loaded as skills (unused since 2026-11-26; archived 2026-12-10). Read `cluster-ops.md` there before any cluster work, and get Omer's go-ahead before any SSH or SLURM action. Their scripts stay under `.claude/skills/analyzer/` and `.claude/skills/cluster-ops/`: paper figures, tests and frozen analyses import them, so do not move those folders.
 
 ## Plugin-isolation rule (inherited from sibling)
 

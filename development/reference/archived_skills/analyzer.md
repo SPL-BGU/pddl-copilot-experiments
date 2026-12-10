@@ -4,6 +4,8 @@ description: "Quick tables, plots and drift checks on cluster results folders, b
 argument-hint: [aggregate | plot | table | drift | observations]
 ---
 
+> **Archived on 2026-12-10 (Omer).** This file was `.claude/skills/analyzer/SKILL.md` and is no longer loaded by sessions: it had not been used since 2026-11-26. Its scripts and data stay at `.claude/skills/analyzer/scripts/` and `.claude/skills/analyzer/data/`, because the paper figure generator, tests and frozen analyses import them from there. To use it again, move it back to its old path (`development/MOVES.md`).
+
 > User asked for: $ARGUMENTS — pick the matching recipe below.
 
 ## Why this skill exists

@@ -3,6 +3,8 @@ name: resume-verify
 description: Resume work from a handoff doc by reconstructing and verifying current state before acting. Use when the user points at a handoff/postmortem/plan doc and says "continue", "resume", or "pick this up".
 ---
 
+> **Archived on 2026-12-10 (Omer).** This file was `.claude/skills/resume-verify/SKILL.md` and is no longer loaded by sessions: it had not been used since 2026-11-26. It was the routine for picking up work from a handoff doc. To use it again, move it back to its old path (`development/MOVES.md`).
+
 # Resume and verify
 
 Handoff docs describe the state at write time, not now. Before acting on one:

@@ -7,6 +7,8 @@ skills:
   - cluster-ops
 ---
 
+> **Archived on 2026-12-10 (Omer).** This file was `.claude/agents/cluster-ops.md` and is no longer loaded by sessions: it had not been used since 2026-11-26. It was the subagent that ran the cluster-ops scripts. To use it again, move it back to its old path (`development/MOVES.md`).
+
 This agent implements the `cluster-ops` skill — read `.claude/skills/cluster-ops/SKILL.md` for the full recipe set, then run the matching script and return a concise summary.
 
 - **Ask before any SSH / SLURM action.** Omer's connection to the cluster is not always up. If the brief does not say he has given the go-ahead for this action, stop and ask the parent agent; do not run the script to find out.

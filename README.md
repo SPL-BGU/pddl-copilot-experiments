@@ -35,7 +35,7 @@ no-tools arm never took effect in any of them (`EXPERIMENTS_FLOW.md` §4.2).
 - Quoting a result? Check `development/NUMBERS.md` first. It holds the frozen value of every headline figure.
 - How the test setup works (tasks, prompts, tool contract, output files)? See `EXPERIMENTS_FLOW.md`.
 - Cluster submission? See `cluster-experimenting/README.md`.
-- Analyzing results? See `.claude/skills/analyzer/SKILL.md`.
+- Analyzing results? The paper's tables and figures come from `tools/reanalysis/` (`development/NUMBERS.md` names the script behind each block). The manual of the May-sweep scripts is `development/reference/archived_skills/analyzer.md`.
 - Recent changes and open issues? See `development/CHANGELOG.md`, `development/OPEN_ISSUES.md`.
 - Main-sweep numbers are checked against `results/sweep5v2-live` and `results/sweep6-live` only (`CLAUDE.md` writes the second as `*_sweep6`, after the run tag). Any other sweep folder is a sync mirror and gives wrong numbers; the old mirrors were moved out of the repo on 2026-10-10 (`development/MOVES.md`).
 - Two success layers exist: *tool-verified* (scored live by the harness from the tool result) and *delivered* (the final answer the model handed back, graded offline). See "How It Works" below and `EXPERIMENTS_FLOW.md` §14.
@@ -139,9 +139,9 @@ cluster wrapper, and only for the runs that register them:
 
 All runs for the paper were made on the BGU CIS SLURM cluster. See
 `cluster-experimenting/README.md` for the submission flow,
-`.claude/skills/cluster-ops/SKILL.md` for monitoring helpers (status, sync,
-preflight, postmortem), and `.claude/skills/analyzer/SKILL.md` for the
-main-sweep analysis scripts.
+`development/reference/archived_skills/cluster-ops.md` for monitoring helpers (status, sync,
+preflight, postmortem), and `development/reference/archived_skills/analyzer.md` for the
+main-sweep analysis scripts. The scripts themselves are under `.claude/skills/*/scripts/`.
 
 `submit_with_rtx.sh` is the one submit script. The October rerun, the control
 and the matched run each used it with a run tag of their own:

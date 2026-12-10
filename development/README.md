@@ -115,6 +115,15 @@ paper is edited on a short branch off `main` (`STATUS.md`, "Rules that bind ever
   HPC)
 - `title_abstract_candidates.md` (§4 the scale audit, §5 Omer's answers on the abstract)
 
+**Archived skills (2026-12-10)**
+
+- `archived_skills/`: the instruction files of the skills and the agent that sessions no
+  longer load, because they went unused after the last cluster work of 2026-11-26:
+  `cluster-ops.md` with `cluster-ops-cleanup.md` and `cluster-ops-agent.md`, `analyzer.md`,
+  `experiment-drift-review.md`, `resume-verify.md`. They are the manuals of the scripts
+  that stay under `.claude/skills/analyzer/` and `.claude/skills/cluster-ops/scripts/`.
+  To use one as a skill again, move it back (`MOVES.md`).
+
 ## House rules
 
 - **Status goes in `STATUS.md`, edited in place.** Never a new dated status file.

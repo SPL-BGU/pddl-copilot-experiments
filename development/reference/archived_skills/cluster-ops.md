@@ -4,6 +4,8 @@ description: "Operate the BGU CIS SLURM cluster for the cluster runs: queue and 
 argument-hint: [status | job | preflight | sync | postmortem | prioritize]
 ---
 
+> **Archived on 2026-12-10 (Omer).** This file was `.claude/skills/cluster-ops/SKILL.md` and is no longer loaded by sessions: it had not been used since 2026-11-26. Its scripts stay at `.claude/skills/cluster-ops/scripts/`; `cleanup.md` is now `cluster-ops-cleanup.md` in this folder. Every cluster action still needs Omer's go-ahead first. To use it again, move it back to its old path (`development/MOVES.md`).
+
 > User asked for: $ARGUMENTS — pick the matching recipe below.
 
 ## Why this skill exists

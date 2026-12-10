@@ -297,11 +297,12 @@ sacct -j <jobid> --format=JobName,MaxRSS,AllocTRES,State,Elapsed,Start,ExitCode
 sacct -j <master> --format=JobName,MaxRSS,State,Elapsed,Start,ExitCode  # all array tasks
 ```
 
-The `cluster-ops` skill bundles operations helpers (status / sync /
-preflight / postmortem) that wrap the SSH calls: see
-`.claude/skills/cluster-ops/SKILL.md`. After syncing results, the
-`analyzer` skill provides aggregation, plotting, master-table, and
-drift-check recipes: see `.claude/skills/analyzer/SKILL.md`.
+The operations helpers (status / sync / preflight / postmortem) that wrap the SSH calls
+are under `.claude/skills/cluster-ops/scripts/`; their manual is
+`development/reference/archived_skills/cluster-ops.md`. After syncing results, the
+aggregation, plotting, master-table and drift-check scripts are under
+`.claude/skills/analyzer/scripts/`; their manual is
+`development/reference/archived_skills/analyzer.md`.
 
 ### Throttle a running array post-submission
 
@@ -331,7 +332,7 @@ Higher Nice → lower priority. Default 0. Resets to 0 if you bump it back.
 
 ## Fetching results locally
 
-Use `.claude/skills/cluster-ops/scripts/sync.sh` (see the `cluster-ops` skill).
+Use `.claude/skills/cluster-ops/scripts/sync.sh` (manual: `development/reference/archived_skills/cluster-ops.md`).
 The schema of the result files is `save_results` in `pddl_eval/summary.py` and
 `EXPERIMENTS_FLOW.md` §9. Analyses are in `tools/reanalysis/` and
 `tools/delivered_rerun/`; frozen figures in `development/NUMBERS.md`.
