@@ -2401,3 +2401,38 @@
   coauthor edit since the sync of 2026-12-06, so nothing was pulled in. The sync Action
   pushed the paper after the merge; Overleaf's `main.tex` and the simulate figure equal
   `main`.
+
+## 2026-12-10 — Paper tooling: two ICAPS skills and a reference checker
+
+- **Decided (Omer, 2026-12-10: "yes"):** two skills Omer supplied are added to
+  `.claude/skills/`: `icaps-reviewer` (a simulated ICAPS main-track review of the draft) and
+  `icaps-revision-strategist` (turns a review into a prioritised plan). Both were corrected
+  against the ICAPS 2027 call for papers, read on 2026-12-10
+  (https://icaps27.icaps-conference.org/calls/cfp/), and tied to `NUMBERS.md`,
+  `/verify-claims` and `/freeze-protocol`.
+- **What the call says that the skills had wrong or lacked:** the author response
+  (2027-02-04 to 2027-02-08) is fixed-length with no links and may include brief additional
+  results that answer a reviewer's question; submissions go through EasyChair and no review
+  form or score scale is published; reviewers need not read the supplement, so the main
+  paper must support its key claims; significance tests on fixed benchmark sets are not
+  required, and a reported comparison must state its unit of analysis; content other than
+  references and the optional ethics statement on page 9 means rejection without review;
+  hallucinated citations and hidden prompts mean desk rejection; authors may use generative
+  AI and need not disclose it; after the abstract deadline the title and abstract change
+  only in minor ways.
+- **The strategist gives bullets and layouts, not paragraphs,** and does not propose
+  trimming prose: Omer writes the text, and nothing is trimmed unless he asks.
+- **References:** `uvx paper-preflight check paper/` (a command, no MCP server). Run on
+  2026-12-10: 49 entries, 22 cited; 19 verified, 2 are web or report items no database
+  holds (`anthropic2024mcp`, `mcdermott1998pddl`), 1 title mismatch that the entry's own
+  note explains (`valmeekam2025o1tmlr`, TMLR title against the arXiv title). 27 entries
+  are in `refs.bib` and not cited. Nothing in `refs.bib` was changed.
+- **Not adopted:** the outside writing suites and MCP servers that were compared
+  (academic-research-skills, claude-scientific-writer, EvoSkills, scientific-writing-skills,
+  Bibverify, the Semantic Scholar, arXiv and Zotero servers), and Omer's third skill
+  (`match-my-writing-style`, an email skill).
+- **Cloud sessions:** a personal environment `pddl-copilot-experiments` allows the citation
+  databases and the ICAPS site; the Default environment blocks them.
+- **A trial review and a trial plan were produced** with the two skills on the outline of
+  2026-12-10 (session scratch files, not in the repository). Their findings are not verified
+  and nothing in the paper was changed on their account.
