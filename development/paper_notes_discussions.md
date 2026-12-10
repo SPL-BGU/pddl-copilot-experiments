@@ -2478,3 +2478,41 @@
   reproducibility list; item I; the rows of the proposed lost-traces table; the verdict
   split for the hosted open models.
 
+## 2026-12-10 (evening) — The three items left for Omer's machine: the "called" column, the lost-traces table, the verdict split of the open models
+
+- **Asked by Omer, 2026-12-10.** Done on the PR branch of the review (PR #174, not merged;
+  the merge pushes the paper to Overleaf and is his). No new run, no analysis run again, no
+  frozen file changed, no prose, nothing trimmed, no note macro touched.
+- **Overleaf pulled first.** Its newest commit is the monorepo sync of 2026-12-07 and its
+  files are those of `main`: no co-author edit, nothing to commit, no conflict with the
+  bullets of the review.
+- **Item I, done.** Table `tab:frontier` now shows "called" beside "alone (exactly)", as
+  Table `tab:hosted-open` does. Rows from `tools/reanalysis/hosted_runs_tex.py` on the
+  frozen output `8353f75e…`; the old columns come out unchanged. The right tool called, on
+  solve: GPT 97.7, Gemini 89.7, Haiku 77.0, Sonnet 95.3; elsewhere 98.7 to 100.0 except
+  Gemini on validate_plan (85.0, its 450 trials with no call). Haiku on validate_problem
+  calls the right tool in every trial and adds another in 186 of 600 (called 100.0, alone
+  69.0). All 20 shares equal right only plus right with another tool of `NUMBERS.md`.
+- **Item A, the table, done.** Table `tab:lost-traces`, ten rows, from the new
+  `tools/reanalysis/hosted_lost_traces_tex.py` on the two frozen outputs. The four
+  frontier rows are those of `NUMBERS.md`. Hosted Qwen models: 139 to 163 of the lost
+  traces stopped at the cap or had no room; Nemotron: 49 of 79 with no readable trace.
+  **The column "did not stop" of the proposed layout is zero in every row:** no lost trace
+  ended at the turn limit (Nemotron reaches it in 182 simulate trials, none among the 80
+  with a right tool result). The column is kept as laid out; keep or drop is Omer's.
+- **Item B, the split, done; it is registered output, not post hoc.** The frozen outputs
+  already hold the table "verdict errors on the validation tasks" for the six open models;
+  it is copied into `NUMBERS.md` unchanged and is one bullet under RQ1. Alone, the hosted
+  Qwen models err both ways: valid domains called invalid 62 to 199 of 300, and invalid
+  problems called valid 97 to 131 of 300 (the frontier models: 3 to 24). With tools a
+  valid domain is called invalid in 0 to 6 of 300 for the five Qwen models. Nemotron with
+  tools mostly states no verdict (788 and 839 of 1,500 on validate_plan).
+- **Still open under item B:** what the models object to in the valid files (a sample of
+  the stored answers to read). Not done.
+- **Compile.** Clean before and after: no error, no undefined reference or citation.
+  26 pages before, 27 after (comments on, floats flushed). One warning that was there
+  before: the token table is 17.5pt taller than a page.
+- **For Omer to decide:** Table `tab:frontier` with the new column is about 70pt wider
+  than the page and is scaled to the text width (the other way: "alone" without its
+  interval, as in Table `tab:hosted-open`); the zero column of the lost-traces table; the
+  wording of the two captions (marked TODO).

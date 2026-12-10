@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-12-10 for the review of the outline (see "State on 2026-12-10" below), 2026-12-07 for the simulate grade (exact trace only; see the bullet "Simulate grade" below), 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
+*Content last refreshed: 2026-12-10 for the review of the outline and the three items done that evening (see "State on 2026-12-10" below), 2026-12-07 for the simulate grade (exact trace only; see the bullet "Simulate grade" below), 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
 analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
 `paper_notes_discussions.md`.*
 
@@ -39,13 +39,24 @@ his advisors. The paper is also Omer's thesis.
   comment; 11 full-width tables and 4 full-width figures do not fit 8 pages); the list
   still to fill in Models (model identifiers, versions, the frontier cap's value, the
   availability statement); the three wording points of the abstract.
-- **Needs Omer's machine (the stored answers and the frozen outputs are outside the
-  repository):** the "called" column in Table `tab:frontier` so that RQ2 reads the same
-  column in both tables (item I); the rows of the proposed table of how the lost traces
-  ended; the split of verdict errors by valid and invalid inputs for the six hosted open
-  models, and a read of what the models object to in valid files.
-- **Not done in the session:** a LaTeX compile, and an Overleaf pull before the edit. If
-  the Overleaf sync fails after the merge, a co-author has edited there: stop and pull.
+- **Done on Omer's machine, 2026-12-10 (evening), on the same branch (PR #174, open):**
+  the "called" column in Table `tab:frontier` (item I); the table of how the lost traces
+  ended, ten models (Table `tab:lost-traces`, generator
+  `tools/reanalysis/hosted_lost_traces_tex.py`); the split of verdict errors by valid and
+  invalid inputs for the six hosted open models (registered output of the frozen analyses,
+  one bullet under RQ1). All from the two frozen outputs, none recomputed; figures in
+  `NUMBERS.md`, "Added 2026-12-10" at the end of the hosted open models' block.
+- **Overleaf was pulled before the edit:** no co-author edit since the sync of 2026-12-07.
+  **The paper compiles:** no error, no undefined reference; 27 pages with the comments on
+  and the floats flushed (26 before the two tables changed).
+- **Still open:** a read of what the models object to in valid files (a sample of the
+  stored answers). **Omer's:** Table `tab:frontier` is scaled to the text width since the
+  new column made it about 70pt too wide (or show "alone" without its interval); the
+  lost-traces table's last column is zero in every row (keep or drop); the two captions
+  marked TODO; the float map in the comment at the top counts 11 full-width tables and
+  there are now 12.
+- **The merge of PR #174 is Omer's:** it pushes the paper to Overleaf. If the Overleaf
+  sync fails after the merge, a co-author has edited there: stop and pull.
 
 ## State on 2026-12-06: every hosted run is finished and in the paper
 

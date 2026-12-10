@@ -376,7 +376,16 @@ task has a single relevant, correct-by-construction tool per instance
   \item Checking (the three validation tasks), the five hosted Qwen models: tools ahead for all five on all three tasks, holding after Holm; validate\_domain $+20.8$ to $+61.7$, validate\_problem $+18.5$ to $+30.0$, validate\_plan $+4.1$ to $+8.4$; with tools 94.8--100.0\% right against 38.1--94.8\% alone.
   \item Checking, frontier models: gains where the model errs alone. Holding after Holm: GPT validate\_problem $+11.2$; Haiku validate\_domain $+10.6$ and validate\_problem $+5.8$. Interval excludes zero but not after Holm: GPT validate\_domain $+22.8$; Gemini validate\_domain $+7.2$; Sonnet validate\_problem $+1.5$. On validate\_plan they are right in 97.1--99.5\% alone. With tools 97.4--100.0\% right on the three tasks.
   \item (review 2026-12-10) Checking, frontier models, which way they err alone: mostly a valid file called invalid. Valid inputs called invalid, of 300: validate\_domain GPT 81, Gemini 26, Haiku 31, Sonnet 1; validate\_problem GPT 64, Gemini 7, Haiku 16, Sonnet 0. Invalid inputs called valid: validate\_domain 4, 0, 7 and 0 of 60; validate\_problem 3, 3, 24 and 12 of 300. With tools no valid input is called invalid by any of the four on either task.
-  \item (review 2026-12-10) To do, not computed: the same split for the six hosted open-weight models, and what the models object to in the valid files (a sample of the answers to read). Both need the stored answers, which are not in the repository.
+  \item (review 2026-12-10) Checking, the six hosted open-weight models, which way they err (output of the frozen analyses; not post hoc). Counts in the order Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B, Qwen3.6-27B, Nemotron-3-Nano-30B; each model is its own corpus:
+  \begin{itemize}
+    \item Alone, valid inputs called invalid: validate\_domain 62, 66, 171, 134, 199, 137 of 300; validate\_problem 32, 32, 82, 60, 21, 81 of 300; validate\_plan 136, 127, 115, 83, 54, 1{,}251 of 1{,}500.
+    \item Alone, invalid inputs called valid: validate\_domain 18, 20, 2, 14, 8, 27 of 60; validate\_problem 131, 126, 110, 108, 97, 129 of 300; validate\_plan 120, 123, 79, 48, 42, 156 of 1{,}500.
+    \item Alone, no verdict stated (valid / invalid inputs): validate\_domain 0 / 1, 1 / 1, 41 / 9, 4 / 2, 1 / 0, 0 / 0; validate\_problem 0 / 0, 0 / 1, 5 / 5, 5 / 1, 0 / 0, 0 / 0; validate\_plan 21 / 22, 32 / 18, 39 / 16, 30 / 20, 42 / 17, 0 / 0.
+    \item With tools, valid inputs called invalid: validate\_domain 2, 6, 0, 0, 0, 39 of 300; validate\_problem 6, 2, 0, 1, 0, 29 of 300; validate\_plan 36, 28, 4, 20, 30, 118 of 1{,}500.
+    \item With tools, invalid inputs called valid: validate\_domain 0, 3, 0, 0, 0, 21 of 60; validate\_problem 13, 14, 21, 6, 7, 57 of 300; validate\_plan 15, 16, 7, 0, 0, 23 of 1{,}500.
+    \item With tools, no verdict stated (valid / invalid inputs): validate\_domain 0 / 2, 1 / 3, 0 / 1, 0 / 0, 0 / 0, 10 / 5; validate\_problem 0 / 12, 1 / 11, 0 / 1, 0 / 9, 0 / 0, 83 / 107; validate\_plan 4 / 2, 1 / 4, 0 / 0, 1 / 4, 0 / 1, 788 / 839.
+  \end{itemize}
+  \item (review 2026-12-10) The same split for the six hosted open-weight models: done 2026-12-10 (the bullet above; \texttt{development/NUMBERS.md}, ``Hosted open models: verdict errors on the validation tasks''). Still to do, not computed: what the models object to in the valid files (a sample of the stored answers to read; the stored answers are not in the repository).
   \item Checking, Nemotron-3-Nano-30B, the exception: tools ahead on validate\_domain only ($+24.7$ $[+7.5, +40.6]$; 54.4 $\to$ 79.2\%). On validate\_problem the unaided arm is ahead ($-11.0$ $[-21.2, -1.2]$, not after Holm; 65.0 $\to$ 54.0\%); on validate\_plan no difference shown ($-12.0$ $[-26.7, +3.0]$; 53.1 $\to$ 41.1\%). It calls the right validator (94.5--100\% of trials) and then keeps calling tools until the turn limit (RQ3).
   \item Planning (solve), the five hosted Qwen models (68.3--86.3\% alone): tools ahead, holding after Holm, for Qwen3.5-122B ($+16.7$ $[+8.3, +26.3]$) and Qwen3.6-27B ($+13.0$ $[+4.7, +23.0]$); no difference shown for the other three ($+4.7$ to $+7.3$, intervals reaching zero).
   \item Planning, Nemotron-3-Nano-30B: 0.3\% alone (1 of 300), 22.7\% with tools; tools ahead ($+22.3$ $[+12.0, +34.0]$, holding after Holm). Alone, 88 of its 300 answers hold action definitions or other PDDL text in place of a plan; read generously, 4 of them would be valid plans (audited, post hoc).
@@ -410,54 +419,62 @@ is its own corpus: the lines are in the order of the tables, which is not a rank
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}llrrrrrr@{}}
+% TODO(Omer): with the "called" column (2026-12-10) the table is about 70pt wider than the
+% page, so it is scaled to the text width. The other way: show "alone" without its
+% interval, as Table hosted-open does. Yours to choose.
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
 & & \multicolumn{2}{c}{\textbf{Delivered right (\%)}} & \textbf{Paired difference} &
-\textbf{Exactly the} & \multicolumn{2}{c}{\textbf{Tool right,}} \\
-\cmidrule(lr){3-4}
+\multicolumn{2}{c}{\textbf{Right tool (\%)}} & \multicolumn{2}{c}{\textbf{Tool right,}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
 \textbf{Model} & \textbf{Task} & \textbf{no-tools} & \textbf{+tool} &
-\textbf{+tool $-$ no-tools} & \textbf{right tool (\%)} &
+\textbf{+tool $-$ no-tools} & \textbf{called} & \textbf{alone (exactly)} &
 \multicolumn{2}{c}{\textbf{answer wrong (\%)}} \\
 \midrule
 % rows generated by tools/reanalysis/hosted_runs_tex.py (tex/hosted_runs_main.tex) from the
 % output of the hosted runs' frozen analysis (package hash 8353f75e...). Never edit a number
 % by hand. These rows replace the direct-API Claude rows (Omer, 2026-12-02); that run's
 % figures stay in development/NUMBERS.md, block "Claude run".
-GPT~6.2 Sol & \emph{solve} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $99.3$ {\scriptsize$[98.3,\,100.0]$} & $-0.3$ {\scriptsize$[-1.7,\,+0.7]$} & $89.0$ {\scriptsize$[76.7,\,98.0]$} & $2$ / $300$ & $0.7$ \\
- & \emph{validate\_domain} & $76.4$ {\scriptsize$[59.7,\,91.1]$} & $99.2$ {\scriptsize$[97.5,\,100.0]$} & $+22.8$ {\scriptsize$[+7.8,\,+39.7]$}$^{\dagger}$ & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $3$ / $360$ & $0.8$ \\
- & \emph{validate\_problem} & $88.7$ {\scriptsize$[80.7,\,95.7]$} & $99.8$ {\scriptsize$[99.5,\,100.0]$} & $+11.2$ {\scriptsize$[+4.2,\,+19.3]$} & $99.8$ {\scriptsize$[99.5,\,100.0]$} & $0$ / $599$ & $0.0$ \\
- & \emph{validate\_plan} & $98.4$ {\scriptsize$[96.2,\,99.8]$} & $98.6$ {\scriptsize$[96.1,\,100.0]$} & $+0.1$ {\scriptsize$[-0.3,\,+0.6]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $3$ / $2959$ & $0.1$ \\
- & \emph{simulate} & $70.3$ {\scriptsize$[56.0,\,83.3]$} & $66.0$ {\scriptsize$[53.7,\,78.3]$} & $-4.3$ {\scriptsize$[-9.0,\,+0.7]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100$ / $298$ & $33.6$ \\
+% Column "called" added 2026-12-10 (review item I), from the same frozen output.
+GPT~6.2 Sol & \emph{solve} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $99.3$ {\scriptsize$[98.3,\,100.0]$} & $-0.3$ {\scriptsize$[-1.7,\,+0.7]$} & $97.7$ {\scriptsize$[93.0,\,100.0]$} & $89.0$ {\scriptsize$[76.7,\,98.0]$} & $2$ / $300$ & $0.7$ \\
+ & \emph{validate\_domain} & $76.4$ {\scriptsize$[59.7,\,91.1]$} & $99.2$ {\scriptsize$[97.5,\,100.0]$} & $+22.8$ {\scriptsize$[+7.8,\,+39.7]$}$^{\dagger}$ & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $3$ / $360$ & $0.8$ \\
+ & \emph{validate\_problem} & $88.7$ {\scriptsize$[80.7,\,95.7]$} & $99.8$ {\scriptsize$[99.5,\,100.0]$} & $+11.2$ {\scriptsize$[+4.2,\,+19.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.8$ {\scriptsize$[99.5,\,100.0]$} & $0$ / $599$ & $0.0$ \\
+ & \emph{validate\_plan} & $98.4$ {\scriptsize$[96.2,\,99.8]$} & $98.6$ {\scriptsize$[96.1,\,100.0]$} & $+0.1$ {\scriptsize$[-0.3,\,+0.6]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $3$ / $2959$ & $0.1$ \\
+ & \emph{simulate} & $70.3$ {\scriptsize$[56.0,\,83.3]$} & $66.0$ {\scriptsize$[53.7,\,78.3]$} & $-4.3$ {\scriptsize$[-9.0,\,+0.7]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100$ / $298$ & $33.6$ \\
 \addlinespace
-Gemini~3.1 Pro & \emph{solve} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $+0.0$ {\scriptsize$[-1.0,\,+1.0]$} & $86.0$ {\scriptsize$[74.0,\,95.3]$} & $1$ / $281$ & $0.4$ \\
- & \emph{validate\_domain} & $92.8$ {\scriptsize$[84.7,\,99.4]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+7.2$ {\scriptsize$[+0.6,\,+15.3]$}$^{\dagger}$ & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $0$ / $360$ & $0.0$ \\
- & \emph{validate\_problem} & $98.3$ {\scriptsize$[95.7,\,100.0]$} & $99.8$ {\scriptsize$[99.5,\,100.0]$} & $+1.5$ {\scriptsize$[+0.0,\,+4.0]$} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $1$ / $600$ & $0.2$ \\
- & \emph{validate\_plan} & $99.5$ {\scriptsize$[99.0,\,99.9]$} & $99.4$ {\scriptsize$[98.6,\,99.9]$} & $-0.1$ {\scriptsize$[-0.5,\,+0.1]$} & $85.0$ {\scriptsize$[81.3,\,88.5]$} & $0$ / $2533$ & $0.0$ \\
- & \emph{simulate} & $64.7$ {\scriptsize$[51.3,\,78.0]$} & $72.0$ {\scriptsize$[60.7,\,83.3]$} & $+7.3$ {\scriptsize$[-0.3,\,+18.0]$} & $98.3$ {\scriptsize$[97.0,\,99.3]$} & $79$ / $292$ & $27.1$ \\
+Gemini~3.1 Pro & \emph{solve} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $+0.0$ {\scriptsize$[-1.0,\,+1.0]$} & $89.7$ {\scriptsize$[79.0,\,98.0]$} & $86.0$ {\scriptsize$[74.0,\,95.3]$} & $1$ / $281$ & $0.4$ \\
+ & \emph{validate\_domain} & $92.8$ {\scriptsize$[84.7,\,99.4]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+7.2$ {\scriptsize$[+0.6,\,+15.3]$}$^{\dagger}$ & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $0$ / $360$ & $0.0$ \\
+ & \emph{validate\_problem} & $98.3$ {\scriptsize$[95.7,\,100.0]$} & $99.8$ {\scriptsize$[99.5,\,100.0]$} & $+1.5$ {\scriptsize$[+0.0,\,+4.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $1$ / $600$ & $0.2$ \\
+ & \emph{validate\_plan} & $99.5$ {\scriptsize$[99.0,\,99.9]$} & $99.4$ {\scriptsize$[98.6,\,99.9]$} & $-0.1$ {\scriptsize$[-0.5,\,+0.1]$} & $85.0$ {\scriptsize$[81.3,\,88.5]$} & $85.0$ {\scriptsize$[81.3,\,88.5]$} & $0$ / $2533$ & $0.0$ \\
+ & \emph{simulate} & $64.7$ {\scriptsize$[51.3,\,78.0]$} & $72.0$ {\scriptsize$[60.7,\,83.3]$} & $+7.3$ {\scriptsize$[-0.3,\,+18.0]$} & $98.7$ {\scriptsize$[97.3,\,99.7]$} & $98.3$ {\scriptsize$[97.0,\,99.3]$} & $79$ / $292$ & $27.1$ \\
 \addlinespace
-Claude Haiku~5.5 & \emph{solve} & $98.0$ {\scriptsize$[96.3,\,99.3]$} & $94.7$ {\scriptsize$[88.0,\,98.7]$} & $-3.3$ {\scriptsize$[-9.3,\,+1.0]$} & $71.3$ {\scriptsize$[58.7,\,82.0]$} & $14$ / $241$ & $5.8$ \\
- & \emph{validate\_domain} & $89.4$ {\scriptsize$[79.4,\,96.9]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+10.6$ {\scriptsize$[+3.1,\,+20.6]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $0$ / $360$ & $0.0$ \\
- & \emph{validate\_problem} & $93.3$ {\scriptsize$[90.7,\,95.8]$} & $99.2$ {\scriptsize$[98.2,\,100.0]$} & $+5.8$ {\scriptsize$[+3.5,\,+8.5]$} & $69.0$ {\scriptsize$[63.7,\,74.2]$} & $0$ / $595$ & $0.0$ \\
- & \emph{validate\_plan} & $97.1$ {\scriptsize$[95.1,\,98.9]$} & $97.4$ {\scriptsize$[95.6,\,99.1]$} & $+0.3$ {\scriptsize$[-0.8,\,+1.3]$} & $95.6$ {\scriptsize$[93.2,\,97.7]$} & $20$ / $2939$ & $0.7$ \\
- & \emph{simulate} & $48.0$ {\scriptsize$[34.0,\,62.7]$} & $48.0$ {\scriptsize$[34.3,\,62.3]$} & $+0.0$ {\scriptsize$[-7.3,\,+9.3]$} & $98.7$ {\scriptsize$[97.0,\,100.0]$} & $143$ / $287$ & $49.8$ \\
+Claude Haiku~5.5 & \emph{solve} & $98.0$ {\scriptsize$[96.3,\,99.3]$} & $94.7$ {\scriptsize$[88.0,\,98.7]$} & $-3.3$ {\scriptsize$[-9.3,\,+1.0]$} & $77.0$ {\scriptsize$[65.0,\,87.0]$} & $71.3$ {\scriptsize$[58.7,\,82.0]$} & $14$ / $241$ & $5.8$ \\
+ & \emph{validate\_domain} & $89.4$ {\scriptsize$[79.4,\,96.9]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+10.6$ {\scriptsize$[+3.1,\,+20.6]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $0$ / $360$ & $0.0$ \\
+ & \emph{validate\_problem} & $93.3$ {\scriptsize$[90.7,\,95.8]$} & $99.2$ {\scriptsize$[98.2,\,100.0]$} & $+5.8$ {\scriptsize$[+3.5,\,+8.5]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $69.0$ {\scriptsize$[63.7,\,74.2]$} & $0$ / $595$ & $0.0$ \\
+ & \emph{validate\_plan} & $97.1$ {\scriptsize$[95.1,\,98.9]$} & $97.4$ {\scriptsize$[95.6,\,99.1]$} & $+0.3$ {\scriptsize$[-0.8,\,+1.3]$} & $99.9$ {\scriptsize$[99.7,\,100.0]$} & $95.6$ {\scriptsize$[93.2,\,97.7]$} & $20$ / $2939$ & $0.7$ \\
+ & \emph{simulate} & $48.0$ {\scriptsize$[34.0,\,62.7]$} & $48.0$ {\scriptsize$[34.3,\,62.3]$} & $+0.0$ {\scriptsize$[-7.3,\,+9.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $98.7$ {\scriptsize$[97.0,\,100.0]$} & $143$ / $287$ & $49.8$ \\
 \addlinespace
-Claude Sonnet~5.5 & \emph{solve} & $99.3$ {\scriptsize$[98.3,\,100.0]$} & $98.3$ {\scriptsize$[95.3,\,100.0]$} & $-1.0$ {\scriptsize$[-4.3,\,+1.3]$} & $83.3$ {\scriptsize$[77.0,\,88.7]$} & $5$ / $287$ & $1.7$ \\
- & \emph{validate\_domain} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+0.3$ {\scriptsize$[+0.0,\,+0.8]$} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $0$ / $360$ & $0.0$ \\
- & \emph{validate\_problem} & $98.0$ {\scriptsize$[96.8,\,99.0]$} & $99.5$ {\scriptsize$[98.5,\,100.0]$} & $+1.5$ {\scriptsize$[+0.2,\,+2.8]$}$^{\dagger}$ & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $0$ / $597$ & $0.0$ \\
- & \emph{validate\_plan} & $99.2$ {\scriptsize$[98.2,\,100.0]$} & $99.2$ {\scriptsize$[98.2,\,99.9]$} & $-0.0$ {\scriptsize$[-1.1,\,+0.9]$} & $98.2$ {\scriptsize$[97.3,\,99.1]$} & $14$ / $2967$ & $0.5$ \\
- & \emph{simulate} & $56.7$ {\scriptsize$[42.3,\,70.3]$} & $49.3$ {\scriptsize$[36.7,\,62.7]$} & $-7.3$ {\scriptsize$[-15.0,\,+3.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $148$ / $296$ & $50.0$ \\
+Claude Sonnet~5.5 & \emph{solve} & $99.3$ {\scriptsize$[98.3,\,100.0]$} & $98.3$ {\scriptsize$[95.3,\,100.0]$} & $-1.0$ {\scriptsize$[-4.3,\,+1.3]$} & $95.3$ {\scriptsize$[92.7,\,97.7]$} & $83.3$ {\scriptsize$[77.0,\,88.7]$} & $5$ / $287$ & $1.7$ \\
+ & \emph{validate\_domain} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+0.3$ {\scriptsize$[+0.0,\,+0.8]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $0$ / $360$ & $0.0$ \\
+ & \emph{validate\_problem} & $98.0$ {\scriptsize$[96.8,\,99.0]$} & $99.5$ {\scriptsize$[98.5,\,100.0]$} & $+1.5$ {\scriptsize$[+0.2,\,+2.8]$}$^{\dagger}$ & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $0$ / $597$ & $0.0$ \\
+ & \emph{validate\_plan} & $99.2$ {\scriptsize$[98.2,\,100.0]$} & $99.2$ {\scriptsize$[98.2,\,99.9]$} & $-0.0$ {\scriptsize$[-1.1,\,+0.9]$} & $99.2$ {\scriptsize$[98.6,\,99.8]$} & $98.2$ {\scriptsize$[97.3,\,99.1]$} & $14$ / $2967$ & $0.5$ \\
+ & \emph{simulate} & $56.7$ {\scriptsize$[42.3,\,70.3]$} & $49.3$ {\scriptsize$[36.7,\,62.7]$} & $-7.3$ {\scriptsize$[-15.0,\,+3.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $148$ / $296$ & $50.0$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 % TODO(Omer): caption is factual and minimal; the wording of the conditions is yours.
+% TODO(Omer): the definition clause of the two "Right tool" columns was reworded on
+% 2026-12-10 when "called" was added (factual, minimal); the wording is yours.
 \caption{GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5 on the five
 tasks (delivered final answers). Each model was run in two arms, without tools and with
 the seven tools offered under the three plain wordings, on the same $4{,}560$ trials in
 each arm: $300$ on \emph{solve}, $360$ on \emph{validate\_domain}, $600$ on
 \emph{validate\_problem}, $3{,}000$ on \emph{validate\_plan} and $300$ on \emph{simulate}.
 \emph{Delivered right}: share of an arm's trials whose final answer is right. \emph{Paired
-difference}: tools minus no tools, paired on the trial, in points. \emph{Exactly the right
-tool}: share of the tool-arm trials that called the task's tool and no other; on
-\emph{solve} it is the planner that fits the domain. \emph{Tool right, answer wrong}: the
+difference}: tools minus no tools, paired on the trial, in points. \emph{Right tool,
+called}: share of the tool-arm trials that called the task's tool, alone or with others.
+\emph{Alone (exactly)}: share that called the task's tool and no other. On \emph{solve}
+the task's tool is the planner that fits the domain. \emph{Tool right, answer wrong}: the
 tool-arm trials whose final answer is wrong, out of those in which a tool call returned
 the right result, and that share in percent. Brackets are 95\% domain-cluster bootstrap
 intervals. $\dagger$: the interval excludes zero, and the $p$-value of the exact sign-flip
@@ -553,7 +570,7 @@ models or against the open-weight models run on our cluster.}
   \item On solve the models call more than they need: hosted Qwen models, the right planner in 72.0--94.7\% of trials and alone in 12.0--27.0\%. Nemotron adds other tools on four tasks (the right tool alone in 8.3--58.5\% of trials outside validate\_domain).
   \item One added sentence moves the calling: measured on the local models only (Gemma-26B plan validator 20.0 $\to$ 93.1\%; Local Models below). The API runs used the plain wording.
   \item (review 2026-12-10) Frontier models, the classes behind ``exactly the right tool'' on solve, of 300: no call GPT 0, Gemini 19, Haiku 22, Sonnet 9; the right planner alone 267, 258, 214, 250; the right planner with another tool 26, 11, 17, 36; only another tool 7, 12, 47, 5.
-  \item (review 2026-12-10) To do (Omer; the generator's inputs are outside the repository): the two tables measure choice differently. Table~\ref{tab:frontier} shows ``exactly the right tool''; Table~\ref{tab:hosted-open} shows ``called'' and ``alone''. Add the ``called'' column to Table~\ref{tab:frontier} so that ``a model that calls, calls the right tool'' is read from the same column in both.
+  \item (review 2026-12-10) Done 2026-12-10 (was a to-do for Omer): the two tables measured choice differently, and Table~\ref{tab:frontier} now shows ``called'' beside ``alone'' (exactly the right tool), as Table~\ref{tab:hosted-open} does, so that ``a model that calls, calls the right tool'' is read from the same column in both. Frontier, the right tool called: on solve 97.7\% (GPT), 89.7\% (Gemini), 77.0\% (Haiku), 95.3\% (Sonnet); on the other tasks 98.7--100\%, except Gemini validate\_plan (85.0\%, its 450 trials with no call). Haiku validate\_problem: called 100.0\%, alone 69.0\% (186 of 600 trials add another tool).
   \item The columns are in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}.
 \end{itemize}
 
@@ -582,7 +599,7 @@ models or against the open-weight models run on our cluster.}
   \end{itemize}
   \item (review 2026-12-10; post hoc) Hosted Qwen models with tools: 150--194 of 300 answers hold no readable trace.
   \item (review 2026-12-10) What follows for the claim: the trace is lost at the writing-out (length, conversion, the first state's numeric values), rarely in the middle of a trace. A statement about this interface; the experiment in which the interface does the conversion was not run (Conclusion).
-  \item (review 2026-12-10) Proposed small table (rows to come from a generator, not typed by hand; layout in a comment below).
+  \item (review 2026-12-10) Table~\ref{tab:lost-traces}: how the lost traces ended, one row per API model (done 2026-12-10; rows from a generator, not typed by hand). No lost trace of any of the ten models ended at the turn limit.
   \item The same order in the local models (at most 1.7\% / 4.7--13.4\% / 69.9--91.2\%), where the two causes were examined: the window, and the conversion of the tool's notation (Local Models below).
   \item The columns are in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}.
 \end{itemize}
@@ -594,6 +611,51 @@ models or against the open-weight models run on our cluster.}
 % wrong", column "how the wrong answers ended" (output of the frozen analysis). The same
 % column for the six open models is in the open models' frozen output. Rows by a generator
 % under tools/reanalysis/, on Omer's machine. About 0.25 page.
+% DONE 2026-12-10: the table follows. Rows by tools/reanalysis/hosted_lost_traces_tex.py from
+% the two frozen outputs. The last column of the layout ("did not stop") is zero in every
+% row: no lost trace ended at the turn limit. TODO(Omer): keep or drop that column.
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \textbf{Tool} & \multicolumn{2}{c}{\textbf{Answer wrong}} &
+\multicolumn{5}{c}{\textbf{How the wrong answers ended (trials)}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-9}
+\textbf{Model} & \textbf{right} & \textbf{trials} & \textbf{\%} & \textbf{over the cap} &
+\textbf{trace differs} & \textbf{no readable trace} & \textbf{cap or no room} &
+\textbf{turn limit} \\
+\midrule
+% rows generated by tools/reanalysis/hosted_lost_traces_tex.py
+% (tex/hosted_lost_traces_main.tex) from the outputs of the two frozen analyses of the
+% hosted runs (package hashes 8353f75e... and 729e7e61...). Never edit a number by hand.
+GPT~6.2 Sol & $298$ & $100$ & $33.6$ & $50$ & $35$ & $15$ & $0$ & $0$ \\
+Gemini~3.1 Pro & $292$ & $79$ & $27.1$ & $57$ & $0$ & $12$ & $10$ & $0$ \\
+Claude Haiku~5.5 & $287$ & $143$ & $49.8$ & $58$ & $27$ & $51$ & $7$ & $0$ \\
+Claude Sonnet~5.5 & $296$ & $148$ & $50.0$ & $70$ & $63$ & $12$ & $3$ & $0$ \\
+\addlinespace
+Qwen3.6-35B & $259$ & $199$ & $76.8$ & $0$ & $19$ & $34$ & $146$ & $0$ \\
+Qwen3.5-35B & $257$ & $198$ & $77.0$ & $0$ & $16$ & $43$ & $139$ & $0$ \\
+Qwen3.5-122B & $290$ & $213$ & $73.4$ & $0$ & $13$ & $42$ & $158$ & $0$ \\
+Qwen3.5-397B & $294$ & $188$ & $63.9$ & $0$ & $6$ & $19$ & $163$ & $0$ \\
+Qwen3.6-27B & $293$ & $167$ & $57.0$ & $0$ & $1$ & $3$ & $163$ & $0$ \\
+Nemotron-3-Nano-30B & $80$ & $79$ & $98.8$ & $0$ & $4$ & $49$ & $26$ & $0$ \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption is factual and minimal; the wording is yours.
+\caption{How the lost traces ended on \emph{simulate}, tool arm, one row per model.
+\emph{Tool right}: trials in which a tool call returned the right trace. \emph{Answer
+wrong}: of those, the trials whose final answer is wrong, and that share in percent, as in
+Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. The other columns split those trials by
+how they ended. \emph{Over the cap}: the visible answer is over the output cap.
+\emph{Trace differs}: a trace was read and differs from the reference. \emph{No readable
+trace}: the grader read no trace in the answer. \emph{Cap or no room}: the response stopped
+at the output cap, or the context window had no room left for it. \emph{Turn limit}: the
+ten-turn limit was reached with no answer. Each model is its own corpus: the rows are not
+ranked against each other.}
+\label{tab:lost-traces}
+\end{table*}
 
 \subsection{Token Consumption}
 \label{sec:tokens}

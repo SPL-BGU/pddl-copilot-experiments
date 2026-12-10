@@ -512,3 +512,14 @@ invalid (GPT 81 of 300; invalid files let through, 4 of 60). The bullets say thi
   still to fill in Models (J); the three wording points of the abstract (K).
 - Not done in the session: a LaTeX compile (none installed) and an Overleaf pull (no token).
 
+**Added 2026-12-10 (evening), on Omer's machine; the rows above are kept as written**
+- Item I, done: Table frontier shows "called" beside "alone (exactly)"; the RQ2 to-do
+  bullet says so and carries the four solve figures. Numbers: `NUMBERS.md`, "Hosted runs:
+  RQ2, the right tool was called, frontier runs".
+- Item A, the table, done: Table `tab:lost-traces` after the RQ3 bullets, ten rows by a
+  generator. Its last column (turn limit) is zero in every row; keep or drop is Omer's.
+- Item B, the split for the six hosted open models, done: one bullet under RQ1, from the
+  frozen outputs (registered, not post hoc). Still open: a read of what the models object
+  to in the valid files.
+- Overleaf pulled (no co-author edit) and the paper compiled (27 pages, no error).
+

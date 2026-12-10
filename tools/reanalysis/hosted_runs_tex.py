@@ -19,8 +19,15 @@ five tasks in the paper's order, with the columns of the earlier Claude table
   2. delivered right, tools offered (%, 95% interval)
   3. tools minus no tools, paired on the trial (points, 95% interval); a dagger where
      the reading carries the words "not after Holm"
-  4. exactly the right tool called (% of the classed tool-arm trials, 95% interval)
-  5. tool right and final answer wrong: count / tool-right trials, and the share (%)
+  4. the right tool was called, alone or with others (% of the classed tool-arm
+     trials, 95% interval), the "called" measure of Table `tab:hosted-open`
+  5. exactly the right tool called, and no other (% of the classed tool-arm trials,
+     95% interval)
+  6. tool right and final answer wrong: count / tool-right trials, and the share (%)
+
+Column 4 was added on 2026-12-10 (review item I) so that both tables show the same two
+measures of tool choice. The script halts unless each of the two shares is the share its
+class counts give ("called" is right only plus right with another tool).
 
 Each model is its own corpus: the rows are never pooled, ranked or tested against each
 other or against an open-weight model. `paper/main.tex` holds a pasted copy; after a
@@ -79,11 +86,20 @@ def rows(res: dict) -> str:
             if w["answer_wrong"]["n"] != w["n_tool_right"]:
                 raise Halt(f"{m}/{t}: the share of wrong answers is not over the tool-right "
                            f"trials")
+            ch = choice[(m, t)]
+            n, k = ch["n_classed"], ch["counts"]
+            if (sum(k.values()) != n or ch["right_called"]["n"] != n
+                    or ch["exactly_right"]["n"] != n
+                    or abs(ch["right_called"]["est"]
+                           - 100.0 * (k["right_only"] + k["right_plus"]) / n) > 1e-9
+                    or abs(ch["exactly_right"]["est"] - 100.0 * k["right_only"] / n) > 1e-9):
+                raise Halt(f"{m}/{t}: a share of tool choice is not the share its class "
+                           f"counts give")
             out.append(" & ".join([
                 name if ti == 0 else "", task_tex(t),
                 ci(rates[(m, t, "no-tools")]), ci(rates[(m, t, "tools")]),
                 diff(c) + ("$^{\\dagger}$" if not_after_holm(c) else ""),
-                ci(choice[(m, t)]["exactly_right"]),
+                ci(ch["right_called"]), ci(ch["exactly_right"]),
                 f"${w['n_answer_wrong']}$ / ${w['n_tool_right']}$",
                 f"${w['answer_wrong']['est']:.1f}$"]) + r" \\")
         if mi < len(MODELS) - 1:
