@@ -2516,3 +2516,19 @@
   than the page and is scaled to the text width (the other way: "alone" without its
   interval, as in Table `tab:hosted-open`); the zero column of the lost-traces table; the
   wording of the two captions (marked TODO).
+
+## 2026-12-10 (night) — Two layout choices for the new columns (Omer)
+
+- **Table `tab:frontier`: "alone" without its interval,** as in Table `tab:hosted-open`,
+  and no scaling. Why: scaled, the whole table drops to about 7pt type; this way both
+  tables show the same two columns in the same form. "Called" keeps its interval. The
+  intervals of "alone" stay in `NUMBERS.md`. The generator also sets the model names on
+  two lines, which the table needed to fit the page.
+- **Table `tab:lost-traces`: the turn-limit column is dropped,** and the caption says that
+  no lost trace of any model ended at the turn limit. Why: ten zeros say one thing, and a
+  sentence says it better. The generator halts if the count is ever not zero.
+- **Caption of Table `tab:hosted-open`:** the clause that called "alone" the measure Table
+  frontier shows now says both measures are as in that table. Marked TODO for Omer's wording.
+- **Float map comment:** 12 full-width tables, not 11.
+- **Compile:** clean, 27 pages, no table wider than the page. The merge of PR #174 waits
+  for Omer.

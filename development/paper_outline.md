@@ -522,4 +522,6 @@ invalid (GPT 81 of 300; invalid files let through, 4 of 60). The bullets say thi
   frozen outputs (registered, not post hoc). Still open: a read of what the models object
   to in the valid files.
 - Overleaf pulled (no co-author edit) and the paper compiled (27 pages, no error).
+- Chosen by Omer later that evening: "alone" without its interval in Table frontier; no
+  turn-limit column in Table `tab:lost-traces` (the caption says it is zero).
 

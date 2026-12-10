@@ -49,12 +49,14 @@ his advisors. The paper is also Omer's thesis.
 - **Overleaf was pulled before the edit:** no co-author edit since the sync of 2026-12-07.
   **The paper compiles:** no error, no undefined reference; 27 pages with the comments on
   and the floats flushed (26 before the two tables changed).
+- **Decided by Omer the same evening and applied:** in Table `tab:frontier` "alone" is
+  shown without its interval, as in Table `tab:hosted-open`, and the model names are on
+  two lines, so the table fits the page at its normal size (no scaling); the lost-traces
+  table has no turn-limit column, its caption says that no lost trace ended there; the
+  clause on "alone" in the caption of Table `tab:hosted-open` now says both measures are
+  as in Table `tab:frontier`; the float map counts 12 full-width tables.
 - **Still open:** a read of what the models object to in valid files (a sample of the
-  stored answers). **Omer's:** Table `tab:frontier` is scaled to the text width since the
-  new column made it about 70pt too wide (or show "alone" without its interval); the
-  lost-traces table's last column is zero in every row (keep or drop); the two captions
-  marked TODO; the float map in the comment at the top counts 11 full-width tables and
-  there are now 12.
+  stored answers). **Omer's:** the wording of the three captions marked TODO.
 - **The merge of PR #174 is Omer's:** it pushes the paper to Overleaf. If the Overleaf
   sync fails after the merge, a co-author has edited there: stop and pull.
 

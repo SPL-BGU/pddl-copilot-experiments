@@ -21,8 +21,9 @@ five tasks in the paper's order, with the columns of the earlier Claude table
      the reading carries the words "not after Holm"
   4. the right tool was called, alone or with others (% of the classed tool-arm
      trials, 95% interval), the "called" measure of Table `tab:hosted-open`
-  5. exactly the right tool called, and no other (% of the classed tool-arm trials,
-     95% interval)
+  5. exactly the right tool called, and no other (% of the classed tool-arm trials;
+     no interval, as in Table `tab:hosted-open`: with both intervals the table is
+     wider than the page; the intervals are in `development/NUMBERS.md`)
   6. tool right and final answer wrong: count / tool-right trials, and the share (%)
 
 Column 4 was added on 2026-12-10 (review item I) so that both tables show the same two
@@ -47,6 +48,13 @@ HERE = Path(__file__).resolve().parent
 FROZEN = "8353f75e0f1e069ef9a5af8478c564f5ba42b876036aae83a7c3ac0bb91f4927"
 MODELS = (("gpt-6.2-sol", "GPT~6.2 Sol"), ("gemini-3.1-pro-preview", "Gemini~3.1 Pro"),
           ("claude-haiku-5-5", "Claude Haiku~5.5"), ("claude-sonnet-5-5", "Claude Sonnet~5.5"))
+# A name is set on two lines (the first two task rows), as the long name of Table
+# `tab:hosted-open` is: with the "called" column a one-line name makes the table wider
+# than the page.
+TEX_NAME_LINES = {"gpt-6.2-sol": ("GPT", "6.2 Sol"),
+                  "gemini-3.1-pro-preview": ("Gemini", "3.1 Pro"),
+                  "claude-haiku-5-5": ("Claude", "Haiku~5.5"),
+                  "claude-sonnet-5-5": ("Claude", "Sonnet~5.5")}
 TASKS = ("solve", "validate_domain", "validate_problem", "validate_plan", "simulate")
 ARMS = ("no-tools", "tools")
 
@@ -96,10 +104,10 @@ def rows(res: dict) -> str:
                 raise Halt(f"{m}/{t}: a share of tool choice is not the share its class "
                            f"counts give")
             out.append(" & ".join([
-                name if ti == 0 else "", task_tex(t),
+                TEX_NAME_LINES[m][ti] if ti < 2 else "", task_tex(t),
                 ci(rates[(m, t, "no-tools")]), ci(rates[(m, t, "tools")]),
                 diff(c) + ("$^{\\dagger}$" if not_after_holm(c) else ""),
-                ci(ch["right_called"]), ci(ch["exactly_right"]),
+                ci(ch["right_called"]), f"${ch['exactly_right']['est']:.1f}$",
                 f"${w['n_answer_wrong']}$ / ${w['n_tool_right']}$",
                 f"${w['answer_wrong']['est']:.1f}$"]) + r" \\")
         if mi < len(MODELS) - 1:

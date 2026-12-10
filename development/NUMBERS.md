@@ -3904,6 +3904,10 @@ left", summed; turn limit, no answer = "loop exhausted". The four frontier rows 
 the turn limit. Nemotron-3-Nano-30B reached the limit in 182 of its 300 simulate trials (frozen
 output, "trials that ended at the tool-turn limit"); none of the 79 lost traces counted here is
 one of them, and its tool returned the right trace in 80 trials.
+**Later the same day (Omer):** the column "turn limit, no answer" is not in the tex table, whose
+caption states that it is zero; the generator halts if it is ever not zero. It is kept below as
+the record. In Table `tab:frontier` "alone" is shown without its interval; the intervals are in
+"Hosted runs: RQ2, which tool was called" above.
 
 | model | tool right | answer wrong | share (%) | over the visible cap | trace differs | no readable trace | stopped at the cap or no room | turn limit, no answer |
 |---|---|---|---|---|---|---|---|---|

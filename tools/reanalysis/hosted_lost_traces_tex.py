@@ -27,10 +27,12 @@ item A): one row per model, ten models, with the columns
   4. a trace that differs from the reference (`trajectory_mismatch`)
   5. no trace that the grader can read (`format_parse_fail`)
   6. stopped at the cap or no room left (the four endings of `STOPPED` below)
-  7. the turn limit reached with no answer (`loop exhausted`)
 
-Columns 3 to 7 are the endings of the trials of column 2. The script halts when an
+Columns 3 to 6 are the endings of the trials of column 2. The script halts when an
 ending is one it does not know, or when the endings of a row do not sum to column 2.
+No lost trace of any model ended at the turn limit (`loop exhausted`), which the
+table's caption states; the column was dropped on 2026-12-10 (Omer) and the script
+halts if that count is ever not zero.
 
 Each model is its own corpus: the rows are never pooled, ranked or tested against each
 other. `paper/main.tex` holds a pasted copy. Never edit a number in the tex by hand.
@@ -87,11 +89,14 @@ def _row(name: str, w: dict) -> str:
     if (w["answer_wrong"]["n"] != w["n_tool_right"] or abs(
             w["answer_wrong"]["est"] - 100.0 * w["n_answer_wrong"] / w["n_tool_right"]) > 1e-9):
         raise Halt(f"{name}: the share of wrong answers is not over the tool-right trials")
+    if why.get(LOOP, 0):
+        raise Halt(f"{name}: a lost trace ended at the turn limit; the table has no "
+                   f"column for it and its caption says there is none")
     stopped = sum(why.get(k, 0) for k in STOPPED)
     return " & ".join([name, f"${w['n_tool_right']}$", f"${w['n_answer_wrong']}$",
                        f"${w['answer_wrong']['est']:.1f}$", f"${why.get(OVER, 0)}$",
                        f"${why.get(DIFFERS, 0)}$", f"${why.get(UNREADABLE, 0)}$",
-                       f"${stopped}$", f"${why.get(LOOP, 0)}$"]) + r" \\"
+                       f"${stopped}$"]) + r" \\"
 
 
 def rows(res_open: dict, res_b: dict) -> str:
