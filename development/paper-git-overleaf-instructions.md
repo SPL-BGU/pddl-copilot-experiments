@@ -28,7 +28,7 @@ no longer drift apart and nothing has to be merged back and forth.
   paper edits and `feat/…` for code, one at a time, and delete the branch after merge.
 - Code and paper changes reach `main` by PR only, and `main` takes no fast-forward. Doc-only records (STATUS, the notes log, handoffs) are the one exception: they are committed straight to `main` (`CLAUDE.md`, "Commit discipline") and never touch the synced paper files.
 - The Overleaf auto-sync Action watches `main` (see "Automated sync" below).
-- Do not recreate a long-lived paper branch or a second worktree.
+- Do not recreate a long-lived paper branch or a permanent paper worktree. A temporary worktree for one short branch is fine when another session holds the main checkout; remove it after the PR merges (`CLAUDE.md`, "Paper writing & Overleaf sync").
 
 ## First-time setup (once per machine)
 
