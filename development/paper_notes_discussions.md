@@ -2401,3 +2401,134 @@
   coauthor edit since the sync of 2026-12-06, so nothing was pulled in. The sync Action
   pushed the paper after the merge; Overleaf's `main.tex` and the simulate figure equal
   `main`.
+
+## 2026-12-10 — Paper tooling: two ICAPS skills and a reference checker
+
+- **Decided (Omer, 2026-12-10: "yes"):** two skills Omer supplied are added to
+  `.claude/skills/`: `icaps-reviewer` (a simulated ICAPS main-track review of the draft) and
+  `icaps-revision-strategist` (turns a review into a prioritised plan). Both were corrected
+  against the ICAPS 2027 call for papers, read on 2026-12-10
+  (https://icaps27.icaps-conference.org/calls/cfp/), and tied to `NUMBERS.md`,
+  `/verify-claims` and `/freeze-protocol`.
+- **What the call says that the skills had wrong or lacked:** the author response
+  (2027-02-04 to 2027-02-08) is fixed-length with no links and may include brief additional
+  results that answer a reviewer's question; submissions go through EasyChair and no review
+  form or score scale is published; reviewers need not read the supplement, so the main
+  paper must support its key claims; significance tests on fixed benchmark sets are not
+  required, and a reported comparison must state its unit of analysis; content other than
+  references and the optional ethics statement on page 9 means rejection without review;
+  hallucinated citations and hidden prompts mean desk rejection; authors may use generative
+  AI and need not disclose it; after the abstract deadline the title and abstract change
+  only in minor ways.
+- **The strategist gives bullets and layouts, not paragraphs,** and does not propose
+  trimming prose: Omer writes the text, and nothing is trimmed unless he asks.
+- **References:** `uvx paper-preflight check paper/` (a command, no MCP server). Run on
+  2026-12-10: 49 entries, 22 cited; 19 verified, 2 are web or report items no database
+  holds (`anthropic2024mcp`, `mcdermott1998pddl`), 1 title mismatch that the entry's own
+  note explains (`valmeekam2025o1tmlr`, TMLR title against the arXiv title). 27 entries
+  are in `refs.bib` and not cited. Nothing in `refs.bib` was changed.
+- **Not adopted:** the outside writing suites and MCP servers that were compared
+  (academic-research-skills, claude-scientific-writer, EvoSkills, scientific-writing-skills,
+  Bibverify, the Semantic Scholar, arXiv and Zotero servers), and Omer's third skill
+  (`match-my-writing-style`, an email skill).
+- **Cloud sessions:** a personal environment `pddl-copilot-experiments` allows the citation
+  databases and the ICAPS site; the Default environment blocks them.
+- **A trial review and a trial plan were produced** with the two skills on the outline of
+  2026-12-10 (session scratch files, not in the repository). Their findings are not verified
+  and nothing in the paper was changed on their account.
+
+## 2026-12-10 (later) — The outline reviewed as an ICAPS submission; the chosen fixes applied as bullets
+
+- **Instruction (Omer):** review the outline with `/icaps-reviewer`, plan with
+  `/icaps-revision-strategist`, stop for his choice, then apply the chosen items as bullets
+  and structure only. No paragraphs, nothing trimmed, no note macro touched, every number
+  checked against `NUMBERS.md`, post hoc analyses labelled, no corpora pooled.
+- **The review's verdict:** borderline for the main track (0, leaning to weak reject as it
+  stands). The measurement of "tool right, answer wrong" and the statistics are the
+  strengths. The risks: the tracing result is not separated from the interface (the
+  simulator's notation, the answer cap, the window); on the checking tasks the tool is also
+  the answer key; the motivation for a model in the loop is not stated; the floats do not
+  fit 8 pages; the note macros and the second abstract would print.
+- **Decided (Omer, 2026-12-10): apply all recommended items,** A to H and J to N. Item I
+  (the "called" column in Table frontier) is his: the generator's inputs are outside the
+  repository. The table of items and where each went: `paper_outline.md`, section 14.
+- **No new run and no new analysis.** Every number added is one already frozen in
+  `NUMBERS.md`, or a count on the fixture files (new block "Benchmark fixtures").
+- **Bottom lines that the bullets now carry:**
+  - The tracing result is a result about this interface. With tools, 29 to 44 of a frontier
+    model's 300 answers hold every state right and are wrong by the length rule alone; an
+    answer that starts right rarely goes wrong later (1 to 8 of 300). Post hoc, descriptive.
+  - "Valid" is what the tool suite's validator accepts; with tools the checking tasks
+    measure calling and carrying. VAL agrees on 1,731 of 1,732 plans and reads domain and
+    problem files more leniently.
+  - The frontier models' unaided misses on checking are valid files called invalid (GPT: 81
+    of 300 valid domains; 4 of 60 invalid ones let through). The review had guessed the
+    opposite; the frozen table decided it.
+  - The five valid-plan files of a problem hold one plan (101 distinct of 500). The
+    intervals are by domain and stand; the trial counts are not counts of distinct items.
+  - A frontier trial is one request at default temperature; the spread over the three
+    wordings is what the runs give, and it is not run-to-run variation.
+  - The registered simulate grade stays the headline; the `total-cost` reading is post hoc.
+- **The abstract and the title were not edited.** The three open wording points are
+  corrections of the kind the call allows after the abstract deadline.
+- **Not done:** a LaTeX compile (none installed in the session); an Overleaf pull before
+  the edit (no token in the session). The reference check ran: no entry flagged as not
+  existing.
+- **Open with Omer:** the body and supplement map; the checklist before submission; the
+  reproducibility list; item I; the rows of the proposed lost-traces table; the verdict
+  split for the hosted open models.
+
+## 2026-12-10 (evening) — The three items left for Omer's machine: the "called" column, the lost-traces table, the verdict split of the open models
+
+- **Asked by Omer, 2026-12-10.** Done on the PR branch of the review (PR #174, not merged;
+  the merge pushes the paper to Overleaf and is his). No new run, no analysis run again, no
+  frozen file changed, no prose, nothing trimmed, no note macro touched.
+- **Overleaf pulled first.** Its newest commit is the monorepo sync of 2026-12-07 and its
+  files are those of `main`: no co-author edit, nothing to commit, no conflict with the
+  bullets of the review.
+- **Item I, done.** Table `tab:frontier` now shows "called" beside "alone (exactly)", as
+  Table `tab:hosted-open` does. Rows from `tools/reanalysis/hosted_runs_tex.py` on the
+  frozen output `8353f75e…`; the old columns come out unchanged. The right tool called, on
+  solve: GPT 97.7, Gemini 89.7, Haiku 77.0, Sonnet 95.3; elsewhere 98.7 to 100.0 except
+  Gemini on validate_plan (85.0, its 450 trials with no call). Haiku on validate_problem
+  calls the right tool in every trial and adds another in 186 of 600 (called 100.0, alone
+  69.0). All 20 shares equal right only plus right with another tool of `NUMBERS.md`.
+- **Item A, the table, done.** Table `tab:lost-traces`, ten rows, from the new
+  `tools/reanalysis/hosted_lost_traces_tex.py` on the two frozen outputs. The four
+  frontier rows are those of `NUMBERS.md`. Hosted Qwen models: 139 to 163 of the lost
+  traces stopped at the cap or had no room; Nemotron: 49 of 79 with no readable trace.
+  **The column "did not stop" of the proposed layout is zero in every row:** no lost trace
+  ended at the turn limit (Nemotron reaches it in 182 simulate trials, none among the 80
+  with a right tool result). The column is kept as laid out; keep or drop is Omer's.
+- **Item B, the split, done; it is registered output, not post hoc.** The frozen outputs
+  already hold the table "verdict errors on the validation tasks" for the six open models;
+  it is copied into `NUMBERS.md` unchanged and is one bullet under RQ1. Alone, the hosted
+  Qwen models err both ways: valid domains called invalid 62 to 199 of 300, and invalid
+  problems called valid 97 to 131 of 300 (the frontier models: 3 to 24). With tools a
+  valid domain is called invalid in 0 to 6 of 300 for the five Qwen models. Nemotron with
+  tools mostly states no verdict (788 and 839 of 1,500 on validate_plan).
+- **Still open under item B:** what the models object to in the valid files (a sample of
+  the stored answers to read). Not done.
+- **Compile.** Clean before and after: no error, no undefined reference or citation.
+  26 pages before, 27 after (comments on, floats flushed). One warning that was there
+  before: the token table is 17.5pt taller than a page.
+- **For Omer to decide:** Table `tab:frontier` with the new column is about 70pt wider
+  than the page and is scaled to the text width (the other way: "alone" without its
+  interval, as in Table `tab:hosted-open`); the zero column of the lost-traces table; the
+  wording of the two captions (marked TODO).
+
+## 2026-12-10 (night) — Two layout choices for the new columns (Omer)
+
+- **Table `tab:frontier`: "alone" without its interval,** as in Table `tab:hosted-open`,
+  and no scaling. Why: scaled, the whole table drops to about 7pt type; this way both
+  tables show the same two columns in the same form. "Called" keeps its interval. The
+  intervals of "alone" stay in `NUMBERS.md`. The generator also sets the model names on
+  two lines, which the table needed to fit the page.
+- **Table `tab:lost-traces`: the turn-limit column is dropped,** and the caption says that
+  no lost trace of any model ended at the turn limit. Why: ten zeros say one thing, and a
+  sentence says it better. The generator halts if the count is ever not zero.
+- **Caption of Table `tab:hosted-open`:** the clause that called "alone" the measure Table
+  frontier shows now says both measures are as in that table. Marked TODO for Omer's wording.
+- **Float map comment:** 12 full-width tables, not 11.
+- **Compile:** clean, 27 pages, no table wider than the page. The merge of PR #174 waits
+  for Omer.

@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-12-07 for the simulate grade (exact trace only; see the bullet "Simulate grade" below), 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
+*Content last refreshed: 2026-12-10 for the review of the outline and the three items done that evening (see "State on 2026-12-10" below), 2026-12-07 for the simulate grade (exact trace only; see the bullet "Simulate grade" below), 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
 analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
 `paper_notes_discussions.md`.*
 
@@ -21,6 +21,44 @@ his advisors. The paper is also Omer's thesis.
   (`paper_outline.md`), and checks numbers.
 - **The paper asks three questions.** RQ1: do the tools help? RQ2: does the model pick
   the right tool? RQ3: does it use what the tool returns?
+
+## State on 2026-12-10: the outline was reviewed as an ICAPS submission and the chosen fixes are in as bullets
+
+- **Done.** A simulated review and a revision plan were run on `paper/main.tex`
+  (`/icaps-reviewer`, `/icaps-revision-strategist`). Verdict: borderline. Omer chose items
+  A to H and J to N; they are in `main.tex` as bullets marked "(review 2026-12-10)" and in
+  `paper_outline.md`, section 14. No prose, nothing trimmed, no note macro touched, abstract
+  and title untouched. No new run and no new analysis; one new block in `NUMBERS.md`
+  ("Benchmark fixtures").
+- **Days left:** the paper is due 2026-12-14 (UTC-12).
+- **Omer's, before submission (the checklist is a comment at the top of `main.tex`):**
+  switch the comments off (`\addcommentstrue`), keep one abstract, empty `\outlineflush`,
+  decide the citation of the group's earlier study with Yarin, make an anonymous copy of
+  `domains/README.md` for the supplement, compile and count the pages.
+- **Omer's decisions:** which floats are in the body (a proposed map is in the same
+  comment; 11 full-width tables and 4 full-width figures do not fit 8 pages); the list
+  still to fill in Models (model identifiers, versions, the frontier cap's value, the
+  availability statement); the three wording points of the abstract.
+- **Done on Omer's machine, 2026-12-10 (evening), on the same branch (PR #174, open):**
+  the "called" column in Table `tab:frontier` (item I); the table of how the lost traces
+  ended, ten models (Table `tab:lost-traces`, generator
+  `tools/reanalysis/hosted_lost_traces_tex.py`); the split of verdict errors by valid and
+  invalid inputs for the six hosted open models (registered output of the frozen analyses,
+  one bullet under RQ1). All from the two frozen outputs, none recomputed; figures in
+  `NUMBERS.md`, "Added 2026-12-10" at the end of the hosted open models' block.
+- **Overleaf was pulled before the edit:** no co-author edit since the sync of 2026-12-07.
+  **The paper compiles:** no error, no undefined reference; 27 pages with the comments on
+  and the floats flushed (26 before the two tables changed).
+- **Decided by Omer the same evening and applied:** in Table `tab:frontier` "alone" is
+  shown without its interval, as in Table `tab:hosted-open`, and the model names are on
+  two lines, so the table fits the page at its normal size (no scaling); the lost-traces
+  table has no turn-limit column, its caption says that no lost trace ended there; the
+  clause on "alone" in the caption of Table `tab:hosted-open` now says both measures are
+  as in Table `tab:frontier`; the float map counts 12 full-width tables.
+- **Still open:** a read of what the models object to in valid files (a sample of the
+  stored answers). **Omer's:** the wording of the three captions marked TODO.
+- **The merge of PR #174 is Omer's:** it pushes the paper to Overleaf. If the Overleaf
+  sync fails after the merge, a co-author has edited there: stop and pull.
 
 ## State on 2026-12-06: every hosted run is finished and in the paper
 

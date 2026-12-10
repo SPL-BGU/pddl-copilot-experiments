@@ -3792,6 +3792,136 @@ Output tokens of a trial summed over its requests; all tokens are input and outp
 | Nemotron-3-Nano-30B | Mystery | no tools | 52 | 76 | 1.00 | 728 |  |
 | Nemotron-3-Nano-30B | Mystery | tools | 6 | 60 | 1.00 | 4,335 | 5.95 |
 
+### Added 2026-12-10: tool choice "called" for the frontier runs, how the lost traces ended and the verdict errors of the six hosted open models (frozen outputs, copied; in tex as Table `tab:frontier`, Table `tab:lost-traces` and one bullet under RQ1, branch `claude/ecstatic-rubin-nyms4p`)
+
+Provenance: the two frozen outputs of the hosted runs, read and not recomputed: `hosted_runs.json`
+and `hosted_runs.md` of package `8353f75e…` (the run of 2026-12-04, which holds Runs A, C, D, E and
+B; its cells of A, C, D and E are identical to those of the run of 2026-12-02) and
+`hosted_open_runs.json` and `hosted_open_runs.md` of package `729e7e61…` (the run of 2026-12-05
+that read Runs H, I, J, K and N). No trial was read, no analysis was run again and no frozen file
+was changed. Run letters: B Qwen3.6-35B, H Qwen3.6-27B, I Qwen3.5-35B, J Qwen3.5-122B,
+K Qwen3.5-397B, N Nemotron-3-Nano-30B. Each model is its own corpus: never pooled or ranked.
+
+#### Hosted runs: RQ2, the right tool was called, frontier runs (tool arm)
+
+The field `right_called` of the frozen output: right only plus right with another tool, over the
+classed trials. The counts are those of "Hosted runs: RQ2, which tool was called" above; the
+interval is the output's (domain-cluster bootstrap). Rows of Table `tab:frontier`, column "called",
+from `tools/reanalysis/hosted_runs_tex.py`, which halts unless the share is the share the counts give.
+
+| run | task | right only | right + other | the right tool was called, share of the classed trials [95% interval] |
+|---|---|---|---|---|
+| A | solve | 267 | 26 | 97.7 [93.0, 100.0] |
+| A | validate_domain | 359 | 1 | 100.0 [100.0, 100.0] |
+| A | validate_problem | 599 | 1 | 100.0 [100.0, 100.0] |
+| A | validate_plan | 3000 | 0 | 100.0 [100.0, 100.0] |
+| A | simulate | 300 | 0 | 100.0 [100.0, 100.0] |
+| C | solve | 258 | 11 | 89.7 [79.0, 98.0] |
+| C | validate_domain | 360 | 0 | 100.0 [100.0, 100.0] |
+| C | validate_problem | 598 | 2 | 100.0 [100.0, 100.0] |
+| C | validate_plan | 2550 | 0 | 85.0 [81.3, 88.5] |
+| C | simulate | 295 | 1 | 98.7 [97.3, 99.7] |
+| D | solve | 214 | 17 | 77.0 [65.0, 87.0] |
+| D | validate_domain | 360 | 0 | 100.0 [100.0, 100.0] |
+| D | validate_problem | 414 | 186 | 100.0 [100.0, 100.0] |
+| D | validate_plan | 2869 | 127 | 99.9 [99.7, 100.0] |
+| D | simulate | 296 | 4 | 100.0 [100.0, 100.0] |
+| E | solve | 250 | 36 | 95.3 [92.7, 97.7] |
+| E | validate_domain | 359 | 1 | 100.0 [100.0, 100.0] |
+| E | validate_problem | 600 | 0 | 100.0 [100.0, 100.0] |
+| E | validate_plan | 2947 | 30 | 99.2 [98.6, 99.8] |
+| E | simulate | 300 | 0 | 100.0 [100.0, 100.0] |
+
+#### Hosted open models: verdict errors on the validation tasks
+
+The table "Hosted runs: verdict errors on the validation tasks" of the two frozen outputs, rows
+copied without change (Run B from the output of `8353f75e…`, the others from `729e7e61…`).
+Registered output, not post hoc.
+
+| run | task | arm | valid inputs | called invalid | no verdict | of which error rows | of which over the visible cap | invalid inputs | called valid | no verdict | of which error rows | of which over the visible cap |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B | validate_domain | no tools | 300 | 62 | 0 | 0 | 0 | 60 | 18 | 1 | 0 | 0 |
+| B | validate_domain | tools | 300 | 2 | 0 | 0 | 0 | 60 | 0 | 2 | 0 | 0 |
+| B | validate_problem | no tools | 300 | 32 | 0 | 0 | 0 | 300 | 131 | 0 | 0 | 0 |
+| B | validate_problem | tools | 300 | 6 | 0 | 0 | 0 | 300 | 13 | 12 | 0 | 0 |
+| B | validate_plan | no tools | 1500 | 136 | 21 | 0 | 0 | 1500 | 120 | 22 | 0 | 0 |
+| B | validate_plan | tools | 1500 | 36 | 4 | 0 | 0 | 1500 | 15 | 2 | 0 | 0 |
+| H | validate_domain | no tools | 300 | 199 | 1 | 0 | 0 | 60 | 8 | 0 | 0 | 0 |
+| H | validate_domain | tools | 300 | 0 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
+| H | validate_problem | no tools | 300 | 21 | 0 | 0 | 0 | 300 | 97 | 0 | 0 | 0 |
+| H | validate_problem | tools | 300 | 0 | 0 | 0 | 0 | 300 | 7 | 0 | 0 | 0 |
+| H | validate_plan | no tools | 1500 | 54 | 42 | 0 | 0 | 1500 | 42 | 17 | 0 | 0 |
+| H | validate_plan | tools | 1500 | 30 | 0 | 0 | 0 | 1500 | 0 | 1 | 0 | 0 |
+| I | validate_domain | no tools | 300 | 66 | 1 | 0 | 0 | 60 | 20 | 1 | 0 | 0 |
+| I | validate_domain | tools | 300 | 6 | 1 | 0 | 0 | 60 | 3 | 3 | 0 | 0 |
+| I | validate_problem | no tools | 300 | 32 | 0 | 0 | 0 | 300 | 126 | 1 | 0 | 0 |
+| I | validate_problem | tools | 300 | 2 | 1 | 0 | 0 | 300 | 14 | 11 | 0 | 0 |
+| I | validate_plan | no tools | 1500 | 127 | 32 | 0 | 0 | 1500 | 123 | 18 | 0 | 0 |
+| I | validate_plan | tools | 1500 | 28 | 1 | 0 | 0 | 1500 | 16 | 4 | 0 | 0 |
+| J | validate_domain | no tools | 300 | 171 | 41 | 0 | 0 | 60 | 2 | 9 | 0 | 0 |
+| J | validate_domain | tools | 300 | 0 | 0 | 0 | 0 | 60 | 0 | 1 | 0 | 0 |
+| J | validate_problem | no tools | 300 | 82 | 5 | 0 | 0 | 300 | 110 | 5 | 0 | 0 |
+| J | validate_problem | tools | 300 | 0 | 0 | 0 | 0 | 300 | 21 | 1 | 0 | 0 |
+| J | validate_plan | no tools | 1500 | 115 | 39 | 0 | 0 | 1500 | 79 | 16 | 0 | 0 |
+| J | validate_plan | tools | 1500 | 4 | 0 | 0 | 0 | 1500 | 7 | 0 | 0 | 0 |
+| K | validate_domain | no tools | 300 | 134 | 4 | 0 | 0 | 60 | 14 | 2 | 0 | 0 |
+| K | validate_domain | tools | 300 | 0 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
+| K | validate_problem | no tools | 300 | 60 | 5 | 0 | 0 | 300 | 108 | 1 | 0 | 0 |
+| K | validate_problem | tools | 300 | 1 | 0 | 0 | 0 | 300 | 6 | 9 | 0 | 0 |
+| K | validate_plan | no tools | 1500 | 83 | 30 | 0 | 0 | 1500 | 48 | 20 | 0 | 0 |
+| K | validate_plan | tools | 1500 | 20 | 1 | 0 | 0 | 1500 | 0 | 4 | 0 | 0 |
+| N | validate_domain | no tools | 300 | 137 | 0 | 0 | 0 | 60 | 27 | 0 | 0 | 0 |
+| N | validate_domain | tools | 300 | 39 | 10 | 0 | 0 | 60 | 21 | 5 | 0 | 0 |
+| N | validate_problem | no tools | 300 | 81 | 0 | 0 | 0 | 300 | 129 | 0 | 0 | 0 |
+| N | validate_problem | tools | 300 | 29 | 83 | 0 | 0 | 300 | 57 | 107 | 0 | 0 |
+| N | validate_plan | no tools | 1500 | 1251 | 0 | 0 | 0 | 1500 | 156 | 0 | 0 | 0 |
+| N | validate_plan | tools | 1500 | 118 | 788 | 0 | 0 | 1500 | 23 | 839 | 0 | 0 |
+
+#### Hosted open models: RQ3 on simulate, how the wrong answers ended
+
+The simulate rows of the table "Hosted runs: RQ3, tool right and final answer wrong (tool arm)" of
+the two frozen outputs, copied without change. The other tasks' three main endings are in "Tool
+choice and use of the tool's result" above.
+
+| run | task | trials | tool right | answer wrong | of which over the visible cap | share [95% interval] | how the wrong answers ended | error rows left out |
+|---|---|---|---|---|---|---|---|---|
+| B | simulate | 300 | 259 | 199 | 0 | 76.8 [65.8, 86.7] | format_parse_fail 34; refused for length (no room) 130; stopped at the allowance the window left 16; trajectory_mismatch 19 | 0 |
+| H | simulate | 300 | 293 | 167 | 0 | 57.0 [42.9, 71.3] | format_parse_fail 3; refused for length (no room) 143; stopped at the allowance the window left 20; trajectory_mismatch 1 | 0 |
+| I | simulate | 300 | 257 | 198 | 0 | 77.0 [67.4, 86.1] | format_parse_fail 43; refused for length (no room) 124; stopped at the allowance the window left 15; trajectory_mismatch 16 | 0 |
+| J | simulate | 300 | 290 | 213 | 0 | 73.4 [64.6, 82.5] | format_parse_fail 42; refused for length (no room) 140; stopped at the allowance the window left 18; trajectory_mismatch 13 | 0 |
+| K | simulate | 300 | 294 | 188 | 0 | 63.9 [51.9, 75.5] | format_parse_fail 19; refused for length (no room) 144; stopped at the allowance the window left 19; trajectory_mismatch 6 | 0 |
+| N | simulate | 300 | 80 | 79 | 0 | 98.8 [96.3, 100.0] (k = 14 domains) | format_parse_fail 49; refused for length (no room) 23; stopped at the allowance the window left 2; stopped at the cap with an answer 1; trajectory_mismatch 4 | 0 |
+
+#### Hosted runs: how the lost traces ended, ten models (the rows of Table `tab:lost-traces`)
+
+From `tools/reanalysis/hosted_lost_traces_tex.py`, which reads the two frozen outputs and halts
+unless the endings of a row sum to its wrong answers. The columns group the endings of the frozen
+column "how the wrong answers ended": trace differs = `trajectory_mismatch`; no readable trace =
+`format_parse_fail`; stopped at the cap or no room = "stopped at the cap with an answer", "stopped
+at the cap with no answer", "refused for length (no room)" and "stopped at the allowance the window
+left", summed; turn limit, no answer = "loop exhausted". The four frontier rows are the rows of
+"Hosted runs: RQ3, tool right and final answer wrong" above. No lost trace of any model ended at
+the turn limit. Nemotron-3-Nano-30B reached the limit in 182 of its 300 simulate trials (frozen
+output, "trials that ended at the tool-turn limit"); none of the 79 lost traces counted here is
+one of them, and its tool returned the right trace in 80 trials.
+**Later the same day (Omer):** the column "turn limit, no answer" is not in the tex table, whose
+caption states that it is zero; the generator halts if it is ever not zero. It is kept below as
+the record. In Table `tab:frontier` "alone" is shown without its interval; the intervals are in
+"Hosted runs: RQ2, which tool was called" above.
+
+| model | tool right | answer wrong | share (%) | over the visible cap | trace differs | no readable trace | stopped at the cap or no room | turn limit, no answer |
+|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | 298 | 100 | 33.6 | 50 | 35 | 15 | 0 | 0 |
+| Gemini 3.1 Pro | 292 | 79 | 27.1 | 57 | 0 | 12 | 10 | 0 |
+| Claude Haiku 5.5 | 287 | 143 | 49.8 | 58 | 27 | 51 | 7 | 0 |
+| Claude Sonnet 5.5 | 296 | 148 | 50.0 | 70 | 63 | 12 | 3 | 0 |
+| Qwen3.6-35B | 259 | 199 | 76.8 | 0 | 19 | 34 | 146 | 0 |
+| Qwen3.5-35B | 257 | 198 | 77.0 | 0 | 16 | 43 | 139 | 0 |
+| Qwen3.5-122B | 290 | 213 | 73.4 | 0 | 13 | 42 | 158 | 0 |
+| Qwen3.5-397B | 294 | 188 | 63.9 | 0 | 6 | 19 | 163 | 0 |
+| Qwen3.6-27B | 293 | 167 | 57.0 | 0 | 1 | 3 | 163 | 0 |
+| Nemotron-3-Nano-30B | 80 | 79 | 98.8 | 0 | 4 | 49 | 26 | 0 |
+
 ## Token consumption of the hosted runs — ten models, tools against no tools (added 2026-12-05; post hoc, descriptive, not registered; in tex as Table `tab:tokens` and the subsection Token Consumption, branch `paper/drop-filed-planbench`)
 
 Provenance: `tools/reanalysis/hosted_token_consumption.py` on the stored per-request token
@@ -5198,6 +5328,30 @@ may be added to the abstract without a row here.
 | delivery gap by answer length, both frontier tiers | **≈0 on verdicts, 5 pp on plans, >33 pp on trajectories** | overlay table: vd/vp/vplan delivered vs tool-verified differ by ≤0.1 pp; solve 95 vs 100 = +5.0 both tiers; simulate Sonnet ⟨49, 62⟩ vs 99 (37–50), Haiku ⟨52, 64⟩ vs 97 (33–45) | any frontier simulate delivered *point* |
 | PlanBench obfuscated (Mystery) benchmark, without → with tools | **0 → 72%** | `verify_promotion.py` ALL CHECKS PASS: NT 0/600, WT 431/600 = 71.8 [68.1, 75.3] | clean WT 69.7 (last-attempt) |
 | scale clause (in the abstract since `b045f07`, after the PlanBench sentence) | **273,600 trials, five open-weight models, two corpora, anonymized domains as the contamination control** | Corpus scale block; advisor recommendation in paper_notes 2026-09-18 | 227k; "seven models"; any wording that folds in the 16,720 frontier trials |
+
+## Benchmark fixtures — counts on the files under `domains/` (added 2026-12-10; counted for the review of that day; in tex as bullets in Tasks and Test Items and Scope of the Claims)
+
+Provenance: counted on the 1,240 fixture files of this repository on 2026-12-10 (one-off
+script in the session; file comparison by content, plan length by non-comment lines). No
+model output is involved and no grade changes. The per-trial counts beside them are the
+registered tables of the hosted frontier block above.
+
+| figure | value | do NOT quote |
+|---|---|---|
+| valid-plan files that are distinct | **101 of 500**: the five `pNN_v1..v5.plan` of a problem hold the same plan in 99 of the 100 problems; one barman problem has two distinct plans. Classical domains included, though `domains/README.md` describes three planner strategies for them | "five different valid plans per problem"; "3,000 distinct validate_plan items" |
+| broken-plan files that are distinct | **500 of 500** | |
+| problems that are distinct | 100 of 100 (no duplicate `pNN.pddl` in a domain) | |
+| invalid domains, by fault | **13 of 20** have an unbalanced parenthesis; **7 of 20** use a predicate that is not declared (barman, depots, rovers, counters, depot, farmland, sailing). One invalid domain per domain | "semantic domain faults" |
+| invalid problems | five per domain, all changes of `p01.pddl` (the generator's six rules, `domains/README.md`) | |
+| length of the first valid plan (`pNN_v1.plan`), 100 problems | 2 to 110 actions, **median 11.5**; 11 problems over 40 actions | as the planner's plan length in a given run (the run's plan can differ, ISS-029) |
+| validate_domain trials per arm | 360 = **300 valid-input** (the valid domain once per problem, three wordings) **+ 60 invalid-input** (table "Hosted runs: verdict errors on the validation tasks"; `pddl_eval/runner.py`, the negative-domain job is emitted once per wording) | "360 domains" |
+
+- **Reading that the review of 2026-12-10 got wrong and the frozen table corrects:** the
+  frontier models' unaided misses on validate_domain are valid inputs called invalid (GPT
+  81 of 300, Gemini 26, Haiku 31, Sonnet 1), not invalid inputs let through (4, 0, 7, 0 of
+  60). So they are not explained by a lenient reading of the parenthesis faults.
+- **Not computed:** the same split for the six hosted open models (their frozen output is
+  outside the repository), and what the models object to in the valid files.
 
 ## Corpus scale
 
