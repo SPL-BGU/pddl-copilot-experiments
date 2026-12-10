@@ -5199,6 +5199,30 @@ may be added to the abstract without a row here.
 | PlanBench obfuscated (Mystery) benchmark, without → with tools | **0 → 72%** | `verify_promotion.py` ALL CHECKS PASS: NT 0/600, WT 431/600 = 71.8 [68.1, 75.3] | clean WT 69.7 (last-attempt) |
 | scale clause (in the abstract since `b045f07`, after the PlanBench sentence) | **273,600 trials, five open-weight models, two corpora, anonymized domains as the contamination control** | Corpus scale block; advisor recommendation in paper_notes 2026-09-18 | 227k; "seven models"; any wording that folds in the 16,720 frontier trials |
 
+## Benchmark fixtures — counts on the files under `domains/` (added 2026-12-10; counted for the review of that day; in tex as bullets in Tasks and Test Items and Scope of the Claims)
+
+Provenance: counted on the 1,240 fixture files of this repository on 2026-12-10 (one-off
+script in the session; file comparison by content, plan length by non-comment lines). No
+model output is involved and no grade changes. The per-trial counts beside them are the
+registered tables of the hosted frontier block above.
+
+| figure | value | do NOT quote |
+|---|---|---|
+| valid-plan files that are distinct | **101 of 500**: the five `pNN_v1..v5.plan` of a problem hold the same plan in 99 of the 100 problems; one barman problem has two distinct plans. Classical domains included, though `domains/README.md` describes three planner strategies for them | "five different valid plans per problem"; "3,000 distinct validate_plan items" |
+| broken-plan files that are distinct | **500 of 500** | |
+| problems that are distinct | 100 of 100 (no duplicate `pNN.pddl` in a domain) | |
+| invalid domains, by fault | **13 of 20** have an unbalanced parenthesis; **7 of 20** use a predicate that is not declared (barman, depots, rovers, counters, depot, farmland, sailing). One invalid domain per domain | "semantic domain faults" |
+| invalid problems | five per domain, all changes of `p01.pddl` (the generator's six rules, `domains/README.md`) | |
+| length of the first valid plan (`pNN_v1.plan`), 100 problems | 2 to 110 actions, **median 11.5**; 11 problems over 40 actions | as the planner's plan length in a given run (the run's plan can differ, ISS-029) |
+| validate_domain trials per arm | 360 = **300 valid-input** (the valid domain once per problem, three wordings) **+ 60 invalid-input** (table "Hosted runs: verdict errors on the validation tasks"; `pddl_eval/runner.py`, the negative-domain job is emitted once per wording) | "360 domains" |
+
+- **Reading that the review of 2026-12-10 got wrong and the frozen table corrects:** the
+  frontier models' unaided misses on validate_domain are valid inputs called invalid (GPT
+  81 of 300, Gemini 26, Haiku 31, Sonnet 1), not invalid inputs let through (4, 0, 7, 0 of
+  60). So they are not explained by a lenient reading of the parenthesis faults.
+- **Not computed:** the same split for the six hosted open models (their frozen output is
+  outside the repository), and what the models object to in the valid files.
+
 ## Corpus scale
 
 | figure | **quote this** | provenance | do NOT quote |

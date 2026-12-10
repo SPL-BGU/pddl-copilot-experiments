@@ -2436,3 +2436,45 @@
 - **A trial review and a trial plan were produced** with the two skills on the outline of
   2026-12-10 (session scratch files, not in the repository). Their findings are not verified
   and nothing in the paper was changed on their account.
+
+## 2026-12-10 (later) — The outline reviewed as an ICAPS submission; the chosen fixes applied as bullets
+
+- **Instruction (Omer):** review the outline with `/icaps-reviewer`, plan with
+  `/icaps-revision-strategist`, stop for his choice, then apply the chosen items as bullets
+  and structure only. No paragraphs, nothing trimmed, no note macro touched, every number
+  checked against `NUMBERS.md`, post hoc analyses labelled, no corpora pooled.
+- **The review's verdict:** borderline for the main track (0, leaning to weak reject as it
+  stands). The measurement of "tool right, answer wrong" and the statistics are the
+  strengths. The risks: the tracing result is not separated from the interface (the
+  simulator's notation, the answer cap, the window); on the checking tasks the tool is also
+  the answer key; the motivation for a model in the loop is not stated; the floats do not
+  fit 8 pages; the note macros and the second abstract would print.
+- **Decided (Omer, 2026-12-10): apply all recommended items,** A to H and J to N. Item I
+  (the "called" column in Table frontier) is his: the generator's inputs are outside the
+  repository. The table of items and where each went: `paper_outline.md`, section 14.
+- **No new run and no new analysis.** Every number added is one already frozen in
+  `NUMBERS.md`, or a count on the fixture files (new block "Benchmark fixtures").
+- **Bottom lines that the bullets now carry:**
+  - The tracing result is a result about this interface. With tools, 29 to 44 of a frontier
+    model's 300 answers hold every state right and are wrong by the length rule alone; an
+    answer that starts right rarely goes wrong later (1 to 8 of 300). Post hoc, descriptive.
+  - "Valid" is what the tool suite's validator accepts; with tools the checking tasks
+    measure calling and carrying. VAL agrees on 1,731 of 1,732 plans and reads domain and
+    problem files more leniently.
+  - The frontier models' unaided misses on checking are valid files called invalid (GPT: 81
+    of 300 valid domains; 4 of 60 invalid ones let through). The review had guessed the
+    opposite; the frozen table decided it.
+  - The five valid-plan files of a problem hold one plan (101 distinct of 500). The
+    intervals are by domain and stand; the trial counts are not counts of distinct items.
+  - A frontier trial is one request at default temperature; the spread over the three
+    wordings is what the runs give, and it is not run-to-run variation.
+  - The registered simulate grade stays the headline; the `total-cost` reading is post hoc.
+- **The abstract and the title were not edited.** The three open wording points are
+  corrections of the kind the call allows after the abstract deadline.
+- **Not done:** a LaTeX compile (none installed in the session); an Overleaf pull before
+  the edit (no token in the session). The reference check ran: no entry flagged as not
+  existing.
+- **Open with Omer:** the body and supplement map; the checklist before submission; the
+  reproducibility list; item I; the rows of the proposed lost-traces table; the verdict
+  split for the hosted open models.
+

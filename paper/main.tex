@@ -118,6 +118,48 @@
 % smaller models, the steered prompt and the breakdown by problem size.
 % =====================================================================
 
+% =====================================================================
+% REVIEW OF 2026-12-10 (simulated ICAPS review and revision plan; items A to H and J to N
+% applied to this outline on Omer's word, item I is his). Bullets added by it are marked
+% "(review 2026-12-10)". Nothing was removed and no note macro was touched. Record:
+% development/paper_notes_discussions.md, 2026-12-10; development/paper_outline.md, section 14.
+%
+% BEFORE SUBMISSION (item E). A paper that names an author, or that has content other than
+% references on page 9, is rejected without review.
+%   [ ] Comment out \addcommentstrue: the note macros print "Omer", "Roni", "Yarin", "Shahaf".
+%   [ ] One abstract. There are two abstract environments below (Omer's of 2026-12-06 and the
+%       earlier one that carries Roni's notes).
+%   [ ] Make \outlineflush empty.
+%   [ ] The group's earlier study (benyamin2025copilot, Background): cite in the third person
+%       or leave out (Yarin's note). Omer and Yarin decide.
+%   [ ] Benchmark files for the supplement: domains/README.md names that study, pull requests
+%       and local paths; it needs an anonymous copy. One upstream author line stands in the
+%       sailing files (public benchmark; keep or strip, Omer).
+%   [ ] The tool suite's name and any repository link: anonymous in the paper and supplement.
+%   [ ] Reference check (uvx paper-preflight check paper/, run 2026-12-10): no entry flagged as
+%       not existing; the title of valmeekam2025o1tmlr differs from the arXiv record (the
+%       TMLR title; the entry's own note explains it); Unified Planning is not in refs.bib yet.
+%   [ ] Compile: no LaTeX was available in the session of 2026-12-10, so the page count is
+%       not known.
+%
+% PROPOSED BODY AND SUPPLEMENT MAP (item D; a proposal for Omer, nothing is moved or deleted).
+% The outline holds 11 full-width tables and 4 full-width figures; 8 pages cannot hold them.
+% Reviewers need not read the supplement, so a claim in the body needs its support in the body.
+% Page costs are estimates from row counts.
+%   Body (about 3.3 pages of floats):
+%     tab:tasks (0.15 page); fig:hosted-by-task (0.35); tab:frontier (0.45);
+%     tab:hosted-open (0.65); tab:pb-frontier (0.45); tab:rq1-matched (0.2; the local models'
+%     solve and simulate, three arms); the proposed table of how the lost traces ended (RQ3,
+%     0.25); the data-sources table of Grading and Statistics (0.15); tab:rq2-choice or
+%     tab:rq3-lost for the local block if room (0.35 each).
+%   Supplement, each with its figures kept as bullets in the body:
+%     tab:tokens (50 rows), tab:rq1-verdicts with fig:rq1-verdicts, tab:rq1-solve with
+%     fig:rq1-solve, tab:rq1-simulate with fig:rq1-simulate, and whichever of tab:rq2-choice
+%     and tab:rq3-lost does not fit.
+%   Alternative if the body is still over: fig:hosted-by-task and the two rate tables show the
+%     same rates; the tables could keep only the difference, right-tool and tool-right columns.
+% =====================================================================
+
 \begin{abstract}
 We compare ten large language models (LLMs), four frontier and six open-weight, with and without access to deterministic planning tools. Across 20 PDDL domains, we test five tasks: domain checking, problem checking, plan validation, plan generation, and plan simulation. We also test natural-language plan generation separately on PlanBench.
 
@@ -165,6 +207,12 @@ Our results show ..}
 %        3 and 2 calls in 1,200 trials, the other two none.
 %     3. "those that do improve": Qwen3.6-27B in both PlanBench domains; Qwen3.5-397B on Mystery
 %        (+39.5), with no difference shown on Blocksworld.
+%   (review 2026-12-10, item K) The abstract was submitted on 2026-12-07. ICAPS allows minor
+%   changes after that date: clarifications and corrections that keep the topic and the
+%   contribution. The three points above are corrections of that kind. The abstract also
+%   states two things the Introduction did not list: the token count and the next experiment
+%   (the interface does the conversion). Bullets for both were added to the Introduction and
+%   the Conclusion.
 % The values behind the statements of the earlier abstract, for
 % reference (development/NUMBERS.md; each block is its own corpus, so a range is over the models of one block).
 %   frontier, no tools, valid plan: 98.0--99.7; plan verdict right: 97.1--99.5
@@ -187,6 +235,12 @@ Our results show ..}
   \omer{ium uncertain what gaps to focus. im thinking about the fixed loop vs decision making.
 perhaps taalk about the recent vs latest frontiuer models evaluation }
 \omer{ latest frontier models needs a more recent unfamilliar benchmark then planbech. maybe i can set it up quickly to show it.}
+  \item (review 2026-12-10) Why a model in the loop at all, when the planner solves every problem here in seconds:
+  \begin{itemize}
+    \item People reach planners and validators through general assistants and agents. There the model, not a fixed pipeline, decides whether to call a tool and what to do with its result.
+    \item Prior work on LLMs with planners fixes the call inside the flow (Background); the decision and the hand-back are not measured.
+    \item The reference point: a fixed pipeline that always calls the right tool and returns its output unchanged is right by construction on these items (the planner solves all 100 problems; the validator and the simulator are the answer key). The paper measures what is lost between that pipeline and the answer an agent delivers.
+  \end{itemize}
   \item The three questions: RQ1 (benefit), RQ2 (choice), RQ3 (use).
   \item What is measured: the delivered answer; five tasks; with and without tools; ten models reached through one API route on the same trials (four frontier, six open-weight served by a host); three smaller open-weight models run locally as a supporting block.
   \item Contributions, one finding per question:
@@ -194,11 +248,13 @@ perhaps taalk about the recent vs latest frontiuer models evaluation }
     \item RQ1: a correct tool helps only as far as the model calls it and carries its result into the answer; how far depends on the task.
     \begin{itemize}
       \item Checking (the three validation tasks): when a model calls the validator and then answers, its verdict is right. The five hosted Qwen models: 94.8--100.0\% right with tools against 38.1--94.8\% alone; GPT and Haiku gain on domain and problem validation; Nemotron-3-Nano-30B is the exception (it calls the tool and keeps calling until the turn limit: 41.1--79.2\% right with tools); plan-verdict errors fall for the two local Qwen models.
-      \item Planning: the tools add where the model is weak alone and calls the planner. Frontier models: 98.0--99.7\% alone, nothing added. Hosted Qwen models (68.3--86.3\% alone): tools ahead for two of five. Hosted Nemotron-3-Nano-30B: 0.3\% alone, 22.7\% with tools. Smaller local models: a valid plan in 79--95\% of trials against 41--68\% alone. On PlanBench, where the task is in words, four of the six hosted open models do not call the planner and gain nothing; the two that call gain (Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\%).
+      \item Planning: the tools add where the model is weak alone and calls the planner. Frontier models: 98.0--99.7\% alone, nothing added. Hosted Qwen models (68.3--86.3\% alone): tools ahead for two of five. Hosted Nemotron-3-Nano-30B: 0.3\% alone, 22.7\% with tools. Smaller local models: a valid plan in 79--95\% of trials against 41--68\% alone. (79--95\% spans both tool wordings; the plain wording alone is 79.3--94.0\%.) On PlanBench, where the task is in words, four of the six hosted open models do not call the planner and gain nothing; the two that call gain (Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\%).
       \item Tracing: the tools do not help; no model in any block does better with them, because a long result mostly does not reach the answer.
+      \item (review 2026-12-10) Scope of the tracing finding: it is about this interface. The simulator answers in its own notation, the answer must be converted and written out in full, and it is written under an answer cap and (open models) a 16{,}384-token window. Not a statement about simulators in general (RQ3, how the lost traces ended).
     \end{itemize}\omer{Not up to date. we wait till tomorrow to recieve a full open models results and update it to the latest trials that ran on stable environment}
     \item RQ2: a model that calls picks the right tool; \emph{whether} it calls is what varies, in the frontier and the hosted open models alike; one added sentence moves it (local models; Gemma-26B: 20.0\% $\to$ 93.1\%).
     \item RQ3: verdicts reach the answer, plans mostly do, state traces mostly do not. The same order in every block (right traces lost: 27.1--50.0\% frontier, 57.0--98.8\% hosted open, 69.9--91.2\% local).
+    \item (review 2026-12-10; the abstract states this) Cost in tokens, post hoc: with tools the frontier models think less, and a trial still uses 2.1--9.7 times the tokens of an unaided one, because every request sends the conversation again (Token Consumption).
   \end{itemize}
   \item Optional: a small schematic of question $\to$ tool call $\to$ tool result $\to$ final answer (also a map of the Results).
 \end{itemize}
@@ -229,6 +285,21 @@ Planetarium (zuo2025planetarium): a file that passes a check can still be wrong.
   \item Five tasks: solve, validate\_domain, validate\_problem, validate\_plan, simulate (Table~\ref{tab:tasks}).
   \item 20 domains $\times$ 5 problems; valid and broken plans per problem.
   \item Constraint: the planner solves every problem when called (0.15--22.3\,s), so the paper measures everything \emph{around} the planner, not problems a planner cannot solve.
+  \item (review 2026-12-10) Size of the problems: reference plans of 2 to 110 actions, median 11.5; 11 of the 100 are longer than 40 actions (counted on the first valid plan of each problem in the benchmark files).
+  \item (review 2026-12-10) What ``valid'' means: a domain, problem or plan is valid when the tool suite's validator accepts it. The answer key is the tools' own output. So on the three checking tasks a right answer with tools means the model passed on the tool's verdict; what these tasks measure with tools is calling and carrying, not judging.
+  \item (review 2026-12-10) The answer key against VAL \citep{howey2004val} (checked 2026-10-27, on the fixture plans and on the solve plans of the October run): 1{,}731 of 1{,}732 plans get the same verdict. On domain and problem files VAL reads more leniently (it accepts a stray closing parenthesis after the definition and a missing goal): same verdict on 184 of 238 files; VAL accepts all 120 valid files and rejects all 64 invalid files whose fault is inside the definition.
+  \item (review 2026-12-10) The invalid items, by how they were made:
+  \begin{itemize}
+    \item Invalid domains: one per domain. 13 of the 20 have an unbalanced parenthesis; 7 use a predicate that is not declared.
+    \item Invalid problems: five per domain, each a change of the domain's first problem (missing goal, undeclared object or predicate, unbalanced parenthesis, missing objects or initial state).
+    \item Broken plans: five per problem, each a change of the valid plan (actions dropped from the end, one action removed, two arguments swapped, one action repeated).
+  \end{itemize}
+  \item (review 2026-12-10) Repeated items, to state:
+  \begin{itemize}
+    \item validate\_plan: each problem has five valid-plan files, and they hold the same plan. Of the 500 valid-plan files 101 are distinct (all 500 broken-plan files are). The 1{,}500 valid-plan trials of an arm are one plan per problem (two for one barman problem) under three wordings, each shown five times.
+    \item validate\_domain: 360 trials per arm are 300 with the valid domain (shown once per problem of the domain, three wordings) and 60 with the invalid one.
+    \item The intervals are a bootstrap over the 20 domains, so repeated items do not narrow them. The trial counts are not counts of distinct items.
+  \end{itemize}
 \end{itemize}
 \begin{table}[t]
 \centering
@@ -257,7 +328,25 @@ task has a single relevant, correct-by-construction tool per instance
   \item Hosted open-weight models (served by a host through the same route, not on our cluster): Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B and Nemotron-3-Nano-30B; thinking off, temperature 0, a 16{,}384-token window; the host does not state the build or the precision.
   \item Local models, a supporting block: Qwen3.5-9B, Gemma-26B, Qwen3.6-35B; served on our cluster; thinking off; 16{,}384-token window; Gemma-26B and Qwen3.6-35B are 4-bit quantized.
   \item No model is pooled with or ranked against another.
+  \item (review 2026-12-10) The conditions differ between the blocks, stated here before any table: frontier models with thinking on at the provider's default temperature; open-weight models with thinking off at temperature 0; different caps. No comparison across blocks is made.
+  \item (review 2026-12-10) One request per trial. A frontier trial is one sample at the provider's default temperature; no trial was repeated. What the runs give on spread: the three wordings, which are different prompts and not repeats. Right answers per wording (of 100 on solve and simulate, of 120 on validate\_domain; descriptive):
+  \begin{itemize}
+    \item solve, both arms, all four frontier models: 94 to 100.
+    \item validate\_domain, no tools: GPT 90 to 93; Gemini 109 to 114; Haiku 104 to 112; Sonnet 119 to 120.
+    \item simulate, no tools: GPT 66 to 74; Gemini 63 to 67; Haiku 43 to 55; Sonnet 53 to 59.
+    \item simulate, with tools: GPT 56 to 72; Gemini 70 to 73; Haiku 36 to 54; Sonnet 36 to 59. The second wording is the lowest of the three for GPT, Haiku and Sonnet.
+  \end{itemize}
   \item Reproducibility (asked by ICAPS): GPU, serving software and version, tool-suite commit, validator release, model identifiers.
+  \item (review 2026-12-10) What the call asks for in the main paper, as a list to fill. Known:
+  \begin{itemize}
+    \item Query dates: every frontier request on 2026-12-02 (UTC), single-task and PlanBench; the hosted open-weight runs from 2026-12-02 to 2026-12-05.
+    \item Open-weight settings: thinking off, temperature 0, 16{,}384-token window, answer cap of 8{,}192 tokens on solve and 6{,}144 on the other tasks.
+    \item Frontier settings: provider default temperature and thinking, up to 16{,}384 thinking tokens per response, a cap on the visible answer.
+    \item At most ten rounds of tool calls per trial; a trial that reaches the limit has no answer.
+    \item The planner's time per problem: 0.15--22.3\,s.
+  \end{itemize}
+  \item (review 2026-12-10) Still to fill (Omer): the exact model identifier sent to the API for each of the ten models; the value of the frontier cap on the visible answer; the date of the open models' PlanBench runs; the gateway and the host, described without naming the authors; versions of the planners (classical and numeric), of Unified Planning and of VAL; the commit of the tool suite and of the harness; the time limit of a planner call; the hardware and serving software of the local models; where the prompts and the tool descriptions are (supplement, with a short summary here).
+  \item (review 2026-12-10) Availability statement, one sentence: benchmark files, prompts, tool descriptions and per-trial results in an anonymous archive.
 \end{itemize}
 
 \subsection{The Three Arms}
@@ -272,6 +361,7 @@ task has a single relevant, correct-by-construction tool per instance
   \item What counts: the final delivered answer, graded the same way in every arm (solve: plan passes the validator; simulate: trace equals the reference; validation: right verdict).
   \item Paired differences on the same trial; 95\% intervals by bootstrap over the 20 domains; no pooling across models.
   \item One known gap in the simulate reference: the five parking problems define \texttt{total-cost} (value 0, never changed) and the reference trace, which is the simulator's output, does not list it; an answer that lists it is graded wrong (15 of 300 trials per arm). Graded with it ignored, every tools-minus-no-tools difference on simulate moves toward the no-tools arm or stays ($0.0$ to $-4.3$ points; post hoc). Reported figures use the registered grade.
+  \item (review 2026-12-10) Why the registered grade stays the headline: it was fixed before any answer was read, and the other grade was chosen after. What changes under the other grade (post hoc; no test and no Holm adjustment on it): the interval falls below zero for GPT ($-5.7$ $[-9.7, -2.0]$; registered $-4.3$ $[-9.0, +0.7]$) and for Sonnet ($-11.0$ $[-15.3, -6.7]$; registered $-7.3$ $[-15.0, +3.3]$). No model has tools ahead under either grade.
   \item Small table of data sources: the API runs (frontier, hosted open; the lead of RQ1 to RQ3), PlanBench with the same ten models, and for the local models the matched run (solve, simulate) and the October run (validation tasks, tool choice, use of the result); trial counts and dates.
   \item One pointer sentence: earlier runs, the earlier no-tools prompt fault and all registered deviations are in the supplement.
 \end{itemize}
@@ -285,11 +375,14 @@ task has a single relevant, correct-by-construction tool per instance
   \item A correct tool helps only as far as the model calls it and carries its result into the answer. How far depends on the task, in three parts: checking, planning, tracing.
   \item Checking (the three validation tasks), the five hosted Qwen models: tools ahead for all five on all three tasks, holding after Holm; validate\_domain $+20.8$ to $+61.7$, validate\_problem $+18.5$ to $+30.0$, validate\_plan $+4.1$ to $+8.4$; with tools 94.8--100.0\% right against 38.1--94.8\% alone.
   \item Checking, frontier models: gains where the model errs alone. Holding after Holm: GPT validate\_problem $+11.2$; Haiku validate\_domain $+10.6$ and validate\_problem $+5.8$. Interval excludes zero but not after Holm: GPT validate\_domain $+22.8$; Gemini validate\_domain $+7.2$; Sonnet validate\_problem $+1.5$. On validate\_plan they are right in 97.1--99.5\% alone. With tools 97.4--100.0\% right on the three tasks.
+  \item (review 2026-12-10) Checking, frontier models, which way they err alone: mostly a valid file called invalid. Valid inputs called invalid, of 300: validate\_domain GPT 81, Gemini 26, Haiku 31, Sonnet 1; validate\_problem GPT 64, Gemini 7, Haiku 16, Sonnet 0. Invalid inputs called valid: validate\_domain 4, 0, 7 and 0 of 60; validate\_problem 3, 3, 24 and 12 of 300. With tools no valid input is called invalid by any of the four on either task.
+  \item (review 2026-12-10) To do, not computed: the same split for the six hosted open-weight models, and what the models object to in the valid files (a sample of the answers to read). Both need the stored answers, which are not in the repository.
   \item Checking, Nemotron-3-Nano-30B, the exception: tools ahead on validate\_domain only ($+24.7$ $[+7.5, +40.6]$; 54.4 $\to$ 79.2\%). On validate\_problem the unaided arm is ahead ($-11.0$ $[-21.2, -1.2]$, not after Holm; 65.0 $\to$ 54.0\%); on validate\_plan no difference shown ($-12.0$ $[-26.7, +3.0]$; 53.1 $\to$ 41.1\%). It calls the right validator (94.5--100\% of trials) and then keeps calling tools until the turn limit (RQ3).
   \item Planning (solve), the five hosted Qwen models (68.3--86.3\% alone): tools ahead, holding after Holm, for Qwen3.5-122B ($+16.7$ $[+8.3, +26.3]$) and Qwen3.6-27B ($+13.0$ $[+4.7, +23.0]$); no difference shown for the other three ($+4.7$ to $+7.3$, intervals reaching zero).
   \item Planning, Nemotron-3-Nano-30B: 0.3\% alone (1 of 300), 22.7\% with tools; tools ahead ($+22.3$ $[+12.0, +34.0]$, holding after Holm). Alone, 88 of its 300 answers hold action definitions or other PDDL text in place of a plan; read generously, 4 of them would be valid plans (audited, post hoc).
   \item Planning, frontier models (98.0--99.7\% alone): no difference shown for any ($-3.3$ to $+0.0$); the same on PlanBench (96.0--100.0\% alone; Table~\ref{tab:pb-frontier}).
   \item Tracing (simulate): no model has tools ahead. Alone, 48.0--70.3\% (frontier), 32.3--40.7\% (hosted Qwen models) and 2.3\% (Nemotron). The unaided arm is ahead for Qwen3.6-35B ($-10.3$) and Qwen3.5-35B ($-11.7$), holding after Holm, and for Nemotron ($-2.0$ $[-3.7, -0.7]$, not after Holm); no difference shown for the other seven.
+  \item (review 2026-12-10) Tracing, what the finding is about: this interface (the tool's notation, the conversion, the answer cap, the window), with the causes counted in RQ3.
   \item Simulate, frontier answers over the visible cap (counted wrong), no tools / tools, of 300: GPT 66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72.
   \item Where the tools add most to planning: the smaller local models (Local Models below).
 \end{itemize}
@@ -459,6 +552,8 @@ models or against the open-weight models run on our cluster.}
   \item What varies is whether it calls. No call in 350 and 363 of 3{,}000 validate\_plan trials and in 40 and 50 of 300 solve trials for the two 35B models; in 450 of 3{,}000 validate\_plan trials for Gemini. On PlanBench Blocksworld Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, both at 100.0\% right.
   \item On solve the models call more than they need: hosted Qwen models, the right planner in 72.0--94.7\% of trials and alone in 12.0--27.0\%. Nemotron adds other tools on four tasks (the right tool alone in 8.3--58.5\% of trials outside validate\_domain).
   \item One added sentence moves the calling: measured on the local models only (Gemma-26B plan validator 20.0 $\to$ 93.1\%; Local Models below). The API runs used the plain wording.
+  \item (review 2026-12-10) Frontier models, the classes behind ``exactly the right tool'' on solve, of 300: no call GPT 0, Gemini 19, Haiku 22, Sonnet 9; the right planner alone 267, 258, 214, 250; the right planner with another tool 26, 11, 17, 36; only another tool 7, 12, 47, 5.
+  \item (review 2026-12-10) To do (Omer; the generator's inputs are outside the repository): the two tables measure choice differently. Table~\ref{tab:frontier} shows ``exactly the right tool''; Table~\ref{tab:hosted-open} shows ``called'' and ``alone''. Add the ``called'' column to Table~\ref{tab:frontier} so that ``a model that calls, calls the right tool'' is read from the same column in both.
   \item The columns are in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}.
 \end{itemize}
 
@@ -471,9 +566,34 @@ models or against the open-weight models run on our cluster.}
   \item Nemotron-3-Nano-30B loses more at every size: verdicts 2.4\% (validate\_domain), 28.4\% (validate\_problem) and 35.8\% (validate\_plan); plans 50.7\%; traces 98.8\% (79 of 80).
   \item A third way to lose a correct result, beside the window and the conversion: not stopping. With the right verdict returned, Nemotron goes on calling tools until the ten-turn limit and gives no answer (5 of its 7 lost verdicts on validate\_domain, 107 of 128 on validate\_problem, 597 of 688 on validate\_plan; 41 of 70 lost plans).
   \item Hosted Qwen models: 124--144 of the lost traces per model ended with no room left in the 16{,}384-token window. Frontier models ran without that window and still lose 27.1--50.0\% of the right traces (50--72 of 300 tool-arm answers over the visible cap).
+  \item (review 2026-12-10) How the lost traces ended, frontier models (the trials with a right tool result and a wrong answer; GPT 100, Gemini 79, Haiku 143, Sonnet 148):
+  \begin{itemize}
+    \item Answer over the visible cap: 50, 57, 58, 70.
+    \item A trace that differs from the reference: 35, 0, 27, 63.
+    \item No trace that the grader can read: 15, 12, 51, 12.
+    \item Stopped at the cap or no room left: 0, 10, 7, 3.
+  \end{itemize}
+  \item (review 2026-12-10; post hoc, a description of the stored answers, not a score) All 300 tool-arm answers of a frontier model, GPT / Gemini / Haiku / Sonnet:
+  \begin{itemize}
+    \item Every state right and the answer over the visible cap, so wrong by the length rule alone: 44 / 36 / 29 / 35.
+    \item The first state already differs from the reference: 41 / 12 / 47 / 74; of them in the numeric values alone 41 / 11 / 29 / 53.
+    \item The first state right and a later one wrong: 1 / 8 / 3 / 6.
+    \item Ends early with every state so far right: 1 / 25 / 10 / 20. No readable trace: 15 / 3 / 67 / 17.
+  \end{itemize}
+  \item (review 2026-12-10; post hoc) Hosted Qwen models with tools: 150--194 of 300 answers hold no readable trace.
+  \item (review 2026-12-10) What follows for the claim: the trace is lost at the writing-out (length, conversion, the first state's numeric values), rarely in the middle of a trace. A statement about this interface; the experiment in which the interface does the conversion was not run (Conclusion).
+  \item (review 2026-12-10) Proposed small table (rows to come from a generator, not typed by hand; layout in a comment below).
   \item The same order in the local models (at most 1.7\% / 4.7--13.4\% / 69.9--91.2\%), where the two causes were examined: the window, and the conversion of the tool's notation (Local Models below).
   \item The columns are in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}.
 \end{itemize}
+
+% PROPOSED TABLE (review 2026-12-10, item A): how the lost traces ended. One row per API model.
+% Columns: model | tool right (n) | answer wrong (n, %) | over the visible cap | trace differs |
+% no readable trace | stopped at the cap or no room | did not stop (Nemotron).
+% Source for the frontier rows: NUMBERS.md, "Hosted runs: RQ3, tool right and final answer
+% wrong", column "how the wrong answers ended" (output of the frozen analysis). The same
+% column for the six open models is in the open models' frozen output. Rows by a generator
+% under tools/reanalysis/, on Omer's machine. About 0.25 page.
 
 \subsection{Token Consumption}
 \label{sec:tokens}
@@ -638,6 +758,9 @@ Qwen3.6-35B & no-tools & $8.5$ {\scriptsize$[3.8,\,13.6]$} & $7.8$ {\scriptsize$
 \bottomrule
 \end{tabular}
 % TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
+% TODO(Omer) (review 2026-12-10, item G): "Each problem contributes five valid and five broken
+% plans" needs your rewording. The five valid-plan files of a problem hold the same plan
+% (101 distinct files of 500); the five broken ones differ.
 \caption{RQ1, plan verdicts on \emph{validate\_plan} (delivered final answers,
 \emph{think}=off). Each problem contributes five valid and five broken plans. False
 negatives are valid plans the model rejected, as a share of the valid plans; false
@@ -758,6 +881,7 @@ hold between $36$ and $81$ trials.}
   \item Both arms degrade with trace length; beyond 40 actions no arm delivers an exact trace.
   \item With tools, about half the final turns had no room left in the window (pointer to RQ3); unaided, many answers stop at the output cap.
   \item The grade is the exact trace, as in every other simulate figure of the paper (no partial credit).
+  \item (review 2026-12-10) To state: Table~\ref{tab:rq1-simulate} and Figure~\ref{fig:rq1-simulate} use 94 of the 100 problems (282 trials per row). Six are left out (the five barman problems and one gripper problem) because the plan in the run's prompt was not the plan of the answer key. The rates of Table~\ref{tab:rq1-matched} use all 300 trials, and the API runs use all 100 problems.
   % NOTE (2026-12-07, Omer): the per-state scores (share of states right, strict and lenient) left this
   % table and figure. They are kept as a separate analysis for a later discussion of how far into a
   % trace an answer stays right; for the hosted runs see NUMBERS.md, block "Hosted simulate, the
@@ -990,6 +1114,10 @@ Nano-30B & Mystery & $0.3$ {\scriptsize$[0.1,\,1.2]$} & $0.3$ {\scriptsize$[0.1,
 \bottomrule
 \end{tabular}
 % TODO(Omer): caption is factual and minimal; the wording of the conditions is yours.
+% NOTE (review 2026-12-10, item N): the label tab:pb-frontier now covers ten models, and this
+% table's intervals are Wilson intervals on the instances while the other tables use a
+% bootstrap over domains (PlanBench has two domains). One clause in the caption or in
+% Grading and Statistics should say why.
 \caption{PlanBench plan generation with the four frontier models and the hosted
 open-weight models, tools against matched
 no tools \citep{valmeekam2023planbench}. Cells are the percentage of the $600$ instances
@@ -1014,6 +1142,8 @@ against each other.}
   \item Where tools help most (short outputs: verdicts, plans) and where not (long outputs: traces). The order is the same in all three blocks.
   \item In the frontier block a model that skips the tool is still right, and a right trace is still lost in 27.1--50.0\% of trials.
   \item For discussion (post hoc): with tools the long-thinking frontier models think far less for the same score (output-cap note).
+  \item (review 2026-12-10) Against a fixed pipeline: a pipeline that always calls the tool and returns its output is right on every item here. The agent falls short of it in two places, not calling and not carrying. That gap is what the paper measures.
+  \item (review 2026-12-10) The tracing result is about the interface: the answers fail at the writing-out (over the cap with every state right; the first state's numeric values; no room left), rarely at a later state.
   \item For tool designers: the form and size of a tool's output decide whether its correctness reaches the user; one sentence decides whether it is called.
 \end{itemize}
 
@@ -1027,6 +1157,12 @@ against each other.}
   \item One tool suite. The steered prompt and the breakdown by problem size were run on the three local models only.
   \item The hosted open-weight models: the host does not state the build or the precision; read as their own block.
   \item The output-cap recount is a count over stored answers; no model was run under a smaller cap.
+  \item (review 2026-12-10) Public domains under their own names: the models may have seen them, and the lead runs have no renamed set. (Renamed-domain runs exist for earlier models, another set of runs; supplement.)
+  \item (review 2026-12-10) One request per trial; the frontier models answer at default temperature, so run-to-run variation is not measured. The spread over the three wordings is reported.
+  \item (review 2026-12-10) The answer key is the tools' own output. Plans agree with VAL (1{,}731 of 1{,}732); on domain and problem files VAL is more lenient, so ``invalid'' there is the stricter reading.
+  \item (review 2026-12-10) Checking items: one invalid domain per domain, mostly a parenthesis fault; the five valid plans of a problem are one plan.
+  \item (review 2026-12-10) The parking \texttt{total-cost} gap in the simulate reference (Grading and Statistics).
+  \item (review 2026-12-10) The tracing result holds for this simulator's output notation and these caps; the interface that does the conversion was not tested.
 \end{itemize}
 
 \section{Conclusion}
@@ -1039,6 +1175,7 @@ against each other.}
     \item Tracing: the tools do not help. A correct tool result still has to reach the answer, and long results mostly do not.
   \end{itemize}
   \item Future work: larger problems where the planner can fail; tools whose output is shaped for the model.
+  \item (review 2026-12-10; the abstract states this) The next experiment: the interface does the conversion and returns the trace in the answer's notation. Not run.
   \item Optionally: should the tool's result go straight into the answer, with the model only choosing the tool and checking the result?
 \end{itemize}
 

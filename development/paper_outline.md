@@ -470,3 +470,45 @@ items.
 4. Tables and figures rebuilt on the matched run (solve by plan length, simulate by
    trace length, plan length, and a table of the three arms with their paired
    differences): in work on branch `paper/rq1-matched-run`, 2026-11-26.
+
+---
+
+## 14. Review of 2026-12-10: what was added to the outline
+
+A simulated ICAPS review (`/icaps-reviewer`) and a revision plan
+(`/icaps-revision-strategist`) were run on `paper/main.tex` on 2026-12-10. Omer chose the
+items to apply: A to H and J to N; item I is his. Every bullet added to `main.tex` is
+marked "(review 2026-12-10)". Nothing was removed, nothing was trimmed and no note macro
+was touched. Sections 1 to 13 above keep their text; where they differ, `main.tex` and
+this section hold. Numbers: `NUMBERS.md`, the blocks named with each item.
+
+| item | what the review said | where it went in `main.tex` | numbers from |
+|---|---|---|---|
+| A | The tracing result is not separated from the interface (notation, cap, window) | RQ3: how the lost traces ended, per frontier model; the stored answers described (post hoc); the hosted Qwen models' answers with no readable trace (post hoc). One scope bullet each in the Introduction, RQ1, Discussion, Scope. A proposed small table (layout in a comment) | "Hosted runs: RQ3, tool right and final answer wrong"; "Hosted simulate, the answers that are not an exact trace" |
+| B | The tool is also the answer key; what "valid" means | Tasks and Test Items: the definition, the VAL cross-check, the invalid items by how they were made. RQ1: which way the frontier models err alone | "VAL cross-check of the answer key"; "Hosted runs: verdict errors on the validation tasks"; "Benchmark fixtures" |
+| C | Why a model in the loop | Introduction: three bullets (agents decide; prior work fixes the call; the fixed pipeline as the reference point). Discussion: one bullet | none |
+| D | The floats cannot fit in 8 pages | A proposed body and supplement map, as a comment at the top. A proposal; Omer decides | row counts |
+| E | Double-blind and the compile state | A checklist before submission, as a comment at the top | reference check of 2026-12-10 |
+| F | One request per trial at default temperature | Models: the statement, and right answers per wording (descriptive). Scope: one bullet | "Hosted runs: how the trials ended", column "right by wording" |
+| G | Repeated items | Tasks and Test Items: 101 distinct valid-plan files of 500; validate_domain is 300 valid and 60 invalid trials. A TODO for Omer at the caption of Table rq1-verdicts | "Benchmark fixtures" |
+| H | The parking `total-cost` gap in the headline grade | Grading and Statistics: why the registered grade stays, and the two intervals that move (post hoc) | "Hosted simulate with `total-cost` ignored" |
+| I | RQ2 is measured by two different columns in the two tables | **Omer's, not done:** add the "called" column to Table frontier (the generator's inputs are outside the repository). RQ2 has a to-do bullet and the solve classes of the frontier models | "Hosted runs: RQ2, which tool was called" |
+| J | Reproducibility is one placeholder bullet | Models: what is known (dates, settings, caps, the ten-round limit) and a list still to fill | "Hosted frontier runs", "Hosted open models", "PlanBench through the gateway" |
+| K | The abstract states things the body did not list | Introduction: a token bullet. Conclusion: the next experiment. A comment under the abstract on the minor-change rule. The abstract was not edited | Table tokens (2.11 to 9.65 for the frontier models) |
+| L | Public domains, small problems | Scope: one bullet. Tasks: plan lengths | "Benchmark fixtures" |
+| M | Conditions differ between the blocks | Models: one bullet before the tables | none |
+| N | Smaller points | Local simulate: 94 of 100 problems and why. Introduction: "79 to 95%" spans both tool wordings. A note at Table pb-frontier on its label and its Wilson intervals | "RQ1 solve and simulate on the matched run" |
+
+**One finding of the review did not hold when checked.** The review read the frontier
+models' unaided misses on validate_domain as possibly a lenient reading of the injected
+parenthesis faults. The frozen table shows the opposite: they are valid files called
+invalid (GPT 81 of 300; invalid files let through, 4 of 60). The bullets say this.
+
+**Left open by this pass**
+- For Omer's machine (the stored answers are outside the repository): the "called" column
+  in Table frontier (I); the rows of the proposed lost-traces table (A); the verdict split
+  for the six hosted open models and a read of what the models object to in valid files (B).
+- For Omer: the body and supplement map (D); the checklist before submission (E); the list
+  still to fill in Models (J); the three wording points of the abstract (K).
+- Not done in the session: a LaTeX compile (none installed) and an Overleaf pull (no token).
+

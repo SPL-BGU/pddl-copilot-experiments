@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Content last refreshed: 2026-12-07 for the simulate grade (exact trace only; see the bullet "Simulate grade" below), 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
+*Content last refreshed: 2026-12-10 for the review of the outline (see "State on 2026-12-10" below), 2026-12-07 for the simulate grade (exact trace only; see the bullet "Simulate grade" below), 2026-12-06 for the hosted runs and the paper file (PRs #164 to #169 and the check of the same day; see "State on 2026-12-06" below) (the rest as of 2026-11-29: PRs #154 to #158 merged, no PR open; the token
 analysis is kept as an analysis and is not part of the ICAPS paper). The step-by-step record of earlier work is in
 `paper_notes_discussions.md`.*
 
@@ -21,6 +21,31 @@ his advisors. The paper is also Omer's thesis.
   (`paper_outline.md`), and checks numbers.
 - **The paper asks three questions.** RQ1: do the tools help? RQ2: does the model pick
   the right tool? RQ3: does it use what the tool returns?
+
+## State on 2026-12-10: the outline was reviewed as an ICAPS submission and the chosen fixes are in as bullets
+
+- **Done.** A simulated review and a revision plan were run on `paper/main.tex`
+  (`/icaps-reviewer`, `/icaps-revision-strategist`). Verdict: borderline. Omer chose items
+  A to H and J to N; they are in `main.tex` as bullets marked "(review 2026-12-10)" and in
+  `paper_outline.md`, section 14. No prose, nothing trimmed, no note macro touched, abstract
+  and title untouched. No new run and no new analysis; one new block in `NUMBERS.md`
+  ("Benchmark fixtures").
+- **Days left:** the paper is due 2026-12-14 (UTC-12).
+- **Omer's, before submission (the checklist is a comment at the top of `main.tex`):**
+  switch the comments off (`\addcommentstrue`), keep one abstract, empty `\outlineflush`,
+  decide the citation of the group's earlier study with Yarin, make an anonymous copy of
+  `domains/README.md` for the supplement, compile and count the pages.
+- **Omer's decisions:** which floats are in the body (a proposed map is in the same
+  comment; 11 full-width tables and 4 full-width figures do not fit 8 pages); the list
+  still to fill in Models (model identifiers, versions, the frontier cap's value, the
+  availability statement); the three wording points of the abstract.
+- **Needs Omer's machine (the stored answers and the frozen outputs are outside the
+  repository):** the "called" column in Table `tab:frontier` so that RQ2 reads the same
+  column in both tables (item I); the rows of the proposed table of how the lost traces
+  ended; the split of verdict errors by valid and invalid inputs for the six hosted open
+  models, and a read of what the models object to in valid files.
+- **Not done in the session:** a LaTeX compile, and an Overleaf pull before the edit. If
+  the Overleaf sync fails after the merge, a co-author has edited there: stop and pull.
 
 ## State on 2026-12-06: every hosted run is finished and in the paper
 
