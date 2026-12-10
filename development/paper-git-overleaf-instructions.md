@@ -26,9 +26,9 @@ no longer drift apart and nothing has to be merged back and forth.
 
 - **Everything → a short branch off `main`, merged back by PR.** Use `paper/<topic>` for
   paper edits and `feat/…` for code, one at a time, and delete the branch after merge.
-- `main` never takes a direct push or a fast-forward; changes arrive by PR only.
+- Code and paper changes reach `main` by PR only, and `main` takes no fast-forward. Doc-only records (STATUS, the notes log, handoffs) are the one exception: they are committed straight to `main` (`CLAUDE.md`, "Commit discipline") and never touch the synced paper files.
 - The Overleaf auto-sync Action watches `main` (see "Automated sync" below).
-- Do not recreate a long-lived paper branch or a second worktree.
+- Do not recreate a long-lived paper branch or a permanent paper worktree. A temporary worktree for one short branch is fine when another session holds the main checkout; remove it after the PR merges (`CLAUDE.md`, "Paper writing & Overleaf sync").
 
 ## First-time setup (once per machine)
 
@@ -65,6 +65,11 @@ development/sync_overleaf.sh push
 If step 3 prints `ABORT: newest Overleaf commit is not a monorepo sync`, a coauthor
 edited Overleaf after your last pull → redo step 1, then push. (Override only if certain:
 `FORCE_OVERWRITE=1 development/sync_overleaf.sh push`.)
+
+Two known quirks of the bridge:
+
+- The push guard only checks that the newest Overleaf commit is "Update paper from monorepo". After a real pull and reconcile of coauthor edits, a plain `push` still aborts and needs `FORCE_OVERWRITE=1`. Use it only right after that pull.
+- When local is ahead of Overleaf, `pull` can leave `paper/main.tex` modified with your local edit reversed. Run `git checkout -- paper/main.tex` and never commit that diff.
 
 ## Automated sync (GitHub Actions)
 

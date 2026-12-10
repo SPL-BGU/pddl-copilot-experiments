@@ -5,6 +5,8 @@ argument-hint: [description of what to review]
 paths: run_experiment.py, pddl_eval/**, cluster-experimenting/**
 ---
 
+> **Archived on 2026-12-10 (Omer).** This file was `.claude/skills/experiment-drift-review/SKILL.md` and is no longer loaded by sessions: it had not been used since 2026-11-26. It loaded when a session touched `run_experiment.py`, `pddl_eval/` or `cluster-experimenting/`. To use it again, move it back to its old path (`development/MOVES.md`).
+
 Review the current work for unnecessary complexity, methodology drift, and result compatibility issues. The built-in review skills cover general correctness and code quality; this skill adds the experiment-specific concerns they cannot know.
 
 $ARGUMENTS

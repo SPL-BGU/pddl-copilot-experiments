@@ -412,7 +412,7 @@ resubmitted cell resumes from its `trials.jsonl`. Only tags listed in
 How each run of the paper was submitted (run tags, tasks, system messages) is
 in `cluster-experimenting/README.md` and in the run's registration.
 `submit_full_sweep.sh` is how the May sweep was submitted. Status, sync and
-postmortem helpers: `.claude/skills/cluster-ops/SKILL.md`.
+postmortem helpers: `development/reference/archived_skills/cluster-ops.md`.
 
 ### Direct CLI
 

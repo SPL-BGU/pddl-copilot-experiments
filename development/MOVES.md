@@ -1,5 +1,39 @@
 # MOVES.md — old path → new path, and deleted files
 
+## Skills archived on 2026-12-10
+
+Omer asked on 2026-12-10 to take the skills that had not been used for two weeks out of
+`.claude/`. The session transcripts show no use of these since 2026-11-26 (the last
+cluster work). Only the instruction files moved, so sessions no longer load them. The
+scripts and data under `.claude/skills/analyzer/` and `.claude/skills/cluster-ops/scripts/`
+**stay where they are**: `paper/figures/make_paper_figures.py`, tests and frozen analyses
+import them by path. To use one as a skill again, move its file back.
+
+| old path | new path |
+|---|---|
+| `.claude/skills/analyzer/SKILL.md` | `development/reference/archived_skills/analyzer.md` |
+| `.claude/skills/cluster-ops/SKILL.md` | `development/reference/archived_skills/cluster-ops.md` |
+| `.claude/skills/cluster-ops/cleanup.md` | `development/reference/archived_skills/cluster-ops-cleanup.md` |
+| `.claude/agents/cluster-ops.md` | `development/reference/archived_skills/cluster-ops-agent.md` |
+| `.claude/skills/experiment-drift-review/SKILL.md` | `development/reference/archived_skills/experiment-drift-review.md` |
+| `.claude/skills/resume-verify/SKILL.md` | `development/reference/archived_skills/resume-verify.md` |
+
+Kept as skills (used in the last two weeks, or added on 2026-12-10): `verify-claims`,
+`freeze-protocol`, `icaps-reviewer`, `icaps-revision-strategist`.
+
+## Three skills removed on 2026-12-10
+
+Omer approved the removal on 2026-12-10, after a review of the instructions that sessions
+read. All three were already switched off and described an older way of working. They
+were **last present at commit `68f7dea`**; read or restore one with
+`git show 68f7dea:<old path>`.
+
+| old path | why |
+|---|---|
+| `.claude/skills/plan-review-simplify/SKILL.md` | its steps assumed a laptop smoke run, which is not supported, and a forced self-review pass before each plan |
+| `.claude/skills/debug-and-simplify/SKILL.md` | its steps assumed a local vLLM server and local runs |
+| `.claude/skills/development-log/SKILL.md` | the entry templates for `CHANGELOG.md` and `OPEN_ISSUES.md`; a new entry follows the form of the entries already in those files |
+
 ## The clean-up of 2026-11-25
 
 Omer approved the clean-up list on 2026-11-25 (the list itself was

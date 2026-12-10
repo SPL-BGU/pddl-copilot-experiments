@@ -8,6 +8,8 @@ draft and `NUMBERS.md`. Those marked **(matched run)** are from the matched run 
 on 2026-11-26. Open choices are collected in
 section 12 with `> ANSWER:` lines.
 
+How to read this file: where a section below differs from the narrative here or from `paper/main.tex`, the narrative and `main.tex` hold. The Results lead with the gateway runs (Omer, 2026-12-05). Sections 4 to 6 describe the cluster analyses as they stood when they led; they are now the supporting block.
+
 The line the paper follows: clean results first; the earlier runs, the prompt fault and
 the registered deviations in the supplement in full, with one sentence in the body that
 points there.

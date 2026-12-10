@@ -1,14 +1,14 @@
 ---
 name: cluster-ops
-description: Operate the BGU CIS (formerly ISE-CS-DT) SLURM cluster for the PDDL copilot sweep — queue + pending-reason, submit/cancel, sync results, post-mortem completed jobs (right-size --mem from sacct/MaxRSS), prioritize pending cells via per-task Nice. Operations only; aggregation, plotting, tables, and drift detection live in the sibling `analyzer` skill.
+description: "Operate the BGU CIS SLURM cluster for the cluster runs: queue and pending reasons, submit and cancel, sync results, preflight, post-mortem of finished jobs (right-size --mem from sacct), prioritise pending cells with Nice. Use for requests like cluster status, why is it pending, submit, cancel jobs, sync results, postmortem, prioritize. Every action uses SSH and needs Omer's go-ahead first. Analysis, plots, tables and drift checks belong to the analyzer skill."
 argument-hint: [status | job | preflight | sync | postmortem | prioritize]
 ---
+
+> **Archived on 2026-12-10 (Omer).** This file was `.claude/skills/cluster-ops/SKILL.md` and is no longer loaded by sessions: it had not been used since 2026-11-26. Its scripts stay at `.claude/skills/cluster-ops/scripts/`; `cleanup.md` is now `cluster-ops-cleanup.md` in this folder. Every cluster action still needs Omer's go-ahead first. To use it again, move it back to its old path (`development/MOVES.md`).
 
 > User asked for: $ARGUMENTS — pick the matching recipe below.
 
 ## Why this skill exists
-
-Triggers (so the skill auto-matches): "cluster status", "what's running", "why is it pending", "when will it run", "queue position", "queue rank", "ETA for job", "submit sweep", "cancel jobs", "sync results", "check vllm", "postmortem", "memory headroom", "prioritize", "deprioritize", "nice value", "let cell X finish first".
 
 Every session we re-derive the same SSH queue queries, `.out`-file grep patterns, rsync invocations, and sacct memory-headroom recipes. The cluster state is persistent but Claude's working set isn't. This skill pins the conventions in one place and exposes six short helper scripts. Read it before running SSH/rsync commands ad-hoc.
 
@@ -25,7 +25,7 @@ Cluster & repo conventions that matter here:
 - **Log file**: `cluster-experimenting/logs/pddl_rtx_<model>-<jobid>.out`. Older logs may use `pddl_<model>_<think>-<jobid>.out` or `pddl_<model>_<cond>-<jobid>.out`.
 - **Results dir**: `results/slurm_vllm_<model>_<think>_<cond>_<RUN_TAG>/`. Always pass `--run-tag`: `status.sh` tracks only tagged folders, and a tag keeps two runs from pooling. Older corpora have bare `results/slurm_vllm_<model>_<think>_<cond>/` names. Cell-keyed, no jobid suffix.
 - **vLLM server**: per-job unique port on the allocated compute node (Apptainer-served, no TLS), exported as `LLM_BASE_URL` by `run_condition_vllm_rtx.sbatch`.
-- **Routing rules** (from `CLAUDE.md`): MCP-tool bugs → `../pddl-copilot/plugins/<name>/server/`. Scoring/prompt/GT → here. This skill is read-only over experiment state.
+- **Routing rules** (from `CLAUDE.md`): MCP-tool bugs → `../pddl-copilot/plugins/<name>/server/`. Scoring/prompt/GT → here. This skill never edits experiment code, sbatch files or submit scripts. It changes cluster state (submit, cancel, Nice) and result files (the cleanup.md recipes) only after Omer's go-ahead.
 
 ## Safety
 

@@ -20,10 +20,11 @@ The paper (`paper/`, ICAPS 2027 main track) asks three questions:
 
 | Data | Folder | Used for |
 |---|---|---|
-| October rerun (three open models, thinking off, full answers stored) | `results/delivered-rerun` | RQ2, RQ3, and RQ1 on the three validation tasks |
-| Matched run (same three models, no tools and tools in one job) | its own run tag; see `development/STATUS.md` | RQ1 on solve and simulate |
+| Runs through one API server that routes requests to each provider: four frontier models and six hosted open-weight models, on the same trials | `results/hosted-*` | lead data for RQ1, RQ2 and RQ3, and PlanBench |
+| October rerun (three open models on the cluster, thinking off, full answers stored) | `results/delivered-rerun` | supporting block: RQ2, RQ3, and RQ1 on the three validation tasks |
+| Matched run (same three models, no tools and tools in one job) | `results/matched-run` | supporting block: RQ1 on solve and simulate |
 | May sweep (five models, thinking on and off, answers cut at 500 characters) | `results/sweep5v2-live`, `results/sweep6-live` | supplement |
-| Corrected-prompt control, the pilots, the earlier Claude runs, PlanBench | see `development/reference/datasets_breakdown.md` | supplement |
+| Corrected-prompt control, the pilots, the earlier Claude runs, the filed PlanBench study | see `development/reference/datasets_breakdown.md` | supplement |
 
 These corpora are never pooled. The JSON-schema constraint that was meant for the
 no-tools arm never took effect in any of them (`EXPERIMENTS_FLOW.md` §4.2).
@@ -34,11 +35,11 @@ no-tools arm never took effect in any of them (`EXPERIMENTS_FLOW.md` §4.2).
 - Quoting a result? Check `development/NUMBERS.md` first. It holds the frozen value of every headline figure.
 - How the test setup works (tasks, prompts, tool contract, output files)? See `EXPERIMENTS_FLOW.md`.
 - Cluster submission? See `cluster-experimenting/README.md`.
-- Analyzing results? See `.claude/skills/analyzer/SKILL.md`.
+- Analyzing results? The paper's tables and figures come from `tools/reanalysis/` (`development/NUMBERS.md` names the script behind each block). The manual of the May-sweep scripts is `development/reference/archived_skills/analyzer.md`.
 - Recent changes and open issues? See `development/CHANGELOG.md`, `development/OPEN_ISSUES.md`.
 - Main-sweep numbers are checked against `results/sweep5v2-live` and `results/sweep6-live` only (`CLAUDE.md` writes the second as `*_sweep6`, after the run tag). Any other sweep folder is a sync mirror and gives wrong numbers; the old mirrors were moved out of the repo on 2026-10-10 (`development/MOVES.md`).
 - Two success layers exist: *tool-verified* (scored live by the harness from the tool result) and *delivered* (the final answer the model handed back, graded offline). See "How It Works" below and `EXPERIMENTS_FLOW.md` §14.
-- Frontier (Claude API) runs use `tools/frontier_runner.py` and `tools/claude_api_batch.py`, not `run_experiment.py`.
+- The earlier frontier (Claude API) runs use `tools/frontier_runner.py` and `tools/claude_api_batch.py`, and the Claude run of 2026-11-26 uses `tools/frontier55/`. None of them uses `run_experiment.py`. The paper tables of the API-server runs come from the `hosted_*` generators in `tools/reanalysis/`.
 - PlanBench arm? See `planbench/README.md`; its numbers are in `development/reference/planbench_wt_results_20260803.md`.
 
 ## Prerequisites
@@ -138,9 +139,9 @@ cluster wrapper, and only for the runs that register them:
 
 All runs for the paper were made on the BGU CIS SLURM cluster. See
 `cluster-experimenting/README.md` for the submission flow,
-`.claude/skills/cluster-ops/SKILL.md` for monitoring helpers (status, sync,
-preflight, postmortem), and `.claude/skills/analyzer/SKILL.md` for the
-main-sweep analysis scripts.
+`development/reference/archived_skills/cluster-ops.md` for monitoring helpers (status, sync,
+preflight, postmortem), and `development/reference/archived_skills/analyzer.md` for the
+main-sweep analysis scripts. The scripts themselves are under `.claude/skills/*/scripts/`.
 
 `submit_with_rtx.sh` is the one submit script. The October rerun, the control
 and the matched run each used it with a run tag of their own:

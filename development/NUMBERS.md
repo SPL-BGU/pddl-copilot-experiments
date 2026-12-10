@@ -6,11 +6,22 @@ banner-marked where it lives, but that means trusting a banner in each of six fi
 This table replaces that: **one row per figure, the frozen value, where it is
 provenanced, and the readings it replaces.**
 
-**Rule.** Before any figure enters paper prose, check it here. If it is not in this
-table, run `/verify-claims` against the canonical corpora
-(`results/sweep5v2-live` + `*_sweep6`; **never** a sync mirror such as the old
-`results/sweep5-cluster-20260530`, moved out of the repo on 2026-10-10, `MOVES.md`). Every value below was re-verified against its provenance
-file on 2026-08-29.
+**Rule.** Before any figure enters the paper or the outline, check it here. If it is not in this file, run `/verify-claims` against the corpus the figure belongs to: `results/hosted-*` for the gateway runs (the paper's lead data since 2026-12-05), `results/delivered-rerun` and `results/matched-run` for the cluster block, `results/control-promptfix` for the control, and `results/sweep5v2-live` with `*_sweep6` for the May sweep. Never use a sync mirror such as the old `results/sweep5-cluster-20260530` (moved out of the repo on 2026-10-10, `MOVES.md`). The blocks dated up to 2026-08-29 were re-verified against their provenance files on that date; later blocks give their own provenance.
+
+**Where the paper's figures are.** Search for the heading text; line numbers move.
+
+Lead data (Results, RQ1 to RQ3), the gateway runs:
+- "Hosted frontier runs" (GPT 6.2 Sol, Gemini 3.1 Pro, Claude Haiku 5.5, Claude Sonnet 5.5)
+- "Hosted open models" (six hosted open-weight models)
+- "PlanBench through the gateway"
+- "Token consumption of the hosted runs" and "Output cap and response time"
+- "Hosted simulate, the answers that are not an exact trace" and "Hosted simulate with `total-cost` ignored" (post hoc, in no tex)
+
+Supporting block (Local Models), the cluster runs:
+- "Matched run" and "RQ1 solve and simulate on the matched run"
+- "Delivered rerun — readout", "Delivered rerun — descriptive secondary analyses", "RQ1 metrics", "RQ2 metrics" and "RQ3 metrics"
+
+Supplement: "Study 1" (the May sweep), "Corrected-prompt control", "Claude run — Haiku 5.5 and Sonnet 5.5" (direct API), "PlanBench — with-tools arm" (the filed study), "nt-ster H4", and the pilots ("RQ3 pilot", "JSON constraint pilot").
 
 **Branch names in this file are provenance.** A hash written as "`paper/aaai27` `<hash>`"
 was made on the old paper branch. That branch was merged into `main` by PR #101
