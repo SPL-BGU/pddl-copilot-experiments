@@ -2532,3 +2532,5 @@
 - **Float map comment:** 12 full-width tables, not 11.
 - **Compile:** clean, 27 pages, no table wider than the page. The merge of PR #174 waits
   for Omer.
+- **Merged the same night (Omer allowed it):** PR #174 is in `main`; the Overleaf sync ran
+  green and Overleaf's `main.tex` equals `main`.

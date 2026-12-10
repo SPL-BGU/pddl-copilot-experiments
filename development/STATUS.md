@@ -57,8 +57,8 @@ his advisors. The paper is also Omer's thesis.
   as in Table `tab:frontier`; the float map counts 12 full-width tables.
 - **Still open:** a read of what the models object to in valid files (a sample of the
   stored answers). **Omer's:** the wording of the three captions marked TODO.
-- **The merge of PR #174 is Omer's:** it pushes the paper to Overleaf. If the Overleaf
-  sync fails after the merge, a co-author has edited there: stop and pull.
+- **Merged and on Overleaf (2026-12-10):** Omer allowed the merge of PR #174; the sync
+  to Overleaf ran green and Overleaf's `main.tex` equals `main`. No PR is open.
 
 ## State on 2026-12-06: every hosted run is finished and in the paper
 
