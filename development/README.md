@@ -126,8 +126,7 @@ paper is edited on a short branch off `main` (`STATUS.md`, "Rules that bind ever
   mirror and gives wrong numbers (the old ones were moved out of the repo on
   2026-10-10, `MOVES.md`). The corpora are never pooled.
 - New **framework/methodology** change → `CHANGELOG.md`; new gap → `OPEN_ISSUES.md`
-  as `ISS-###`. The entry templates are in `.claude/skills/development-log/SKILL.md` (a
-  user-only skill, currently switched off; read the file directly).
+  as `ISS-###`. A new entry follows the form of the entries already in each file.
 - A doc that stops being needed is **deleted** (`git rm`), and its last commit goes in
   `MOVES.md`. A finished doc that is still a source for numbers, code or decisions moves
   to `reference/`. Nothing stays at the root with a "superseded" banner.

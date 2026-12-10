@@ -1,5 +1,18 @@
 # MOVES.md — old path → new path, and deleted files
 
+## Three skills removed on 2026-12-10
+
+Omer approved the removal on 2026-12-10, after a review of the instructions that sessions
+read. All three were already switched off and described an older way of working. They
+were **last present at commit `68f7dea`**; read or restore one with
+`git show 68f7dea:<old path>`.
+
+| old path | why |
+|---|---|
+| `.claude/skills/plan-review-simplify/SKILL.md` | its steps assumed a laptop smoke run, which is not supported, and a forced self-review pass before each plan |
+| `.claude/skills/debug-and-simplify/SKILL.md` | its steps assumed a local vLLM server and local runs |
+| `.claude/skills/development-log/SKILL.md` | the entry templates for `CHANGELOG.md` and `OPEN_ISSUES.md`; a new entry follows the form of the entries already in those files |
+
 ## The clean-up of 2026-11-25
 
 Omer approved the clean-up list on 2026-11-25 (the list itself was
