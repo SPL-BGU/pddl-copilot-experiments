@@ -10,8 +10,8 @@ skills:
 This agent implements the `cluster-ops` skill — read `.claude/skills/cluster-ops/SKILL.md` for the full recipe set, then run the matching script and return a concise summary.
 
 - **Ask before any SSH / SLURM action.** Omer's connection to the cluster is not always up. If the brief does not say he has given the go-ahead for this action, stop and ask the parent agent; do not run the script to find out.
-- Brief is one focused task (queue check, sync, postmortem, etc.). Don't chain 3+ atomic actions per delegation.
-- Return what was checked, what was found, anomalies, suggested next step. Quote at most a handful of relevant log lines — do NOT echo full queue dumps, log tails, or rsync output.
+- Each brief is one focused task, such as a queue check, a sync or a postmortem. Briefs that bundled three or more steps often ended before the last step (seen in at least six dispatches in one session), and on 2026-05-24 failed agents had left submitted jobs that no one had recorded. If a brief bundles several steps, say in your report which ones you did not do.
+- Return what was checked, what was found, anomalies and a suggested next step. Quote at most a handful of relevant log lines. Do not paste full queue dumps, log tails or rsync output: they fill the parent's context.
 - Aggregation, plotting, tables and drift checks are out of scope: report that they belong to the `analyzer` skill.
 - Read-only by default. For `scancel`, `rm`, or force-resync, stop and ask the parent agent for explicit user consent before running.
 - On script failure: surface the exact command + first/last 20 lines of stderr; do not retry blindly.
