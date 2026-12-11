@@ -2735,3 +2735,15 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Length (Omer, in his words):** "until i say so the bullets will be replaced with paragraph which means less new lines." Read as: no session trims the 8-page version for length until Omer says so; the text gets shorter as he turns the outline bullets into paragraphs.
 - **Track (Omer: "retired"):** the answer of 2026-11-22, "do not plan around a specific ICAPS track", no longer binds. The paper targets the ICAPS 2027 main track.
 - **Literature review (Omer: "we outlined it already. its off the table."):** drafting it is not a session's task.
+
+## 2026-12-11 — A second outside review read; five items applied as bullets (Omer)
+
+- **What it was:** a model review Omer pasted, of the outline after PR 174. Most of it repeats the review of 2026-12-10. Omer: "apply the accepted items as bullets and open a pr", then "merge it after opening it".
+- **Applied (bullets marked "review 2026-12-11" in `paper/main.tex`; no number changed, no table changed):**
+  - RQ3: the counts in the bullets and in Table `tab:lost-traces` are on two bases (the lost traces with the grader's one reason; all 300 tool-arm answers read state by state). The hosted Qwen "no room" count 124 to 144 is a part of the table's last column (139 to 163 with the answers that stopped at the allowance). Not computed: the overlap of the two splits.
+  - The six simulate problems (ISS-029): the matched run registered the stored key and all 300 trials, 18 trials per arm on the six problems, the same trials in every arm. To state in both captions; the registered count on the six problems is still to quote from the readout.
+  - The frontier cap on the visible answer is first on the list to fill. The session's records give 8,192 on solve and 6,144 elsewhere; Omer confirms against the run manifests.
+  - The local-models paragraph "Domain and problem validation", which only said the rates were not computed, is removed.
+  - validate_domain: 300 of 360 trials hold the valid domain, so "valid" every time scores 83.3%; GPT and all six hosted open models are below that alone.
+- **Held, not applied:** leading with the drop in thinking tokens and the 4,096-token recount against the ceiling objection (both post hoc; no model was run under that cap); cutting the bullets for length (Omer's rule of 2026-12-10).
+- **Not to copy from the review:** "2.1 to 9.7 times" for all tokens. The paper's figure is 1.97 to 9.65 for nine models and 16.47 to 47.49 for Nemotron-3-Nano-30B.

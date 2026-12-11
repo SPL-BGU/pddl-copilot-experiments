@@ -299,6 +299,7 @@ Planetarium (zuo2025planetarium): a file that passes a check can still be wrong.
   \begin{itemize}
     \item validate\_plan: each problem has five valid-plan files, and they hold the same plan. Of the 500 valid-plan files 101 are distinct (all 500 broken-plan files are). The 1{,}500 valid-plan trials of an arm are one plan per problem (two for one barman problem) under three wordings, each shown five times.
     \item validate\_domain: 360 trials per arm are 300 with the valid domain (shown once per problem of the domain, three wordings) and 60 with the invalid one.
+    \item (review 2026-12-11) Class balance, to state: on validate\_domain 300 of the 360 trials hold the valid domain, so an answer of ``valid'' every time is right on 83.3\%. Alone, GPT (76.4\%) and all six hosted open-weight models (38.1--77.5\%) are below that line; with tools nine of the ten models are at 96.4--100.0\% (Nemotron-3-Nano-30B 79.2\%). validate\_problem and validate\_plan are balanced (300 and 300; 1{,}500 and 1{,}500). The errors by class are in RQ1.
     \item The intervals are a bootstrap over the 20 domains, so repeated items do not narrow them. The trial counts are not counts of distinct items.
   \end{itemize}
 \end{itemize}
@@ -347,6 +348,7 @@ task has a single relevant, correct-by-construction tool per instance
     \item The planner's time per problem: 0.15--22.3\,s.
   \end{itemize}
   \item (review 2026-12-10) Still to fill (Omer): the exact model identifier sent to the API for each of the ten models; the value of the frontier cap on the visible answer; the date of the open models' PlanBench runs; the gateway and the host, described without naming the authors; versions of the planners (classical and numeric), of Unified Planning and of VAL; the commit of the tool suite and of the harness; the time limit of a planner call; the hardware and serving software of the local models; where the prompts and the tool descriptions are (supplement, with a short summary here).
+  \item (review 2026-12-11) First on the list above: the value of the frontier cap on the visible answer. Going over it is the largest single class of lost frontier traces (50, 57, 58 and 70 of the 100, 79, 143 and 148 lost; Table~\ref{tab:lost-traces}), so a reader cannot weigh the tracing result without the number. The session's records give 8{,}192 tokens on solve and 6{,}144 on the other four tasks, the open-weight caps, counted on the visible answer; to confirm against the run manifests before it is stated (Omer).
   \item (review 2026-12-10) Availability statement, one sentence: benchmark files, prompts, tool descriptions and per-trial results in an anonymous archive.
 \end{itemize}
 
@@ -585,7 +587,7 @@ models or against the open-weight models run on our cluster.}
   \item Traces, per frontier model: 27.1\% (Gemini), 33.6\% (GPT), 49.8\% (Haiku), 50.0\% (Sonnet).
   \item Nemotron-3-Nano-30B loses more at every size: verdicts 2.4\% (validate\_domain), 28.4\% (validate\_problem) and 35.8\% (validate\_plan); plans 50.7\%; traces 98.8\% (79 of 80).
   \item A third way to lose a correct result, beside the window and the conversion: not stopping. With the right verdict returned, Nemotron goes on calling tools until the ten-turn limit and gives no answer (5 of its 7 lost verdicts on validate\_domain, 107 of 128 on validate\_problem, 597 of 688 on validate\_plan; 41 of 70 lost plans).
-  \item Hosted Qwen models: 124--144 of the lost traces per model ended with no room left in the 16{,}384-token window. Frontier models ran without that window and still lose 27.1--50.0\% of the right traces (50--72 of 300 tool-arm answers over the visible cap).
+  \item Hosted Qwen models: 124--144 of the lost traces per model ended with no room left in the 16{,}384-token window (139--163 with the answers that stopped at the allowance the window left; the two together are the last column of Table~\ref{tab:lost-traces}). Frontier models ran without that window and still lose 27.1--50.0\% of the right traces (50--72 of all 300 tool-arm answers over the visible cap; 50--70 of them among the lost traces, the base of Table~\ref{tab:lost-traces}).
   \item (review 2026-12-10) How the lost traces ended, frontier models (the trials with a right tool result and a wrong answer; GPT 100, Gemini 79, Haiku 143, Sonnet 148):
   \begin{itemize}
     \item Answer over the visible cap: 50, 57, 58, 70.
@@ -601,6 +603,7 @@ models or against the open-weight models run on our cluster.}
     \item Ends early with every state so far right: 1 / 25 / 10 / 20. No readable trace: 15 / 3 / 67 / 17.
   \end{itemize}
   \item (review 2026-12-10; post hoc) Hosted Qwen models with tools: 150--194 of 300 answers hold no readable trace.
+  \item (review 2026-12-11) Two bases, to keep apart in the prose. Table~\ref{tab:lost-traces} and the bullet ``how the lost traces ended'' count the trials with a right tool result and a wrong answer, and give each trial the one reason the grader recorded; an answer over the visible cap is counted there whatever its states hold. The two post hoc bullets above read the states of all 300 tool-arm answers. So the counts differ without disagreeing: Gemini has 0 lost traces under ``trace differs'' and 20 answers of 300 with a wrong state (12 at the first state, 8 later); the hosted Qwen models have 3--43 lost traces under ``no readable trace'' and 150--194 answers of 300 with no readable trace. Still to do, not computed: the overlap of the two splits per model from the stored answers, and whether the 150--194 hold the answers that ended with no room.
   \item (review 2026-12-10) What follows for the claim: the trace is lost at the writing-out (length, conversion, the first state's numeric values), rarely in the middle of a trace. A statement about this interface; the experiment in which the interface does the conversion was not run (Conclusion).
   \item (review 2026-12-10) Table~\ref{tab:lost-traces}: how the lost traces ended, one row per API model (done 2026-12-10; rows from a generator, not typed by hand). No lost trace of any of the ten models ended at the turn limit.
   \item The same order in the local models (at most 1.7\% / 4.7--13.4\% / 69.9--91.2\%), where the two causes were examined: the window, and the conversion of the tool's notation (Local Models below).
@@ -847,11 +850,6 @@ domain-cluster bootstrap intervals.}
 \end{figure*}
 
 \outlineflush
-\paragraph{Domain and problem validation.}
-\begin{itemize}
-  \item Same question on the other two validation tasks (delivered rates not yet computed for the local models; decided not now, 2026-11-26).
-\end{itemize}
-
 \paragraph{Solve.}
 \begin{itemize}
   \item How much the tools add per model: unaided 41.3 / 58.0 / 68.3\%; tools (plain) 91.7 / 94.0 / 79.3\%; tool named 90.3 / 94.7 / 90.0\%.
@@ -947,6 +945,7 @@ hold between $36$ and $81$ trials.}
   \item With tools, about half the final turns had no room left in the window (pointer to RQ3); unaided, many answers stop at the output cap.
   \item The grade is the exact trace, as in every other simulate figure of the paper (no partial credit).
   \item (review 2026-12-10) To state: Table~\ref{tab:rq1-simulate} and Figure~\ref{fig:rq1-simulate} use 94 of the 100 problems (282 trials per row). Six are left out (the five barman problems and one gripper problem) because the plan in the run's prompt was not the plan of the answer key. The rates of Table~\ref{tab:rq1-matched} use all 300 trials, and the API runs use all 100 problems.
+  \item (review 2026-12-11) The six problems, to state in both captions. The matched run's registration fixed this before the run: the answer key stays the stored reference trace, so the grade equals the October run's; a right trace of the prompt's plan is then graded wrong on these six problems; 18 of the 300 simulate trials of an arm, the same trials in all three arms, so the paired differences of Table~\ref{tab:rq1-matched} compare like with like. Table~\ref{tab:rq1-matched} keeps the registered 300; the breakdown by trace length (Table~\ref{tab:rq1-simulate}) leaves the six out, since the prompt's plan can differ from the key's. The registration also fixed one count per model and arm, the trials on the six problems and how many are right: to quote from the matched run's readout. In the October run, graded against the prompt's plan, one trial of 900 changes (post hoc).
   % NOTE (2026-12-07, Omer): the per-state scores (share of states right, strict and lenient) left this
   % table and figure. They are kept as a separate analysis for a later discussion of how far into a
   % trace an answer stays right; for the hosted runs see NUMBERS.md, block "Hosted simulate, the
