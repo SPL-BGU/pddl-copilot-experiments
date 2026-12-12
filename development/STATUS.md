@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-12, late (Experimental Setup is paragraphs; RQ1 is a first draft). "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-12, end of day (RQ1 is paragraphs and approved; RQ2 is next). "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -20,6 +20,19 @@ his advisors. The paper is also Omer's thesis.
   into `main.tex` when he says it is done (`handoff_paper_paragraphs.md`).
 - **The paper asks three questions.** RQ1: do the tools help? RQ2: does the model pick
   the right tool? RQ3: does it use what the tool returns?
+
+## State on 2026-12-12, end of day: RQ1 is approved; RQ2 is next
+
+- **RQ1** is eight paragraphs in `paper/main.tex` and on Overleaf, each approved by Omer in
+  the working doc. His note at the top of the subsection is removed.
+- **Rule for the Results (Omer):** an established finding is stated plainly; Holm's
+  correction is named only where it disagrees with the interval.
+- **Still bullets:** RQ2, RQ3, Token Consumption, PlanBench, IPC 2026, Discussion, Scope of
+  the Claims, Conclusion (8 sections).
+- **Next:** RQ2. Its paragraph plan is in `handoff_paper_paragraphs.md` and waits for
+  Omer's approval.
+- **Open with Omer:** whether the post hoc comparison of the two tool arms on IPC 2026
+  (one model differs, Qwen3.5-122B) gets a sentence; figures and draft in the handoff.
 
 ## State on 2026-12-12, late: Experimental Setup is paragraphs; RQ1 is a first draft
 

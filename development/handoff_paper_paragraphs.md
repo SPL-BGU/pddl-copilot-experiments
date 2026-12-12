@@ -1,27 +1,109 @@
 # Handoff: turning the paper's outline bullets into paragraphs
 
-**Rewritten late on 2026-12-12 for a fresh session.** Paper deadline: 2026-12-14
+**Rewritten at the end of 2026-12-12 for a fresh session.** Paper deadline: 2026-12-14
 (ICAPS 2027, UTC-12). Read this file, then `STATUS.md`, then open the working doc.
 
 ## Where things stand
 
 - **Written and approved, in `paper/main.tex` and on Overleaf:** the abstract, the
-  Introduction, Background and Related Work, and **Experimental Setup** (five
-  subsections, paragraphs since 2026-12-12; Omer approved paragraphs 1 to 8 and 10, and
-  paragraph 9, the analysis, was rewritten twice on his comments and went in with the
-  rest on his word "push all").
-- **First draft in `main.tex`, not revised by Omer:** RQ1, seven paragraphs. An
-  `\omer{}` note at the top of the subsection says so. Do not mark RQ1 as done. Its tab
-  in the working doc ("Results: RQ1") holds the same text under its bullets.
+  Introduction, Background and Related Work, Experimental Setup, and **RQ1** (eight
+  paragraphs; Omer approved each one in the working doc on 2026-12-12 with a checkmark
+  comment on its heading, and his note at the top of the subsection is removed).
 - **Still bullets, 8 sections:** RQ2 6, RQ3 22, Token Consumption 14, PlanBench 20,
   IPC 2026 18, Discussion 12, Scope of the Claims 19, Conclusion 9.
-- **Next:** Omer revises RQ1 in the doc; then RQ2, RQ3 and the rest in the order of the
-  tex. For each section he first wants a paragraph plan (numbered list, word budget,
-  body against supplement) to approve, then the draft.
+- **Next: RQ2.** A paragraph plan was given to Omer in chat and is NOT approved yet (it is
+  copied below). Get his approval, then have a subagent write the first draft to a scratch
+  file, read it, and put it in a new tab "Results: RQ2". Then RQ3 and the rest in the
+  order of the tex, each with a plan first.
 - **Length (Omer, 2026-12-12):** drafts may run long. He and his advisors decide later
-  what is shortened or moved to the supplement. Do not cut for length.
-- **Git:** `main` at the merge of the pull request "Experimental Setup as paragraphs;
-  RQ1 first draft", equal to Overleaf. No PR is open and no worktree is left.
+  what is shortened or moved to the supplement. Do not cut for length. He does shorten a
+  paragraph himself when its numbers repeat a table (see the Nemotron paragraph).
+- **Git:** `main` at the merge of the pull request "RQ1 approved", equal to Overleaf. No
+  PR is open and no worktree is left.
+
+## The RQ2 plan as given to Omer (not approved; about 490 words, five paragraphs)
+
+1. **The question and the two things we measure (about 80 words).** All seven tools are
+   offered in every trial and each task has one tool that fits it. Two quantities are kept
+   apart: how often a model calls at all, and which tool it calls when it does. Points to
+   the columns "called" and "alone" of Tables `tab:frontier` and `tab:hosted-open`.
+2. **When a model calls, it calls the right tool (about 110 words).** Among trials with a
+   call, the nine models call the task's tool in every trial on four tasks. On plan
+   generation, where two planners exist and one fits the domain: GPT 97.7%, Gemini 95.7%,
+   Haiku 83.1%, Sonnet 98.3% (293/300, 269/281, 231/278, 286/291), the Qwen models 86.4 to
+   94.7% (recompute from counts before writing: called share times 300, over 300 minus the
+   trials with no call). Trials that called the other planner: 19, 14, 14 and 4.
+3. **What varies is whether it calls (about 120 words).** Stated as a plain fact in one
+   clause: the system message tells the model to use the tool. No call on plan validation:
+   350 and 363 of 3,000 (Qwen3.6-35B, Qwen3.5-35B), 450 (Gemini). On plan generation: 40
+   and 50 of 300 for the two 35B models; 19, 22 and 9 for Gemini, Haiku and Sonnet.
+   Without a call the answer is the model's own.
+4. **Models call more than they need (about 130 words).** The share that called the right
+   tool and no other. Frontier 95.6 to 100% outside plan generation, except Haiku on problem
+   checking (69.0%, 186 of 600 add another tool) and Gemini on plan validation (85.0%, its
+   trials with no call). Plan generation, Qwen models: right planner called in 72.0 to
+   94.7% of trials, alone in 12.0 to 27.0%. Frontier classes on plan generation, of 300:
+   right planner alone 267, 258, 214, 250; with another tool 26, 11, 17, 36; only another
+   tool 7, 12, 47, 5. An extra call is not an error; it costs tokens (Token Consumption).
+5. **The other two benchmarks (about 50 words).** PlanBench Blocksworld: Gemini calls the
+   planner in 47.0% of trials and Sonnet in 65.0%, both at 100.0% right. One sentence
+   points to the sections on PlanBench and IPC 2026 for calling there.
+
+Body: all five paragraphs. Supplement: the four-class counts per model and task, the
+intervals of "alone", the per-model Qwen figures. Open with Omer: (a) Nemotron's three RQ2
+bullets get no sentence (table only), under his rule; (b) the right tool called without a
+right result (for example Qwen3.6-35B on plan validation, 2,650 calls and 2,610 right
+results) was never explained; recommended as "not determined" in the supplement; (c) the
+first bullet mixes "exactly the right tool" (frontier) with "called" (Qwen); paragraphs 2
+and 4 separate them.
+
+## Decisions of the evening session of 2026-12-12 (Omer)
+
+1. **Established findings are stated plainly.** The Setup says once that a difference
+   counts as established only after Holm's correction. In the Results the correction is
+   named only where it disagrees with the interval, with "so we do not count them as
+   established". Never write "holds after Holm's adjustment" beside a finding.
+2. **A method is not named before Grading and Statistics explains it** (the bootstrap
+   sentence in Tasks and Test Items now says "computed over the 20 domains").
+3. **The sentence "We do not test the two tool arms against each other" is removed** from
+   Grading and Statistics. The paragraph says that each tool arm is tested against the arm
+   without tools.
+4. **Plan generation in RQ1 is two consecutive paragraphs:** the five-task benchmark, then
+   IPC 2026 with its counts. The section on IPC 2026 keeps the details.
+5. **Nemotron's paragraph is short:** where it gains, where it does not, one sentence on
+   why. Its numbers are in the table. "0% success" holds on two tasks only (1 of 300 plans,
+   7 of 300 traces without tools); never write it as a general statement.
+6. **No figure of the error directions in the body** (figures count toward the 8 pages).
+   For the supplement: one panel per checking task, two bars per model (valid called
+   invalid, invalid called valid), without and with tools, ten models.
+7. **"Corpus"** stays in RQ1 paragraph 1; Omer asked what it means and kept the sentence.
+8. **How Omer approves:** a checkmark comment on a paragraph's heading in the working doc.
+   A comment that he has not sent to Claude is still his to send; mention it, do not act.
+
+## Post hoc check made on 2026-12-12, NOT in the paper and NOT in NUMBERS.md
+
+IPC 2026, steered against plain, paired by instance, same delivered rule and exact McNemar
+as the registered analysis (it reproduces the registered counts first). Script and output:
+`results/ipc26-numeric-readout/steered-vs-plain-20261212/` (local, git-ignored).
+
+- Delivered of 260, plain / steered; only steered / only plain; difference [Wald 95%]; p:
+  GPT 238 / 242; 9 / 5; +1.5 [-1.3, +4.4]; 0.42. Sonnet 159 / 167; 32 / 24; +3.1 [-2.6,
+  +8.7]; 0.35. Haiku 108 / 97; 16 / 27; -4.2 [-9.2, +0.7]; 0.13. Qwen3.5-397B 20 / 25;
+  7 / 2; +1.9 [-0.3, +4.2]; 0.18. Qwen3.5-122B 45 / 22; 2 / 25; -8.9 [-12.6, -5.1];
+  5.6e-06. Qwen3.5-35B 9 / 11; 9 / 7; +0.8 [-2.2, +3.8]; 0.80. Without set `2048` nothing
+  changes in direction or reading.
+- Why Qwen3.5-122B is lower when told to use the tool: of the 25 instances only the plain
+  arm delivers, the planner returned a valid plan in the steered arm in 20. With the plain
+  message the model calls the planner once and writes the plan (two rounds). With the
+  steered message it also calls validate_domain, validate_problem and validate_plan; every
+  call repeats the PDDL; 16 of the 20 end with no room in the window and 19 hold no plan.
+- Omer asked whether this is worth a sentence and has not decided. If he says yes: first a
+  block in `NUMBERS.md` marked post hoc, then the sentence in the IPC 2026 section. Draft:
+  "Compared after the fact, the two tool arms differ for one model only. Qwen3.5-122B
+  delivers 45 plans with the plain message and 22 with the steered one. With the steered
+  message it also checks the domain, the problem and the plan, each call repeats the PDDL
+  text, and in most of the lost instances the window has no room left for the answer."
+  Do not explain it by the model's architecture (not testable from our data).
 
 ## Decisions of the late session of 2026-12-12 (Omer)
 
@@ -87,8 +169,11 @@ Each section's bullets are turned into paragraphs, one section at a time.
   - **Experimental Setup** (tab `a57323ae-94f3`, body `0950de9b-cbc6`): the ten
     paragraphs under their bullets, with Omer's comment threads. In the tex since
     2026-12-12; the tab is kept until Omer says to delete it.
-  - **Results: RQ1** (tab `bba4bd32-ce92`, body `9a89917f-6940`): the seven first-draft
-    paragraphs under their bullets. Omer revises here.
+  - **Results: RQ1** (tab `bba4bd32-ce92`, body `9a89917f-6940`): the eight approved
+    paragraphs under their bullets, with copies of the three tables. In the tex since
+    2026-12-12; the tab is kept until Omer says to delete it.
+- The doc cannot be shown in a session's side pane unless that session made it; give
+  Omer the link.
 - Omer comments in the doc. Read the threads with the comments query on the tab's body,
   change the text, and reply in each thread. Another session may answer `@Claude`
   comments in the same threads; read a thread to its end before acting.
