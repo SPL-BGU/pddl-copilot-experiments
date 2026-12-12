@@ -29,13 +29,12 @@ his advisors. The paper is also Omer's thesis.
 - **Findings in the Introduction are one paragraph (Omer, 2026-12-12).** The detailed
   paragraphs on checking, plan generation, plan simulation, RQ2, RQ3 and tokens are kept
   in the working doc as first drafts for the Results.
-- **The cluster runs are not discussed (Omer, 2026-12-12).** The Introduction's sentence
-  on the local models and the three cluster figures (`fig:rq1-verdicts`, `fig:rq1-solve`,
-  `fig:rq1-simulate`) are out of `main.tex`. Open, his call: the subsection Local Models
-  with its six tables, and the local-model bullets of Setup, Discussion, Scope and
-  Conclusion, are still bullets in the tex.
+- **The cluster runs are out of the paper (Omer, 2026-12-12).** No sentence, table or
+  figure of the three local models is left in `main.tex`: the subsection Local Models
+  and its six tables are removed, with the local-model bullets of the other sections.
+  The runs stay on record in `NUMBERS.md` and the notes log.
 - **Next:** Background and Related Work, then the sections in the order of the tex.
-  16 sections are bullets (222 bullets). Paper deadline 2026-12-14 (UTC-12).
+  15 sections are bullets (194 bullets). Paper deadline 2026-12-14 (UTC-12).
 - **Overleaf.** The Introduction was pushed to Overleaf by hand on 2026-12-12, after a
   pull that held nothing new, on Omer's word ("push to overleaf"). Pull request 178
   carries the same text to `main`.

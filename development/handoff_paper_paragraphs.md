@@ -18,11 +18,10 @@ Read this file, then open the working doc, then ask Omer which paragraph he is o
   drafts for RQ1, RQ2, RQ3 and Token Consumption); Figures.
 - **When a section is finished:** its paragraphs go into `main.tex` and into Paper so
   far, its tab is removed, and the progress bar and the Sections table are updated.
-- **The cluster runs are not discussed (Omer, 2026-12-12).** No paragraph mentions the
-  three local models, and their three figures are out of `main.tex`. Not decided: the
-  subsection Local Models with its six tables, and the local-model bullets in Setup,
-  Discussion, Scope and Conclusion. When a section with such bullets is written, leave
-  the local models out of the paragraphs and tell Omer which bullets were skipped.
+- **The cluster runs are out of the paper (Omer, 2026-12-12).** The subsection Local
+  Models, its six tables and three figures, and every local-model bullet are removed
+  from `main.tex`. No paragraph mentions the three local models. The section order
+  further down still lists "Local Models"; skip it.
 - **Missing from `refs.bib`:** the IPC 2026 numeric track, Unified Planning, T-Eval and
   Tam et al. 2024. They are `[CITE: ...]` placeholders in the doc.
 - **Open in the Background drafts:** whether "fixed flow" is right for La Malfa's dynamic
