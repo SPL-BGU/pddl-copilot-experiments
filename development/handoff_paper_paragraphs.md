@@ -11,8 +11,9 @@
   comment on its heading, and his note at the top of the subsection is removed).
 - **Still bullets, 8 sections:** RQ2 6, RQ3 22, Token Consumption 14, PlanBench 20,
   IPC 2026 18, Discussion 12, Scope of the Claims 19, Conclusion 9.
-- **RQ2 was revised on 2026-12-13 after a review Omer received** (paragraphs 2 to 5 rewritten in
-  the tab; the tab's note under each paragraph says which review point it answers). The new
+- **RQ2 was revised on 2026-12-13 after a review Omer received** (laid in the tab as five
+  open suggestions, one per paragraph, each with a note on the review point it answers; the
+  draft itself is unchanged until Omer accepts them on their cards). The new
   counts are post hoc, from the trial logs joined with the registered per-trial grades
   (`results/hosted-logs/token_consumption_*/frozen_grades_*.json`); scripts and output in
   `results/hosted-logs/rq2_review_checks_2026-12-13/` (local, git-ignored). They reproduce the
