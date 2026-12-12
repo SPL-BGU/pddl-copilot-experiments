@@ -3132,3 +3132,10 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Validator release:** the runs used 0.1.5 (every manifest, tool-suite commit `5e4f9c0`); `main` of the tool suite has required 0.1.6 since 2026-11-09. 0.1.5 rejects a plan that writes a capitalised name on satellite and pogo_stick; 0.1.6 accepts it. Not measured on the hosted runs. Omer: no recount, it does not change a conclusion. The paper states 0.1.5; one line for the supplement.
 - **RQ1 draft:** written by a subagent to the plan Omer approved, every number checked against `NUMBERS.md`. Three bullets disagreed and the text follows `NUMBERS.md`: GPT delivers 242 of 260 on IPC 2026 with the steered arm against 238 without tools (the bullet said none delivers more); "mostly a valid file called invalid" holds on problem checking for GPT and Gemini only; Nemotron "often" keeps calling until the turn limit.
 - **Corrected against the first draft of the Setup by a second model:** the frontier answer cap on IPC 2026 is 49,152 tokens; an open-weight trial also ends with no answer when the window has no room (156 to 176 of 4,560 trials for the Qwen models); failed requests were sent again; under the `total-cost` check no interval lies above zero (Gemini's point difference is positive).
+
+## 2026-12-12 — Results state established findings plainly (Omer)
+
+- **Rule:** the Setup says once that a difference counts as established only after Holm's correction. In the Results the correction is named only where it disagrees with the interval (in RQ1: three frontier differences on the checking tasks, and Nemotron-3-Nano-30B on problem checking and plan simulation).
+- **Applied to the RQ1 draft** (`paper/main.tex`, branch `paper/rq1-plain-findings`). Omer has approved RQ1 paragraphs 1 to 3 in the working doc; paragraphs 4 to 7 are still a first draft, and the `\omer{}` note above the subsection now says so.
+- **Tasks and Test Items:** the bootstrap is no longer named before Grading and Statistics explains it ("Our intervals are computed over the 20 domains").
+- **The same rule holds for RQ2 and the later sections.**
