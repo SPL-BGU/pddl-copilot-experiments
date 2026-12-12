@@ -4672,6 +4672,147 @@ After Holm at 0.05: Claude Haiku 5.5 is lower with tools in both arms; Qwen3.5-1
 - **GPT 6.2 Sol and the planner:** it called a planner in 17 trials with the plain text and 260 with the steered text, and its planner calls never carried the instance's own files (it rewrote the PDDL).
 - **Not in the paper.** Whether any of this enters `paper/` is Omer's decision; the analysis code and the rows are not on `main`.
 
+### Added 2026-12-12 — post hoc description: tokens, the planner-solved split, plan length (not registered; in no tex)
+
+Provenance: `results/ipc26-numeric-readout/posthoc-20261212/posthoc.py` (local, git-ignored, as the audit scripts are), output `posthoc.md` beside it. It reads the frozen `readout.json` and the rows, grades nothing again, and halts unless its counts of tool grade and of "valid tool plan not delivered" equal the readout's in all twelve tool arms. Asked by Omer on 2026-12-12 (the benefit of the tools, the tokens, and whether the result matches the earlier benchmarks). The registered tables above stay the primary reading.
+
+- **Quote this, as post hoc:** the planner alone solves 99 of 260, fewer than the three frontier models deliver unaided (238, 175, 126). On the 99 the Claude models deliver fewer plans with tools than without (Sonnet 85 against 75 and 73; Haiku 60 against 47 and 48) although a planner returned a valid plan in 77 to 99 of them.
+- **Plan length:** when the planner's valid plan has more than 150 steps, Haiku delivers 7 of 35 (plain) and 6 of 38 (steered) against 22 and 23 unaided on the same instances; Sonnet 25 of 37 and 29 of 43 against 32 and 39. At 1 to 50 steps Haiku delivers 19 of 22 and 24 of 25 against 13 and 16 unaided. In the Claude trials that lose a valid tool plan the final answer mostly holds a plan shorter than the planner's; in the Qwen trials it mostly holds no plan.
+- **Tokens:** input per trial is 2.1 times the unaided input for GPT plain, 8.5 for GPT steered, 14.9 to 21.5 for the Claude models and 9.8 to 22.4 for the Qwen models; output 0.91 to 2.01 times. All tokens per delivered plan are higher with tools in 11 of the 12 tool arms (the exception: Qwen3.5-122B plain, whose unaided count is 5). The Claude medians of input are about half the means.
+- **Set `2048` and the Haiku result:** without `2048` (240 instances) Haiku is -4.17 [-10.58, +2.24], p 0.253 (plain) and -8.33 [-15.28, -1.39], p 0.0265 (steered); with Holm over the two, 0.053. The registered "lower with tools in both arms" therefore rests in part on the set whose files carry a solution. State this beside the registered Haiku figure.
+- **Set `petri-net` and the Qwen3.5-35B result:** no planner call returns a valid plan on `petri-net` for any model. Qwen3.5-35B goes 12 / 3 / 0 on it; on the other 240 instances it is 7 / 6 / 11, no difference shown. Do not write "tools lower Qwen3.5-35B" without this.
+- **Against the hosted five-task runs (never pooled; a different corpus):** there the frontier models were at 98 to 99.7% on unaided solve, so the tools had no room; here Sonnet and Haiku have room and the tools still add nothing. Qwen3.5-122B gains on solve in both (+16.7 there, +15.4 plain here). The input ratio of GPT on solve is 8.5 in both.
+- **Do NOT** quote the dollars of different models side by side (the price pairs in the table are the readout's, per model). Do NOT read the open models' unaided counts as capability: 190 to 232 of their 260 unaided answers ended at the output cap. Do NOT quote steered against plain as a test (not registered). One trial per instance: no measure of run-to-run change. The length bins (50, 150) were chosen after seeing the rows.
+
+#### Tokens per trial (stored counts; input summed over the requests of a trial)
+
+| model | arm | input, mean (median) | output, mean (median) | input, times no tools | output, times no tools | all tokens per trial | all tokens per delivered plan | dollars per trial |
+|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 2,970 (2,420) | 2,743 (1,792) | - | - | 5,713 | 6,242 | 0.0334 (prices [2.0, 10.0]) |
+| GPT 6.2 Sol | tools, plain | 6,100 (5,391) | 2,507 (1,673) | 2.1 | 0.91 | 8,607 | 9,403 | 0.0373 (prices [2.0, 10.0]) |
+| GPT 6.2 Sol | tools, steered | 25,214 (20,501) | 5,208 (4,200) | 8.5 | 1.90 | 30,422 | 32,684 | 0.1025 (prices [2.0, 10.0]) |
+| Claude Sonnet 5.5 | no tools | 4,378 (3,596) | 10,182 (6,616) | - | - | 14,560 | 21,633 | 0.1106 (prices [2.0, 10.0]) |
+| Claude Sonnet 5.5 | tools, plain | 65,168 (42,522) | 14,518 (10,800) | 14.9 | 1.43 | 79,687 | 130,305 | 0.2755 (prices [2.0, 10.0]) |
+| Claude Sonnet 5.5 | tools, steered | 76,694 (45,748) | 15,190 (10,686) | 17.5 | 1.49 | 91,884 | 143,052 | 0.3053 (prices [2.0, 10.0]) |
+| Claude Haiku 5.5 | no tools | 4,378 (3,596) | 20,043 (13,140) | - | - | 24,421 | 50,393 | 0.0105 (prices [0.1, 0.5]) |
+| Claude Haiku 5.5 | tools, plain | 73,103 (30,076) | 22,205 (16,750) | 16.7 | 1.11 | 95,307 | 229,443 | 0.0184 (prices [0.1, 0.5]) |
+| Claude Haiku 5.5 | tools, steered | 94,001 (36,482) | 22,049 (15,918) | 21.5 | 1.10 | 116,050 | 311,062 | 0.0204 (prices [0.1, 0.5]) |
+| Qwen3.5-397B | no tools | 3,296 (2,662) | 7,693 (8,192) | - | - | 10,990 | 204,096 | not priced |
+| Qwen3.5-397B | tools, plain | 32,245 (33,224) | 8,118 (8,227) | 9.8 | 1.06 | 40,363 | 524,714 | not priced |
+| Qwen3.5-397B | tools, steered | 33,826 (34,420) | 8,101 (8,068) | 10.3 | 1.05 | 41,926 | 436,034 | not priced |
+| Qwen3.5-122B | no tools | 3,296 (2,662) | 7,920 (8,192) | - | - | 11,216 | 583,248 | not priced |
+| Qwen3.5-122B | tools, plain | 59,247 (38,400) | 11,508 (9,600) | 18.0 | 1.45 | 70,754 | 408,803 | not priced |
+| Qwen3.5-122B | tools, steered | 73,829 (54,712) | 12,398 (10,143) | 22.4 | 1.57 | 86,227 | 1,019,051 | not priced |
+| Qwen3.5-35B | no tools | 3,296 (2,662) | 7,603 (8,192) | - | - | 10,899 | 149,148 | not priced |
+| Qwen3.5-35B | tools, plain | 56,386 (33,274) | 13,363 (9,271) | 17.1 | 1.76 | 69,749 | 2,014,960 | not priced |
+| Qwen3.5-35B | tools, steered | 68,400 (50,614) | 15,280 (10,042) | 20.8 | 2.01 | 83,681 | 1,977,912 | not priced |
+
+#### Delivered and tool grade by whether the planner alone solves the instance (99 / 161)
+
+| model | arm | delivered, 99 planner-solved | tool grade, 99 | delivered, 161 others | tool grade, 161 |
+|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 95 | - | 143 | - |
+| GPT 6.2 Sol | tools, plain | 93 | 3 | 145 | 1 |
+| GPT 6.2 Sol | tools, steered | 94 | 73 | 148 | 22 |
+| Claude Sonnet 5.5 | no tools | 85 | - | 90 | - |
+| Claude Sonnet 5.5 | tools, plain | 75 | 82 | 84 | 3 |
+| Claude Sonnet 5.5 | tools, steered | 73 | 99 | 94 | 3 |
+| Claude Haiku 5.5 | no tools | 60 | - | 66 | - |
+| Claude Haiku 5.5 | tools, plain | 47 | 77 | 61 | 2 |
+| Claude Haiku 5.5 | tools, steered | 48 | 91 | 49 | 2 |
+| Qwen3.5-397B | no tools | 9 | - | 5 | - |
+| Qwen3.5-397B | tools, plain | 19 | 70 | 1 | 3 |
+| Qwen3.5-397B | tools, steered | 22 | 70 | 3 | 2 |
+| Qwen3.5-122B | no tools | 4 | - | 1 | - |
+| Qwen3.5-122B | tools, plain | 43 | 78 | 2 | 3 |
+| Qwen3.5-122B | tools, steered | 21 | 75 | 1 | 2 |
+| Qwen3.5-35B | no tools | 6 | - | 13 | - |
+| Qwen3.5-35B | tools, plain | 6 | 18 | 3 | 1 |
+| Qwen3.5-35B | tools, steered | 9 | 55 | 2 | 2 |
+
+#### Delivery by the length of the valid plan a planner returned (rows; last planner result with a non-empty plan)
+
+| model | arm | planner plan length | trials | delivered with tools | same instances, no tools |
+|---|---|---|---|---|---|
+| GPT 6.2 Sol | tools, plain | 1 to 50 | 0 | 0 | 0 |
+| GPT 6.2 Sol | tools, plain | 51 to 150 | 1 | 1 | 1 |
+| GPT 6.2 Sol | tools, plain | over 150 | 3 | 3 | 3 |
+| GPT 6.2 Sol | tools, plain | no valid tool plan | 256 | 234 | 234 |
+| GPT 6.2 Sol | tools, steered | 1 to 50 | 40 | 40 | 36 |
+| GPT 6.2 Sol | tools, steered | 51 to 150 | 37 | 37 | 36 |
+| GPT 6.2 Sol | tools, steered | over 150 | 18 | 17 | 18 |
+| GPT 6.2 Sol | tools, steered | no valid tool plan | 165 | 148 | 148 |
+| Claude Sonnet 5.5 | tools, plain | 1 to 50 | 25 | 22 | 23 |
+| Claude Sonnet 5.5 | tools, plain | 51 to 150 | 23 | 17 | 16 |
+| Claude Sonnet 5.5 | tools, plain | over 150 | 37 | 25 | 32 |
+| Claude Sonnet 5.5 | tools, plain | no valid tool plan | 175 | 95 | 104 |
+| Claude Sonnet 5.5 | tools, steered | 1 to 50 | 27 | 22 | 25 |
+| Claude Sonnet 5.5 | tools, steered | 51 to 150 | 32 | 24 | 24 |
+| Claude Sonnet 5.5 | tools, steered | over 150 | 43 | 29 | 39 |
+| Claude Sonnet 5.5 | tools, steered | no valid tool plan | 158 | 92 | 87 |
+| Claude Haiku 5.5 | tools, plain | 1 to 50 | 22 | 19 | 13 |
+| Claude Haiku 5.5 | tools, plain | 51 to 150 | 22 | 16 | 16 |
+| Claude Haiku 5.5 | tools, plain | over 150 | 35 | 7 | 22 |
+| Claude Haiku 5.5 | tools, plain | no valid tool plan | 181 | 66 | 75 |
+| Claude Haiku 5.5 | tools, steered | 1 to 50 | 25 | 24 | 16 |
+| Claude Haiku 5.5 | tools, steered | 51 to 150 | 30 | 18 | 17 |
+| Claude Haiku 5.5 | tools, steered | over 150 | 38 | 6 | 23 |
+| Claude Haiku 5.5 | tools, steered | no valid tool plan | 167 | 49 | 70 |
+| Qwen3.5-397B | tools, plain | 1 to 50 | 26 | 15 | 6 |
+| Qwen3.5-397B | tools, plain | 51 to 150 | 28 | 4 | 2 |
+| Qwen3.5-397B | tools, plain | over 150 | 19 | 0 | 0 |
+| Qwen3.5-397B | tools, plain | no valid tool plan | 187 | 1 | 6 |
+| Qwen3.5-397B | tools, steered | 1 to 50 | 26 | 18 | 6 |
+| Qwen3.5-397B | tools, steered | 51 to 150 | 28 | 4 | 2 |
+| Qwen3.5-397B | tools, steered | over 150 | 18 | 0 | 0 |
+| Qwen3.5-397B | tools, steered | no valid tool plan | 188 | 3 | 6 |
+| Qwen3.5-122B | tools, plain | 1 to 50 | 26 | 22 | 2 |
+| Qwen3.5-122B | tools, plain | 51 to 150 | 32 | 19 | 1 |
+| Qwen3.5-122B | tools, plain | over 150 | 23 | 2 | 0 |
+| Qwen3.5-122B | tools, plain | no valid tool plan | 179 | 2 | 2 |
+| Qwen3.5-122B | tools, steered | 1 to 50 | 24 | 13 | 3 |
+| Qwen3.5-122B | tools, steered | 51 to 150 | 31 | 7 | 1 |
+| Qwen3.5-122B | tools, steered | over 150 | 22 | 1 | 0 |
+| Qwen3.5-122B | tools, steered | no valid tool plan | 183 | 1 | 1 |
+| Qwen3.5-35B | tools, plain | 1 to 50 | 10 | 2 | 1 |
+| Qwen3.5-35B | tools, plain | 51 to 150 | 4 | 2 | 2 |
+| Qwen3.5-35B | tools, plain | over 150 | 5 | 0 | 0 |
+| Qwen3.5-35B | tools, plain | no valid tool plan | 241 | 5 | 16 |
+| Qwen3.5-35B | tools, steered | 1 to 50 | 18 | 6 | 1 |
+| Qwen3.5-35B | tools, steered | 51 to 150 | 25 | 3 | 3 |
+| Qwen3.5-35B | tools, steered | over 150 | 14 | 0 | 0 |
+| Qwen3.5-35B | tools, steered | no valid tool plan | 203 | 2 | 15 |
+
+#### Valid tool plan not delivered: what the final answer held
+
+| model | arm | trials | no plan in the answer | a plan shorter than the planner's | same length | longer |
+|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | tools, plain | 0 | 0 | 0 | 0 | 0 |
+| GPT 6.2 Sol | tools, steered | 1 | 1 | 0 | 0 | 0 |
+| Claude Sonnet 5.5 | tools, plain | 21 | 4 | 13 | 2 | 2 |
+| Claude Sonnet 5.5 | tools, steered | 27 | 7 | 17 | 1 | 2 |
+| Claude Haiku 5.5 | tools, plain | 37 | 5 | 23 | 5 | 4 |
+| Claude Haiku 5.5 | tools, steered | 45 | 5 | 30 | 2 | 8 |
+| Qwen3.5-397B | tools, plain | 54 | 52 | 2 | 0 | 0 |
+| Qwen3.5-397B | tools, steered | 50 | 50 | 0 | 0 | 0 |
+| Qwen3.5-122B | tools, plain | 38 | 28 | 9 | 0 | 1 |
+| Qwen3.5-122B | tools, steered | 56 | 53 | 3 | 0 | 0 |
+| Qwen3.5-35B | tools, plain | 15 | 12 | 3 | 0 | 0 |
+| Qwen3.5-35B | tools, steered | 48 | 47 | 1 | 0 | 0 |
+
+#### Paired test without one set (exact McNemar; Wald 95%; not corrected)
+
+| model | set left out | arm | no tools | arm | of | difference, points | Wald 95% | arm only right | no tools only right | exact p |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | 2048 | tools, plain | 218 | 221 | 240 | +1.25 | [-2.11, +4.61] | 10 | 7 | 0.629 |
+| GPT 6.2 Sol | 2048 | tools, steered | 218 | 225 | 240 | +2.92 | [-0.22, +6.06] | 11 | 4 | 0.118 |
+| Claude Sonnet 5.5 | 2048 | tools, plain | 158 | 145 | 240 | -5.42 | [-12.07, +1.23] | 27 | 40 | 0.142 |
+| Claude Sonnet 5.5 | 2048 | tools, steered | 158 | 153 | 240 | -2.08 | [-8.76, +4.60] | 31 | 36 | 0.625 |
+| Claude Haiku 5.5 | 2048 | tools, plain | 116 | 106 | 240 | -4.17 | [-10.58, +2.24] | 26 | 36 | 0.253 |
+| Claude Haiku 5.5 | 2048 | tools, steered | 116 | 96 | 240 | -8.33 | [-15.28, -1.39] | 27 | 47 | 0.0265 |
+| Qwen3.5-35B | petri-net | tools, plain | 7 | 6 | 240 | -0.42 | [-2.24, +1.41] | 2 | 3 | 1 |
+| Qwen3.5-35B | petri-net | tools, steered | 7 | 11 | 240 | +1.67 | [-1.38, +4.72] | 9 | 5 | 0.424 |
+
 ## Matched run — solve and simulate, no tools and both tool arms collected in one job (added 2026-11-26; registered, `reference/matched_run_prereg.md`; in no tex yet)
 
 > **Mark added 2026-12-07 (Omer; nothing above or below is rewritten):** the simulate grade in the paper is the exact trace, in every table and figure. The "states" columns of this block (share of states right, strict and lenient) are a separate description of the answers that are not exact, kept for a later discussion; since this date they are in no body table or figure and are not quoted as a simulate score.
