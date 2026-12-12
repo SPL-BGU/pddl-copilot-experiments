@@ -2401,6 +2401,209 @@
   coauthor edit since the sync of 2026-12-06, so nothing was pulled in. The sync Action
   pushed the paper after the merge; Overleaf's `main.tex` and the simulate figure equal
   `main`.
+- **IPC 2026 numeric: the full run was interrupted and restarted (2026-12-06).** The
+  session that launched the run ended, and its four processes were killed with the
+  no-tools arms part done (GPT 156, Sonnet 155, Haiku 157, Gemini 138 of 260; last rows
+  06:40 to 08:15 UTC). Found at 15:55 UTC on Omer's question; restarted at 15:57 UTC,
+  detached from any session (`nohup`), after removing the lock files of the dead
+  processes. A second stale lock stopped the no-tools arm at restart, so the order of
+  what is left is tools plain, tools steered, then the rest of no tools
+  (`results/hosted-logs/ipc26_finish_notools.sh` waits for the tool arms). Rows on disk
+  are kept; nothing is asked twice. Spend so far at list prices: GPT 5.89, Sonnet 17.68,
+  Haiku 1.74, Gemini 81.79 dollars. Gemini's no-tools arm costs about 0.59 dollars a
+  trial against 0.18 in the pilot's projection, so its stop of 250 dollars will probably
+  be reached before its three arms are complete. No outcome read.
+- **IPC 2026 numeric: the analysis is frozen (2026-12-06), before any outcome was
+  read.** Package hash `d9074c6d…61d5a1`, code at `6b2293a`, freeze record at `40db32a`,
+  local tag `ipc26-numeric-analysis-frozen-20261206` on `frontier/hub-ipc26`; 83 of 83
+  tests when the session ran them. The eight folders of the run that exist (four no
+  tools, four tools plain) pass the manifest check, the tool-list digest included. The
+  runner files are unchanged between `bc5e266` and the commit of the restart. The
+  registration holds Omer's confirmed points, the pilot and the interruption as run
+  record. Next: when the twelve cells are complete, the apparatus counts, the frozen
+  analysis once, the readout and a `NUMBERS.md` entry.
+- **IPC 2026 numeric: Gemini's spend stop raised from 250 to 320 dollars (Omer,
+  2026-12-06: "Yes, raise to 320").** Applied to the resumed no-tools arm, which runs
+  after its two tool arms (those keep 250, which they are not expected to reach).
+- **New title and abstract (Omer, 2026-12-06).** Title: "When Do PDDL Tools Help LLMs on
+  Planning Tasks?". Omer's abstract replaces the one pulled from Overleaf the same day
+  (PR 172, branch `paper/abstract-title`; reaches Overleaf at merge). Yarin's comment
+  (drop the mention of the earlier study) and the reference itself are kept as they are.
+  Figures checked against `NUMBERS.md`; three points of wording are in a comment under
+  the abstract (frontier domain checking for GPT is not after Holm; "never call" is 3 and
+  2 calls of 1,200 for two models; Qwen3.5-397B gains on Mystery only).
+- **Hosted simulate under the strict grader alone (2026-12-06, post hoc, on Omer's
+  question; in no tex and not in `NUMBERS.md`).** The registered grade counts a trace the
+  frozen grader reads or a trace written one JSON object per line. With the frozen
+  grader alone, right of 300, no tools / tools: GPT 211 / 198 (unchanged), Sonnet 170 /
+  148 (unchanged), Haiku 140 / 114 (registered 144 / 144), Gemini 194 / 28 (registered
+  194 / 216); Qwen3.6-35B 104 / 66, Qwen3.5-35B 107 / 62, Qwen3.5-122B 97 / 72,
+  Qwen3.5-397B 105 / 89, Qwen3.6-27B 122 / 122, Nemotron-3-Nano-30B 7 / 1 (registered
+  tool arms 73, 72, 77, 106, 126, 1). The registered counts were reproduced exactly by
+  the same script before the strict column was read. Gemini with tools writes its trace
+  one object per line in nearly every answer, so the strict grader alone would report a
+  layout as a loss.
+- **IPC 2026 numeric: the run cannot complete as designed; three models, an amendment
+  (Omer, 2026-12-07).** State at 16:10 UTC on 2026-12-07, nothing running: no tools
+  156 / 138 / 157 / 155 of 260 (GPT, Gemini, Haiku, Sonnet), tools plain 159 / 68 / 159
+  / 160, tools steered 12 for GPT only; about 200 dollars spent (Gemini 128); no
+  outcome read. Causes: on `onlycraft-sat/P20_sat` the tool validator ran about 110
+  minutes on a long unaided answer and gave no verdict, which halts an arm by design,
+  and every model stops there; the gateway cuts off Gemini's longest requests (24
+  trials set aside with no row), and Gemini is slow and costs three times the
+  projection; all processes ended about 23:31 UTC on 2026-12-06 (cause being looked
+  up). **Decided by Omer: finish with GPT, Haiku and Sonnet, without Gemini; whether
+  the result enters the paper is his later call.** Being built as registered Amendment
+  1, before any outcome is read: a grading limit of 600 s with KCL VAL as the fallback
+  validator (after its agreement with the tool validator on the 132 planner-only plans
+  is shown), a trial the gateway fails three times written as a wrong row, dead locks
+  removed at start; then a new freeze and an independent review before any restart.
+  Omer supplied a new gateway key in chat; the session does not handle keys, so he
+  puts it into his private file himself.
+- **IPC 2026 numeric: Amendment 1 frozen and the three models restarted (2026-12-07,
+  about 17:10 UTC).** Third freeze: package hash `fc231f90…efd0`, commit `8795d9b`,
+  local tag `ipc26-numeric-analysis-frozen-20261207b` on `frontier/hub-ipc26`; tests
+  221, 101 and 1,370 passing when the session ran them; four independent reviews in
+  all, the last with the verdict that the three models may be restarted. Rules: a
+  grading limit of 600 s on the tool validator, then KCL VAL (agreement 130 of 130
+  planner-only plans and 28 of 28 cut plans on the 15 domains it reads; it cannot parse
+  factory-robot, so that set has no fallback and an answer not graded in time there is
+  ungraded and wrong, counted per reading, set and arm); a trial whose sent request is
+  cut off three times after at least 60 s is written as a wrong row; dead locks are
+  removed at start; rows written before the amendment are counted in each manifest.
+  Omer's decisions: no time limit on the model's own tool calls (the tools as in the
+  registered runs; the tool arms are watched), Gemini left out. Cause of the stop of
+  2026-12-06: the laptop hung and reset (kernel watchdog panic about 23:29 UTC, boot
+  00:19 UTC); what hung it is not established. A first restart at 17:02 UTC stopped on
+  the expired key with nothing billed; Omer put the new key into his private file and
+  the run resumed (no tools: 156, 157 and 155 rows on disk for GPT, Haiku and Sonnet).
+  Still no outcome read.
+- **IPC 2026 numeric: the three runs stopped by the session to protect the laptop
+  (2026-12-07, 21:53 UTC).** At the 21:51 UTC check no arm had written a row for 50 to
+  85 minutes. Three tool server processes held 47 to 49 GB each (the validator servers
+  of the Haiku and Sonnet tools-plain runners, on petri-net; the solver server of the
+  GPT steered runner, on 2048), swap was 61.5 of 62.5 GB used and the load average was
+  above 75: the same machine state plausibly explains the reset of 2026-12-06 (not
+  proven). The session killed the three launch scripts, their runners and tool servers
+  without Omer's word, because nothing was progressing and a second hang was close;
+  swap went back to 2 GB. Rows on disk are unchanged and complete: no tools 260, 260,
+  260; tools plain 260 (GPT), 170 (Haiku), 171 (Sonnet); tools steered 15 (GPT), 0, 0.
+  Spend about 22, 5 and 68 dollars. A restart would hit the same instances, so it
+  waits for Omer's decision on a memory or time limit for the tool servers (a
+  registered change and a new freeze). The hourly check is paused. No outcome read.
+- **IPC 2026 numeric: Amendment 2 prepared, not frozen, nothing relaunched (2026-12-08).**
+  Omer's decisions of the day: run one model alone to test (Haiku ran 12 minutes from
+  07:15 UTC with a watcher, one row written, then "pause"); the cluster considered and
+  set aside (the fallback grader is a Mac program, the analysis requires the same
+  runner and tool environment across a model's arms, and the planner-only reference
+  was made on the laptop: about two days of work, and a job that outgrows its memory
+  would die at the same trial again); chosen instead: "Laptop with memory cap". The
+  amendment (section 15 of the registration, branch `frontier/hub-ipc26`, last commit
+  of 2026-12-08 after four independent reviews): 8 GB per tool process, read as the
+  macOS footprint every 2 s; a model's call waiting on a server that passes it gets
+  the registered tool error text and the server is started again; grading processes
+  under the same cap, read as a passed time limit; when the tools cannot be kept the
+  arm halts and the trial gets no row; a tool arm runs one trial at a time; the
+  analysis counts every stop per model, arm, tool and set. Tests 237, 108 and 1,370
+  passing. The four reviews found one blocker and nine further points, all fixed; the
+  fix after the fourth review (a few lines) was tested and not reviewed again. What
+  filled the memory on 2026-12-07 is not known: offline, the planner tool called
+  repeatedly on 2048 stays under 200 MB. Rows on disk unchanged (no tools 260, 260,
+  260; tools plain 260, 171, 171; steered 15, 0, 0). Freeze and restart wait for
+  Omer's word. No outcome read.
+- **IPC 2026 numeric: Amendment 2 frozen and the three models restarted (2026-12-08,
+  11:10 UTC; Omer: "Yes, freeze and restart").** Fourth freeze: package hash
+  `8eb1ae03…3932`, code commit `350cb8b`, record commit `0a95c57`, local tag
+  `ipc26-numeric-analysis-frozen-20261208` on `frontier/hub-ipc26`. Every folder was
+  taken under the amendment at its start, with the rows it held: no tools 260, 260,
+  260; tools plain 260 (GPT), 171 (Haiku), 171 (Sonnet); steered 15 (GPT). GPT went
+  on in the steered arm, Haiku and Sonnet in tools plain. A first launch command of
+  the session was mistyped and started nothing (no request sent). The hourly check is
+  set up again, now with memory readings. Still no outcome read.
+- **IPC 2026 numeric: the pilot's outcomes read on Omer's word (2026-12-08, about 19:00
+  UTC; "i want the pilot's outcomes now").** Read after the fourth freeze, so the
+  analysis could not be shaped by them; the full run was still collecting and its rows
+  stay unread. The pilot is 15 instances per cell (the first instance of each of the 13
+  sets and the two longest planner plans), written before Amendment 1, not part of the
+  analysis, a hint only. Delivered answer right, of 15 (no tools / tools plain / tools
+  steered): GPT 6.2 Sol 14 / 14 / 15; Claude Sonnet 5.5 14 / 11 / 10; Claude Haiku 5.5
+  10 / 9 / 10; Gemini 3.1 Pro (left out of the run) 14 / 11 / 12. Tool grade (a planner
+  call returned a valid plan) in tools plain / steered: GPT 0 / 10, Sonnet 11 / 13,
+  Haiku 11 / 13, Gemini 13 / 13. Planner called in tools plain: GPT 0 of 15, Sonnet 12,
+  Haiku 13, Gemini 15. The planner alone solves 13 of these 15 (not petri-net, not
+  sailing-wind); the models unaided solved those two as well (Haiku not sailing-wind).
+  Reading: on the easiest instance of each domain the models are near the ceiling
+  without tools, so the pilot cannot show a gain; the two Claude models delivered fewer
+  right answers with tools than without (a valid tool plan not carried to the answer).
+  Nothing of this goes into the paper.
+- **IPC 2026 numeric: the run is complete (seen 2026-12-10, 08:45 UTC).** The nine
+  folders of the three models hold 260 rows each and no process is alive. Ends of the
+  runs: GPT 6.2 Sol 2026-12-09 00:25 UTC, Claude Sonnet 5.5 09:08 UTC, Claude Haiku 5.5
+  09:54 UTC, each with every arm ended by exit 0 and no halt after the restart under
+  Amendment 2. Spend at the listed prices: GPT 45.70 of 60 dollars, Haiku 12.97 of 20,
+  Sonnet 182.41 of 200 (the stop was not reached; Omer had agreed on 2026-12-09 to a
+  restart at 240 if it were). Tool servers ended for memory, all on petri-net: 14
+  (GPT steered 3: two `classic_planner`, one `validate_plan`; Haiku 1 in tools plain
+  and 4 steered; Sonnet 1 in tools plain and 5 steered; all `validate_plan`). The
+  laptop stayed at about 0.2 GB of swap throughout. Gemini's folders stay unread
+  (about 128 dollars). No row of the run was read; the frozen analysis (tag
+  `ipc26-numeric-analysis-frozen-20261208`) waits for Omer's word.
+- **IPC 2026 numeric: the frozen analysis was run once (2026-12-10, 08:47 UTC; Omer:
+  "Yes, run it").** Package hash `8eb1ae03…3932`, `counts` first (nine folders complete,
+  every manifest the registered one), then `analyse`; exit 0, three models read, no
+  flag, no fault, no ungraded row, no no-answer row. Readout in
+  `results/ipc26-numeric-readout/` (JSON and Markdown; local). Delivered answer right,
+  of 260 (no tools / tools plain / tools steered), difference to no tools in points
+  with the Wald 95% interval, exact McNemar, Holm over the model's two tests:
+  - GPT 6.2 Sol: 238 (91.5%) / 238 (91.5%) / 242 (93.1%). Plain +0.0 [-3.4, +3.4],
+    p 1. Steered +1.5 [-1.7, +4.7], p 0.48, Holm 0.96.
+  - Claude Sonnet 5.5: 175 (67.3%) / 159 (61.2%) / 167 (64.2%). Plain -6.2
+    [-12.6, +0.3], p 0.081, Holm 0.16. Steered -3.1 [-9.5, +3.3], p 0.41.
+  - Claude Haiku 5.5: 126 (48.5%) / 108 (41.5%) / 97 (37.3%). Plain -6.9
+    [-13.2, -0.7], p 0.041, Holm 0.041. Steered -11.2 [-17.9, -4.4], p 0.0019,
+    Holm 0.0039.
+  Tool grade (a planner call returned a valid plan), plain / steered: GPT 4 / 95,
+  Sonnet 85 / 102, Haiku 79 / 93, against 99 of 260 for the planner alone. Planner
+  called, plain / steered: GPT 17 / 260, Sonnet 207 / 257, Haiku 216 / 246. A valid
+  tool plan not carried to the answer, plain / steered: GPT 0 / 1, Sonnet 21 / 27,
+  Haiku 37 / 45. Right answers with no valid tool plan, steered: GPT 148, Sonnet 92,
+  Haiku 49. Reading: without tools the three models solve more of this set than the
+  planner tool does in 120 s (GPT more than twice as many), so the tool has little to
+  add; for the two Claude models the tool arms deliver fewer right answers, for Haiku
+  clearly so, the visible mechanism being a valid plan that does not reach the answer
+  (2048: Haiku 10 of 20 unaided, 2 and 1 with tools, with a valid tool plan in 20 of
+  20). Whether any of this enters the paper is Omer's call.
+- **IPC 2026 numeric, found after the analysis (2026-12-10): the 2048 instance files
+  carry their solution in a comment.** Each of the 20 problem files of the set 2048
+  starts with a line `; Solution sequence: up left ...` (the moves of the puzzle; the
+  plan itself is hundreds of lower-level steps), and the prompt gives the file as it
+  is. No other set has such a line (all 260 files searched for comments; the others
+  hold authors, generator settings, object labels; rainbowttles gives the number of
+  scramble steps). It is the benchmark's own file, the same in the three arms. Post
+  hoc, not registered: without 2048 the delivered counts of 240 are GPT 218 / 221 /
+  225, Sonnet 158 / 145 / 153, Haiku 116 / 106 / 96, so the picture does not rest on
+  that set. To be stated wherever the result is reported.
+- **IPC 2026 numeric: three open models added and launched (2026-12-10; Omer: "can we
+  launch the same numeric experiment with qwen models? say go with 3 different sizes",
+  then "Three arms, 16K window").** Amendment 3 (registration section 16, branch
+  `frontier/hub-ipc26`): Qwen3.5-35B, Qwen3.5-122B and Qwen3.5-397B, each its own corpus
+  on the same 260 instances and three arms, at the settings of its registered
+  single-task run (thinking off, 16,384-token window emulated by the client, solve cap
+  of 8,192 output tokens clipped to the room; free at the gateway, so the stop is on
+  requests). Decided after the frontier readout was seen. A long plan cannot be
+  delivered under that window in any arm; `no_room` rows and answers that ended at the
+  cap are counted per arm and set. Pilot of 5 instances per arm and model: 45 rows,
+  counts, endings and model strings read, no grade; one model string per model across
+  the arms; about 1 minute a trial without tools, 2.5 to 3 with. One independent
+  review (one blocker: a tool call with arguments that are no JSON object would have
+  voided a model; three further points; all answered, the answer tested and not
+  reviewed again). Fifth freeze: package hash `64e3cb13…75e7`, code commit `2cb3e0d`,
+  record `44dc008`, tag `ipc26-numeric-analysis-frozen-20261210`. Gate passed at 10:04
+  UTC: under the new freeze the three frontier models' figures are those of the
+  readout of 08:47 UTC, every number (gate output in
+  `results/ipc26-numeric-readout/gate-fifth-freeze/`). Launched 10:04 UTC, three models
+  in parallel, arms in order (no tools at six trials at a time, the tool arms at one);
+  expected end during 2026-12-11. No row of these runs read.
 
 ## 2026-12-10 — Paper tooling: two ICAPS skills and a reference checker
 
@@ -2747,3 +2950,34 @@ Separate corpora, never pooled with or ranked against the open models. The old r
   - validate_domain: 300 of 360 trials hold the valid domain, so "valid" every time scores 83.3%; GPT and all six hosted open models are below that alone.
 - **Held, not applied:** leading with the drop in thinking tokens and the 4,096-token recount against the ceiling objection (both post hoc; no model was run under that cap); cutting the bullets for length (Omer's rule of 2026-12-10).
 - **Not to copy from the review:** "2.1 to 9.7 times" for all tokens. The paper's figure is 1.97 to 9.65 for nine models and 16.47 to 47.49 for Nemotron-3-Nano-30B.
+
+## 2026-12-11 — IPC 2026 numeric, open (Qwen) models: interim look at two finished arms (Omer's request)
+
+- **What:** Omer asked to compare no tools against tools plain while the steered arm was still running. This is an interim look, read before the registered final analysis; the steered arm's rows were not opened, and the registered `analyse` command was not run. The frozen module (fifth freeze) was imported and its own row reading, grading and tests reused; files in `results/ipc26-numeric-readout/interim-qwen-two-arms-20261211/` (git-ignored).
+- **Delivered right of 260 (no tools / tools plain), difference, paired Wald 95%, exact McNemar unadjusted:** 35B 19 / 9, -3.8 points [-6.8, -0.9], p 0.021; 122B 5 / 45, +15.4 [+10.8, +20.0], p 1.1e-10; 397B 14 / 20, +2.3 [-1.7, +6.3], p 0.35. Holm cannot be applied until the steered arm is in.
+- **Set 2048:** 0 right in every arm of every model, so the figures without it are the same counts of 240.
+- **Tools plain, tool grade:** 35B 19, 122B 81, 397B 73 of 260. Valid tool plan not carried to the answer: 15, 38, 54. `no_room` endings: 41, 56, 56; loop exhausted: 60, 60, 0.
+- **No tools:** 190, 232 and 201 of 260 answers ended at the output cap (16K window, cap 8,192).
+- **Checks:** manifests, row counts and model strings pass in the six folders; the load flag ("audit before use", not a void) fires for 35B and 122B.
+- **Status:** not a registered result; nothing goes to `paper/` or `NUMBERS.md`. The final figures come from the frozen analysis once all nine folders are complete, on Omer's word.
+
+## 2026-12-11 — IPC 2026 numeric, Qwen 3.5 122B: interim look at its three finished arms (Omer's request)
+
+- **What:** 122B finished all three arms at 16:13 UTC; Omer asked to compare them. Interim look: the frozen module's per-model routine (`analyse_model`, fifth freeze, hash confirmed) was called for this one model; the registered `analyse` command was not run and the two models still running were not opened. Files in `results/ipc26-numeric-readout/interim-qwen122b-three-arms-20261211/` (git-ignored).
+- **Delivered right of 260:** no tools 5 (1.9%), tools plain 45 (17.3%), tools steered 22 (8.5%).
+- **Registered tests against no tools (paired Wald 95%, McNemar, Holm over the two):** plain +15.4 points [+10.8, +20.0], Holm p 2.3e-10; steered +6.5 [+3.2, +9.9], Holm p 2.2e-4.
+- **Post hoc, not registered:** steered minus plain -8.8 points [-12.6, -5.1], p 5.7e-6 (25 right only with plain, 2 only with steered).
+- **Tool grade:** plain 81, steered 77. Valid tool plan not delivered: 38 and 56. `no_room`: 56 and 71; loop exhausted: 60 and 73. Set 2048 is 0 in every arm.
+- **Checks:** set-up, tool lists, model string and manifests pass; dead-planner rule not met; the load flag ("audit before use") is raised on both tool arms (21 of 99 and 18 of 94 calling trials got no plan; limit 5).
+- **Status:** interim; the final figures come from the frozen analysis on all nine folders, on Omer's word. Nothing goes to `paper/` or `NUMBERS.md`.
+
+## 2026-12-12 — IPC 2026 numeric: final frozen analysis on six models (Omer: "yes. upon completion, analyze the results and present them")
+
+- **Run end:** 122B ended 2026-12-11 16:13 UTC, 35B 19:39, 397B 19:48. 35B's steered arm ended at 259 of 260 (coins `pfile17` abandoned after a gateway time-out and a request time-out); on Omer's word 35B was restarted 2026-12-12 06:14 UTC and wrote the one row by 06:24. No memory stop in any Qwen arm; no `no_answer_gateway` row.
+- **Analysis:** `counts` (all 18 folders complete, registered manifests), then `analyse` once under the fifth freeze `64e3cb13…`, exit 0, six models read. Output in `results/ipc26-numeric-readout/final-six-models-20261212/` (git-ignored). The three frontier models reproduce the readout of 2026-12-10 field for field. The interim figures of 2026-12-11 for the Qwen models are unchanged.
+- **Delivered right of 260 (no tools / tools plain / tools steered):** 35B 19 / 9 / 11; 122B 5 / 45 / 22; 397B 14 / 20 / 25. Frontier unchanged: GPT 238 / 238 / 242; Sonnet 175 / 159 / 167; Haiku 126 / 108 / 97.
+- **Differences to no tools (points, Wald 95%, Holm p):** 35B plain -3.8 [-6.8, -0.9] 0.043, steered -3.1 [-6.9, +0.8] 0.17; 122B plain +15.4 [+10.8, +20.0] 2.3e-10, steered +6.5 [+3.2, +9.9] 2.2e-4; 397B plain +2.3 [-1.7, +6.3] 0.35, steered +4.2 [+0.4, +8.1] 0.10.
+- **Tool grade (plain / steered):** 35B 19 / 57; 122B 81 / 77; 397B 73 / 72. Valid tool plan not delivered: 35B 15 / 48; 122B 38 / 56; 397B 54 / 50. `no_room`: 35B 41 / 81; 122B 56 / 71; 397B 56 / 48. Loop exhausted: 35B 60 / 67; 122B 60 / 73; 397B 0 / 0. No-tools answers ended at the output cap: 190, 232, 201.
+- **Flags:** the load check ("audit before use", not a void) on both tool arms of 35B (16 of 36; 23 of 79) and of 122B (21 of 99; 18 of 94). None on 397B or the frontier models.
+- **Limits to state with any use:** the open models were added after the frontier readout was seen (Amendment 3); their 16,384-token window caps what can be delivered (`no_room` and cap-ended answers above); two interim looks at Qwen arms were taken on Omer's request before the final run (2026-12-11 entries); set 2048 carries a solution comment in every problem file (the Qwen models solve none of it; frontier figures without it are in the 2026-12-10 entry).
+- **Status:** nothing in `paper/` or `NUMBERS.md`; whether any of this enters the paper is Omer's call.
