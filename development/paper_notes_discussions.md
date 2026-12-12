@@ -2981,3 +2981,11 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Flags:** the load check ("audit before use", not a void) on both tool arms of 35B (16 of 36; 23 of 79) and of 122B (21 of 99; 18 of 94). None on 397B or the frontier models.
 - **Limits to state with any use:** the open models were added after the frontier readout was seen (Amendment 3); their 16,384-token window caps what can be delivered (`no_room` and cap-ended answers above); two interim looks at Qwen arms were taken on Omer's request before the final run (2026-12-11 entries); set 2048 carries a solution comment in every problem file (the Qwen models solve none of it; frontier figures without it are in the 2026-12-10 entry).
 - **Status:** nothing in `paper/` or `NUMBERS.md`; whether any of this enters the paper is Omer's call.
+
+## 2026-12-12 — IPC 2026 numeric: re-check done, block added to NUMBERS.md (Omer: "Yes, after re-check")
+
+- **Re-run:** the frozen analysis run a second time gave the same readout (0 of 2,834 values different; files byte-identical).
+- **Independent recount** from the rows with separate code (counts, paired Wald, exact McNemar, Holm, per set, without `2048`): every figure equals the readout for all six models. Four figures quoted earlier in chat and in the handoff were rounded up in the last digit (397B steered lower bound +0.35, 122B plain lower bound +10.75, 35B steered upper bound +0.75, 397B plain Holm p 0.345); NUMBERS.md carries the readout's own figures.
+- **Load-check flag audited** (35B and 122B, both tool arms, 78 trials): in 73 no complete planner call was sent (request cut at the 16K window, arguments arrived empty, `missing_required_arg` in under a second; 66 of 78 on `2048`); in 5 the planner ran on PDDL the model had changed. No failed call on unchanged files, no load time-out, no memory stop. Conclusion: the models' calls under the window, not machine load or tooling; the flagged arms' figures stand.
+- **NUMBERS.md:** new block "IPC 2026 numeric track" (three tables generated from the readout, and the limits to state). Marked "in no tex".
+- **Still Omer's decision:** whether and where it enters the paper; whether the analysis code and rows are published (they are not on `main`).

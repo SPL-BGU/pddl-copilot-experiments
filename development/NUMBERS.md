@@ -16,6 +16,7 @@ Lead data (Results, RQ1 to RQ3), the gateway runs:
 - "PlanBench through the gateway"
 - "Token consumption of the hosted runs" and "Output cap and response time"
 - "Hosted simulate, the answers that are not an exact trace" and "Hosted simulate with `total-cost` ignored" (post hoc, in no tex)
+- "IPC 2026 numeric track" (solve on 260 numeric instances, three frontier and three hosted open models; registered, in no tex)
 
 Supporting block (Local Models), the cluster runs:
 - "Matched run" and "RQ1 solve and simulate on the matched run"
@@ -4585,6 +4586,91 @@ Problems whose `:init` sets a numeric fluent that no state of the answer key hol
 | Qwen3.5-397B | 35.0 [21.3, 50.0] | 35.3 [24.0, 47.3] | +0.3 [-10.0, +9.7] | 36.3 [22.0, 51.7] | 35.3 [24.0, 47.3] | -1.0 [-11.0, +8.7] | -1.3 |
 | Nemotron-3-Nano-30B | 2.3 [0.7, 4.3] | 0.3 [0.0, 1.0] | -2.0 [-3.7, -0.7] | 2.3 [0.7, 4.3] | 0.3 [0.0, 1.0] | -2.0 [-3.7, -0.7] | +0.0 |
 <!-- END GENERATED: HOSTED-SIMULATE-TOTAL-COST -->
+
+## IPC 2026 numeric track — solve, no tools against two tool arms, six models through the gateway (added 2026-12-12; registered; in no tex)
+
+Provenance: the frozen analysis `tools/reanalysis/ipc26_numeric.py` (fifth freeze, package hash `64e3cb13…75e7`; registration `ipc26_numeric_prereg.md` with Amendments 1 to 3; both on the local branch of the hosted runs, not on `main`), run once on the complete runs on 2026-12-12 at 06:24 UTC, exit 0, six models read. Readout: `results/ipc26-numeric-readout/final-six-models-20261212/readout.json` (local, git-ignored); the three tables below are generated from that file, not transcribed. Rows: `results/ipc26-numeric/<model>_<arm>/trials.jsonl`, 18 folders of 260 rows. Record: `paper_notes_discussions.md`, entries 2026-12-07 to 2026-12-12.
+
+**Checked on 2026-12-12 before this block was written:** (1) the analysis was run a second time and gave the same readout, 0 of 2,834 values different; (2) an independent recount straight from the rows (own code for the counts, the paired interval, exact McNemar and Holm) gave every figure of the first two tables for all six models; (3) the load-check flag on Qwen3.5-35B and Qwen3.5-122B was audited (see below). Files: `results/ipc26-numeric-readout/recheck-20261212/` and `load-flag-audit-20261212/`.
+
+Design: the numeric track of IPC 2026, 13 sets of 20 instances, 260 instances, task solve. Three arms on the same 260 instances: no tools; tools with the bare system text ("plain"); tools with the steered system text. Unit: the instance. Primary reading: delivered (the final answer holds a plan the validator accepts). Each model is its own corpus; nothing is pooled or ranked across models. The frontier models ran 2026-12-07 to 2026-12-09; the open models 2026-12-10 to 2026-12-12 at their registered single-task settings (thinking off, 16,384-token window, answer cap 8,192). Gemini 3.1 Pro was left out (Omer). The planner alone (ENHSP through `numeric_planner`, 120 s) solves 99 of 260.
+
+### Delivered and tool grade, of 260 (count, percent, Wilson 95%)
+
+| model | arm | delivered | tool grade |
+|---|---|---|---|
+| GPT 6.2 Sol | no tools | 238/260 (91.54%) [87.52, 94.35] | - |
+| GPT 6.2 Sol | tools, plain | 238/260 (91.54%) [87.52, 94.35] | 4/260 (1.54%) [0.6, 3.89] |
+| GPT 6.2 Sol | tools, steered | 242/260 (93.08%) [89.32, 95.58] | 95/260 (36.54%) [30.92, 42.55] |
+| Claude Sonnet 5.5 | no tools | 175/260 (67.31%) [61.39, 72.72] | - |
+| Claude Sonnet 5.5 | tools, plain | 159/260 (61.15%) [55.11, 66.87] | 85/260 (32.69%) [27.28, 38.61] |
+| Claude Sonnet 5.5 | tools, steered | 167/260 (64.23%) [58.24, 69.81] | 102/260 (39.23%) [33.49, 45.28] |
+| Claude Haiku 5.5 | no tools | 126/260 (48.46%) [42.45, 54.51] | - |
+| Claude Haiku 5.5 | tools, plain | 108/260 (41.54%) [35.71, 47.61] | 79/260 (30.38%) [25.11, 36.23] |
+| Claude Haiku 5.5 | tools, steered | 97/260 (37.31%) [31.65, 43.33] | 93/260 (35.77%) [30.19, 41.76] |
+| Qwen3.5-397B | no tools | 14/260 (5.38%) [3.23, 8.83] | - |
+| Qwen3.5-397B | tools, plain | 20/260 (7.69%) [5.03, 11.58] | 73/260 (28.08%) [22.96, 33.83] |
+| Qwen3.5-397B | tools, steered | 25/260 (9.62%) [6.6, 13.81] | 72/260 (27.69%) [22.61, 33.43] |
+| Qwen3.5-122B | no tools | 5/260 (1.92%) [0.82, 4.42] | - |
+| Qwen3.5-122B | tools, plain | 45/260 (17.31%) [13.19, 22.37] | 81/260 (31.15%) [25.83, 37.02] |
+| Qwen3.5-122B | tools, steered | 22/260 (8.46%) [5.65, 12.48] | 77/260 (29.62%) [24.4, 35.43] |
+| Qwen3.5-35B | no tools | 19/260 (7.31%) [4.73, 11.13] | - |
+| Qwen3.5-35B | tools, plain | 9/260 (3.46%) [1.83, 6.45] | 19/260 (7.31%) [4.73, 11.13] |
+| Qwen3.5-35B | tools, steered | 11/260 (4.23%) [2.38, 7.42] | 57/260 (21.92%) [17.32, 27.34] |
+
+### Difference to no tools on delivered (paired by instance; Wald 95%; exact McNemar; Holm over the two tests of a model)
+
+| model | arm | difference, points | Wald 95% | arm only right | no tools only right | exact p | Holm p |
+|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | tools, plain | +0.0 | [-3.37, +3.37] | 10 | 10 | 1 | 1 |
+| GPT 6.2 Sol | tools, steered | +1.54 | [-1.65, +4.73] | 11 | 7 | 0.481 | 0.961 |
+| Claude Sonnet 5.5 | tools, plain | -6.15 | [-12.6, +0.29] | 29 | 45 | 0.0805 | 0.161 |
+| Claude Sonnet 5.5 | tools, steered | -3.08 | [-9.46, +3.31] | 32 | 40 | 0.41 | 0.41 |
+| Claude Haiku 5.5 | tools, plain | -6.92 | [-13.17, -0.67] | 26 | 44 | 0.0414 | 0.0414 |
+| Claude Haiku 5.5 | tools, steered | -11.15 | [-17.89, -4.42] | 27 | 56 | 0.00193 | 0.00386 |
+| Qwen3.5-397B | tools, plain | +2.31 | [-1.67, +6.29] | 17 | 11 | 0.345 | 0.345 |
+| Qwen3.5-397B | tools, steered | +4.23 | [+0.35, +8.11] | 19 | 8 | 0.0522 | 0.104 |
+| Qwen3.5-122B | tools, plain | +15.38 | [+10.75, +20.02] | 42 | 2 | 1.13e-10 | 2.25e-10 |
+| Qwen3.5-122B | tools, steered | +6.54 | [+3.18, +9.9] | 19 | 2 | 0.000221 | 0.000221 |
+| Qwen3.5-35B | tools, plain | -3.85 | [-6.83, -0.87] | 3 | 13 | 0.0213 | 0.0425 |
+| Qwen3.5-35B | tools, steered | -3.08 | [-6.9, +0.75] | 9 | 17 | 0.169 | 0.169 |
+
+After Holm at 0.05: Claude Haiku 5.5 is lower with tools in both arms; Qwen3.5-122B is higher with tools in both arms; Qwen3.5-35B is lower with the plain text; the other seven comparisons do not separate. Steered against plain is not a registered test.
+
+### Endings and use of the planner (descriptive)
+
+| model | arm | ended with an answer | loop exhausted | no room | answer ended at the output cap | a planner returned a plan | valid tool plan not delivered | delivered without a valid tool plan |
+|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 260 | 0 | 0 | 0 | - | - | - |
+| GPT 6.2 Sol | tools, plain | 260 | 0 | 0 | 0 | 6 | 0 | 234 |
+| GPT 6.2 Sol | tools, steered | 260 | 0 | 0 | 0 | 256 | 1 | 148 |
+| Claude Sonnet 5.5 | no tools | 260 | 0 | 0 | 2 | - | - | - |
+| Claude Sonnet 5.5 | tools, plain | 257 | 1 | 0 | 0 | 89 | 21 | 95 |
+| Claude Sonnet 5.5 | tools, steered | 257 | 1 | 0 | 0 | 112 | 27 | 92 |
+| Claude Haiku 5.5 | no tools | 260 | 0 | 0 | 15 | - | - | - |
+| Claude Haiku 5.5 | tools, plain | 254 | 5 | 0 | 2 | 85 | 37 | 66 |
+| Claude Haiku 5.5 | tools, steered | 252 | 6 | 0 | 0 | 103 | 45 | 49 |
+| Qwen3.5-397B | no tools | 260 | 0 | 0 | 201 | - | - | - |
+| Qwen3.5-397B | tools, plain | 204 | 0 | 56 | 184 | 74 | 54 | 1 |
+| Qwen3.5-397B | tools, steered | 212 | 0 | 48 | 187 | 76 | 50 | 3 |
+| Qwen3.5-122B | no tools | 260 | 0 | 0 | 232 | - | - | - |
+| Qwen3.5-122B | tools, plain | 144 | 60 | 56 | 96 | 83 | 38 | 2 |
+| Qwen3.5-122B | tools, steered | 116 | 73 | 71 | 95 | 79 | 56 | 1 |
+| Qwen3.5-35B | no tools | 260 | 0 | 0 | 190 | - | - | - |
+| Qwen3.5-35B | tools, plain | 159 | 60 | 41 | 126 | 23 | 15 | 5 |
+| Qwen3.5-35B | tools, steered | 112 | 67 | 81 | 89 | 61 | 48 | 2 |
+
+"No room" is the open models' ending when the 16,384-token window leaves no room for the next request (Amendment 3); it counts as wrong on delivered.
+
+### To state wherever these figures are used
+
+- **Set `2048`:** each of its 20 problem files begins with a comment that gives a solution sequence; no other set has such a line (all 260 files searched). Delivered without that set, of 240 (post hoc; no tools / plain / steered): GPT 6.2 Sol 218 / 221 / 225; Claude Sonnet 5.5 158 / 145 / 153; Claude Haiku 5.5 116 / 106 / 96. The three open models deliver 0 of 20 on `2048` in every arm, so their counts are the same of 240.
+- **The open models were added after the frontier readout was seen** (Amendment 3, 2026-12-10; runner and analysis frozen before any row of theirs existed). Two interim looks at finished Qwen arms were taken on Omer's request on 2026-12-11, before the final run; no row changed after them except the one row filled on 2026-12-12 (Qwen3.5-35B, steered, `coins/pfile17`, abandoned after two gateway time-outs).
+- **The open models' 16,384-token window limits what can be sent and delivered** (the no-room, loop-exhausted and cap columns above). Frontier and open models differ in window, cap and thinking, so the two groups are not compared.
+- **Load-check flag, audited 2026-12-12:** the analysis flagged both tool arms of Qwen3.5-35B (16 of 36 plain; 23 of 79 steered) and Qwen3.5-122B (21 of 99; 18 of 94): trials that called `numeric_planner` on an instance the planner alone solves and got no plan (limit 5; "audit before use", not a void). Audit of the 78 trials: in 73 no complete call reached the planner (the request was cut at the window and the arguments arrived empty; the tool answered `missing_required_arg` in under a second; 66 of the 78 are on `2048`, whose files leave about 5,400 tokens for a call that must repeat about 20,000 characters); in 5 the planner ran on PDDL the model had changed. No call on unchanged files failed, none timed out for load, none was stopped for memory. The flag is therefore the models' calls under the window, not machine load or tooling, and the flagged arms' figures stand as what the registered setting produces. Not determined: whether the endpoint's parser or the model produced the empty arguments.
+- **Memory cap (Amendment 2):** 8 GB on each tool-server and grading process. 14 tool calls were stopped in the frontier runs (13 on `petri-net`; 12 `validate_plan`, 2 `classic_planner`); none in the open models' runs.
+- **GPT 6.2 Sol and the planner:** it called a planner in 17 trials with the plain text and 260 with the steered text, and its planner calls never carried the instance's own files (it rewrote the PDDL).
+- **Not in the paper.** Whether any of this enters `paper/` is Omer's decision; the analysis code and the rows are not on `main`.
 
 ## Matched run — solve and simulate, no tools and both tool arms collected in one job (added 2026-11-26; registered, `reference/matched_run_prereg.md`; in no tex yet)
 
