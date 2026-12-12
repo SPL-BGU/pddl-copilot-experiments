@@ -13,8 +13,9 @@
   Consumption 14, PlanBench 20, IPC 2026 18, Discussion 12, Scope of the Claims 19,
   Conclusion 9.
 - **Next:** Experimental Setup, then the sections in the order of the tex. Omer picks.
-- **Git:** `main` at the merge of PR 179 (`0c80e9f`), equal to Overleaf. No PR is open and
-  no worktree of this work is left.
+- **Git:** `main` at the merge of PR 181 (`c8619fd`, the rewritten abstract), equal to
+  Overleaf. No worktree of this work is left. PR 180 (the output-cap analysis, from
+  another session) is open and waits for Omer's review.
 - **Running elsewhere:** a separate session does the output-cap analysis (a recount of
   stored answers of the hosted runs, post hoc, no new run) and reports to Omer.
 
