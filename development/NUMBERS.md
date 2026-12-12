@@ -4300,6 +4300,8 @@ The cap counts thinking and answer together, per response. A recount of the same
 
 ## Output-cap curve of the hosted runs — ten models, right answers recounted under a ladder of caps (added 2026-12-12; post hoc, descriptive, not registered; in no tex)
 
+> **Mark added 2026-12-12 (nothing below is rewritten):** in tex on Omer's word ("i want to merge it. and refer to it in the paragraphs we alread wrote"), branch `paper/cap-curve-refs`: one clause in Background and Related Work, three sentences in the Introduction's findings paragraph (the models that think or write at length lose right answers without tools as the limit shrinks; no comparison reverses down to 4,096), and outline bullets in Token Consumption and Scope of the Claims. The heading's "in no tex" is the state before this mark. The session re-ran the script on 2026-12-12 and all four of its checks passed.
+
 Provenance: `tools/reanalysis/hosted_cap_curve.py` on the stored records of the ten
 complete hosted runs of the five-task benchmark and of their PlanBench runs. It is the
 recount of table 4 of "Token consumption of the hosted runs" and of table A of "Output cap
