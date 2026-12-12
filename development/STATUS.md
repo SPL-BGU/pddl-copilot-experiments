@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-10 (the review of the outline). "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-12 (the Introduction is paragraphs). "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -15,10 +15,25 @@ his advisors. The paper is also Omer's thesis.
   8 pages of main content, plus references, plus a supplementary PDF. AAAI-27 author
   kit, double-blind.
 - **Two texts.** The 8-page submission, and the long text that continues as the thesis.
-- **Who writes.** Omer writes the prose himself. The session outlines and analyses
-  (`paper_outline.md`), and checks numbers.
+- **Who writes.** Since 2026-12-11 the session drafts each paragraph from the outline
+  bullets in a shared working doc and Omer revises; he owns the wording. A section goes
+  into `main.tex` when he says it is done (`handoff_paper_paragraphs.md`).
 - **The paper asks three questions.** RQ1: do the tools help? RQ2: does the model pick
   the right tool? RQ3: does it use what the tool returns?
+
+## State on 2026-12-12: the Introduction is paragraphs; every later section is still bullets
+
+- **Done.** The Introduction of `paper/main.tex` is six paragraphs (branch
+  `paper/intro-paragraphs`). Omer's notes stand next to the text. The optional schematic
+  is still a bullet. The citation for the IPC 2026 numeric track is a `\todo`.
+- **Findings in the Introduction are one paragraph (Omer, 2026-12-12).** The detailed
+  paragraphs on checking, plan generation, plan simulation, RQ2, RQ3 and tokens are kept
+  in the working doc as first drafts for the Results.
+- **No pointer to a cluster figure (Omer, 2026-12-12).** Figures in the text come from
+  the hosted runs. Open, his call: whether the sentences on the local models and the
+  three cluster figures (`fig:rq1-verdicts`, `fig:rq1-solve`, `fig:rq1-simulate`) stay.
+- **Next:** Background and Related Work, then the sections in the order of the tex.
+  17 sections are bullets. Paper deadline 2026-12-14 (UTC-12).
 
 ## State on 2026-12-10: the outline was reviewed as an ICAPS submission and the chosen fixes are in as bullets
 
