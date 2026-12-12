@@ -4298,6 +4298,405 @@ The cap counts thinking and answer together, per response. A recount of the same
 | Nemotron-3-Nano-30B | simulate | no tools | 300 | 7 | 7 | 6 | 5 |
 | Nemotron-3-Nano-30B | simulate | tools | 300 | 1 | 1 | 1 | 1 |
 
+## Output-cap curve of the hosted runs — ten models, right answers recounted under a ladder of caps (added 2026-12-12; post hoc, descriptive, not registered; in no tex)
+
+Provenance: `tools/reanalysis/hosted_cap_curve.py` on the stored records of the ten
+complete hosted runs of the five-task benchmark and of their PlanBench runs. It is the
+recount of table 4 of "Token consumption of the hosted runs" and of table A of "Output cap
+and response time", on a longer ladder (1,024, 2,048, 4,096, 6,144, 8,192, 16,384 output
+tokens per response, and as run), with the functions of those scripts. "Right" is the
+registered grade of the frozen analyses; nothing is graded again. The script halts unless
+its counts equal the frozen analyses and the two older blocks (checks listed below). Asked
+by Omer on 2026-12-12 (his note in `paper/main.tex`: how the results change with the
+output-token cap). Draft figure, plan generation, shown to Omer and in no tex:
+`results/paper-drafts-20261212/cap_curve_solve_draft.png` (local, not in git).
+
+- **What the recount is:** an answer counts under a cap when it is right and every
+  response of its trial is within the cap, thinking and answer together. A model given a
+  smaller budget might have answered differently, so no column is the result of a capped
+  run. Say "recounted under a cap of", never "at a cap of".
+- **The runs' own caps:** hosted open models, thinking off, 8,192 output tokens on solve
+  and 6,144 on the other tasks, so their rungs at or above those values are the run.
+  Frontier models, the same caps on the visible answer and up to 16,384 thinking tokens
+  on top. The two groups are not compared.
+- **Quote this (no tools, plan generation, right of 300, as run / under 6,144 / 4,096 /
+  2,048):** Gemini 299 / 254 / 208 / 111; Haiku 294 / 269 / 244 / 191; Sonnet 298 / 298 /
+  298 / 253; GPT 299 at every cap down to 2,048 (298 under 1,024). The five Qwen models
+  lose from the first rung below their own cap: 205 to 259 as run, 164 to 228 under 6,144,
+  139 to 191 under 4,096, 78 to 107 under 2,048.
+- **Quote this (tools, plan generation, right of 300, as run / under 4,096 / 2,048 /
+  1,024):** GPT 298 / 298 / 296 / 220; Gemini 299 / 295 / 235 / 65; Haiku 284 / 271 / 199 /
+  52; Sonnet 295 / 289 / 249 / 100; Qwen3.6-27B 278 / 278 / 244 / 109; Qwen3.5-122B 265 /
+  265 / 250 / 103; Qwen3.5-397B 280 / 279 / 258 / 117; the two 35B models 227 / 198 / 117 /
+  33 and 223 / 200 / 128 / 31.
+- **Why the tool arm also needs room (table 5):** on the four tasks other than simulate
+  the largest response of a tool-arm trial is a response that calls a tool in 243 to 296
+  of 300 solve trials and in 85% or more of the trials of every validation cell, because
+  the model writes the PDDL text into the call. Those responses have a median of 649 to
+  2,105 output tokens and a 90th percentile of 1,277 to 5,648. So the tool arm keeps its
+  right answers under 4,096 (largest loss on those four tasks for the nine models: Haiku
+  validate_plan 2,923 to 2,718; Gemini validate_plan 2,982 to 2,887; Sonnet validate_plan
+  2,976 to 2,910; Haiku validate_problem 595 to 564; Qwen3.6-35B solve 227 to 198), loses
+  under 2,048 and loses most of them under 1,024.
+- **Tools minus no tools (table 2, 3):** from 4,096 up to the run the reading of the
+  interval is the same in 39 of 50 model and task pairs, and in no pair is one arm ahead
+  under one cap and the other arm ahead under another. The 11 that change: Gemini on four
+  tasks (interval includes zero as run, tools ahead under 8,192 and below; solve 0.0
+  [-1.0, 1.0] as run, 7.7 [2.0, 15.3] under 8,192, 29.0 [16.7, 42.3] under 4,096); solve
+  for Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-397B (includes zero as run, tools ahead under
+  4,096: 14.3 [6.3, 22.3], 13.7 [4.7, 22.0], 30.3 [19.7, 42.3]); simulate for the two 35B
+  models (no tools ahead as run, -10.3 [-17.3, -3.7] and -11.7 [-20.7, -3.3]; includes zero
+  under 4,096); Haiku validate_problem (tools ahead as run, 5.8 [3.5, 8.5]; includes zero
+  under 4,096, 1.5 [-4.8, 7.0]) and Haiku validate_plan (tools ahead under 6,144 only).
+  Under 2,048 the reading is opposite to another rung's in 3 pairs (Haiku validate_problem
+  -20.2 [-34.2, -8.0] and validate_plan -19.3 [-30.0, -10.0], no tools ahead; Qwen3.6-35B
+  simulate 5.7 [2.3, 9.0], tools ahead). Under 1,024 no tools is ahead in 14 pairs (4 as run):
+  the call does not fit.
+- **Frontier simulate:** both arms lose alike, because with tools the trace is still
+  written in the answer (the largest response is the final answer in 238 to 288 of 300
+  tool-arm trials). No tools / tools, right of 300, as run and under 4,096: GPT 211 / 198
+  and 174 / 175; Gemini 194 / 216 and 86 / 116; Haiku 144 / 144 and 96 / 115; Sonnet 170 /
+  148 and 125 / 129. The interval of the difference includes zero under every cap from
+  2,048 up for GPT, Haiku and Sonnet; for Gemini it excludes zero under 8,192 and below
+  (12.0 [4.7, 22.0] under 8,192; 7.3 [-0.3, 18.0] as run).
+- **Nemotron-3-Nano-30B:** without tools its counts do not move under any cap on the four
+  tasks other than simulate (its answers are short). With tools it loses under 2,048 on
+  validate_problem (324 to 315) and validate_plan (1,232 to 1,147) and on every task but
+  simulate under 1,024.
+- **PlanBench (table 4):** the frontier Mystery cells without tools, as run / under 8,192
+  / 4,096 / 2,048: Gemini 598 / 486 / 300 / 105; Haiku 576 / 539 / 453 / 231; Sonnet 598 /
+  598 / 597 / 558; GPT 600 under every cap. With tools they hold under 2,048 (490, 566,
+  599, 600) and Gemini and Haiku fall under 1,024 (10 and 61). No cell of the six hosted
+  open models loses more than 11 right answers under any cap.
+- **Intervals:** percentile bootstrap over the 20 domains with the function of
+  `hosted_token_consumption.py`. As run, the estimate equals the frozen analyses' in all
+  50 pairs and the interval in 46; in the other 4 one bound differs by at most 0.33 point
+  (the frozen code interpolates the quantile). The registered intervals stay the ones of
+  the frozen analyses.
+- **Do NOT** quote a recounted figure as the result of a capped run or as a registered
+  result. Do NOT rank or pool the models, or compare the frontier group with the hosted
+  open group. Do NOT write that the tools are cheaper. Do NOT read table 2 as a test:
+  there is no test and no adjustment.
+
+*Generated by `tools/reanalysis/hosted_cap_curve.py`. Post hoc and descriptive: a recount of the stored answers of the ten hosted runs, joined to the grades of the frozen analyses. Not registered; nothing is graded again. An answer counts under a cap when it is right and every response of its trial is within the cap, thinking and answer together. A model given a smaller budget might have answered differently, so no column is the result of a capped run. Each model is its own corpus. The frontier models (thinking on) and the hosted open models (thinking off, own cap 8,192 on solve and 6,144 elsewhere) ran under different settings and are not compared.*
+
+Checks passed:
+
+- counts as run and under 8,192, 4,096 and 2,048 equal NUMBERS.md (Token consumption, table 4) in all 100 cells.
+- trials over 4,096 and over 8,192 equal NUMBERS.md (Output cap and response time, table C) in all 40 frontier cells.
+- tools minus no tools as run equals the frozen analyses' estimate in all 50 cells; the interval as run equals the frozen interval to 0.01 point in 46 of 50.
+- PlanBench counts as run and under 8,192, 4,096 and 2,048 equal the two tables A of NUMBERS.md in all 40 cells.
+
+#### 1. Right answers, recounted under each output cap
+
+| model | task | arm | trials | 1,024 | 2,048 | 4,096 | 6,144 | 8,192 | 16,384 | as run |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | solve | no tools | 300 | 298 | 299 | 299 | 299 | 299 | 299 | 299 |
+| GPT 6.2 Sol | solve | tools | 300 | 220 | 296 | 298 | 298 | 298 | 298 | 298 |
+| GPT 6.2 Sol | validate_domain | no tools | 360 | 275 | 275 | 275 | 275 | 275 | 275 | 275 |
+| GPT 6.2 Sol | validate_domain | tools | 360 | 309 | 357 | 357 | 357 | 357 | 357 | 357 |
+| GPT 6.2 Sol | validate_problem | no tools | 600 | 532 | 532 | 532 | 532 | 532 | 532 | 532 |
+| GPT 6.2 Sol | validate_problem | tools | 600 | 378 | 594 | 599 | 599 | 599 | 599 | 599 |
+| GPT 6.2 Sol | validate_plan | no tools | 3000 | 2953 | 2953 | 2953 | 2953 | 2953 | 2953 | 2953 |
+| GPT 6.2 Sol | validate_plan | tools | 3000 | 1780 | 2807 | 2957 | 2957 | 2957 | 2957 | 2957 |
+| GPT 6.2 Sol | simulate | no tools | 300 | 62 | 121 | 174 | 206 | 211 | 211 | 211 |
+| GPT 6.2 Sol | simulate | tools | 300 | 62 | 122 | 175 | 198 | 198 | 198 | 198 |
+| Gemini 3.1 Pro | solve | no tools | 300 | 32 | 111 | 208 | 254 | 276 | 299 | 299 |
+| Gemini 3.1 Pro | solve | tools | 300 | 65 | 235 | 295 | 298 | 299 | 299 | 299 |
+| Gemini 3.1 Pro | validate_domain | no tools | 360 | 37 | 135 | 245 | 282 | 297 | 330 | 334 |
+| Gemini 3.1 Pro | validate_domain | tools | 360 | 104 | 303 | 360 | 360 | 360 | 360 | 360 |
+| Gemini 3.1 Pro | validate_problem | no tools | 600 | 261 | 455 | 536 | 555 | 568 | 586 | 590 |
+| Gemini 3.1 Pro | validate_problem | tools | 600 | 69 | 475 | 593 | 599 | 599 | 599 | 599 |
+| Gemini 3.1 Pro | validate_plan | no tools | 3000 | 549 | 1474 | 2488 | 2796 | 2895 | 2977 | 2986 |
+| Gemini 3.1 Pro | validate_plan | tools | 3000 | 413 | 1964 | 2887 | 2962 | 2976 | 2982 | 2982 |
+| Gemini 3.1 Pro | simulate | no tools | 300 | 1 | 18 | 86 | 121 | 156 | 193 | 194 |
+| Gemini 3.1 Pro | simulate | tools | 300 | 9 | 52 | 116 | 164 | 192 | 214 | 216 |
+| Claude Haiku 5.5 | solve | no tools | 300 | 102 | 191 | 244 | 269 | 279 | 294 | 294 |
+| Claude Haiku 5.5 | solve | tools | 300 | 52 | 199 | 271 | 282 | 284 | 284 | 284 |
+| Claude Haiku 5.5 | validate_domain | no tools | 360 | 73 | 297 | 321 | 322 | 322 | 322 | 322 |
+| Claude Haiku 5.5 | validate_domain | tools | 360 | 211 | 339 | 360 | 360 | 360 | 360 | 360 |
+| Claude Haiku 5.5 | validate_problem | no tools | 600 | 233 | 523 | 555 | 560 | 560 | 560 | 560 |
+| Claude Haiku 5.5 | validate_problem | tools | 600 | 98 | 402 | 564 | 594 | 595 | 595 | 595 |
+| Claude Haiku 5.5 | validate_plan | no tools | 3000 | 704 | 2113 | 2759 | 2875 | 2906 | 2913 | 2913 |
+| Claude Haiku 5.5 | validate_plan | tools | 3000 | 166 | 1534 | 2718 | 2914 | 2921 | 2923 | 2923 |
+| Claude Haiku 5.5 | simulate | no tools | 300 | 7 | 51 | 96 | 124 | 141 | 144 | 144 |
+| Claude Haiku 5.5 | simulate | tools | 300 | 16 | 61 | 115 | 133 | 141 | 144 | 144 |
+| Claude Sonnet 5.5 | solve | no tools | 300 | 192 | 253 | 298 | 298 | 298 | 298 | 298 |
+| Claude Sonnet 5.5 | solve | tools | 300 | 100 | 249 | 289 | 295 | 295 | 295 | 295 |
+| Claude Sonnet 5.5 | validate_domain | no tools | 360 | 335 | 359 | 359 | 359 | 359 | 359 | 359 |
+| Claude Sonnet 5.5 | validate_domain | tools | 360 | 260 | 342 | 360 | 360 | 360 | 360 | 360 |
+| Claude Sonnet 5.5 | validate_problem | no tools | 600 | 578 | 585 | 588 | 588 | 588 | 588 | 588 |
+| Claude Sonnet 5.5 | validate_problem | tools | 600 | 215 | 535 | 597 | 597 | 597 | 597 | 597 |
+| Claude Sonnet 5.5 | validate_plan | no tools | 3000 | 2053 | 2761 | 2954 | 2958 | 2960 | 2975 | 2977 |
+| Claude Sonnet 5.5 | validate_plan | tools | 3000 | 645 | 2216 | 2910 | 2976 | 2976 | 2976 | 2976 |
+| Claude Sonnet 5.5 | simulate | no tools | 300 | 19 | 68 | 125 | 163 | 169 | 170 | 170 |
+| Claude Sonnet 5.5 | simulate | tools | 300 | 38 | 88 | 129 | 146 | 148 | 148 | 148 |
+| Qwen3.6-35B | solve | no tools | 300 | 23 | 80 | 155 | 194 | 205 | 205 | 205 |
+| Qwen3.6-35B | solve | tools | 300 | 33 | 117 | 198 | 213 | 227 | 227 | 227 |
+| Qwen3.6-35B | validate_domain | no tools | 360 | 156 | 270 | 278 | 279 | 279 | 279 | 279 |
+| Qwen3.6-35B | validate_domain | tools | 360 | 294 | 350 | 356 | 356 | 356 | 356 | 356 |
+| Qwen3.6-35B | validate_problem | no tools | 600 | 316 | 411 | 436 | 437 | 437 | 437 | 437 |
+| Qwen3.6-35B | validate_problem | tools | 600 | 251 | 533 | 563 | 569 | 569 | 569 | 569 |
+| Qwen3.6-35B | validate_plan | no tools | 3000 | 493 | 1734 | 2538 | 2701 | 2701 | 2701 | 2701 |
+| Qwen3.6-35B | validate_plan | tools | 3000 | 883 | 2501 | 2938 | 2943 | 2943 | 2943 | 2943 |
+| Qwen3.6-35B | simulate | no tools | 300 | 4 | 38 | 80 | 104 | 104 | 104 | 104 |
+| Qwen3.6-35B | simulate | tools | 300 | 32 | 55 | 70 | 73 | 73 | 73 | 73 |
+| Qwen3.6-27B | solve | no tools | 300 | 31 | 102 | 191 | 220 | 239 | 239 | 239 |
+| Qwen3.6-27B | solve | tools | 300 | 109 | 244 | 278 | 278 | 278 | 278 | 278 |
+| Qwen3.6-27B | validate_domain | no tools | 360 | 116 | 130 | 147 | 152 | 152 | 152 | 152 |
+| Qwen3.6-27B | validate_domain | tools | 360 | 306 | 360 | 360 | 360 | 360 | 360 | 360 |
+| Qwen3.6-27B | validate_problem | no tools | 600 | 378 | 458 | 478 | 482 | 482 | 482 | 482 |
+| Qwen3.6-27B | validate_problem | tools | 600 | 279 | 578 | 593 | 593 | 593 | 593 | 593 |
+| Qwen3.6-27B | validate_plan | no tools | 3000 | 624 | 1949 | 2735 | 2845 | 2845 | 2845 | 2845 |
+| Qwen3.6-27B | validate_plan | tools | 3000 | 1113 | 2630 | 2969 | 2969 | 2969 | 2969 | 2969 |
+| Qwen3.6-27B | simulate | no tools | 300 | 8 | 38 | 98 | 122 | 122 | 122 | 122 |
+| Qwen3.6-27B | simulate | tools | 300 | 46 | 107 | 124 | 126 | 126 | 126 | 126 |
+| Qwen3.5-35B | solve | no tools | 300 | 21 | 78 | 159 | 185 | 209 | 209 | 209 |
+| Qwen3.5-35B | solve | tools | 300 | 31 | 128 | 200 | 215 | 223 | 223 | 223 |
+| Qwen3.5-35B | validate_domain | no tools | 360 | 142 | 250 | 268 | 272 | 272 | 272 | 272 |
+| Qwen3.5-35B | validate_domain | tools | 360 | 287 | 346 | 347 | 347 | 347 | 347 | 347 |
+| Qwen3.5-35B | validate_problem | no tools | 600 | 324 | 411 | 437 | 441 | 441 | 441 | 441 |
+| Qwen3.5-35B | validate_problem | tools | 600 | 252 | 543 | 572 | 572 | 572 | 572 | 572 |
+| Qwen3.5-35B | validate_plan | no tools | 3000 | 494 | 1713 | 2549 | 2700 | 2700 | 2700 | 2700 |
+| Qwen3.5-35B | validate_plan | tools | 3000 | 889 | 2514 | 2945 | 2951 | 2951 | 2951 | 2951 |
+| Qwen3.5-35B | simulate | no tools | 300 | 9 | 41 | 86 | 107 | 107 | 107 | 107 |
+| Qwen3.5-35B | simulate | tools | 300 | 24 | 50 | 68 | 72 | 72 | 72 | 72 |
+| Qwen3.5-122B | solve | no tools | 300 | 34 | 82 | 139 | 164 | 215 | 215 | 215 |
+| Qwen3.5-122B | solve | tools | 300 | 103 | 250 | 265 | 265 | 265 | 265 | 265 |
+| Qwen3.5-122B | validate_domain | no tools | 360 | 121 | 129 | 136 | 137 | 137 | 137 | 137 |
+| Qwen3.5-122B | validate_domain | tools | 360 | 305 | 359 | 359 | 359 | 359 | 359 | 359 |
+| Qwen3.5-122B | validate_problem | no tools | 600 | 375 | 393 | 396 | 398 | 398 | 398 | 398 |
+| Qwen3.5-122B | validate_problem | tools | 600 | 273 | 562 | 577 | 578 | 578 | 578 | 578 |
+| Qwen3.5-122B | validate_plan | no tools | 3000 | 790 | 2048 | 2672 | 2751 | 2751 | 2751 | 2751 |
+| Qwen3.5-122B | validate_plan | tools | 3000 | 1140 | 2635 | 2989 | 2989 | 2989 | 2989 | 2989 |
+| Qwen3.5-122B | simulate | no tools | 300 | 9 | 35 | 78 | 97 | 97 | 97 | 97 |
+| Qwen3.5-122B | simulate | tools | 300 | 30 | 63 | 74 | 77 | 77 | 77 | 77 |
+| Qwen3.5-397B | solve | no tools | 300 | 29 | 107 | 188 | 228 | 259 | 259 | 259 |
+| Qwen3.5-397B | solve | tools | 300 | 117 | 258 | 279 | 280 | 280 | 280 | 280 |
+| Qwen3.5-397B | validate_domain | no tools | 360 | 194 | 198 | 202 | 206 | 206 | 206 | 206 |
+| Qwen3.5-397B | validate_domain | tools | 360 | 305 | 359 | 360 | 360 | 360 | 360 | 360 |
+| Qwen3.5-397B | validate_problem | no tools | 600 | 399 | 408 | 419 | 426 | 426 | 426 | 426 |
+| Qwen3.5-397B | validate_problem | tools | 600 | 285 | 568 | 584 | 584 | 584 | 584 | 584 |
+| Qwen3.5-397B | validate_plan | no tools | 3000 | 741 | 2156 | 2752 | 2819 | 2819 | 2819 | 2819 |
+| Qwen3.5-397B | validate_plan | tools | 3000 | 1083 | 2638 | 2975 | 2975 | 2975 | 2975 | 2975 |
+| Qwen3.5-397B | simulate | no tools | 300 | 7 | 32 | 87 | 105 | 105 | 105 | 105 |
+| Qwen3.5-397B | simulate | tools | 300 | 48 | 93 | 105 | 106 | 106 | 106 | 106 |
+| Nemotron-3-Nano-30B | solve | no tools | 300 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Nemotron-3-Nano-30B | solve | tools | 300 | 44 | 68 | 68 | 68 | 68 | 68 | 68 |
+| Nemotron-3-Nano-30B | validate_domain | no tools | 360 | 196 | 196 | 196 | 196 | 196 | 196 | 196 |
+| Nemotron-3-Nano-30B | validate_domain | tools | 360 | 245 | 285 | 285 | 285 | 285 | 285 | 285 |
+| Nemotron-3-Nano-30B | validate_problem | no tools | 600 | 390 | 390 | 390 | 390 | 390 | 390 | 390 |
+| Nemotron-3-Nano-30B | validate_problem | tools | 600 | 204 | 315 | 323 | 324 | 324 | 324 | 324 |
+| Nemotron-3-Nano-30B | validate_plan | no tools | 3000 | 1593 | 1593 | 1593 | 1593 | 1593 | 1593 | 1593 |
+| Nemotron-3-Nano-30B | validate_plan | tools | 3000 | 577 | 1147 | 1222 | 1232 | 1232 | 1232 | 1232 |
+| Nemotron-3-Nano-30B | simulate | no tools | 300 | 4 | 5 | 6 | 7 | 7 | 7 | 7 |
+| Nemotron-3-Nano-30B | simulate | tools | 300 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+#### 2. Tools minus no tools, percentage points, recounted under each output cap
+
+Above zero = more right answers with tools. 95% intervals over domains. Descriptive: no test and no adjustment.
+
+| model | task | 1,024 | 2,048 | 4,096 | 6,144 | 8,192 | 16,384 | as run |
+|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | solve | -26.0 [-43.0, -10.7] | -1.0 [-2.7, 0.3] | -0.3 [-1.7, 0.7] | -0.3 [-1.7, 0.7] | -0.3 [-1.7, 0.7] | -0.3 [-1.7, 0.7] | -0.3 [-1.7, 0.7] |
+| GPT 6.2 Sol | validate_domain | 9.4 [-12.5, 30.3] | 22.8 [7.8, 39.7] | 22.8 [7.8, 39.7] | 22.8 [7.8, 39.7] | 22.8 [7.8, 39.7] | 22.8 [7.8, 39.7] | 22.8 [7.8, 39.7] |
+| GPT 6.2 Sol | validate_problem | -25.7 [-42.8, -9.7] | 10.3 [3.0, 18.7] | 11.2 [4.2, 19.3] | 11.2 [4.2, 19.3] | 11.2 [4.2, 19.3] | 11.2 [4.2, 19.3] | 11.2 [4.2, 19.3] |
+| GPT 6.2 Sol | validate_plan | -39.1 [-57.1, -21.6] | -4.9 [-10.8, 0.0] | 0.1 [-0.3, 0.6] | 0.1 [-0.3, 0.6] | 0.1 [-0.3, 0.6] | 0.1 [-0.3, 0.6] | 0.1 [-0.3, 0.6] |
+| GPT 6.2 Sol | simulate | 0.0 [-1.3, 1.7] | 0.3 [-2.0, 3.7] | 0.3 [-2.7, 4.0] | -2.7 [-7.7, 2.7] | -4.3 [-9.0, 0.7] | -4.3 [-9.0, 0.7] | -4.3 [-9.0, 0.7] |
+| Gemini 3.1 Pro | solve | 11.0 [0.7, 21.3] | 41.3 [28.3, 54.3] | 29.0 [16.7, 42.3] | 14.7 [6.7, 24.7] | 7.7 [2.0, 15.3] | 0.0 [-1.0, 1.0] | 0.0 [-1.0, 1.0] |
+| Gemini 3.1 Pro | validate_domain | 18.6 [5.6, 33.6] | 46.7 [29.7, 63.9] | 31.9 [17.2, 48.1] | 21.7 [9.4, 35.6] | 17.5 [6.9, 30.0] | 8.3 [1.1, 17.2] | 7.2 [0.6, 15.3] |
+| Gemini 3.1 Pro | validate_problem | -32.0 [-36.5, -27.8] | 3.3 [-7.8, 13.5] | 9.5 [4.5, 16.7] | 7.3 [3.7, 12.8] | 5.2 [1.8, 10.3] | 2.2 [0.2, 5.7] | 1.5 [0.0, 4.0] |
+| Gemini 3.1 Pro | validate_plan | -4.5 [-9.0, 0.1] | 16.3 [7.4, 25.2] | 13.3 [7.9, 19.3] | 5.5 [2.2, 9.8] | 2.7 [0.4, 6.0] | 0.2 [-0.3, 0.7] | -0.1 [-0.5, 0.1] |
+| Gemini 3.1 Pro | simulate | 2.7 [0.3, 5.3] | 11.3 [6.0, 17.3] | 10.0 [3.7, 18.7] | 14.3 [7.0, 23.3] | 12.0 [4.7, 22.0] | 7.0 [-0.7, 17.7] | 7.3 [-0.3, 18.0] |
+| Claude Haiku 5.5 | solve | -16.7 [-29.0, -5.7] | 2.7 [-4.3, 9.7] | 9.0 [-2.7, 21.7] | 4.3 [-5.3, 15.0] | 1.7 [-6.7, 10.3] | -3.3 [-9.3, 1.0] | -3.3 [-9.3, 1.0] |
+| Claude Haiku 5.5 | validate_domain | 38.3 [23.1, 53.9] | 11.7 [0.0, 23.3] | 10.8 [3.3, 20.8] | 10.6 [3.1, 20.6] | 10.6 [3.1, 20.6] | 10.6 [3.1, 20.6] | 10.6 [3.1, 20.6] |
+| Claude Haiku 5.5 | validate_problem | -22.5 [-29.2, -14.8] | -20.2 [-34.2, -8.0] | 1.5 [-4.8, 7.0] | 5.7 [3.2, 8.5] | 5.8 [3.5, 8.5] | 5.8 [3.5, 8.5] | 5.8 [3.5, 8.5] |
+| Claude Haiku 5.5 | validate_plan | -17.9 [-25.8, -12.0] | -19.3 [-30.0, -10.0] | -1.4 [-7.6, 3.9] | 1.3 [0.1, 2.7] | 0.5 [-0.6, 1.5] | 0.3 [-0.8, 1.3] | 0.3 [-0.8, 1.3] |
+| Claude Haiku 5.5 | simulate | 3.0 [0.7, 5.7] | 3.3 [-0.7, 7.3] | 6.3 [-0.3, 15.7] | 3.0 [-4.7, 13.0] | 0.0 [-7.7, 9.7] | 0.0 [-7.3, 9.3] | 0.0 [-7.3, 9.3] |
+| Claude Sonnet 5.5 | solve | -30.7 [-47.3, -15.0] | -1.3 [-12.7, 9.3] | -3.0 [-7.0, 0.3] | -1.0 [-4.3, 1.3] | -1.0 [-4.3, 1.3] | -1.0 [-4.3, 1.3] | -1.0 [-4.3, 1.3] |
+| Claude Sonnet 5.5 | validate_domain | -20.8 [-41.4, -1.1] | -4.7 [-15.0, 0.8] | 0.3 [0.0, 0.8] | 0.3 [0.0, 0.8] | 0.3 [0.0, 0.8] | 0.3 [0.0, 0.8] | 0.3 [0.0, 0.8] |
+| Claude Sonnet 5.5 | validate_problem | -60.5 [-77.8, -41.7] | -8.3 [-21.0, 1.2] | 1.5 [0.2, 2.8] | 1.5 [0.2, 2.8] | 1.5 [0.2, 2.8] | 1.5 [0.2, 2.8] | 1.5 [0.2, 2.8] |
+| Claude Sonnet 5.5 | validate_plan | -46.9 [-59.2, -34.7] | -18.2 [-33.0, -5.5] | -1.5 [-5.5, 1.9] | 0.6 [-0.9, 2.5] | 0.5 [-0.9, 2.3] | 0.0 [-1.1, 1.0] | -0.0 [-1.1, 0.9] |
+| Claude Sonnet 5.5 | simulate | 6.3 [1.7, 12.0] | 6.7 [-0.3, 14.3] | 1.3 [-6.3, 11.0] | -5.7 [-13.7, 5.0] | -7.0 [-14.7, 3.7] | -7.3 [-15.0, 3.3] | -7.3 [-15.0, 3.3] |
+| Qwen3.6-35B | solve | 3.3 [-4.7, 13.3] | 12.3 [5.0, 20.3] | 14.3 [6.3, 22.3] | 6.3 [-1.0, 13.3] | 7.3 [-0.7, 15.7] | 7.3 [-0.7, 15.7] | 7.3 [-0.7, 15.7] |
+| Qwen3.6-35B | validate_domain | 38.3 [22.2, 53.1] | 22.2 [14.2, 30.8] | 21.7 [13.9, 30.0] | 21.4 [13.3, 30.0] | 21.4 [13.3, 30.0] | 21.4 [13.3, 30.0] | 21.4 [13.3, 30.0] |
+| Qwen3.6-35B | validate_problem | -10.8 [-25.5, 4.0] | 20.3 [16.2, 24.2] | 21.2 [17.7, 25.0] | 22.0 [18.5, 25.7] | 22.0 [18.5, 25.7] | 22.0 [18.5, 25.7] | 22.0 [18.5, 25.7] |
+| Qwen3.6-35B | validate_plan | 13.0 [2.7, 24.2] | 25.6 [15.6, 36.8] | 13.3 [8.0, 19.8] | 8.1 [5.2, 11.1] | 8.1 [5.2, 11.1] | 8.1 [5.2, 11.1] | 8.1 [5.2, 11.1] |
+| Qwen3.6-35B | simulate | 9.3 [3.0, 17.3] | 5.7 [2.3, 9.0] | -3.3 [-9.0, 2.3] | -10.3 [-17.3, -3.7] | -10.3 [-17.3, -3.7] | -10.3 [-17.3, -3.7] | -10.3 [-17.3, -3.7] |
+| Qwen3.6-27B | solve | 26.0 [10.0, 42.3] | 47.3 [38.0, 56.3] | 29.0 [19.0, 40.0] | 19.3 [10.0, 30.0] | 13.0 [4.7, 23.0] | 13.0 [4.7, 23.0] | 13.0 [4.7, 23.0] |
+| Qwen3.6-27B | validate_domain | 52.8 [35.6, 68.9] | 63.9 [50.6, 75.6] | 59.2 [45.6, 71.4] | 57.8 [43.6, 70.8] | 57.8 [43.6, 70.8] | 57.8 [43.6, 70.8] | 57.8 [43.6, 70.8] |
+| Qwen3.6-27B | validate_problem | -16.5 [-33.8, 0.7] | 20.0 [14.8, 25.5] | 19.2 [15.3, 23.3] | 18.5 [14.7, 22.7] | 18.5 [14.7, 22.7] | 18.5 [14.7, 22.7] | 18.5 [14.7, 22.7] |
+| Qwen3.6-27B | validate_plan | 16.3 [2.0, 30.8] | 22.7 [13.2, 33.2] | 7.8 [2.9, 13.9] | 4.1 [1.6, 7.0] | 4.1 [1.6, 7.0] | 4.1 [1.6, 7.0] | 4.1 [1.6, 7.0] |
+| Qwen3.6-27B | simulate | 12.7 [4.0, 23.0] | 23.0 [12.3, 35.3] | 8.7 [-3.3, 22.3] | 1.3 [-12.0, 16.3] | 1.3 [-12.0, 16.3] | 1.3 [-12.0, 16.3] | 1.3 [-12.0, 16.3] |
+| Qwen3.5-35B | solve | 3.3 [-5.0, 12.7] | 16.7 [8.3, 25.0] | 13.7 [4.7, 22.0] | 10.0 [1.3, 18.3] | 4.7 [-3.7, 12.7] | 4.7 [-3.7, 12.7] | 4.7 [-3.7, 12.7] |
+| Qwen3.5-35B | validate_domain | 40.3 [23.6, 55.6] | 26.7 [16.7, 38.1] | 21.9 [12.2, 32.5] | 20.8 [11.1, 31.1] | 20.8 [11.1, 31.1] | 20.8 [11.1, 31.1] | 20.8 [11.1, 31.1] |
+| Qwen3.5-35B | validate_problem | -12.0 [-26.2, 2.2] | 22.0 [18.2, 26.2] | 22.5 [19.5, 25.8] | 21.8 [18.8, 25.2] | 21.8 [18.8, 25.2] | 21.8 [18.8, 25.2] | 21.8 [18.8, 25.2] |
+| Qwen3.5-35B | validate_plan | 13.2 [2.8, 24.6] | 26.7 [16.8, 37.4] | 13.2 [8.1, 19.4] | 8.4 [5.4, 11.8] | 8.4 [5.4, 11.8] | 8.4 [5.4, 11.8] | 8.4 [5.4, 11.8] |
+| Qwen3.5-35B | simulate | 5.0 [0.7, 10.7] | 3.0 [-1.0, 7.3] | -6.0 [-13.0, 0.7] | -11.7 [-20.7, -3.3] | -11.7 [-20.7, -3.3] | -11.7 [-20.7, -3.3] | -11.7 [-20.7, -3.3] |
+| Qwen3.5-122B | solve | 23.0 [7.0, 39.3] | 56.0 [44.3, 66.7] | 42.0 [30.0, 54.3] | 33.7 [22.7, 45.3] | 16.7 [8.3, 26.3] | 16.7 [8.3, 26.3] | 16.7 [8.3, 26.3] |
+| Qwen3.5-122B | validate_domain | 51.1 [27.8, 71.1] | 63.9 [50.0, 76.4] | 61.9 [47.5, 75.0] | 61.7 [47.2, 74.7] | 61.7 [47.2, 74.7] | 61.7 [47.2, 74.7] | 61.7 [47.2, 74.7] |
+| Qwen3.5-122B | validate_problem | -17.0 [-35.0, 1.5] | 28.2 [20.7, 36.0] | 30.2 [22.7, 37.7] | 30.0 [22.5, 37.5] | 30.0 [22.5, 37.5] | 30.0 [22.5, 37.5] | 30.0 [22.5, 37.5] |
+| Qwen3.5-122B | validate_plan | 11.7 [0.3, 23.4] | 19.6 [9.8, 29.4] | 10.6 [6.3, 15.4] | 7.9 [4.9, 11.3] | 7.9 [4.9, 11.3] | 7.9 [4.9, 11.3] | 7.9 [4.9, 11.3] |
+| Qwen3.5-122B | simulate | 7.0 [2.0, 13.3] | 9.3 [2.7, 16.7] | -1.3 [-13.3, 10.3] | -6.7 [-20.0, 6.3] | -6.7 [-20.0, 6.3] | -6.7 [-20.0, 6.3] | -6.7 [-20.0, 6.3] |
+| Qwen3.5-397B | solve | 29.3 [14.3, 44.7] | 50.3 [39.7, 60.7] | 30.3 [19.7, 42.3] | 17.3 [9.0, 27.7] | 7.0 [-1.0, 15.7] | 7.0 [-1.0, 15.7] | 7.0 [-1.0, 15.7] |
+| Qwen3.5-397B | validate_domain | 30.8 [2.2, 56.1] | 44.7 [29.2, 60.3] | 43.9 [28.9, 58.9] | 42.8 [28.3, 57.5] | 42.8 [28.3, 57.5] | 42.8 [28.3, 57.5] | 42.8 [28.3, 57.5] |
+| Qwen3.5-397B | validate_problem | -19.0 [-37.5, -0.5] | 26.7 [21.0, 32.5] | 27.5 [22.7, 32.5] | 26.3 [21.7, 31.2] | 26.3 [21.7, 31.2] | 26.3 [21.7, 31.2] | 26.3 [21.7, 31.2] |
+| Qwen3.5-397B | validate_plan | 11.4 [-0.7, 24.0] | 16.1 [7.3, 25.7] | 7.4 [3.6, 11.9] | 5.2 [2.8, 7.9] | 5.2 [2.8, 7.9] | 5.2 [2.8, 7.9] | 5.2 [2.8, 7.9] |
+| Qwen3.5-397B | simulate | 13.7 [6.0, 22.3] | 20.3 [11.7, 29.7] | 6.0 [-3.0, 14.3] | 0.3 [-10.0, 9.7] | 0.3 [-10.0, 9.7] | 0.3 [-10.0, 9.7] | 0.3 [-10.0, 9.7] |
+| Nemotron-3-Nano-30B | solve | 14.3 [6.3, 23.7] | 22.3 [12.0, 34.0] | 22.3 [12.0, 34.0] | 22.3 [12.0, 34.0] | 22.3 [12.0, 34.0] | 22.3 [12.0, 34.0] | 22.3 [12.0, 34.0] |
+| Nemotron-3-Nano-30B | validate_domain | 13.6 [-6.4, 32.2] | 24.7 [7.5, 40.6] | 24.7 [7.5, 40.6] | 24.7 [7.5, 40.6] | 24.7 [7.5, 40.6] | 24.7 [7.5, 40.6] | 24.7 [7.5, 40.6] |
+| Nemotron-3-Nano-30B | validate_problem | -31.0 [-43.8, -17.5] | -12.5 [-23.3, -2.0] | -11.2 [-21.5, -1.2] | -11.0 [-21.2, -1.2] | -11.0 [-21.2, -1.2] | -11.0 [-21.2, -1.2] | -11.0 [-21.2, -1.2] |
+| Nemotron-3-Nano-30B | validate_plan | -33.9 [-44.2, -21.9] | -14.9 [-29.7, 0.8] | -12.4 [-27.1, 2.8] | -12.0 [-26.7, 3.0] | -12.0 [-26.7, 3.0] | -12.0 [-26.7, 3.0] | -12.0 [-26.7, 3.0] |
+| Nemotron-3-Nano-30B | simulate | -1.0 [-2.7, 0.0] | -1.3 [-3.0, 0.0] | -1.7 [-3.3, -0.3] | -2.0 [-3.7, -0.7] | -2.0 [-3.7, -0.7] | -2.0 [-3.7, -0.7] | -2.0 [-3.7, -0.7] |
+
+#### 3. Cells whose reading changes along the ladder
+
+Reading of the interval of table 2 under each cap. Only the model and task pairs whose reading is not the same under every cap are listed.
+
+| model | task | 1,024 | 2,048 | 4,096 | 6,144 | 8,192 | 16,384 | as run |
+|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | solve | no tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| GPT 6.2 Sol | validate_domain | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| GPT 6.2 Sol | validate_problem | no tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| GPT 6.2 Sol | validate_plan | no tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Gemini 3.1 Pro | solve | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | interval includes zero | interval includes zero |
+| Gemini 3.1 Pro | validate_problem | no tools ahead | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | interval includes zero |
+| Gemini 3.1 Pro | validate_plan | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | interval includes zero | interval includes zero |
+| Gemini 3.1 Pro | simulate | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | interval includes zero | interval includes zero |
+| Claude Haiku 5.5 | solve | no tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Claude Haiku 5.5 | validate_domain | tools ahead | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| Claude Haiku 5.5 | validate_problem | no tools ahead | no tools ahead | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead |
+| Claude Haiku 5.5 | validate_plan | no tools ahead | no tools ahead | interval includes zero | tools ahead | interval includes zero | interval includes zero | interval includes zero |
+| Claude Haiku 5.5 | simulate | tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Claude Sonnet 5.5 | solve | no tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Claude Sonnet 5.5 | validate_domain | no tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Claude Sonnet 5.5 | validate_problem | no tools ahead | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| Claude Sonnet 5.5 | validate_plan | no tools ahead | no tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Claude Sonnet 5.5 | simulate | tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Qwen3.6-35B | solve | interval includes zero | tools ahead | tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Qwen3.6-35B | validate_problem | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| Qwen3.6-35B | simulate | tools ahead | tools ahead | interval includes zero | no tools ahead | no tools ahead | no tools ahead | no tools ahead |
+| Qwen3.6-27B | validate_problem | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| Qwen3.6-27B | simulate | tools ahead | tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Qwen3.5-35B | solve | interval includes zero | tools ahead | tools ahead | tools ahead | interval includes zero | interval includes zero | interval includes zero |
+| Qwen3.5-35B | validate_problem | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| Qwen3.5-35B | simulate | tools ahead | interval includes zero | interval includes zero | no tools ahead | no tools ahead | no tools ahead | no tools ahead |
+| Qwen3.5-122B | validate_problem | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| Qwen3.5-122B | simulate | tools ahead | tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Qwen3.5-397B | solve | tools ahead | tools ahead | tools ahead | tools ahead | interval includes zero | interval includes zero | interval includes zero |
+| Qwen3.5-397B | validate_problem | no tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| Qwen3.5-397B | validate_plan | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| Qwen3.5-397B | simulate | tools ahead | tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Nemotron-3-Nano-30B | validate_domain | interval includes zero | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead | tools ahead |
+| Nemotron-3-Nano-30B | validate_plan | no tools ahead | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero | interval includes zero |
+| Nemotron-3-Nano-30B | simulate | interval includes zero | interval includes zero | no tools ahead | no tools ahead | no tools ahead | no tools ahead | no tools ahead |
+
+The reading is the same under every cap in 15 of 50 model and task pairs.
+From 2,048 up to the run: the same in 32 of 50; tools ahead under one cap and no tools ahead under another in 3.
+From 4,096 up to the run: the same in 39 of 50; tools ahead under one cap and no tools ahead under another in 0.
+
+#### 4. PlanBench: right answers, recounted under each output cap (of 600)
+
+| model | domain | arm | 1,024 | 2,048 | 4,096 | 6,144 | 8,192 | 16,384 | as run |
+|---|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | Blocksworld | no tools | 600 | 600 | 600 | 600 | 600 | 600 | 600 |
+| GPT 6.2 Sol | Mystery | no tools | 600 | 600 | 600 | 600 | 600 | 600 | 600 |
+| GPT 6.2 Sol | Blocksworld | tools | 600 | 600 | 600 | 600 | 600 | 600 | 600 |
+| GPT 6.2 Sol | Mystery | tools | 600 | 600 | 600 | 600 | 600 | 600 | 600 |
+| Gemini 3.1 Pro | Blocksworld | no tools | 361 | 569 | 600 | 600 | 600 | 600 | 600 |
+| Gemini 3.1 Pro | Mystery | no tools | 10 | 105 | 300 | 422 | 486 | 581 | 598 |
+| Gemini 3.1 Pro | Blocksworld | tools | 126 | 545 | 598 | 600 | 600 | 600 | 600 |
+| Gemini 3.1 Pro | Mystery | tools | 10 | 490 | 585 | 589 | 590 | 593 | 594 |
+| Claude Haiku 5.5 | Blocksworld | no tools | 548 | 595 | 595 | 595 | 595 | 595 | 595 |
+| Claude Haiku 5.5 | Mystery | no tools | 71 | 231 | 453 | 509 | 539 | 569 | 576 |
+| Claude Haiku 5.5 | Blocksworld | tools | 133 | 594 | 600 | 600 | 600 | 600 | 600 |
+| Claude Haiku 5.5 | Mystery | tools | 61 | 566 | 594 | 598 | 598 | 598 | 598 |
+| Claude Sonnet 5.5 | Blocksworld | no tools | 597 | 597 | 597 | 597 | 597 | 597 | 597 |
+| Claude Sonnet 5.5 | Mystery | no tools | 342 | 558 | 597 | 597 | 598 | 598 | 598 |
+| Claude Sonnet 5.5 | Blocksworld | tools | 599 | 600 | 600 | 600 | 600 | 600 | 600 |
+| Claude Sonnet 5.5 | Mystery | tools | 593 | 599 | 599 | 599 | 599 | 599 | 599 |
+| Qwen3.6-35B | Blocksworld | no tools | 155 | 155 | 155 | 155 | 155 | 155 | 155 |
+| Qwen3.6-35B | Mystery | no tools | 7 | 7 | 7 | 7 | 7 | 7 | 7 |
+| Qwen3.6-35B | Blocksworld | tools | 128 | 128 | 129 | 129 | 129 | 129 | 129 |
+| Qwen3.6-35B | Mystery | tools | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
+| Qwen3.5-35B | Blocksworld | no tools | 161 | 161 | 161 | 161 | 161 | 161 | 161 |
+| Qwen3.5-35B | Mystery | no tools | 7 | 7 | 7 | 7 | 7 | 7 | 7 |
+| Qwen3.5-35B | Blocksworld | tools | 130 | 130 | 130 | 130 | 130 | 130 | 130 |
+| Qwen3.5-35B | Mystery | tools | 16 | 17 | 18 | 18 | 18 | 18 | 18 |
+| Qwen3.5-122B | Blocksworld | no tools | 252 | 252 | 252 | 252 | 252 | 252 | 252 |
+| Qwen3.5-122B | Mystery | no tools | 29 | 29 | 29 | 29 | 29 | 29 | 29 |
+| Qwen3.5-122B | Blocksworld | tools | 210 | 210 | 210 | 210 | 210 | 210 | 210 |
+| Qwen3.5-122B | Mystery | tools | 25 | 25 | 25 | 25 | 25 | 25 | 25 |
+| Qwen3.5-397B | Blocksworld | no tools | 370 | 370 | 370 | 370 | 370 | 370 | 370 |
+| Qwen3.5-397B | Mystery | no tools | 22 | 22 | 22 | 22 | 22 | 22 | 22 |
+| Qwen3.5-397B | Blocksworld | tools | 376 | 383 | 383 | 383 | 383 | 383 | 383 |
+| Qwen3.5-397B | Mystery | tools | 248 | 256 | 259 | 259 | 259 | 259 | 259 |
+| Qwen3.6-27B | Blocksworld | no tools | 240 | 240 | 240 | 240 | 240 | 240 | 240 |
+| Qwen3.6-27B | Mystery | no tools | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
+| Qwen3.6-27B | Blocksworld | tools | 269 | 270 | 273 | 273 | 273 | 273 | 273 |
+| Qwen3.6-27B | Mystery | tools | 60 | 60 | 60 | 60 | 60 | 60 | 60 |
+| Nemotron-3-Nano-30B | Blocksworld | no tools | 43 | 43 | 43 | 43 | 43 | 43 | 43 |
+| Nemotron-3-Nano-30B | Mystery | no tools | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Nemotron-3-Nano-30B | Blocksworld | tools | 7 | 7 | 7 | 7 | 7 | 7 | 7 |
+| Nemotron-3-Nano-30B | Mystery | tools | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+
+#### 5. The tools arm: trials whose largest response calls a tool
+
+A response before the trial's last one called a tool, and the model writes the PDDL text into the call. Output tokens of those responses, thinking and answer together.
+
+| model | task | trials | largest response calls a tool | its output tokens, median | 90th percentile |
+|---|---|---|---|---|---|
+| GPT 6.2 Sol | solve | 300 | 296 | 807 | 1,579 |
+| GPT 6.2 Sol | validate_domain | 360 | 360 | 649 | 1,277 |
+| GPT 6.2 Sol | validate_problem | 600 | 600 | 909 | 1,513 |
+| GPT 6.2 Sol | validate_plan | 3000 | 3000 | 905 | 1,829 |
+| GPT 6.2 Sol | simulate | 300 | 62 | 827 | 2,515 |
+| Gemini 3.1 Pro | solve | 300 | 274 | 1,420 | 2,429 |
+| Gemini 3.1 Pro | validate_domain | 360 | 360 | 1,294 | 2,649 |
+| Gemini 3.1 Pro | validate_problem | 600 | 596 | 1,488 | 2,347 |
+| Gemini 3.1 Pro | validate_plan | 3000 | 2550 | 1,707 | 2,975 |
+| Gemini 3.1 Pro | simulate | 300 | 12 | 1,275 | 1,776 |
+| Claude Haiku 5.5 | solve | 300 | 270 | 1,593 | 3,585 |
+| Claude Haiku 5.5 | validate_domain | 360 | 349 | 967 | 1,931 |
+| Claude Haiku 5.5 | validate_problem | 600 | 586 | 1,586 | 3,098 |
+| Claude Haiku 5.5 | validate_plan | 3000 | 2995 | 2,025 | 3,667 |
+| Claude Haiku 5.5 | simulate | 300 | 40 | 1,431 | 2,308 |
+| Claude Sonnet 5.5 | solve | 300 | 287 | 1,358 | 2,739 |
+| Claude Sonnet 5.5 | validate_domain | 360 | 360 | 943 | 1,931 |
+| Claude Sonnet 5.5 | validate_problem | 600 | 600 | 1,274 | 2,192 |
+| Claude Sonnet 5.5 | validate_plan | 3000 | 2977 | 1,525 | 3,122 |
+| Claude Sonnet 5.5 | simulate | 300 | 61 | 1,287 | 1,604 |
+| Qwen3.6-35B | solve | 300 | 251 | 2,105 | 5,648 |
+| Qwen3.6-35B | validate_domain | 360 | 348 | 698 | 1,293 |
+| Qwen3.6-35B | validate_problem | 600 | 545 | 1,095 | 1,919 |
+| Qwen3.6-35B | validate_plan | 3000 | 2633 | 1,306 | 2,391 |
+| Qwen3.6-35B | simulate | 300 | 59 | 1,082 | 2,478 |
+| Qwen3.6-27B | solve | 300 | 288 | 1,185 | 2,095 |
+| Qwen3.6-27B | validate_domain | 360 | 360 | 696 | 1,293 |
+| Qwen3.6-27B | validate_problem | 600 | 600 | 1,032 | 1,689 |
+| Qwen3.6-27B | validate_plan | 3000 | 3000 | 1,177 | 2,118 |
+| Qwen3.6-27B | simulate | 300 | 50 | 892 | 1,565 |
+| Qwen3.5-35B | solve | 300 | 243 | 2,019 | 5,140 |
+| Qwen3.5-35B | validate_domain | 360 | 351 | 715 | 1,293 |
+| Qwen3.5-35B | validate_problem | 600 | 559 | 1,086 | 1,944 |
+| Qwen3.5-35B | validate_plan | 3000 | 2622 | 1,309 | 2,393 |
+| Qwen3.5-35B | simulate | 300 | 59 | 1,155 | 2,143 |
+| Qwen3.5-122B | solve | 300 | 276 | 1,151 | 2,003 |
+| Qwen3.5-122B | validate_domain | 360 | 359 | 696 | 1,293 |
+| Qwen3.5-122B | validate_problem | 600 | 598 | 1,031 | 1,689 |
+| Qwen3.5-122B | validate_plan | 3000 | 2999 | 1,158 | 2,118 |
+| Qwen3.5-122B | simulate | 300 | 46 | 902 | 1,379 |
+| Qwen3.5-397B | solve | 300 | 282 | 1,138 | 1,982 |
+| Qwen3.5-397B | validate_domain | 360 | 358 | 656 | 1,293 |
+| Qwen3.5-397B | validate_problem | 600 | 585 | 1,030 | 1,689 |
+| Qwen3.5-397B | validate_plan | 3000 | 2994 | 1,179 | 2,142 |
+| Qwen3.5-397B | simulate | 300 | 67 | 974 | 1,425 |
+| Nemotron-3-Nano-30B | solve | 300 | 290 | 1,010 | 1,836 |
+| Nemotron-3-Nano-30B | validate_domain | 360 | 360 | 663 | 1,313 |
+| Nemotron-3-Nano-30B | validate_problem | 600 | 598 | 947 | 1,746 |
+| Nemotron-3-Nano-30B | validate_plan | 3000 | 2997 | 1,131 | 2,703 |
+| Nemotron-3-Nano-30B | simulate | 300 | 242 | 1,067 | 3,271 |
+
 ## Hosted simulate, the answers that are not an exact trace — ten models (added 2026-12-07; post hoc, descriptive, not registered; in no tex)
 
 Provenance: `tools/reanalysis/hosted_simulate_states.py` on the simulate trials of the ten
