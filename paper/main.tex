@@ -251,7 +251,7 @@ The tasks we study have a clear reference point. A fixed pipeline that always ca
 
 We ask three research questions. RQ1 (benefit): does giving a model the planning PDDL tools improve the answers it delivers? RQ2 (choice): when the tools are available, does the model call one, and is it the right one? RQ3 (use): when a tool returns a correct result, does the model deliver it in its final answer?
 
-In every case we grade the final answer that the model delivers, in the same way with and without tools. The benchmark has five tasks over 20 PDDL domains. In domain checking and in problem checking, the model decides whether a PDDL domain or problem is well-formed, which means that it follows the PDDL syntax, has every required part, and uses only names that are declared. In plan validation, it decides whether a plan is valid, which means that each action is applicable in turn from the initial state and that the final state satisfies the goal. In plan generation, it returns a plan for a given problem. In plan simulation, it returns the sequence of states that a given plan passes through, which it obtains by applying the effects of each action to the state before it. Each model answers the same trials twice, once without tools and once with the planning PDDL tools offered: planners, validators and a state simulator. Ten models are reached through one API route. Four are frontier models: GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5, which we call GPT, Gemini, Haiku and Sonnet from here on. Six are open-weight models served by a host: Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B and Nemotron-3-Nano-30B. Three smaller open-weight models that we run locally give a supporting set of results. We also test plan generation on two public benchmarks. On PlanBench \citep{valmeekam2023planbench} the task is stated in natural language, and all ten models are run. On the numeric track of the 2026 International Planning Competition\todo{citation for the IPC 2026 numeric track; refs.bib has no entry yet}, which has 260 instances, six of the ten are run: GPT, Sonnet, Haiku, Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B.
+In every case we grade the final answer that the model delivers, in the same way with and without tools. The benchmark has five tasks over 20 PDDL domains. In domain checking and in problem checking, the model decides whether a PDDL domain or problem is well-formed, which means that it follows the PDDL syntax, has every required part, and uses only names that are declared. In plan validation, it decides whether a plan is valid, which means that each action is applicable in turn from the initial state and that the final state satisfies the goal. In plan generation, it returns a plan for a given problem. In plan simulation, it returns the sequence of states that a given plan passes through, which it obtains by applying the effects of each action to the state before it. Each model answers the same trials twice, once without tools and once with the planning PDDL tools offered: planners, validators and a state simulator. Ten models are reached through one API route. Four are frontier models: GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5, which we call GPT, Gemini, Haiku and Sonnet from here on. Six are open-weight models served by a host: Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B and Nemotron-3-Nano-30B. We also test plan generation on two public benchmarks. On PlanBench \citep{valmeekam2023planbench} the task is stated in natural language, and all ten models are run. On the numeric track of the 2026 International Planning Competition\todo{citation for the IPC 2026 numeric track; refs.bib has no entry yet}, which has 260 instances, six of the ten are run: GPT, Sonnet, Haiku, Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B.
 
 We find the following. For RQ1, a correct tool helps only when the model calls it and delivers its result in the final answer, and both steps depend on the task. On domain checking, problem checking and plan validation, a model that calls the validator and then answers gives the right verdict. With tools, five of the six open-weight models are right in at least 94.8\% of trials on these three tasks. On plan generation the frontier models return a valid plan in 98.0--99.7\% of trials without tools, and the tools add nothing, while three of the six open-weight models gain 13--22 percentage points. On the harder IPC 2026 instances the frontier models have room to gain, and still no gain is established for any of them. On plan simulation the tools do not help any model. For RQ2, a model that calls a tool almost always picks the right one, and what varies is whether it calls at all. For RQ3, whether the model delivers a correct tool result depends on how long the result is. Verdicts are delivered, plans mostly are, and state traces mostly are not. The tools also have a cost in tokens. For the frontier models, a trial with tools uses 2.1--9.7 times the tokens of a trial without them.
 \omer{Not up to date. we wait till tomorrow to recieve a full open models results and update it to the latest trials that ran on stable environment}
@@ -846,16 +846,8 @@ cell; they enter neither error rate. The rows are the pre-registered rerun. Brac
 are 95\% domain-cluster bootstrap intervals.}
 \label{tab:rq1-verdicts}
 \end{table*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.86\textwidth]{figures/rq1_validate_plan_errors_open.pdf}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, verdict errors on \emph{validate\_plan} by model and arm
-(Table~\ref{tab:rq1-verdicts}). Grey: no-tools. Blue: tools offered, plain prompt.
-Orange: tools offered, steered prompt. Whiskers are 95\%
-domain-cluster bootstrap intervals.}
-\label{fig:rq1-verdicts}
-\end{figure*}
+% Figure fig:rq1-verdicts (local models) removed 2026-12-12 on Omer's word: the paper's figures come from
+% the hosted runs. The block as it stood: git show 6c32c63:paper/main.tex.
 
 \outlineflush
 \paragraph{Solve.}
@@ -934,16 +926,8 @@ the number of objects, and the planner's own runtime on it. Brackets are 95\%
 domain-cluster bootstrap intervals.}
 \label{tab:rq1-solve}
 \end{table*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/rq1m_solve_by_length.pdf}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, share of problems solved against the length of the reference plan (rows
-as in Table~\ref{tab:rq1-solve}). Grey dashed: no-tools. Blue: tools offered, plain prompt. Orange: tools offered,
-steered prompt. Whiskers are 95\% domain-cluster bootstrap intervals; bins
-hold between $36$ and $81$ trials.}
-\label{fig:rq1-solve}
-\end{figure*}
+% Figure fig:rq1-solve (local models) removed 2026-12-12 on Omer's word: the paper's figures come from
+% the hosted runs. The block as it stood: git show 6c32c63:paper/main.tex.
 
 \outlineflush
 \paragraph{Simulate.}
@@ -952,8 +936,8 @@ hold between $36$ and $81$ trials.}
   \item Both arms degrade with trace length; beyond 40 actions no arm delivers an exact trace.
   \item With tools, about half the final turns had no room left in the window (pointer to RQ3); unaided, many answers stop at the output cap.
   \item The grade is the exact trace, as in every other simulate figure of the paper (no partial credit).
-  \item (review 2026-12-10) To state: Table~\ref{tab:rq1-simulate} and Figure~\ref{fig:rq1-simulate} use 94 of the 100 problems (282 trials per row). Six are left out (the five barman problems and one gripper problem) because the plan in the run's prompt was not the plan of the answer key. The rates of Table~\ref{tab:rq1-matched} use all 300 trials, and the API runs use all 100 problems.
-  \item (review 2026-12-11) The six problems, to state in both captions. The matched run's registration fixed this before the run: the answer key stays the stored reference trace, so the grade equals the October run's; a right trace of the prompt's plan is then graded wrong on these six problems; 18 of the 300 simulate trials of an arm, the same trials in all three arms, so the paired differences of Table~\ref{tab:rq1-matched} compare like with like. Table~\ref{tab:rq1-matched} keeps the registered 300; the breakdown by trace length (Table~\ref{tab:rq1-simulate}) leaves the six out, since the prompt's plan can differ from the key's. The registration also fixed one count per model and arm, the trials on the six problems and how many are right: to quote from the matched run's readout. In the October run, graded against the prompt's plan, one trial of 900 changes (post hoc).
+  \item (review 2026-12-10) To state: Table~\ref{tab:rq1-simulate} uses 94 of the 100 problems (282 trials per row). Six are left out (the five barman problems and one gripper problem) because the plan in the run's prompt was not the plan of the answer key. The rates of Table~\ref{tab:rq1-matched} use all 300 trials, and the API runs use all 100 problems.
+  \item (review 2026-12-11) The six problems, to state in the caption. The matched run's registration fixed this before the run: the answer key stays the stored reference trace, so the grade equals the October run's; a right trace of the prompt's plan is then graded wrong on these six problems; 18 of the 300 simulate trials of an arm, the same trials in all three arms, so the paired differences of Table~\ref{tab:rq1-matched} compare like with like. Table~\ref{tab:rq1-matched} keeps the registered 300; the breakdown by trace length (Table~\ref{tab:rq1-simulate}) leaves the six out, since the prompt's plan can differ from the key's. The registration also fixed one count per model and arm, the trials on the six problems and how many are right: to quote from the matched run's readout. In the October run, graded against the prompt's plan, one trial of 900 changes (post hoc).
   % NOTE (2026-12-07, Omer): the per-state scores (share of states right, strict and lenient) left this
   % table and figure. They are kept as a separate analysis for a later discussion of how far into a
   % trace an answer stays right; for the hosted runs see NUMBERS.md, block "Hosted simulate, the
@@ -992,16 +976,8 @@ Spearman correlation between an exact trace and the number of actions in the
 trace. Brackets are 95\% domain-cluster bootstrap intervals.}
 \label{tab:rq1-simulate}
 \end{table*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/rq1m_simulate_by_length.pdf}
-% TODO(Omer): caption clause on the Claude rows removed 2026-11-26; your wording
-\caption{RQ1, share of exact traces on \emph{simulate} against the length of the
-trace (rows as in Table~\ref{tab:rq1-simulate}). Grey dashed: no-tools. Blue: tools
-offered, plain prompt. Orange: tools offered, steered prompt. Whiskers are 95\%
-domain-cluster bootstrap intervals; bins hold between $30$ and $81$ trials.}
-\label{fig:rq1-simulate}
-\end{figure*}
+% Figure fig:rq1-simulate (local models) removed 2026-12-12 on Omer's word: the paper's figures come from
+% the hosted runs. The block as it stood: git show 6c32c63:paper/main.tex.
 
 
 \outlineflush

@@ -3020,3 +3020,11 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Dropped from the Introduction with the detail:** the statement that one added sentence moves the calling. Its evidence there was Gemma-26B, a cluster model.
 - **Paragraph 6.3 before the cut:** the IPC 2026 sentence "none of the three delivers more: 238, 159 and 108" held for the plain wording only (GPT delivers 242 with the steered wording). The draft now says "no gain is established for any of the three". Carry this wording into the Results.
 
+## 2026-12-12 — The paper does not discuss the cluster runs; their three figures are out (Omer)
+
+- **Decided (Omer, 2026-12-12):** "once we discarded the cluster runs we should not discuss them. If anything is worth discussing it should be in its own section or another paper that extends it. Discard the sentences for now." On the three cluster figures: "no reason they should stay".
+- **Done in `paper/main.tex` (branch `paper/intro-paragraphs`):** the Introduction's sentence on the three local models is removed; Figures `fig:rq1-verdicts`, `fig:rq1-solve` and `fig:rq1-simulate` are removed, with a comment where each stood; one bullet that pointed to `fig:rq1-simulate` now points to its table only. The paper compiles. The PDF files stay in `paper/figures/` (the bridge never deletes a file on Overleaf).
+- **Done in the working doc:** the same sentence is out of "Paper so far"; the local-model sentences are out of the Results drafts (checking, plan generation, simulation, RQ2, RQ3); the three figures are out of the Figures tab.
+- **Dropped with them:** the statement that one added sentence moves the calling (Gemma-26B). No hosted run tests it under a registration; on IPC 2026 the steered arm is descriptive only.
+- **Not done, Omer's call:** the subsection "Local Models" of the Results, with its six tables (`tab:rq1-verdicts`, `tab:rq1-matched`, `tab:rq1-solve`, `tab:rq1-simulate`, `tab:rq2-choice`, `tab:rq3-lost`), and the bullets on the local models in Experimental Setup, Discussion, Scope of the Claims and Conclusion are still in the tex as bullets. It is a section of its own, which his words allow; whether it stays, moves to the supplement or leaves is not decided.
+
