@@ -3051,3 +3051,9 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **The Three Arms bullets** now state the arms by what was sent. Omer's call: the wording of RQ2 ("whether it calls is what varies") beside a system message that tells the model to use the tool, and one name for "plain".
 - **Review by the gateway model (private skill `paper-review`):** run on the merged `main.tex` with high effort and a 64,000-token cap, streamed after a first attempt ended in HTTP 504. Output in `.local/reviews/` (git-ignored). Its points on the Introduction that are factual and agree with the data: "returns its output unchanged" does not hold for simulate (the trace must be converted); "state traces mostly are not" does not hold for the frontier models (27.1 to 50.0% lost); "gives the right verdict" is stated without "almost always"; IPC is abbreviated before it is spelled out. Proposed to Omer as suggestions in the working doc; nothing in the Introduction was changed.
 
+## 2026-12-12 — RQ2 and the tool arm's system message (Omer: "the agent still have the mandate to ignore it")
+
+- **Decided (Omer, 2026-12-12):** the system message of the tool arm tells the model to use the tool, and the model may still ignore it. Whether it calls stays the model's decision, so RQ2's claim ("whether it calls is what varies") stands as written. The plain arm of IPC 2026 gives no such instruction.
+- **Evidence in the runs that the instruction is ignored:** under that message Gemini makes no call in 450 of 3,000 plan-validation trials, the two 35B models in 350 and 363, and on plan generation the frontier models make no call in 0 to 22 of 300 trials.
+- **For the text:** each arm's system message is stated once in the Setup (Table `tab:prompts`). No qualifier is added where RQ2 is mentioned.
+
