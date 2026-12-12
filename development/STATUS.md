@@ -33,7 +33,14 @@ his advisors. The paper is also Omer's thesis.
   the hosted runs. Open, his call: whether the sentences on the local models and the
   three cluster figures (`fig:rq1-verdicts`, `fig:rq1-solve`, `fig:rq1-simulate`) stay.
 - **Next:** Background and Related Work, then the sections in the order of the tex.
-  17 sections are bullets. Paper deadline 2026-12-14 (UTC-12).
+  16 sections are bullets (222 bullets). Paper deadline 2026-12-14 (UTC-12).
+- **Overleaf.** The Introduction was pushed to Overleaf by hand on 2026-12-12, after a
+  pull that held nothing new, on Omer's word ("push to overleaf"). Pull request 178
+  carries the same text to `main`.
+- **The working doc** has a tab "Paper so far" (the finished sections as clean text), a
+  progress bar on its Overview, a tab for Background and Related Work (first drafts of
+  five paragraphs), and a tab that keeps the Introduction's detailed paragraphs as first
+  drafts for the Results.
 
 ## State on 2026-12-10: the outline was reviewed as an ICAPS submission and the chosen fixes are in as bullets
 
