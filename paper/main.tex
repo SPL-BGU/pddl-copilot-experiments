@@ -257,6 +257,7 @@ perhaps taalk about the recent vs latest frontiuer models evaluation }
     \item RQ3: verdicts reach the answer, plans mostly do, state traces mostly do not. The same order in every block (right traces lost: 27.1--50.0\% frontier, 57.0--98.8\% hosted open, 69.9--91.2\% local).
     \item (review 2026-12-10; the abstract states this) Cost in tokens, post hoc: with tools the frontier models think less, and a trial still uses 2.1--9.7 times the tokens of an unaided one, because every request sends the conversation again (Token Consumption).
   \end{itemize}
+  \item (IPC 2026, 2026-12-12) A second benchmark for plan generation, harder than the main one: the numeric track of IPC 2026, 260 instances, six of the ten API models (Section~\ref{sec:ipc26}). The planner alone solves 99 of the 260. Without tools GPT, Sonnet and Haiku deliver 238, 175 and 126 valid plans, and none of the three delivers more with tools; of three Qwen models, Qwen3.5-122B gains (5 $\to$ 45). The Introduction is being written as paragraphs outside this file; this bullet keeps the outline whole until they are brought in.
   \item Optional: a small schematic of question $\to$ tool call $\to$ tool result $\to$ final answer (also a map of the Results).
 \end{itemize}
 
@@ -302,6 +303,7 @@ Planetarium (zuo2025planetarium): a file that passes a check can still be wrong.
     \item (review 2026-12-11) Class balance, to state: on validate\_domain 300 of the 360 trials hold the valid domain, so an answer of ``valid'' every time is right on 83.3\%. Alone, GPT (76.4\%) and all six hosted open-weight models (38.1--77.5\%) are below that line; with tools nine of the ten models are at 96.4--100.0\% (Nemotron-3-Nano-30B 79.2\%). validate\_problem and validate\_plan are balanced (300 and 300; 1{,}500 and 1{,}500). The errors by class are in RQ1.
     \item The intervals are a bootstrap over the 20 domains, so repeated items do not narrow them. The trial counts are not counts of distinct items.
   \end{itemize}
+  \item (IPC 2026, 2026-12-12) Second benchmark, plan generation only: the numeric track of IPC 2026, 13 sets of 20 instances, 260 instances. The planner alone (ENHSP \citep{scala2016enhsp} through the numeric planner tool, 120\,s) solves 99 of the 260, so here the planner can fail (Section~\ref{sec:ipc26}).
 \end{itemize}
 \begin{table}[t]
 \centering
@@ -349,6 +351,7 @@ task has a single relevant, correct-by-construction tool per instance
   \end{itemize}
   \item (review 2026-12-10) Still to fill (Omer): the exact model identifier sent to the API for each of the ten models; the value of the frontier cap on the visible answer; the date of the open models' PlanBench runs; the gateway and the host, described without naming the authors; versions of the planners (classical and numeric), of Unified Planning and of VAL; the commit of the tool suite and of the harness; the time limit of a planner call; the hardware and serving software of the local models; where the prompts and the tool descriptions are (supplement, with a short summary here).
   \item (review 2026-12-11) First on the list above: the value of the frontier cap on the visible answer. Going over it is the largest single class of lost frontier traces (50, 57, 58 and 70 of the 100, 79, 143 and 148 lost; Table~\ref{tab:lost-traces}), so a reader cannot weigh the tracing result without the number. The session's records give 8{,}192 tokens on solve and 6{,}144 on the other four tasks, the open-weight caps, counted on the visible answer; to confirm against the run manifests before it is stated (Omer).
+  \item (IPC 2026, 2026-12-12) On the IPC 2026 instances, six of the ten API models: GPT, Sonnet and Haiku (run 2026-12-07 to 2026-12-09) and Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B (2026-12-10 to 2026-12-12), each at its single-task settings (open-weight models: thinking off, 16{,}384-token window, answer cap of 8{,}192 tokens), through the same gateway.
   \item (review 2026-12-10) Availability statement, one sentence: benchmark files, prompts, tool descriptions and per-trial results in an anonymous archive.
 \end{itemize}
 
@@ -357,6 +360,7 @@ task has a single relevant, correct-by-construction tool per instance
   \item No tools; tools with the plain wording. The local models have a third arm: tools with one added sentence naming the tool (steered).
   \item Three paraphrased wordings per arm.
   \item The no-tools system message states the answer format in plain words.
+  \item (IPC 2026, 2026-12-12) On the IPC 2026 instances all six models have three arms on the same 260 instances: no tools; tools with the plain wording; tools with the steered wording. One trial per instance.
 \end{itemize}
 
 \subsection{Grading and Statistics}
@@ -366,6 +370,7 @@ task has a single relevant, correct-by-construction tool per instance
   \item One known gap in the simulate reference: the five parking problems define \texttt{total-cost} (value 0, never changed) and the reference trace, which is the simulator's output, does not list it; an answer that lists it is graded wrong (15 of 300 trials per arm). Graded with it ignored, every tools-minus-no-tools difference on simulate moves toward the no-tools arm or stays ($0.0$ to $-4.3$ points; post hoc). Reported figures use the registered grade.
   \item (review 2026-12-10) Why the registered grade stays the headline: it was fixed before any answer was read, and the other grade was chosen after. What changes under the other grade (post hoc; no test and no Holm adjustment on it): the interval falls below zero for GPT ($-5.7$ $[-9.7, -2.0]$; registered $-4.3$ $[-9.0, +0.7]$) and for Sonnet ($-11.0$ $[-15.3, -6.7]$; registered $-7.3$ $[-15.0, +3.3]$). No model has tools ahead under either grade.
   \item Small table of data sources: the API runs (frontier, hosted open; the lead of RQ1 to RQ3), PlanBench with the same ten models, and for the local models the matched run (solve, simulate) and the October run (validation tasks, tool choice, use of the result); trial counts and dates.
+  \item (IPC 2026, 2026-12-12) IPC 2026: the unit is the instance. Delivered means that the final answer holds a plan the validator accepts. Differences to no tools are paired on the instance, with a Wald 95\% interval and an exact McNemar test, Holm-adjusted over the two tool arms of a model. Registered, with three amendments (supplement). Steered against plain is not a registered test.
   \item One pointer sentence: earlier runs, the earlier no-tools prompt fault and all registered deviations are in the supplement.
 \end{itemize}
 
@@ -397,6 +402,7 @@ task has a single relevant, correct-by-construction tool per instance
   \item (review 2026-12-10) Tracing, what the finding is about: this interface (the tool's notation, the conversion, the answer cap, the window), with the causes counted in RQ3.
   \item Simulate, frontier answers over the visible cap (counted wrong), no tools / tools, of 300: GPT 66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72.
   \item Where the tools add most to planning: the smaller local models (Local Models below).
+  \item (IPC 2026, 2026-12-12) Planning where the frontier models have room: on the IPC 2026 numeric instances GPT, Sonnet and Haiku deliver 238, 175 and 126 valid plans of 260 alone, and none delivers more with tools; Qwen3.5-122B gains in both tool arms (Section~\ref{sec:ipc26}, Table~\ref{tab:ipc26}).
 \end{itemize}
 % TODO(Omer): the lead data of the Results are the API runs since 2026-12-05 (your decision).
 % Nemotron-3-Nano-30B was read on 2026-12-05 after an audited tripwire (88 unaided solve
@@ -607,6 +613,7 @@ models or against the open-weight models run on our cluster.}
   \item (review 2026-12-10) What follows for the claim: the trace is lost at the writing-out (length, conversion, the first state's numeric values), rarely in the middle of a trace. A statement about this interface; the experiment in which the interface does the conversion was not run (Conclusion).
   \item (review 2026-12-10) Table~\ref{tab:lost-traces}: how the lost traces ended, one row per API model (done 2026-12-10; rows from a generator, not typed by hand). No lost trace of any of the ten models ended at the turn limit.
   \item The same order in the local models (at most 1.7\% / 4.7--13.4\% / 69.9--91.2\%), where the two causes were examined: the window, and the conversion of the tool's notation (Local Models below).
+  \item (IPC 2026, 2026-12-12) Plans are lost in the same way when they are long (post hoc, IPC 2026): with a valid planner plan of more than 150 steps Haiku delivers 7 of 35 and 6 of 38, against 22 and 23 alone on the same instances (Section~\ref{sec:ipc26}).
   \item The columns are in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}.
 \end{itemize}
 
@@ -672,6 +679,7 @@ ranked against each other.}
   \item Generated tokens (thinking and answer together): fewer with tools in 17 of the 50 cells (Gemini on solve, validate\_domain and validate\_plan; validate\_plan and simulate for all five hosted Qwen models; validate\_domain for Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B; solve for Qwen3.6-27B) and more in 22 (GPT and Sonnet on the four tasks other than simulate, where the model writes the PDDL into its tool call; Haiku on validate\_problem and validate\_plan; validate\_problem for all five hosted Qwen models; solve for the two 35B models; all five tasks for Nemotron). No difference shown in the other 11.
   \item A range of prices: with an output token priced at five times an input token, the tools arm costs less per trial in one cell whose interval is below 1 (Qwen3.5-397B on simulate, 0.82 $[0.69, 0.97]$), shows no difference in six (Gemini on solve and validate\_domain; simulate for the other four hosted Qwen models; 0.78--1.07) and costs more in the other 43: up to 8.7 times for nine models, up to 65 times for Nemotron. The tools are not cheaper in tokens.
   \item The same answers recounted under a cap of 4{,}096 output tokens per response: the unaided arm loses right answers where it thinks or writes at length, and the tools arm mostly keeps them. Solve, right of 300, no tools / tools: Gemini 208 / 295 (as run 299 / 299); Qwen3.5-122B 139 / 265 (as run 215 / 265); Qwen3.6-27B 191 / 278 (as run 239 / 278). A count over stored answers; no model was run under that cap.
+  \item (IPC 2026, 2026-12-12) The same direction on the IPC 2026 instances (post hoc): input per trial 2.1 to 22.4 times the unaided input, and all tokens per delivered plan higher with tools in 11 of the 12 tool arms (Section~\ref{sec:ipc26}).
 \end{itemize}
 % TODO(Omer): where this sits is yours (here, in the Discussion, or in the supplement); you
 % said on 2026-12-05 that it is not dropped. Post hoc: nothing in this subsection is a
@@ -1198,6 +1206,71 @@ against each other.}
 \end{table*}
 
 \outlineflush
+\section{A Second Benchmark: the IPC 2026 Numeric Track}
+\label{sec:ipc26}
+% ADDED 2026-12-12 on Omer's word ("lets add these to the paper"). Bullets only; the title
+% and the place of this section are his (it could be a subsection of the Results, or sit
+% with PlanBench under one heading). Figures: development/NUMBERS.md, block "IPC 2026
+% numeric track" and its sub-block "Added 2026-12-12 -- post hoc description". The rows of
+% Table ipc26 were generated from the tables of that block by a script, not typed by hand.
+% TODO(Omer): a citation for the IPC 2026 numeric track; refs.bib has no entry yet.
+% TODO(Omer): the analysis code and the rows are not on main; whether they are published is yours.
+\begin{itemize}
+  \item Why it is here: the frontier models solve nearly all of the main benchmark alone (98.0--99.7\%), which leaves the tools no room on plan generation. The numeric track of IPC 2026 is harder: 13 sets of 20 instances, 260 instances.
+  \item Six of the ten API models, each its own corpus: GPT, Sonnet and Haiku; Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B. Three arms on the same 260 instances (no tools; tools, plain wording; tools, steered wording), one trial per instance. The frontier and the open-weight models differ in window, cap and thinking, so the two groups are not compared.
+  \item The reference point changes. The planner alone (ENHSP, 120\,s) solves 99 of the 260, fewer than GPT, Sonnet and Haiku deliver without tools (238, 175, 126). A fixed pipeline is no upper bound on this benchmark.
+  \item Registered result, delivered valid plans of 260, no tools / plain / steered (Table~\ref{tab:ipc26}): GPT 238 / 238 / 242; Sonnet 175 / 159 / 167; Haiku 126 / 108 / 97; Qwen3.5-397B 14 / 20 / 25; Qwen3.5-122B 5 / 45 / 22; Qwen3.5-35B 19 / 9 / 11.
+  \item After Holm, over the two tests of a model: Qwen3.5-122B is higher with tools in both arms ($+15.38$ $[+10.75, +20.02]$ plain; $+6.54$ $[+3.18, +9.9]$ steered). Haiku is lower with tools in both ($-6.92$ $[-13.17, -0.67]$; $-11.15$ $[-17.89, -4.42]$). Qwen3.5-35B is lower with the plain wording ($-3.85$ $[-6.83, -0.87]$). The other seven comparisons do not separate. Steered against plain is not a registered test.
+  \item Two of these verdicts lean on one set each, to state beside them (post hoc; Scope of the Claims):
+  \begin{itemize}
+    \item Haiku without set \texttt{2048} (240 instances): $-4.17$ $[-10.58, +2.24]$, $p$ 0.253 (plain) and $-8.33$ $[-15.28, -1.39]$, $p$ 0.0265 (steered; 0.053 with Holm over the two).
+    \item Qwen3.5-35B: 12 / 3 / 0 on \texttt{petri-net}, where no planner call returns a valid plan for any model; 7 / 6 / 11 on the other 240 instances, no difference shown.
+  \end{itemize}
+  \item Calling (RQ2 on this benchmark). Trials of 260 in which a planner returned a valid plan, plain / steered: GPT 4 / 95; Sonnet 85 / 102; Haiku 79 / 93; Qwen3.5-397B 73 / 72; Qwen3.5-122B 81 / 77; Qwen3.5-35B 19 / 57. GPT called a planner in 17 trials with the plain wording and in all 260 with the steered wording, and its planner calls never carried the instance's own files (it rewrote the PDDL).
+  \item Carrying (RQ3 on this benchmark). Trials in which a planner returned a valid plan and the final answer held no valid plan, plain / steered: GPT 0 / 1; Sonnet 21 / 27; Haiku 37 / 45; Qwen3.5-397B 54 / 50; Qwen3.5-122B 38 / 56; Qwen3.5-35B 15 / 48.
+  \item (post hoc) On the 99 instances the planner solves, the Claude models deliver fewer plans with tools than without: Sonnet 85 alone against 75 and 73; Haiku 60 against 47 and 48, although a planner returned a valid plan in 77 to 99 of the 99. Qwen3.5-122B: 4 alone, 43 and 21 with tools; Qwen3.5-397B: 9 alone, 19 and 22.
+  \item (post hoc; the length bins were chosen after the rows were seen) Long plans are lost. When the planner's valid plan has more than 150 steps, Haiku delivers 7 of 35 (plain) and 6 of 38 (steered), against 22 and 23 alone on the same instances; Sonnet 25 of 37 and 29 of 43, against 32 and 39. At 1 to 50 steps Haiku gains: 19 of 22 and 24 of 25, against 13 and 16 alone. The same pattern as the traces of RQ3.
+  \item (post hoc) What the final answer held when a valid tool plan was lost. Claude models, mostly a plan shorter than the planner's: Sonnet 13 of 21 and 17 of 27; Haiku 23 of 37 and 30 of 45. Qwen models, mostly no plan: 52 of 54 and 50 of 50; 28 of 38 and 53 of 56; 12 of 15 and 47 of 48.
+  \item The open-weight models under the 16{,}384-token window: a tool arm ends with no room for the next request in 41 to 81 of 260 trials; the turn limit is reached in 60 to 73 trials for Qwen3.5-122B and Qwen3.5-35B (none for Qwen3.5-397B). Alone, 190 to 232 of their 260 answers end at the output cap, so their unaided counts are not a measure of what they can plan.
+  \item The tools take the PDDL as text inside the call. When the files nearly fill the window the call cannot be made: in an audit of 78 trials of Qwen3.5-35B and Qwen3.5-122B that called the numeric planner and got no plan on an instance the planner solves, 73 sent no complete call (the request was cut at the window and the arguments arrived empty; 66 of the 78 are on set \texttt{2048}), and in 5 the planner ran on PDDL the model had changed. No call on unchanged files failed.
+  \item (post hoc) Tokens: input per trial is 2.1 times the unaided input for GPT with the plain wording, 8.5 with the steered wording, 14.9 to 21.5 for the Claude models and 9.8 to 22.4 for the Qwen models; output 0.91 to 2.01 times. All tokens per delivered plan are higher with tools in 11 of the 12 tool arms (the exception: Qwen3.5-122B with the plain wording, whose unaided count is 5).
+  \item Reading. The result agrees with the claim: a tool helps only as far as the model calls it and carries its result into the answer. What is new here: the missing gain at the frontier is not only a ceiling effect (Sonnet and Haiku have room and gain nothing); the planner can be weaker than the model; long plans are lost on plan generation as long traces are on simulate; a tool that takes its input as text cannot be called when the input fills the window.
+\end{itemize}
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Delivered valid plans, of 260 (\%)}} & \multicolumn{2}{c}{\textbf{Plain minus no tools}} & \multicolumn{2}{c}{\textbf{Steered minus no tools}} & \textbf{Planner plan} & \textbf{Not} \\
+\textbf{Model} & no tools & plain & steered & points & $p$ (Holm) & points & $p$ (Holm) & \textbf{valid} & \textbf{delivered} \\
+\midrule
+GPT~6.2 Sol & $238$ {\scriptsize$(91.5)$} & $238$ {\scriptsize$(91.5)$} & $242$ {\scriptsize$(93.1)$} & $+0.0$ {\scriptsize$[-3.37,\,+3.37]$} & $1$ & $+1.54$ {\scriptsize$[-1.65,\,+4.73]$} & $0.961$ & $4$ / $95$ & $0$ / $1$ \\
+Claude Sonnet~5.5 & $175$ {\scriptsize$(67.3)$} & $159$ {\scriptsize$(61.2)$} & $167$ {\scriptsize$(64.2)$} & $-6.15$ {\scriptsize$[-12.6,\,+0.29]$} & $0.161$ & $-3.08$ {\scriptsize$[-9.46,\,+3.31]$} & $0.41$ & $85$ / $102$ & $21$ / $27$ \\
+Claude Haiku~5.5 & $126$ {\scriptsize$(48.5)$} & $108$ {\scriptsize$(41.5)$} & $97$ {\scriptsize$(37.3)$} & $-6.92$ {\scriptsize$[-13.17,\,-0.67]$} & $0.0414$ & $-11.15$ {\scriptsize$[-17.89,\,-4.42]$} & $0.00386$ & $79$ / $93$ & $37$ / $45$ \\
+\addlinespace
+Qwen3.5-397B & $14$ {\scriptsize$(5.4)$} & $20$ {\scriptsize$(7.7)$} & $25$ {\scriptsize$(9.6)$} & $+2.31$ {\scriptsize$[-1.67,\,+6.29]$} & $0.345$ & $+4.23$ {\scriptsize$[+0.35,\,+8.11]$}$^{\dagger}$ & $0.104$ & $73$ / $72$ & $54$ / $50$ \\
+Qwen3.5-122B & $5$ {\scriptsize$(1.9)$} & $45$ {\scriptsize$(17.3)$} & $22$ {\scriptsize$(8.5)$} & $+15.38$ {\scriptsize$[+10.75,\,+20.02]$} & $2.25\times10^{-10}$ & $+6.54$ {\scriptsize$[+3.18,\,+9.9]$} & $2.21\times10^{-4}$ & $81$ / $77$ & $38$ / $56$ \\
+Qwen3.5-35B & $19$ {\scriptsize$(7.3)$} & $9$ {\scriptsize$(3.5)$} & $11$ {\scriptsize$(4.2)$} & $-3.85$ {\scriptsize$[-6.83,\,-0.87]$} & $0.0425$ & $-3.08$ {\scriptsize$[-6.9,\,+0.75]$} & $0.169$ & $19$ / $57$ & $15$ / $48$ \\
+\bottomrule
+\end{tabular}}
+% TODO(Omer): caption is factual and minimal; the wording is yours.
+\caption{Plan generation on the numeric track of IPC 2026 ($260$ instances), six of the ten
+API models, no tools against two tool arms (plain and steered wording). \emph{Delivered}:
+instances whose final answer holds a plan the validator accepts. \emph{Differences}: the
+tool arm minus no tools, paired on the instance, in points, with a Wald 95\% interval;
+\emph{$p$ (Holm)}: exact McNemar test, Holm-adjusted over the two tool arms of a model.
+$\dagger$: the interval excludes zero and the adjusted $p$ is $0.05$ or more.
+\emph{Planner plan valid}: trials in which a planner returned a valid plan, plain / steered.
+\emph{Not delivered}: of those, trials whose final answer holds no valid plan. The planner
+alone solves $99$ of the $260$ instances. One trial per instance. Each model ran at its
+single-task settings, through the same gateway, and is its own corpus: the rows are not
+ranked against each other.}
+\label{tab:ipc26}
+\end{table*}
+
+\outlineflush
 \section{Discussion}
 \begin{itemize}
   \item The three answers as one picture: the planner is not the bottleneck on these problems; the model's decision to call and its ability to carry the result are.
@@ -1208,6 +1281,9 @@ against each other.}
   \item For discussion (post hoc): with tools the long-thinking frontier models think far less for the same score (output-cap note).
   \item (review 2026-12-10) Against a fixed pipeline: a pipeline that always calls the tool and returns its output is right on every item here. The agent falls short of it in two places, not calling and not carrying. That gap is what the paper measures.
   \item (review 2026-12-10) The tracing result is about the interface: the answers fail at the writing-out (over the cap with every state right; the first state's numeric values; no room left), rarely at a later state.
+  \item (IPC 2026, 2026-12-12) The missing gain on plan generation at the frontier is not only a ceiling effect. On the IPC 2026 numeric instances Sonnet and Haiku deliver 175 and 126 of 260 alone, have room to gain, and deliver no more with tools. A planner returned a valid plan in 79 to 102 of their trials, and 21 to 45 of those plans did not reach the answer.
+  \item (IPC 2026, 2026-12-12) Two bullets above hold for the main benchmark only: ``the planner is not the bottleneck on these problems'' and ``a pipeline that always calls the tool and returns its output is right on every item here''. On the IPC 2026 instances the planner solves 99 of 260, fewer than the three frontier models alone, so there the planner is a limit too.
+  \item (IPC 2026, 2026-12-12) Long outputs are lost on plan generation as well: planner plans of more than 150 steps mostly do not reach Haiku's answer (post hoc). The order verdicts, plans, traces is an order of length.
   \item For tool designers: the form and size of a tool's output decide whether its correctness reaches the user; one sentence decides whether it is called.
 \end{itemize}
 
@@ -1227,6 +1303,11 @@ against each other.}
   \item (review 2026-12-10) Checking items: one invalid domain per domain, mostly a parenthesis fault; the five valid plans of a problem are one plan.
   \item (review 2026-12-10) The parking \texttt{total-cost} gap in the simulate reference (Grading and Statistics).
   \item (review 2026-12-10) The tracing result holds for this simulator's output notation and these caps; the interface that does the conversion was not tested.
+  \item (IPC 2026, 2026-12-12) IPC 2026, set \texttt{2048}: each of its 20 problem files begins with a comment that gives a solution sequence; no other set has such a line. Delivered without that set, of 240, no tools / plain / steered (post hoc): GPT 218 / 221 / 225; Sonnet 158 / 145 / 153; Haiku 116 / 106 / 96. The three open-weight models deliver 0 of its 20 in every arm. Haiku's registered ``lower with tools in both arms'' rests in part on this set.
+  \item (IPC 2026, 2026-12-12) IPC 2026: the three open-weight models were added after the frontier models' result was seen (an amendment; runner and analysis were frozen before any of their rows existed), and two interim looks at finished Qwen arms were taken before the final run.
+  \item (IPC 2026, 2026-12-12) IPC 2026: one trial per instance, so run-to-run variation is not measured. The open-weight models' 16{,}384-token window and answer cap limit what they can send and deliver; their unaided counts are not a measure of capability.
+  \item (IPC 2026, 2026-12-12) IPC 2026: a memory cap of 8\,GB on each tool-server and grading process stopped 14 tool calls in the frontier runs (13 on \texttt{petri-net}) and none in the open-weight runs. No planner call returns a valid plan on \texttt{petri-net} for any model.
+  \item (IPC 2026, 2026-12-12) IPC 2026, post hoc items: the split by whether the planner solves the instance, the plan-length bins (chosen after the rows were seen), what a lost answer held, the tokens, and the figures with one set left out.
 \end{itemize}
 
 \section{Conclusion}
@@ -1240,6 +1321,7 @@ against each other.}
   \end{itemize}
   \item Future work: larger problems where the planner can fail; tools whose output is shaped for the model.
   \item (review 2026-12-10; the abstract states this) The next experiment: the interface does the conversion and returns the trace in the answer's notation. Not run.
+  \item (IPC 2026, 2026-12-12) Planning, on harder numeric instances (IPC 2026): the tools add nothing for three frontier models that have room to gain (238, 175 and 126 of 260 alone; the planner alone solves 99), and one of three open-weight models gains. ``Larger problems where the planner can fail'' in the future-work bullet above is now partly in the paper.
   \item Optionally: should the tool's result go straight into the answer, with the model only choosing the tool and checking the result?
 \end{itemize}
 

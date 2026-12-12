@@ -125,7 +125,8 @@ things that are done.
   figures are marked for Omer in a comment under it ("2-8 times" against 2.1 to 9.7 in
   Table `tab:tokens`; "improve domain and problem validation" does not hold for Nemotron
   on problem validation). The IPC 2026 numeric run is another session's and is not
-  complete; nothing of it was read.
+  complete; nothing of it was read. (Since 2026-12-12 it is complete, in `NUMBERS.md`, block
+  "IPC 2026 numeric track", and in the paper as outline bullets and Table `tab:ipc26`.)
 - **The gateway key** was due to expire on 2026-12-08; Omer said it can be extended. No
   run needs it now.
 
