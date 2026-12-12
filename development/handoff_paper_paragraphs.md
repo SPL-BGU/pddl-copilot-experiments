@@ -11,6 +11,15 @@
   comment on its heading, and his note at the top of the subsection is removed).
 - **Still bullets, 8 sections:** RQ2 6, RQ3 22, Token Consumption 14, PlanBench 20,
   IPC 2026 18, Discussion 12, Scope of the Claims 19, Conclusion 9.
+- **RQ2 was revised on 2026-12-13 after a review Omer received** (paragraphs 2 to 5 rewritten in
+  the tab; the tab's note under each paragraph says which review point it answers). The new
+  counts are post hoc, from the trial logs joined with the registered per-trial grades
+  (`results/hosted-logs/token_consumption_*/frozen_grades_*.json`); scripts and output in
+  `results/hosted-logs/rq2_review_checks_2026-12-13/` (local, git-ignored). They reproduce the
+  frozen class counts and the registered totals. **They are not in `NUMBERS.md`: add a block
+  before RQ2 goes into the tex.** Open with Omer: a Nemotron sentence in RQ2 (the reviewer asks,
+  his rule says RQ1 only); a clause in the two table captions on why, on solve, "tool right"
+  can exceed "called" (the numeric planner solves classical domains).
 - **RQ2 is a first draft in the working doc, tab "Results: RQ2"** (tab `0ab7dcd9-f704`,
   body `42030c5c-c78d`): five paragraphs, 640 words, written to the plan below, which Omer
   approved on 2026-12-12. Omer has not revised it. It is NOT in `main.tex`. Next: read his
