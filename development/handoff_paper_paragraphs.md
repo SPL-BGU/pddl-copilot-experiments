@@ -1,212 +1,170 @@
 # Handoff: turning the paper's outline bullets into paragraphs
 
-**Written 2026-12-12 for a fresh session.** Paper deadline: 2026-12-14 (ICAPS 2027).
-Read this file, then open the working doc, then ask Omer which paragraph he is on.
+**Rewritten on the evening of 2026-12-12 for a fresh session.** Paper deadline: 2026-12-14
+(ICAPS 2027, UTC-12). Read this file, then `STATUS.md`, then open the working doc.
 
-## Update, later on 2026-12-12 (read this first)
+## Where things stand
 
-- **The Introduction is done.** It is in `main.tex` as six paragraphs (pull request 178)
-  and on Overleaf. Its findings are one paragraph: Omer found the seven detailed
-  paragraphs (6.1 to 6.7) to be "the analysis itself rather then introduction". The
-  state table below is the state before this.
-- **The doc was rebuilt.** Tabs now: Overview (with a progress bar, widget
-  `5ae58fdc-5e5c`, redrawn when a section changes state); Paper so far (tab
-  `db369da3-2896`, body `0be41406-6b67`; finished sections as clean text, no bullets);
-  2 Background and Related Work (tab `a24aab43-45d0`, body `54653e5e-3654`; first drafts
-  of five paragraphs, the sixth bullet waits for a decision of Omer and Yarin); Results:
-  drafts from the Introduction (the old tab `078f8228-a379`; 6.1 to 6.7 kept as first
-  drafts for RQ1, RQ2, RQ3 and Token Consumption); Figures.
-- **When a section is finished:** its paragraphs go into `main.tex` and into Paper so
-  far, its tab is removed, and the progress bar and the Sections table are updated.
-- **The cluster runs are out of the paper (Omer, 2026-12-12).** The subsection Local
-  Models, its six tables and three figures, and every local-model bullet are removed
-  from `main.tex`. No paragraph mentions the three local models. The section order
-  further down still lists "Local Models"; skip it.
-- **Background and Related Work is done** (five paragraphs; the earlier study is not
-  mentioned), with the schematic `fig:schematic` and Table `tab:prompts` (prompt
-  examples; generator `tools/reanalysis/prompt_examples_tex.py`).
-- **Missing from `refs.bib`:** the IPC 2026 numeric track only.
-- **System messages (2026-12-12):** the tool arm of the main benchmark tells the model to
-  use the tool; on IPC 2026 that message is the steered arm and the plain arm sends the
-  role sentence alone. Never write that the main benchmark's tool arm is "plain" in the
-  IPC sense. Details: notes log, 2026-12-12.
-- **Review by the gateway model:** `.local/reviews/review_20261212-125017_*.md`. Its
-  points on the Introduction are proposed to Omer as suggestions in the doc.
+- **Written, in `paper/main.tex` and on Overleaf:** the abstract (Omer's, corrected on
+  2026-12-12), the Introduction (six paragraphs and the schematic `fig:schematic`), and
+  Background and Related Work (five paragraphs).
+- **Still bullets, 14 sections, 193 bullets:** The Tools 3, Tasks and Test Items 17,
+  Models 21, The Arms 4, Grading and Statistics 7, RQ1 21, RQ2 6, RQ3 22, Token
+  Consumption 14, PlanBench 20, IPC 2026 18, Discussion 12, Scope of the Claims 19,
+  Conclusion 9.
+- **Next:** Experimental Setup, then the sections in the order of the tex. Omer picks.
+- **Git:** `main` at the merge of PR 179 (`0c80e9f`), equal to Overleaf. No PR is open and
+  no worktree of this work is left.
+- **Running elsewhere:** a separate session does the output-cap analysis (a recount of
+  stored answers of the hosted runs, post hoc, no new run) and reports to Omer.
 
 ## The job
 
-`paper/main.tex` is an outline: bullets in every section. Each section is turned into
-paragraphs, one section at a time.
+Each section's bullets are turned into paragraphs, one section at a time.
 
-- **Who writes (Omer, 2026-12-11: "you write a bullet or sequence of bullets into a
-  paragraph and i revise").** The session writes a first paragraph from each bullet or
-  run of bullets. Omer revises. He owns the final wording.
-- **Where.** In a shared Claude Doc, not in the tex and not on Overleaf. Omer does not
-  want an Overleaf sync per edit.
-- **When the tex changes.** A section goes into `main.tex` when Omer says it is done.
-  Then the next section gets a tab.
+- **Who writes (Omer, 2026-12-11):** the session writes a first paragraph from each
+  bullet or run of bullets, Omer revises, and he owns the wording.
+- **Where:** in the shared Claude Doc, in a tab of its own per section. Not in the tex and
+  not on Overleaf while a section is being worked on.
+- **When the tex changes:** when Omer says a section is done. Short branch off
+  `origin/main` in a temporary worktree, PR, and merge only on his word for that PR.
 
 ## The working doc
 
-- Title: "Paper: bullets to paragraphs".
-- Link: https://claude.ai/artifact/6htmTc9qNkMQhXL71ebHoS
-- Read and edit it with the Claude Docs connector only (load the `docs` skill first).
-  Doc id for tool calls: `2e3358aa-e0fd-4ea5-89b2-438eddf64065`.
+- Title "Paper: bullets to paragraphs", https://claude.ai/artifact/6htmTc9qNkMQhXL71ebHoS,
+  doc id `2e3358aa-e0fd-4ea5-89b2-438eddf64065`. Use the Claude Docs connector only (load
+  the `docs` skill first).
 - Tabs:
-  - **Overview**: the working rules and a table of sections with their state.
-  - **1 Introduction** (tab `078f8228-a379`, body `8346856e-d547`): each bullet in a quote
-    box, the paragraph under it.
-  - **Figures** (tab `64a70872-acc8`, body `cb5659e9-b001`): the paper's four figures by
-    label, the figure drafts, and a list of tables by label.
-- Omer edits the doc between turns. Start every turn with a read of what changed
-  (`{"kind":"view","sinceRev":<last rev>}`), and quote his words as they stand.
-- A comment of his is attached to the word "GPT" in paragraph 6.2 ("which gpt?"). The doc
-  refuses an edit that removes commented words; edit around them.
+  - **Overview** (tab `bab7d6f0-a23e`, body `d54d557a-9496`): the rules, the Sections
+    table (`m7m7qc2mfm8.1417`) and the progress bar (widget `5ae58fdc-5e5c`).
+  - **Paper so far** (tab `db369da3-2896`, body `0be41406-6b67`): the finished sections
+    as clean text with no bullets. Citations as `[key]`, pointers as `[fig:x]`.
+  - **Results: drafts from the Introduction** (tab `078f8228-a379`, body
+    `8346856e-d547`): the detailed paragraphs 6.1 to 6.7 that were cut from the
+    Introduction, kept as first drafts for RQ1, RQ2, RQ3 and Token Consumption.
+  - **Figures** (tab `64a70872-acc8`, body `cb5659e9-b001`): `fig:hosted-by-task` and its
+    drafts, and a list of tables.
+- Omer edits the doc between turns. Start every turn that touches a tab with
+  `{"kind":"view","sinceRev":<last rev>}`.
 
-## Conventions in the doc
+### How to do a section
 
-- Plain text. Numbers as read (94.8–100.0%).
-- A citation is its key in square brackets: `[valmeekam2023planbench]`.
-- A figure or table pointer is its label in square brackets: `Figure [fig:hosted-by-task]`.
-- The conversion to LaTeX happens at the sync.
-- One placeholder is open: `[CITE: IPC 2026 numeric track, to add to refs.bib]` in
-  paragraph 5.
-
-## State of the Introduction (2026-12-12)
-
-| Item | Topic | State |
-|---|---|---|
-| 1 | The setting | Approved. His suggestion that defines "planning PDDL tools" is still pending in the doc. |
-| 2 | The gap | Approved. |
-| 3 | The reference point | Edited by him. An IPC 2026 sentence was added on 2026-12-12; not yet read by him. |
-| 4 | The three questions | Edited by him. |
-| 5 | What is measured | Revised together. Sentences on PlanBench and IPC 2026 added on 2026-12-12; not yet read by him. |
-| 6.1 | RQ1, the claim | Edited by him. |
-| 6.2 | Checking | Settled after a critical read. One open point: the Qwen sentence gives no no-tools rate. |
-| 6.3 | Plan generation | Draft. IPC 2026 sentences added. Not reviewed. |
-| 6.4 | Plan simulation and its scope | Draft. Not reviewed. |
-| 6.5 | RQ2 | Draft. Not reviewed. |
-| 6.6 | RQ3 | Draft. A post hoc IPC 2026 sentence added. Not reviewed. |
-| 6.7 | Cost in tokens | Draft. Not reviewed. |
-| 7 | Schematic | Empty. Omer has not said whether he wants it. |
-
-Open small decisions (ask, do not decide):
-
-1. "Verdict" in 6.2 and 6.6: Roni found the word unclear in the abstract. Keep, define in
-   paragraph 5, or replace with "decision".
-2. "The three groups" in 6.4 and 6.6 is not introduced in paragraph 5.
-3. 6.2, the Qwen sentence: add "while without tools their rates go as low as 38.1%"?
-4. The two notes of Omer in the tex Introduction (the cap evaluation; "Not up to date" on
-   the RQ1 bullets) stay until he says they are settled. The RQ1 numbers were checked
-   against `NUMBERS.md` on 2026-12-11 and agree.
-5. The abstract does not mention IPC 2026. It was submitted on 2026-12-07; adding a
-   benchmark may be more than the minor change ICAPS allows. Omer's call.
-
-## What Omer asked for in the wording (from his revisions)
-
-- No brackets (parentheses) inside sentences. Make it a sentence of its own.
-- "Without tools", never "alone".
-- Where the tools do not help, say so in that sentence; a bare "without tools" hints at a
-  gain.
-- "Deliver" for RQ3 (the model delivers the tool's result in its final answer).
-- Task names as in his abstract: domain checking, problem checking, plan validation, plan
-  generation, plan simulation. Domain and problem checking test whether a file is
-  well-formed: "it follows the PDDL syntax, has every required part, and uses only names
-  that are declared".
-- Name a test result exactly: "holds after correction for multiple tests" against "the
-  interval excludes zero". GPT on domain checking (76.4% to 99.2%) does not survive the
-  correction.
-- The style rules of the memory notes hold: no em-dashes, no "X, not Y", few semicolons,
-  science before machinery, nothing trimmed for length.
-- For a doubtful paragraph he may ask for a second read by a subagent with the skill
-  `scientific-critical-thinking` (in `~/.claude/skills/`). Give it the paragraph and the
-  data, not your conclusion.
-
-## How to do a section (after the Introduction)
-
-Order in the tex: Background and Related Work; Experimental Setup (The Tools; Tasks and
-Test Items; Models; The Three Arms; Grading and Statistics); Results (RQ1; RQ2; RQ3; Token
-Consumption; Local Models); External Check on PlanBench; A Second Benchmark: the IPC 2026
-Numeric Track; Discussion; Scope of the Claims; Conclusion. Omer picks the next one.
-
-1. Read the section's bullets and notes in `paper/main.tex` on an up-to-date `main`.
-   Check Overleaf first: `git -C ../pddl-copilot-paper-overleaf fetch` and compare its
-   `main.tex` with the repo's.
-2. Add a tab to the doc (see the docs guide, topic `tabs`): each bullet in a quote box
-   with its notes word for word, an empty paragraph under it.
+1. Read its bullets in `paper/main.tex` on an up-to-date `main`.
+2. Add a tab for it (docs guide, topic `tabs`): each bullet in a quote box, word for
+   word, and a paragraph under it.
 3. Check every number against `development/NUMBERS.md` before writing it.
-4. Write the paragraphs into the slots. Tell Omer in chat what to look at.
-5. Revise with him, paragraph by paragraph.
-6. Update the Sections table on the Overview tab.
+4. Tell Omer in chat what to look at, and revise with him.
+5. When he says it is done: put the paragraphs into `main.tex` (see the sync steps),
+   append them to "Paper so far", delete the section's tab, and update the Sections table
+   and the progress bar.
+
+### How to update the progress bar
+
+`update` on the widget with `{"kind":"draft-edit","edits":[…]}` and then
+`{"kind":"publish"}`. The states are one array, `const st = ['d','d','d','b',…]` (`d`
+done, `w` being written, `b` bullets), one entry per section in the order of the paper.
+Change the entry, the title (twice: `aria-label` and the first `<text>`), the section's
+count label and the note's total. Each quote must match exactly once.
+
+## Decisions of 2026-12-12 that bind the writing
+
+1. **Framing sections are brief.** Introduction, Discussion and Conclusion state each
+   finding in a sentence or two. Per-model and per-task numbers belong in the Results.
+2. **The cluster runs are out of the paper.** No sentence, table or figure of the three
+   local models. Skip any bullet that needs them and tell Omer.
+3. **The roster is narrowed in the prose.** State each finding on the nine models that
+   behave alike (four frontier, five Qwen). Nemotron-3-Nano-30B is reported once, in one
+   short passage. Tables and the abstract keep all ten.
+4. **Names.** "PDDL planning tools". The benchmarks are "the five-task benchmark",
+   PlanBench and IPC 2026. Task names in prose: domain checking, problem checking, plan
+   validation, plan generation, plan simulation.
+5. **System messages.** On the five-task benchmark and on PlanBench the tool arm's system
+   message tells the model to use the tools (the "steered" message). A plain arm, with the
+   role sentence alone, exists on IPC 2026 only. Omer: the model may still ignore the
+   instruction, so RQ2 stands as written; do not re-raise it. State each arm's message
+   once in the Setup. Never call the five-task benchmark's tool arm "plain".
+6. **Floats.** The body keeps `fig:schematic`, `tab:tasks`, `tab:prompts` (three rows,
+   plan generation), `tab:frontier`, `tab:hosted-open`, `tab:lost-traces`, `tab:ipc26`.
+   The full prompt table, `fig:hosted-by-task`, the token table and the PlanBench table
+   are in `paper/supplement_source.tex` (not compiled, not synced). Bullets that used to
+   point to them now say "the supplement". About four pages are left for the text of the
+   14 sections; nothing is trimmed without Omer's word.
+7. **The group's earlier study is not mentioned or cited.** Its arXiv identifier inside
+   the plan-generation prompt prints as "[citation]".
+8. **Style.** No em-dashes, no "X, not Y", no lists of three, no parentheses inside a
+   sentence, "without tools" and never "alone", and Omer is wary of "although". Several
+   outline bullets hold "X, not Y" phrases; do not carry them into prose.
+9. **Dropped:** the sequence-of-tasks idea. **Not decided:** the experiment in which the
+   simulator's output arrives in the notation of the answer (Omer asked its cost; see the
+   notes log).
+
+## To build in when the later sections are written
+
+From the review by the gateway model and the advisor's check (notes log, 2026-12-12):
+
+- **The Tools:** the tools accept the PDDL as text or as a file path; in these runs the
+  model has it only as text, so its call carries the text.
+- **RQ2:** keep apart how often a model calls and which tool it picks when it calls.
+  Among trials with a call, the right tool is called in 100% of trials on four tasks for
+  nine models; on plan generation GPT 97.7, Gemini 95.7, Haiku 83.1, Sonnet 98.3, the Qwen
+  models 86.4 to 94.7 (the open-weight shares are from rounded percentages; recompute
+  before quoting). A third quantity is not yet explained: the right tool was called and
+  did not return the right result.
+- **RQ3:** two bases must stay apart (trials with a right tool result against all 300
+  answers). Answers over the visible cap are the largest class of lost frontier traces.
+- **Discussion and Conclusion:** write them with IPC 2026 in from the first sentence.
+  The older bullets say the planner solves every problem and list as future work what
+  IPC 2026 now reports. Say "Sonnet and Haiku", not "the frontier models", for the claim
+  that the missing gain is not only a ceiling effect. State Haiku's drop with its caveat
+  (without set `2048` the Holm p is 0.053).
+- **Section references print nothing** because the sections are unnumbered. Name the
+  section in words.
+- **The drafts tab:** its IPC 2026 sentence quotes 45 for Qwen3.5-122B. That is the plain
+  arm; the steered arm gives 22, and both gains hold.
 
 ## How to sync a finished section into the tex
 
-1. Temporary worktree on a short branch off `origin/main`
-   (`git worktree add -b paper/<topic> .claude/worktrees/<topic> origin/main`). Other
-   sessions use the main checkout.
-2. Replace the section's `itemize` with the paragraphs. Convert: `%` to `\%`, ranges to
-   `--`, `[key]` to `\citep{key}`, `[fig:x]` to `~\ref{fig:x}`, model names with `~`
-   where the tables have it.
-3. Keep the `\omer{}`, `\roni{}`, `\yarin{}` notes next to the new text unless Omer said
-   a note is settled. Keep the tex comments.
-4. Compile: `cd paper && latexmk -pdf -interaction=nonstopmode -outdir=<scratch> main.tex`
-   (LaTeX is installed at `/Library/TeX/texbin`). No error, no undefined reference.
-5. Commit with the records (notes log entry, STATUS line, a NUMBERS mark if a figure
-   enters the tex). No Claude credit line.
-6. Push, open the PR, and merge only when Omer says "merge" for that PR.
-7. The merge starts the Overleaf sync Action. If it fails with "newest Overleaf commit is
-   not a monorepo sync", fetch the bridge clone and compare. If Overleaf's files equal
-   the repo's files from before the merge, nothing is unmerged; on Omer's word run
-   `FORCE_OVERWRITE=1 development/sync_overleaf.sh push` from an up-to-date main checkout.
-   If they differ, run `pull`, reconcile, commit, then push.
-8. Remove the worktree and the branch.
+1. `git status` in the main checkout first: another session may hold uncommitted records.
+2. Temporary worktree on a short branch off `origin/main`
+   (`git worktree add -b paper/<topic> .claude/worktrees/<topic> origin/main`).
+3. Check Overleaf: `git -C ../pddl-copilot-paper-overleaf fetch` and confirm that the
+   newest commit is "Update paper from monorepo" and that its `main.tex` equals `main`'s.
+4. Replace the section's `itemize` with the paragraphs. Convert `%` to `\%`, ranges to
+   `--`, `[key]` to `\citep{key}`, `[fig:x]` to `~\ref{fig:x}`.
+5. Notes: Omer had his notes removed from the Introduction and the Background when those
+   were done. Ask him for each later section; do not assume.
+6. Compile: `cd paper && latexmk -pdf -interaction=nonstopmode -outdir=<scratch> main.tex`
+   with `/Library/TeX/texbin` on the PATH. No error, no undefined reference. Look at any
+   new float in the PDF.
+7. Commit with the records (notes log entry, STATUS). No Claude credit line.
+8. Push, open the PR, merge only on Omer's word. The merge starts the Overleaf sync
+   Action; check that it ends green and that Overleaf equals `main`.
+9. Remove the worktree and the branch, and pull the main checkout.
 
-## Figures: drafts, nothing in the generator yet
+## Tools made on 2026-12-12
 
-Omer found `fig:hosted-by-task` hard to read. After several drafts he said "use both a
-and b for now":
+- **Prompt tables:** `tools/reanalysis/prompt_examples_tex.py` (`--excerpt` for the body's
+  three rows). It reads each message from the code and halts unless its hash equals the
+  one in the runs' manifests.
+- **Schematic:** `paper/figures/intro_schematic_src.tex` builds
+  `paper/figures/intro_schematic.pdf` (no `standalone` or `preview` class is installed;
+  the source cuts the page to the drawing by hand).
+- **Review by the gateway model (private skill `paper-review`):** run it with
+  `--stream --reasoning-effort high --max-tokens 64000`; without `--stream` the gateway
+  ends a long request with HTTP 504. The last review is in `.local/reviews/`.
 
-- **Part A**: the share of right answers, an open circle without tools and a filled
-  circle with tools, five task panels by ten model rows.
-- **Part B**: a grid, ten models by five tasks. Each tile holds the change in percentage
-  points and its interval. Colour is the test outcome after correction: blue better with
-  tools, orange worse with tools, pale no difference established. (He chose a grid over a
-  dot-and-interval panel because that looked too much like part A. Confirm that "b" means
-  the grid.)
-- A third draft, not decided: bars of what happens to the tool's result (right and in the
-  answer; right and the answer wrong; no right result), six hosted open-weight models
-  only.
+## Still open with Omer
 
-The drafts are in the doc's Figures tab and, with their scripts, in
-`results/paper-drafts-20261212/` (local, git-ignored; the scripts read paths of a scratch
-folder that no longer exists, so fix the paths before running). They were drawn from the
-tables of `NUMBERS.md`, not by `tools/reanalysis/hosted_runs_figure.py`. To make them the
-paper's figures: change the generator on a short branch, PR, Omer's go-ahead first. The
-pointers in 6.2 and 6.4 then split: "the share of right answers" goes to part A, "no
-model does better" to part B.
-
-His rules for figures are in the memory note `feedback_figure_readability.md`: one metric
-per group of panels, few visual codes, direction words on the axis, "percentage points"
-spelled out, a draft image shown to him before any generator change.
-
-## IPC 2026 numeric track: in the paper since 2026-12-12
-
-- Merged as PR 177 and on Overleaf: section `sec:ipc26` with bullets and Table
-  `tab:ipc26`, and pointer bullets in the other sections, each marked
-  "(IPC 2026, 2026-12-12)".
-- Figures: `development/NUMBERS.md`, block "IPC 2026 numeric track" and its post hoc
-  sub-block. State the limits listed there wherever a figure is used (set `2048`, the
-  open models added after the frontier result, one trial per instance, post hoc items).
-- Left to Omer, as comments in the tex: the section's title and place, a citation, and
-  whether the analysis code and rows are published.
-- Gemini was not run on this benchmark and is not mentioned.
+- His note on the cap analysis above the abstract stays until that analysis is read.
+- The list "BEFORE SUBMISSION" in the comments of `main.tex`: the second abstract,
+  `\addcommentstrue`, `\outlineflush`, the frontier cap value, the model identifiers, the
+  anonymous archive (mask the arXiv identifier in the prompts).
+- The abstract says "On the PDDL benchmark" and "deterministic planning tools"; the body
+  says "the five-task benchmark" and "PDDL planning tools". His wording.
 
 ## Things that are easy to get wrong
 
-- The gateway and its operator are never named in anything pushed or on Overleaf. Say
-  "the gateway" or "one API route".
-- No two corpora are pooled. The hosted runs, the local runs, PlanBench and IPC 2026 are
-  each their own block, and each model is its own corpus.
-- Nothing is trimmed for the 8 pages unless Omer asks.
-- Check `git status` in the main checkout before any pull: another session may have
-  uncommitted records there.
+- The gateway and its operator are never named in anything pushed or on Overleaf.
+- No two corpora are pooled. Each model is its own corpus.
+- Never propose a new run. New runs happen on Omer's decision only.
+- A number goes into the text only after it is checked in `NUMBERS.md`.

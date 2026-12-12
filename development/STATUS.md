@@ -33,8 +33,7 @@ his advisors. The paper is also Omer's thesis.
   figure of the three local models is left in `main.tex`: the subsection Local Models
   and its six tables are removed, with the local-model bullets of the other sections.
   The runs stay on record in `NUMBERS.md` and the notes log.
-- **Background and Related Work is paragraphs (2026-12-12)**, on branch
-  `paper/background-schematic-prompts` with the schematic of the Introduction
+- **Background and Related Work is paragraphs (2026-12-12)**, with the schematic of the Introduction
   (`fig:schematic`) and a table of prompt examples (`tab:prompts`). The earlier study of
   the group is not mentioned (Omer and Yarin).
 - **The tool arm's system message tells the model to use the tool** (found 2026-12-12 from
@@ -45,8 +44,15 @@ his advisors. The paper is also Omer's thesis.
   the Background carry the corrections Omer approved; the term is "PDDL planning tools";
   the benchmark is "the five-task benchmark". Four floats moved to
   `paper/supplement_source.tex`; the body keeps about two pages of floats.
+- **Merged and on Overleaf (2026-12-12):** PR 179 (Background as paragraphs, the
+  schematic, the prompt table, the approved corrections, four floats to the supplement
+  file). The sync ran green and Overleaf's `main.tex` and `refs.bib` equal `main`. No PR
+  is open.
+- **The output-cap analysis** runs in a separate session (a recount of stored answers,
+  post hoc, no new run) and reports to Omer. The sequence-of-tasks idea is dropped (Omer).
 - **Next:** Experimental Setup, then the sections in the order of the tex. 14 sections
-  are bullets. Paper deadline 2026-12-14 (UTC-12).
+  are bullets (193 bullets). Paper deadline 2026-12-14 (UTC-12). Start from
+  `handoff_paper_paragraphs.md`, rewritten on 2026-12-12.
 - **Overleaf.** The Introduction was pushed to Overleaf by hand on 2026-12-12, after a
   pull that held nothing new, on Omer's word ("push to overleaf"). Pull request 178
   carries the same text to `main`.
