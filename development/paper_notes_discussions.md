@@ -3088,3 +3088,11 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Decided (Omer, 2026-12-12):** the cap analysis (how the right answers change with the output-token cap) can run while the paper is written, in a separate session, and is discussed if it finds something meaningful. It is a recount of stored answers of the hosted runs, post hoc, with no new run. His note on it stays in the tex until the analysis is read.
 - **Asked, not decided:** the cost of the experiment in which the simulator's output arrives in the notation of the answer. Estimate given in chat from the runs' spend records: the plan-simulation tool arm (300 trials) cost about 39 dollars for GPT, 53 for Gemini, 51 for Sonnet and 3 for Haiku on 2026-12-02; the hosted open-weight models are not priced.
 
+## 2026-12-12 — The abstract is rewritten as one paragraph (Omer: "Push the abstract to main")
+
+- **Why:** Omer asked whether the abstract sounds too technical. It opened with the setup, did not state the main claim, and listed about a dozen counts in three paragraphs. A first sketch was still "a dense results summery" in his words; he chose the version with one measured figure, the plan-simulation one.
+- **Checked** by a second model against the tables and `NUMBERS.md`, sentence by sentence, and again by the session. Changes it asked for: counts in words in place of "most" and "some"; "plan generation from PDDL", because Haiku gains on PlanBench Mystery (+3.7 after Holm); a plan-validation result; the PlanBench calling result as the evidence for "calls"; the reason for the plan-simulation result kept (Omer's own sentence); the token sentence narrowed to what holds in all 50 cells ("uses more tokens on every one of the five tasks").
+- **The text** is in `paper/main.tex`, with a comment under it listing the figure behind each statement. About 230 words, one paragraph.
+- **Submission system (Omer):** reviewers do not mind a rephrasing with the same content; they are alerted by every edit of the abstract field, so he edits it there once, before the submission. Do not suggest repeated edits there.
+- **The minor-change rule** of ICAPS was not read by the session or the advisor; Omer's judgement is that a rephrasing with the same underlying content is fine.
+
