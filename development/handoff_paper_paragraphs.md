@@ -22,11 +22,16 @@ Read this file, then open the working doc, then ask Omer which paragraph he is o
   Models, its six tables and three figures, and every local-model bullet are removed
   from `main.tex`. No paragraph mentions the three local models. The section order
   further down still lists "Local Models"; skip it.
-- **Missing from `refs.bib`:** the IPC 2026 numeric track, Unified Planning, T-Eval and
-  Tam et al. 2024. They are `[CITE: ...]` placeholders in the doc.
-- **Open in the Background drafts:** whether "fixed flow" is right for La Malfa's dynamic
-  agents; Omer's point that plan generation without tools is unreliable under an output
-  cap has no citation and no registered result of ours (the cap recount is post hoc).
+- **Background and Related Work is done** (five paragraphs; the earlier study is not
+  mentioned), with the schematic `fig:schematic` and Table `tab:prompts` (prompt
+  examples; generator `tools/reanalysis/prompt_examples_tex.py`).
+- **Missing from `refs.bib`:** the IPC 2026 numeric track only.
+- **System messages (2026-12-12):** the tool arm of the main benchmark tells the model to
+  use the tool; on IPC 2026 that message is the steered arm and the plain arm sends the
+  role sentence alone. Never write that the main benchmark's tool arm is "plain" in the
+  IPC sense. Details: notes log, 2026-12-12.
+- **Review by the gateway model:** `.local/reviews/review_20261212-125017_*.md`. Its
+  points on the Introduction are proposed to Omer as suggestions in the doc.
 
 ## The job
 
