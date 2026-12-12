@@ -16,7 +16,7 @@ Lead data (Results, RQ1 to RQ3), the gateway runs:
 - "PlanBench through the gateway"
 - "Token consumption of the hosted runs" and "Output cap and response time"
 - "Hosted simulate, the answers that are not an exact trace" and "Hosted simulate with `total-cost` ignored" (post hoc, in no tex)
-- "IPC 2026 numeric track" (solve on 260 numeric instances, three frontier and three hosted open models; registered, in no tex)
+- "IPC 2026 numeric track" (solve on 260 numeric instances, three frontier and three hosted open models; registered; in tex since 2026-12-12 as outline bullets and Table `tab:ipc26`, branch `paper/ipc26-bullets`)
 
 Supporting block (Local Models), the cluster runs:
 - "Matched run" and "RQ1 solve and simulate on the matched run"
@@ -4588,6 +4588,8 @@ Problems whose `:init` sets a numeric fluent that no state of the answer key hol
 <!-- END GENERATED: HOSTED-SIMULATE-TOTAL-COST -->
 
 ## IPC 2026 numeric track — solve, no tools against two tool arms, six models through the gateway (added 2026-12-12; registered; in no tex)
+
+> **Mark added 2026-12-12 (nothing below is rewritten):** in tex on Omer's word ("lets add these to the paper"), branch `paper/ipc26-bullets`: a new section "A Second Benchmark: the IPC 2026 Numeric Track" (`sec:ipc26`) with outline bullets and Table `tab:ipc26`, and pointer bullets in the Introduction, Experimental Setup, RQ1, RQ3, Token Consumption, Discussion, Scope of the Claims and Conclusion. The table rows were generated from the first three tables of this block by a one-off script (percentages recomputed from the counts to one decimal; the differences, intervals and p-values are this block's digits). The sub-block of 2026-12-12 below is in the same bullets, each marked post hoc. The headings' "in no tex" is the state before this mark. No generator for the table is on `main`; the analysis code and the rows are still not on `main`.
 
 Provenance: the frozen analysis `tools/reanalysis/ipc26_numeric.py` (fifth freeze, package hash `64e3cb13…75e7`; registration `ipc26_numeric_prereg.md` with Amendments 1 to 3; both on the local branch of the hosted runs, not on `main`), run once on the complete runs on 2026-12-12 at 06:24 UTC, exit 0, six models read. Readout: `results/ipc26-numeric-readout/final-six-models-20261212/readout.json` (local, git-ignored); the three tables below are generated from that file, not transcribed. Rows: `results/ipc26-numeric/<model>_<arm>/trials.jsonl`, 18 folders of 260 rows. Record: `paper_notes_discussions.md`, entries 2026-12-07 to 2026-12-12.
 
