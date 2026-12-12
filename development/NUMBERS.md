@@ -19,6 +19,7 @@ Lead data (Results, RQ1 to RQ3), the gateway runs:
 - "IPC 2026 numeric track" (solve on 260 numeric instances, three frontier and three hosted open models; registered; in tex since 2026-12-12 as outline bullets and Table `tab:ipc26`, branch `paper/ipc26-bullets`)
 
 Supporting block (Local Models), the cluster runs:
+*(Mark added 2026-12-12, nothing below is rewritten: on Omer's word the cluster runs are out of the paper. The subsection Local Models, its six tables and three figures left `paper/main.tex` on branch `paper/intro-paragraphs`. The blocks listed here stay as the record of those runs; where a block's heading says "in tex", that is the state before this mark.)*
 - "Matched run" and "RQ1 solve and simulate on the matched run"
 - "Delivered rerun — readout", "Delivered rerun — descriptive secondary analyses", "RQ1 metrics", "RQ2 metrics" and "RQ3 metrics"
 

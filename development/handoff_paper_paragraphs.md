@@ -3,6 +3,31 @@
 **Written 2026-12-12 for a fresh session.** Paper deadline: 2026-12-14 (ICAPS 2027).
 Read this file, then open the working doc, then ask Omer which paragraph he is on.
 
+## Update, later on 2026-12-12 (read this first)
+
+- **The Introduction is done.** It is in `main.tex` as six paragraphs (pull request 178)
+  and on Overleaf. Its findings are one paragraph: Omer found the seven detailed
+  paragraphs (6.1 to 6.7) to be "the analysis itself rather then introduction". The
+  state table below is the state before this.
+- **The doc was rebuilt.** Tabs now: Overview (with a progress bar, widget
+  `5ae58fdc-5e5c`, redrawn when a section changes state); Paper so far (tab
+  `db369da3-2896`, body `0be41406-6b67`; finished sections as clean text, no bullets);
+  2 Background and Related Work (tab `a24aab43-45d0`, body `54653e5e-3654`; first drafts
+  of five paragraphs, the sixth bullet waits for a decision of Omer and Yarin); Results:
+  drafts from the Introduction (the old tab `078f8228-a379`; 6.1 to 6.7 kept as first
+  drafts for RQ1, RQ2, RQ3 and Token Consumption); Figures.
+- **When a section is finished:** its paragraphs go into `main.tex` and into Paper so
+  far, its tab is removed, and the progress bar and the Sections table are updated.
+- **The cluster runs are out of the paper (Omer, 2026-12-12).** The subsection Local
+  Models, its six tables and three figures, and every local-model bullet are removed
+  from `main.tex`. No paragraph mentions the three local models. The section order
+  further down still lists "Local Models"; skip it.
+- **Missing from `refs.bib`:** the IPC 2026 numeric track, Unified Planning, T-Eval and
+  Tam et al. 2024. They are `[CITE: ...]` placeholders in the doc.
+- **Open in the Background drafts:** whether "fixed flow" is right for La Malfa's dynamic
+  agents; Omer's point that plan generation without tools is unreliable under an output
+  cap has no citation and no registered result of ours (the cap recount is post hoc).
+
 ## The job
 
 `paper/main.tex` is an outline: bullets in every section. Each section is turned into
