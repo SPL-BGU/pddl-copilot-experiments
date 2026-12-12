@@ -166,11 +166,11 @@
 % =====================================================================
 
 \begin{abstract}
-We compare ten large language models (LLMs), four frontier and six open-weight, with and without access to deterministic planning tools. Across 20 PDDL domains, we test five tasks: domain checking, problem checking, plan validation, plan generation, and plan simulation. We also test natural-language plan generation separately on PlanBench.
+We compare ten large language models (LLMs), four frontier and six open-weight, with and without access to deterministic planning tools. Across 20 PDDL domains, we test five tasks: domain checking, problem checking, plan validation, plan generation, and plan simulation. We also test natural-language plan generation separately on PlanBench, and plan generation on the harder numeric instances of IPC 2026.
 
-On the PDDL benchmark, frontier models already exceed 97\% accuracy on plan generation and plan validation without tools. Tool access yields no statistically significant gain on either task, although two of the four frontier models improve on both domain and problem checking. Among the six open-weight models, five reach over 98\% accuracy on plan validation with tools, and three gain 13--22 percentage points on plan generation. When models call a tool, they almost always select the appropriate one. They differ in how often they call one at all. On PlanBench, most open-weight models never call the planner, while those that do improve their plan-generation accuracy.
+On the PDDL benchmark, frontier models already exceed 97\% accuracy on plan generation and plan validation without tools. Tool access yields no statistically significant gain on either task. It improves problem checking for two of the four frontier models and domain checking for one. Among the six open-weight models, five reach over 98\% accuracy on plan validation with tools, and three gain 13--22 percentage points on plan generation. When models call a tool, they almost always select the appropriate one. They differ in how often they call one at all. On PlanBench, four of the six open-weight models almost never call the planner, while the two that do call it improve their plan-generation accuracy in at least one of the two domains. On the 260 IPC 2026 instances, where three frontier models solve 48--92\% without tools, tool access again yields no gain for them.
 
-Tool access yields no statistically significant gain in plan simulation for any model. Depending on the frontier model, the simulator returns the correct state sequence in 287--298 of 300 trials. Yet 27--50\% of those trials end in a wrong answer. The model must convert the sequence into the required notation and write it out in full. A natural next experiment is to have the interface perform that conversion and return the trace directly. Across the five PDDL tasks, frontier models use fewer reasoning tokens with tools, but resending the conversation history brings total token usage to 2.1--9.7 times the unaided total.
+Tool access yields no statistically significant gain in plan simulation for any model. Depending on the frontier model, the simulator returns the correct state sequence in 287--298 of 300 trials. Yet 27--50\% of those trials end in a wrong answer. The model must convert the sequence into the required notation and write it out in full. Across the five PDDL tasks, frontier models use fewer thinking tokens with tools, but resending the conversation history brings total token usage to 2.1--9.7 times the unaided total.
 \end{abstract}
 
 \begin{abstract}
@@ -194,6 +194,9 @@ Our results show ..}
 
 \end{abstract}
 
+% 2026-12-12 (Omer, after the review and the advisor's check): the three points of wording listed
+% below are corrected; IPC 2026 is named in the first and second paragraphs; the sentence on the
+% experiment that was not run is removed (it stays in the Conclusion); "thinking tokens".
 % The first abstract above is Omer's (2026-12-06); it replaces the one pulled from Overleaf that day.
 % Its figures were checked on 2026-12-06 against development/NUMBERS.md (Tables frontier, hosted-open,
 % pb-frontier and tokens); the text was not edited.
@@ -237,28 +240,22 @@ Our results show ..}
 % revised by Omer; brought into this file on his word. The contribution bullets that stood
 % here (RQ1 checking, planning and tracing, RQ2, RQ3, tokens, IPC 2026) are now one
 % paragraph of findings (Omer, 2026-12-12: the detail is the analysis and belongs in the
-% Results). Their figures are in the bullets of the Results sections. The bullets as they
+% Results). Omer's five notes were removed on his word (2026-12-12). Their figures are in the bullets of the Results sections. The bullets as they
 % stood: git show 6c32c63:paper/main.tex. Figures of the last paragraph: NUMBERS.md, blocks
 % "Hosted frontier runs", "Hosted open models", "IPC 2026 numeric track" and "Token
 % consumption of the hosted runs".
-\omer{the new experiments can show different results since the cap and tkens limit is by far less restricitve. this can allow us adding the cap evaluation noted at the top}
 
-The planning community has built reliable software for problems written in the Planning Domain Definition Language (PDDL). Planners generate plans \citep{helmert2006fastdownward, scala2016enhsp}, validators check a plan against a domain and a problem \citep{howey2004val}, and simulators compute the sequence of states that a plan passes through. These tools are deterministic, and their output is correct whenever the input is well-formed PDDL. Large language models (LLMs) are now asked the same questions directly. Earlier studies found that LLMs are unreliable when they generate or check plans on their own \citep{valmeekam2023planbench, stechly2025selfverification, kokel2025acpbench}. Recent frontier models do much better, at a high cost in generated tokens \citep{valmeekam2025o1tmlr, correa2025frontier}. Open-weight models, which users can run on their own hardware, are much less reliable on these tasks, as our results show. A natural response is to give the model these planning PDDL tools, so that it can hand them the parts of a planning task that it handles unreliably. In this paper we study how much that helps.
-\omer{claude suggested to construc the paragraph like this: tools are always correct but need exact PDDL. Models are unreliable at search, tracking state and checking plans. So handing those parts to a tool should help. Then name the three questions}
+The planning community has built reliable software for problems written in the Planning Domain Definition Language (PDDL). Planners generate plans \citep{helmert2006fastdownward, scala2016enhsp}, validators check a plan against a domain and a problem \citep{howey2004val}, and simulators compute the sequence of states that a plan passes through. These tools are deterministic, and their output is correct whenever the input is well-formed PDDL. Large language models (LLMs) are now asked the same questions directly. Earlier studies found that LLMs are unreliable when they generate or check plans on their own \citep{valmeekam2023planbench, stechly2025selfverification, kokel2025acpbench}. Recent frontier models do much better, at a high cost in generated tokens \citep{valmeekam2025o1tmlr, correa2025frontier}. A natural response is to give the model these PDDL planning tools, so that it can hand them the parts of a planning task that it handles unreliably. In this paper we study how much that helps.
 
-Having a correct tool does not by itself make the answer that the user receives correct. People increasingly reach planners and validators through general-purpose assistants and agents, where no fixed pipeline decides what happens. The model decides whether to call a tool and what to do with its result. Prior work that combines LLMs with planners fixes the call inside the flow. The model writes a formal description of the task, and a planner or a solver is always run on it \citep{liu2023llmp, guan2023world, hao2025llmfp}. In those systems the decision to call, and the step from the tool's result to the final answer, are not measured.
-\omer{ium uncertain what gaps to focus. im thinking about the fixed loop vs decision making.
-perhaps taalk about the recent vs latest frontiuer models evaluation }
-\omer{ latest frontier models needs a more recent unfamilliar benchmark then planbech. maybe i can set it up quickly to show it.}
+Having a correct tool does not by itself make the answer that the user receives correct. People increasingly reach planners and validators through general-purpose assistants and agents, where no fixed pipeline decides what happens. The model decides whether to call a tool and what to do with its result. Most prior work that combines LLMs with planners fixes the call inside the flow. The model writes a formal description of the task, and a planner or a solver is always run on it \citep{liu2023llmp, guan2023world, hao2025llmfp}. In those systems the decision to call, and the step from the tool's result to the final answer, are not measured.
 
-The tasks we study have a clear reference point. A fixed pipeline that always calls the right tool and returns its output unchanged would answer every item correctly, because the planner solves all 100 of our planning problems within seconds, and the validator and the simulator define the answer key. This holds for our main benchmark. On the harder numeric instances of IPC 2026, which we add as a second benchmark for plan generation, the planner solves 99 of 260 instances within its time limit, so there the pipeline is no upper bound. The question of this paper is how much of that correctness is lost when the choices are left to the model.
+Our main benchmark, with five tasks over 20 PDDL domains, has a clear reference point. A fixed pipeline that always calls the right tool on the given PDDL and returns its result in the format of the answer would answer every item correctly, because the planner solves all 100 of its planning problems within seconds, and the validator and the simulator define the answer key. On the numeric instances of the 2026 International Planning Competition (IPC 2026) \citep{bonassi2026ipc}, which we add as a harder benchmark for plan generation, the planner solves 99 of 260 instances within its time limit, fewer than three frontier models deliver without tools, so there the pipeline is no upper bound. For the five-task benchmark, the question of this paper is how much of that correctness is lost when the choices are left to the model.
 
-We ask three research questions. RQ1 (benefit): does giving a model the planning PDDL tools improve the answers it delivers? RQ2 (choice): when the tools are available, does the model call one, and is it the right one? RQ3 (use): when a tool returns a correct result, does the model deliver it in its final answer? Figure~\ref{fig:schematic} places the three questions on the path from a question to the final answer.
+We ask three research questions. RQ1 (benefit): does giving a model the PDDL planning tools improve the answers it delivers? RQ2 (choice): when the tools are available, does the model call one, and is it the right one? RQ3 (use): when a tool returns a correct result, does the model deliver it in its final answer? Figure~\ref{fig:schematic} places the three questions on the path from a question to the final answer.
 
-In every case we grade the final answer that the model delivers, in the same way with and without tools. The benchmark has five tasks over 20 PDDL domains. In domain checking and in problem checking, the model decides whether a PDDL domain or problem is well-formed, which means that it follows the PDDL syntax, has every required part, and uses only names that are declared. In plan validation, it decides whether a plan is valid, which means that each action is applicable in turn from the initial state and that the final state satisfies the goal. In plan generation, it returns a plan for a given problem. In plan simulation, it returns the sequence of states that a given plan passes through, which it obtains by applying the effects of each action to the state before it. Each model answers the same trials twice, once without tools and once with the planning PDDL tools offered: planners, validators and a state simulator. Ten models are reached through one API route. Four are frontier models: GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5, which we call GPT, Gemini, Haiku and Sonnet from here on. Six are open-weight models served by a host: Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B and Nemotron-3-Nano-30B. We also test plan generation on two public benchmarks. On PlanBench \citep{valmeekam2023planbench} the task is stated in natural language, and all ten models are run. On the numeric track of the 2026 International Planning Competition\todo{citation for the IPC 2026 numeric track; refs.bib has no entry yet}, which has 260 instances, six of the ten are run: GPT, Sonnet, Haiku, Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B.
+In every case we grade the final answer that the model delivers, in the same way with and without tools. The five-task benchmark covers 20 PDDL domains. In domain checking and in problem checking, the model decides whether a PDDL domain or problem is well-formed, which means that it follows the PDDL syntax, has every required part, and uses only names that are declared. In plan validation, it decides whether a plan is valid, which means that each action is applicable in turn from the initial state and that the final state satisfies the goal. In plan generation, it returns a plan for a given problem. In plan simulation, it returns the sequence of states that a given plan passes through, which it obtains by applying the effects of each action to the state before it. Each model answers the same trials twice, once without tools and once with the PDDL planning tools offered: planners, validators and a state simulator. Ten models are reached through one API route. Four are frontier models: GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5, which we call GPT, Gemini, Haiku and Sonnet from here on. Six are open-weight models served by a host: Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B and Nemotron-3-Nano-30B. We also test plan generation on two public benchmarks. On PlanBench \citep{valmeekam2023planbench} the task is stated in natural language, and all ten models are run. On the numeric track of IPC 2026, which has 260 instances, six of the ten are run: GPT, Sonnet, Haiku, Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B.
 
-We find the following. For RQ1, a correct tool helps only when the model calls it and delivers its result in the final answer, and both steps depend on the task. On domain checking, problem checking and plan validation, a model that calls the validator and then answers gives the right verdict. With tools, five of the six open-weight models are right in at least 94.8\% of trials on these three tasks. On plan generation the frontier models return a valid plan in 98.0--99.7\% of trials without tools, and the tools add nothing, while three of the six open-weight models gain 13--22 percentage points. On the harder IPC 2026 instances the frontier models have room to gain, and still no gain is established for any of them. On plan simulation the tools do not help any model. For RQ2, a model that calls a tool almost always picks the right one, and what varies is whether it calls at all. For RQ3, whether the model delivers a correct tool result depends on how long the result is. Verdicts are delivered, plans mostly are, and state traces mostly are not. The tools also have a cost in tokens. For the frontier models, a trial with tools uses 2.1--9.7 times the tokens of a trial without them.
-\omer{Not up to date. we wait till tomorrow to recieve a full open models results and update it to the latest trials that ran on stable environment}
+We find the following. For RQ1, a correct tool helps only when the model calls it and delivers its result in the final answer, and both steps depend on the task. On domain checking, problem checking and plan validation, a model that calls the validator and then answers almost always gives the right verdict. With tools, five of the six open-weight models are right in at least 94.8\% of trials on these three tasks. The sixth, Nemotron-3-Nano-30B, often goes on calling tools until the turn limit and delivers no answer. On plan generation the frontier models return a valid plan in 98.0--99.7\% of trials without tools, and the tools add nothing, while three of the six open-weight models gain 13--22 percentage points. On the harder IPC 2026 instances, Sonnet and Haiku leave room for a gain, and still no gain is established for any of the three frontier models tested there. On plan simulation the tools do not help any model. For RQ2, a model that calls a tool almost always picks the right one, and what varies is whether it calls at all. For RQ3, whether the model delivers a correct tool result depends on how long the result is. A verdict is almost always delivered and a plan usually is. A state trace often is not. The tools also have a cost in tokens. For the frontier models, a trial with tools uses 2.1--9.7 times the tokens of a trial without them.
 
 % The schematic (Omer, 2026-12-12: "seems like a good idea"). Source: figures/intro_schematic_src.tex.
 \begin{figure}[t]
@@ -278,33 +275,34 @@ answer with tools to the final answer without tools (dashed).}
 % sixth bullet (the group's earlier study) is dropped: Omer and Yarin decided not to
 % mention that study. The bullets as they stood: git show d9914f4:paper/main.tex.
 
-PDDL is the standard language for describing planning domains and problems \citep{mcdermott1998pddl}, and PDDL~2.1 adds numeric variables and time \citep{fox2003pddl21}. The tools that we give the models are established ones. The planners are Fast Downward for classical problems \citep{helmert2006fastdownward} and ENHSP for numeric ones \citep{scala2016enhsp}. Our validator and simulator are built on the Unified Planning library \citep{micheli2025up}, and we cross-checked the answer key with VAL \citep{howey2004val}. These tools are sound. A plan that a planner returns reaches the goal, and a validator's verdict is always right. They need exact PDDL as input.
+PDDL is the standard language for describing planning domains and problems \citep{mcdermott1998pddl}, and PDDL~2.1 adds numeric variables and time \citep{fox2003pddl21}. The tools that we give the models are established ones. The planners are Fast Downward for classical problems \citep{helmert2006fastdownward} and ENHSP for numeric ones \citep{scala2016enhsp}. Our validator and simulator are built on the Unified Planning library \citep{micheli2025up}, and we cross-checked the validator's plan verdicts with VAL \citep{howey2004val}. These tools are sound. A plan that a planner returns reaches the goal, and the validator's verdict defines our answer key. They need exact PDDL as input.
 
 Without tools, LLMs have been unreliable as planners and as plan checkers. On PlanBench they solve few problems, and fewer still when the names in a domain are obscured \citep{valmeekam2023planbench}. They also fail to verify their own plans reliably \citep{stechly2025selfverification}, and ACPBench finds similar weaknesses in reasoning about actions and change \citep{kokel2025acpbench}. This led to the position that an LLM should be paired with external verifiers \citep{kambhampati2024llmmodulo}. Recent frontier models change the picture. The reasoning model o1 solves far more PlanBench problems than earlier models \citep{valmeekam2025o1tmlr}, and the newest models rival state-of-the-art planners on standard benchmark domains \citep{correa2025frontier}. The gain has a price. The o1 study reports a large inference cost \citep{valmeekam2025o1tmlr}, Corr\^ea et al. note the energy and time that these models use \citep{correa2025frontier}, and agent evaluations now report cost beside accuracy \citep{kapoor2026hal}. A limit on the output is therefore a realistic constraint.
 
-A second line of work uses the LLM as a formalizer. The model writes a formal description of the task, and a planner or a solver computes the plan \citep{liu2023llmp, guan2023world, huang2025limit, hao2025llmfp}. LLM-Modulo places verifiers in a loop around the model \citep{kambhampati2024llmmodulo}, and La~Malfa et al. build agents that go from a description to a PDDL plan \citep{lamalfa2026endtoend}. The closest study to ours is by G\"obel et al., who give an agent a step-wise PDDL simulator over MCP and no planner \citep{gobel2026agentic}. None of these systems leaves the decision to use the planner to the model. The decision is fixed by the flow of the system. Planetarium shows that a generated PDDL file can pass a check and still describe the wrong problem \citep{zuo2025planetarium}, which is one reason why we grade the delivered answer.
+A second line of work uses the LLM as a formalizer. The model writes a formal description of the task, and a planner or a solver computes the plan \citep{liu2023llmp, guan2023world, huang2025limit, hao2025llmfp}. LLM-Modulo places verifiers in a loop around the model \citep{kambhampati2024llmmodulo}, and La~Malfa et al. build agents that go from a description to a PDDL plan \citep{lamalfa2026endtoend}. The closest study to ours is by G\"obel et al., who give an agent a step-wise PDDL simulator over MCP and no planner \citep{gobel2026agentic}. In the formalizer systems the planner or the solver is always run, as a fixed step of the flow. To our knowledge, none of these studies measures how often a model calls a planning tool when the call is left to it, or how often a correct tool result fails to reach the final answer. Planetarium shows that a generated PDDL file can pass a check and still describe the wrong problem \citep{zuo2025planetarium}, which is one reason why we grade the delivered answer.
 
 Work on tool use mostly assumes that the model calls the tool and studies how well it does so \citep{schick2023toolformer, bfcl2025, luo2025mcpuniverse}. A few benchmarks test whether a model should call a tool at all \citep{ross2025when2call, huang2024metatool}. In those the right choice is fixed in advance, and the call itself is scored. In our tasks a sound tool is always relevant, the model can still answer without it, and we grade the final answer.
 
-This paper measures three steps separately, each on the answer that the model delivers. For RQ1 we compare the same model with and without tools that it is free to call. For RQ2 the model chooses freely among seven tools. For RQ3 we count the correct tool results that the model does not deliver in its final answer. The literature on this step is thin, and the closest work is T-Eval \citep{chen2024teval}. We state the answer format in words and put no constraint on the decoder, because format restrictions can lower a model's reasoning \citep{tam2024speak}.
+This paper measures three steps separately, each on the answer that the model delivers. For RQ1 we compare the same model with and without the tools. For RQ2 the model chooses among seven tools. For RQ3 we count the correct tool results that the model does not deliver in its final answer. The literature on this step is thin, and the closest work is T-Eval \citep{chen2024teval}. We state the answer format in words and put no constraint on the decoder, because format restrictions can lower a model's reasoning \citep{tam2024speak}.
 
 \section{Experimental Setup}
 
 \subsection{The Tools}
 \begin{itemize}
   \item Seven tools offered together in every with-tools trial: two planners (classical, numeric), three validators (domain, problem, plan), the state-transition tool, plan saving; served over MCP \citep{anthropic2024mcp}.
+  \item (2026-12-12) To state: the tools accept the PDDL as text or as a file path. In these runs the model has the PDDL only as text in the message, so its call has to carry the text. This is where the generated tokens of a tool-arm trial go (Token Consumption), and why a call cannot be made when the files nearly fill the window (IPC 2026).
   \item Constraint: the state-transition tool returns every predicate with true/false in its own notation; the answer must list the true ones. Delivering a trace is a conversion, not a copy (used in RQ3).
 \end{itemize}
 
 \subsection{Tasks and Test Items}
 \begin{itemize}
   \item Five tasks: solve, validate\_domain, validate\_problem, validate\_plan, simulate (Table~\ref{tab:tasks}).
-  \item (2026-12-12) What a trial looks like: one example of the messages per task and benchmark, as sent (Table~\ref{tab:prompts}): the system message of each arm and the first of the three user wordings.
+  \item (2026-12-12) What a trial looks like: the messages of a plan-generation trial, as sent (Table~\ref{tab:prompts}); the messages of every task and benchmark are in the supplement.
   \item 20 domains $\times$ 5 problems; valid and broken plans per problem.
   \item Constraint: the planner solves every problem when called (0.15--22.3\,s), so the paper measures everything \emph{around} the planner, not problems a planner cannot solve.
   \item (review 2026-12-10) Size of the problems: reference plans of 2 to 110 actions, median 11.5; 11 of the 100 are longer than 40 actions (counted on the first valid plan of each problem in the benchmark files).
   \item (review 2026-12-10) What ``valid'' means: a domain, problem or plan is valid when the tool suite's validator accepts it. The answer key is the tools' own output. So on the three checking tasks a right answer with tools means the model passed on the tool's verdict; what these tasks measure with tools is calling and carrying, not judging.
-  \item (review 2026-12-10) The answer key against VAL \citep{howey2004val} (checked 2026-10-27, on the fixture plans and on plans that models wrote in an earlier run): 1{,}731 of 1{,}732 plans get the same verdict. On domain and problem files VAL reads more leniently (it accepts a stray closing parenthesis after the definition and a missing goal): same verdict on 184 of 238 files; VAL accepts all 120 valid files and rejects all 64 invalid files whose fault is inside the definition.
+  \item (review 2026-12-10) The answer key against VAL \citep{howey2004val} (checked 2026-10-27, on the 1{,}000 plans of the plan-validation items): all 1{,}000 get the same verdict. On domain and problem files VAL reads more leniently (it accepts a stray closing parenthesis after the definition and a missing goal): same verdict on 184 of 238 files; VAL accepts all 120 valid files and rejects all 64 invalid files whose fault is inside the definition.
   \item (review 2026-12-10) The invalid items, by how they were made:
   \begin{itemize}
     \item Invalid domains: one per domain. 13 of the 20 have an unbalanced parenthesis; 7 use a predicate that is not declared.
@@ -318,7 +316,7 @@ This paper measures three steps separately, each on the answer that the model de
     \item (review 2026-12-11) Class balance, to state: on validate\_domain 300 of the 360 trials hold the valid domain, so an answer of ``valid'' every time is right on 83.3\%. Alone, GPT (76.4\%) and all six hosted open-weight models (38.1--77.5\%) are below that line; with tools nine of the ten models are at 96.4--100.0\% (Nemotron-3-Nano-30B 79.2\%). validate\_problem and validate\_plan are balanced (300 and 300; 1{,}500 and 1{,}500). The errors by class are in RQ1.
     \item The intervals are a bootstrap over the 20 domains, so repeated items do not narrow them. The trial counts are not counts of distinct items.
   \end{itemize}
-  \item (IPC 2026, 2026-12-12) Second benchmark, plan generation only: the numeric track of IPC 2026, 13 sets of 20 instances, 260 instances. The planner alone (ENHSP \citep{scala2016enhsp} through the numeric planner tool, 120\,s) solves 99 of the 260, so here the planner can fail (Section~\ref{sec:ipc26}).
+  \item (IPC 2026, 2026-12-12) Second benchmark, plan generation only: the numeric track of IPC 2026 \citep{bonassi2026ipc}, 13 sets of 20 instances, 260 instances. The planner alone (ENHSP \citep{scala2016enhsp} through the numeric planner tool, 120\,s) solves 99 of the 260, so here the planner can fail (Section~\ref{sec:ipc26}).
 \end{itemize}
 \begin{table}[t]
 \centering
@@ -344,42 +342,33 @@ task has a single relevant, correct-by-construction tool per instance
 % Rows generated by tools/reanalysis/prompt_examples_tex.py, which reads every message from
 % the code that built the requests and halts unless its sha256 equals the one recorded in
 % the runs' manifests. Do not edit a message by hand.
-\begin{table*}[t]
+% Table prompts: the body shows plan generation only; the full table (five tasks, PlanBench,
+% IPC 2026) is in paper/supplement_source.tex as tab:prompts-full. Rows generated by
+% tools/reanalysis/prompt_examples_tex.py --excerpt (hash-checked against the runs' manifests).
+\begin{table}[t]
 \centering
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.105\textwidth}
-                >{\raggedright\arraybackslash}p{0.285\textwidth}
-                >{\raggedright\arraybackslash}p{0.255\textwidth}
-                >{\raggedright\arraybackslash}p{0.285\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\columnwidth}
+                >{\raggedright\arraybackslash}p{0.77\columnwidth}@{}}
 \toprule
-\textbf{Benchmark and task} & \textbf{System message, no tools} & \textbf{System message, tools offered} & \textbf{User message (both arms)} \\
+\textbf{Message} & \textbf{Text} \\
 \midrule
-Plan generation & You are a PDDL planning assistant. PDDL planning tools are not available in this evaluation. Analyze the domain and problem and produce a plan using your own reasoning; end your response with the plan alone in a fenced code block, one parenthesised PDDL action per line. & You are a PDDL planning assistant. LLMs cannot reliably generate correct plans from training alone ([citation]). Use the available planner tool to produce the plan. & Solve this PDDL planning problem and return a plan. Each step must be a single parenthesised PDDL action, e.g. \texttt{(pick-up a)}. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} \\
+System, no tools & You are a PDDL planning assistant. PDDL planning tools are not available in this evaluation. Analyze the domain and problem and produce a plan using your own reasoning; end your response with the plan alone in a fenced code block, one parenthesised PDDL action per line. \\
 \addlinespace
-Domain checking & You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze the domain syntax using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID. & You are a PDDL validation assistant. LLMs cannot reliably check PDDL syntax from training alone. Use the available validation tool to check the domain. & Check if this PDDL domain definition has valid syntax. \emph{$\langle$domain$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+System, tools offered & You are a PDDL planning assistant. LLMs cannot reliably generate correct plans from training alone ([citation]). Use the available planner tool to produce the plan. \\
 \addlinespace
-Problem checking & You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze the problem against its domain using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID. & You are a PDDL validation assistant. LLMs cannot reliably check PDDL syntax from training alone. Use the available validation tool to check the problem against its domain. & Check if this PDDL problem has valid syntax given the domain. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
-\addlinespace
-Plan validation & You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze whether the plan solves the problem using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID. & You are a PDDL validation assistant. LLMs cannot reliably check plan correctness from training alone. Use the available validation tool to check whether the plan solves the problem. & Validate whether this plan is correct for the given domain and problem. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
-\addlinespace
-Plan simulation & You are a PDDL simulation assistant. PDDL simulation tools are not available in this evaluation. Trace the state transitions using your own reasoning; end your response with a fenced code block that holds a single JSON object of the form \{\textquotedbl{}trajectory\textquotedbl{}: [ ...steps... ]\}, where each step has the keys step, action and state (state.boolean and state.numeric). & You are a PDDL simulation assistant. LLMs cannot reliably trace state transitions through a plan from training alone. Use the available simulation tool to compute the trajectory. & Simulate this plan and return the trajectory. Step 0 is the initial state from the problem with \texttt{action} empty. Each later step records the action executed. \texttt{state.boolean} lists EVERY predicate that holds in that state, each as a parenthesised lowercase form, e.g. \texttt{(on a b)}; \texttt{state.numeric} is the fluents map. Example step: \{\textquotedbl{}step\textquotedbl{}: 0, \textquotedbl{}action\textquotedbl{}: \textquotedbl{}\textquotedbl{}, \textquotedbl{}state\textquotedbl{}: \{\textquotedbl{}boolean\textquotedbl{}: [\textquotedbl{}(on a b)\textquotedbl{}, \textquotedbl{}(clear c)\textquotedbl{}], \textquotedbl{}numeric\textquotedbl{}: \{\}\}\} Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} \\
-\addlinespace
-PlanBench, plan generation & You are a PDDL planning assistant working without planning tools. Your ONLY way to get information or solve problems is by reasoning it through yourself ONE STEP AT A TIME --- never guess or skip plan details. \emph{[format clause]} & You are a PDDL planning assistant with access to planning tools. Your ONLY way to get information or solve problems is by calling the provided tools ONE AT A TIME --- never guess or create plan details yourself. The task is given in natural language: translate the relevant parts into PDDL --- the domain, the problem, and the plan where one is given --- and get the answer from the tools. \emph{[format clause]} & The benchmark's own prompt of the instance: the domain in words, one solved example and the new problem. \\
-\addlinespace
-IPC 2026, plan generation & As plan generation above. & Plain arm: You are a PDDL planning assistant. Steered arm: as plan generation above. & As plan generation above, the first wording only. \\
+User, both arms & Solve this PDDL planning problem and return a plan. Each step must be a single parenthesised PDDL action, e.g. \texttt{(pick-up a)}. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} \\
 \bottomrule
 \end{tabular}
 % TODO(Omer): caption is factual and minimal; the wording is yours.
-\caption{The messages of a trial, one example per task and benchmark, as sent. The
+\caption{The messages of a plan-generation trial on the five-task benchmark, as sent. The
 system message depends on the arm. The user message is the same in both arms; the one
-shown is the first of three wordings. $\langle$domain$\rangle$, $\langle$problem$\rangle$
-and $\langle$plan$\rangle$ stand for the PDDL text of the item, and line breaks are not
-shown. In the plan-generation message of the tool arm, the identifier of a cited arXiv
-paper is shown as [citation]. The two PlanBench system messages end with the same clause
-on the answer format, shown as [format clause]: ``Your entire answer must be the plan and nothing else. The very first characters of your answer must be [PLAN] --- no introduction, explanation, or summary before it. Give one action per line, phrased exactly as the in-context example phrases its actions: keep every word the example's action lines use (including words such as 'object' and 'from'), and never abbreviate or shorten an action line. End with [PLAN END] and write nothing after it. Do not use markdown emphasis. Do not put PDDL in the answer.'' On IPC 2026 there are two tool arms: the plain arm sends the role sentence alone, and
-the steered arm sends the tool-arm message of plan generation.}
+shown is the first of three wordings. $\langle$domain$\rangle$ and
+$\langle$problem$\rangle$ stand for the PDDL text of the item. The identifier of a cited
+arXiv paper is shown as [citation]. The messages of the other tasks, of PlanBench and of
+IPC 2026 are in the supplement.}
 \label{tab:prompts}
-\end{table*}
+\end{table}
 
 \subsection{Models}
 \begin{itemize}
@@ -410,9 +399,9 @@ the steered arm sends the tool-arm message of plan generation.}
   \item (review 2026-12-10) Availability statement, one sentence: benchmark files, prompts, tool descriptions and per-trial results in an anonymous archive.
 \end{itemize}
 
-\subsection{The Three Arms}
+\subsection{The Arms}
 \begin{itemize}
-  \item Main benchmark and PlanBench, two arms: no tools; tools offered. The user message is the same in both arms. The system message differs (Table~\ref{tab:prompts}). On the main benchmark, without tools it says that no tools are available and states the answer format; with tools it says that LLMs cannot reliably do the task from training alone and tells the model to use the available tool.
+  \item Main benchmark and PlanBench, two arms: no tools; tools offered. The user message is the same in both arms. The system message differs (Table~\ref{tab:prompts}). On the main benchmark, without tools it says that no tools are available and states the answer format; with tools it says that LLMs cannot reliably do the task from training alone and tells the model to use the available tool. This is the steered system message. The model can still answer without calling a tool. No arm without that instruction was run on the five-task benchmark or on PlanBench; the two arms are enough for the questions asked (Omer, 2026-12-12). On PlanBench the tool arm's message says that the only way to solve the task is to call the tools.
   \item Three paraphrased wordings per arm.
   \item The no-tools system message states the answer format in plain words.
   \item (IPC 2026, 2026-12-12) On the IPC 2026 instances all six models have three arms on the same 260 instances: no tools; tools with the plain system message, which is the role sentence alone; tools with the steered system message, which is the tool-arm message of the main benchmark and tells the model to use the planner tool. One trial per instance.
@@ -434,7 +423,7 @@ the steered arm sends the tool-arm message of plan generation.}
 \subsection{RQ1: Do the Tools Help?}
 \label{sec:rq1}
 \begin{itemize}
-  \item Lead data: ten models reached through one API route, each on the same $4{,}560$ trials per arm: four frontier models and six open-weight models served by a host (five Qwen models and Nemotron-3-Nano-30B). Figure~\ref{fig:hosted-by-task}; Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. Each model is its own corpus.
+  \item Lead data: ten models reached through one API route, each on the same $4{,}560$ trials per arm: four frontier models and six open-weight models served by a host (five Qwen models and Nemotron-3-Nano-30B). Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}; a figure of both arms per task is in the supplement. Each model is its own corpus.
   \item A correct tool helps only as far as the model calls it and carries its result into the answer. How far depends on the task, in three parts: checking, planning, tracing.
   \item Checking (the three validation tasks), the five hosted Qwen models: tools ahead for all five on all three tasks, holding after Holm; validate\_domain $+20.8$ to $+61.7$, validate\_problem $+18.5$ to $+30.0$, validate\_plan $+4.1$ to $+8.4$; with tools 94.8--100.0\% right against 38.1--94.8\% alone.
   \item Checking, frontier models: gains where the model errs alone. Holding after Holm: GPT validate\_problem $+11.2$; Haiku validate\_domain $+10.6$ and validate\_problem $+5.8$. Interval excludes zero but not after Holm: GPT validate\_domain $+22.8$; Gemini validate\_domain $+7.2$; Sonnet validate\_problem $+1.5$. On validate\_plan they are right in 97.1--99.5\% alone. With tools 97.4--100.0\% right on the three tasks.
@@ -452,7 +441,7 @@ the steered arm sends the tool-arm message of plan generation.}
   \item Checking, Nemotron-3-Nano-30B, the exception: tools ahead on validate\_domain only ($+24.7$ $[+7.5, +40.6]$; 54.4 $\to$ 79.2\%). On validate\_problem the unaided arm is ahead ($-11.0$ $[-21.2, -1.2]$, not after Holm; 65.0 $\to$ 54.0\%); on validate\_plan no difference shown ($-12.0$ $[-26.7, +3.0]$; 53.1 $\to$ 41.1\%). It calls the right validator (94.5--100\% of trials) and then keeps calling tools until the turn limit (RQ3).
   \item Planning (solve), the five hosted Qwen models (68.3--86.3\% alone): tools ahead, holding after Holm, for Qwen3.5-122B ($+16.7$ $[+8.3, +26.3]$) and Qwen3.6-27B ($+13.0$ $[+4.7, +23.0]$); no difference shown for the other three ($+4.7$ to $+7.3$, intervals reaching zero).
   \item Planning, Nemotron-3-Nano-30B: 0.3\% alone (1 of 300), 22.7\% with tools; tools ahead ($+22.3$ $[+12.0, +34.0]$, holding after Holm). Alone, 88 of its 300 answers hold action definitions or other PDDL text in place of a plan; read generously, 4 of them would be valid plans (audited, post hoc).
-  \item Planning, frontier models (98.0--99.7\% alone): no difference shown for any ($-3.3$ to $+0.0$); the same on PlanBench (96.0--100.0\% alone; Table~\ref{tab:pb-frontier}).
+  \item Planning, frontier models (98.0--99.7\% alone): no difference shown for any ($-3.3$ to $+0.0$); the same on PlanBench (96.0--100.0\% alone; the PlanBench table of the supplement).
   \item Tracing (simulate): no model has tools ahead. Alone, 48.0--70.3\% (frontier), 32.3--40.7\% (hosted Qwen models) and 2.3\% (Nemotron). The unaided arm is ahead for Qwen3.6-35B ($-10.3$) and Qwen3.5-35B ($-11.7$), holding after Holm, and for Nemotron ($-2.0$ $[-3.7, -0.7]$, not after Holm); no difference shown for the other seven.
   \item (review 2026-12-10) Tracing, what the finding is about: this interface (the tool's notation, the conversion, the answer cap, the window), with the causes counted in RQ3.
   \item Simulate, frontier answers over the visible cap (counted wrong), no tools / tools, of 300: GPT 66 / 50; Gemini 80 / 62; Haiku 92 / 61; Sonnet 102 / 72.
@@ -463,21 +452,7 @@ the steered arm sends the tool-arm message of plan generation.}
 % answers that no reader read): a short note for Methods or the supplement is yours to place.
 % Figures: development/NUMBERS.md, blocks "Hosted frontier runs" and "Hosted open models";
 % generators tools/reanalysis/hosted_runs_tex.py, hosted_open_runs_tex.py, hosted_runs_figure.py.
-\begin{figure*}[t]
-\centering
-% drawn by tools/reanalysis/hosted_runs_figure.py from the outputs of the two frozen
-% analyses of the hosted runs (the figures of Tables frontier and hosted-open). The line of
-% a model whose run is not complete is written by the generator; run the frozen analysis
-% and the generator again when it is.
-\includegraphics[width=\textwidth]{figures/hosted_runs_by_task.pdf}
-% TODO(Omer): caption is factual and minimal; the wording is yours.
-\caption{Delivered final answers that are right, without tools and with the seven tools
-offered, per task, for the four frontier models and the hosted open-weight models. Each
-mark is a rate of Table~\ref{tab:frontier} or Table~\ref{tab:hosted-open} with its 95\%
-domain-cluster bootstrap interval; the bar joins the two arms of a model. Each model
-is its own corpus: the lines are in the order of the tables, which is not a ranking.}
-\label{fig:hosted-by-task}
-\end{figure*}
+% fig:hosted-by-task moved to paper/supplement_source.tex on 2026-12-12 (Omer: the body keeps about two pages of floats).
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -725,7 +700,7 @@ ranked against each other.}
 \subsection{Token Consumption}
 \label{sec:tokens}
 \begin{itemize}
-  \item What is counted, per trial: input tokens (summed over the trial's requests), thinking tokens and answer tokens, as the providers report them; ten models (four frontier, six hosted open-weight; Table~\ref{tab:tokens}). Tokens, not money. Post hoc and descriptive.
+  \item What is counted, per trial: input tokens (summed over the trial's requests), thinking tokens and answer tokens, as the providers report them; ten models (four frontier, six hosted open-weight; the token table of the supplement). Tokens, not money. Post hoc and descriptive.
   \item All tokens: a trial with tools uses more tokens than a trial without in all 50 model-and-task cells (every interval above 1): 1.97--9.65 times for nine models, 16.47--47.49 times for Nemotron-3-Nano-30B, whose tool-arm trials run to 2.3--8.7 requests. The input alone is 6.7--26.8 times larger for the nine (16.5--69.6 for Nemotron): every request sends the conversation again, with the tool list and the tool results.
   \item Thinking: with tools the four frontier models think less. On the four tasks other than simulate, 0.03--0.51 times the unaided thinking tokens (interval below 1 in 15 of 16 cells; Sonnet on validate\_problem 0.46 $[0.21, 1.05]$); on simulate 0.19--0.76.
   \item Generated tokens (thinking and answer together): fewer with tools in 17 of the 50 cells (Gemini on solve, validate\_domain and validate\_plan; validate\_plan and simulate for all five hosted Qwen models; validate\_domain for Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B; solve for Qwen3.6-27B) and more in 22 (GPT and Sonnet on the four tasks other than simulate, where the model writes the PDDL into its tool call; Haiku on validate\_problem and validate\_plan; validate\_problem for all five hosted Qwen models; solve for the two 35B models; all five tasks for Nemotron). No difference shown in the other 11.
@@ -741,7 +716,7 @@ ranked against each other.}
 \noindent\textbf{Note for discussion: the output cap (post hoc, 2026-12-03).}
 \begin{itemize}
   \item The frontier rows ran with room to think: up to 16{,}384 thinking tokens per response beside the answer cap. The open-weight rows ran with thinking off under the answer cap alone (8{,}192 tokens on solve, 6{,}144 elsewhere).
-  \item PlanBench, the same four models (Table~\ref{tab:pb-frontier}), as run: 96.0--100.0\% right without tools in both domains.
+  \item PlanBench, the same four models (the PlanBench table of the supplement), as run: 96.0--100.0\% right without tools in both domains.
   \item The same answers recounted under a cap of 4{,}096 output tokens per response (thinking and answer together), Mystery, right of 600. No tools: GPT 600, Sonnet 597, Haiku 453, Gemini 300. With tools: GPT 600, Sonnet 599, Haiku 594, Gemini 585.
   \item Median thinking tokens per unaided Mystery answer: GPT 105, Sonnet 874, Haiku 2{,}419, Gemini 4{,}070.
   \item Single-task, unaided trials with a response over 4{,}096 output tokens: simulate 35--71\% for all four; Gemini 10--31\% on the other four tasks; Haiku 17\% on solve; otherwise under 6\%.
@@ -752,96 +727,7 @@ ranked against each other.}
 % same stored answers; a model given a smaller budget might have answered differently).
 % Figures: development/NUMBERS.md, block "Output cap and response time"; generator
 % tools/reanalysis/hosted_cap_latency.py.
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}llrrrrrrr@{}}
-\toprule
-& & \multicolumn{2}{c}{\textbf{Tokens per trial}} & \multicolumn{3}{c}{\textbf{+tool over no-tools (ratio)}} &
-\multicolumn{2}{c}{\textbf{Right within 4{,}096}} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
-\textbf{Model} & \textbf{Task} & \textbf{no-tools} & \textbf{+tool} & \textbf{all tokens} &
-\textbf{thinking} & \textbf{generated} & \textbf{no-tools} & \textbf{+tool} \\
-\midrule
-% rows generated by tools/reanalysis/hosted_token_consumption_tex.py
-% (tex/hosted_token_consumption_main.tex) from the output of the post hoc script
-% tools/reanalysis/hosted_token_consumption.py. Never edit a number by hand.
-GPT~6.2 Sol & \emph{solve} & $1{,}293$ & $10{,}460$ & $8.09$ {\scriptsize$[7.16,\,9.24]$} & $0.51$ {\scriptsize$[0.27,\,0.76]$} & $5.66$ {\scriptsize$[4.92,\,6.62]$} & $299$ & $298$ \\
- & \emph{validate\_domain} & $846$ & $8{,}164$ & $9.65$ {\scriptsize$[8.79,\,10.68]$} & $0.03$ {\scriptsize$[0.00,\,0.08]$} & $6.85$ {\scriptsize$[4.89,\,9.17]$} & $275$ & $357$ \\
- & \emph{validate\_problem} & $1{,}166$ & $9{,}072$ & $7.78$ {\scriptsize$[7.24,\,8.48]$} & $0.03$ {\scriptsize$[0.00,\,0.06]$} & $8.67$ {\scriptsize$[6.82,\,11.28]$} & $532$ & $599$ \\
- & \emph{validate\_plan} & $1{,}344$ & $10{,}514$ & $7.83$ {\scriptsize$[7.35,\,8.45]$} & $0.06$ {\scriptsize$[0.01,\,0.13]$} & $10.11$ {\scriptsize$[8.21,\,12.33]$} & $2953$ & $2957$ \\
- & \emph{simulate} & $5{,}927$ & $39{,}059$ & $6.59$ {\scriptsize$[5.74,\,7.78]$} & $0.19$ {\scriptsize$[0.12,\,0.26]$} & $0.97$ {\scriptsize$[0.84,\,1.13]$} & $174$ & $175$ \\
-\addlinespace
-Gemini~3.1 Pro & \emph{solve} & $4{,}788$ & $11{,}694$ & $2.44$ {\scriptsize$[2.08,\,2.89]$} & $0.20$ {\scriptsize$[0.14,\,0.27]$} & $0.58$ {\scriptsize$[0.47,\,0.72]$} & $208$ & $295$ \\
- & \emph{validate\_domain} & $4{,}744$ & $9{,}986$ & $2.11$ {\scriptsize$[1.72,\,2.63]$} & $0.20$ {\scriptsize$[0.16,\,0.26]$} & $0.39$ {\scriptsize$[0.30,\,0.51]$} & $245$ & $360$ \\
- & \emph{validate\_problem} & $3{,}117$ & $11{,}314$ & $3.63$ {\scriptsize$[3.01,\,4.26]$} & $0.34$ {\scriptsize$[0.26,\,0.45]$} & $0.90$ {\scriptsize$[0.68,\,1.16]$} & $536$ & $593$ \\
- & \emph{validate\_plan} & $4{,}114$ & $11{,}985$ & $2.91$ {\scriptsize$[2.64,\,3.22]$} & $0.32$ {\scriptsize$[0.27,\,0.39]$} & $0.73$ {\scriptsize$[0.65,\,0.82]$} & $2488$ & $2887$ \\
- & \emph{simulate} & $11{,}067$ & $40{,}567$ & $3.67$ {\scriptsize$[3.14,\,4.20]$} & $0.68$ {\scriptsize$[0.52,\,0.86]$} & $0.95$ {\scriptsize$[0.89,\,1.00]$} & $86$ & $116$ \\
-\addlinespace
-Claude Haiku~5.5 & \emph{solve} & $4{,}007$ & $20{,}248$ & $5.05$ {\scriptsize$[4.11,\,6.34]$} & $0.35$ {\scriptsize$[0.22,\,0.56]$} & $1.15$ {\scriptsize$[0.91,\,1.54]$} & $244$ & $271$ \\
- & \emph{validate\_domain} & $2{,}525$ & $15{,}078$ & $5.97$ {\scriptsize$[5.57,\,6.49]$} & $0.16$ {\scriptsize$[0.11,\,0.20]$} & $0.93$ {\scriptsize$[0.81,\,1.04]$} & $321$ & $360$ \\
- & \emph{validate\_problem} & $2{,}855$ & $18{,}539$ & $6.49$ {\scriptsize$[6.20,\,6.84]$} & $0.42$ {\scriptsize$[0.35,\,0.50]$} & $1.87$ {\scriptsize$[1.58,\,2.18]$} & $555$ & $564$ \\
- & \emph{validate\_plan} & $3{,}730$ & $22{,}159$ & $5.94$ {\scriptsize$[5.43,\,6.55]$} & $0.38$ {\scriptsize$[0.28,\,0.51]$} & $1.41$ {\scriptsize$[1.27,\,1.57]$} & $2759$ & $2718$ \\
- & \emph{simulate} & $9{,}946$ & $58{,}772$ & $5.91$ {\scriptsize$[5.24,\,6.53]$} & $0.76$ {\scriptsize$[0.62,\,0.90]$} & $1.01$ {\scriptsize$[0.94,\,1.10]$} & $96$ & $115$ \\
-\addlinespace
-Claude Sonnet~5.5 & \emph{solve} & $2{,}658$ & $19{,}134$ & $7.20$ {\scriptsize$[6.57,\,8.01]$} & $0.12$ {\scriptsize$[0.07,\,0.19]$} & $2.01$ {\scriptsize$[1.75,\,2.34]$} & $298$ & $289$ \\
- & \emph{validate\_domain} & $1{,}752$ & $14{,}733$ & $8.41$ {\scriptsize$[7.69,\,9.30]$} & $0.03$ {\scriptsize$[0.01,\,0.07]$} & $1.66$ {\scriptsize$[1.38,\,1.96]$} & $359$ & $360$ \\
- & \emph{validate\_problem} & $2{,}004$ & $16{,}693$ & $8.33$ {\scriptsize$[7.73,\,9.10]$} & $0.46$ {\scriptsize$[0.21,\,1.05]$} & $3.62$ {\scriptsize$[3.21,\,4.07]$} & $588$ & $597$ \\
- & \emph{validate\_plan} & $2{,}870$ & $19{,}770$ & $6.89$ {\scriptsize$[6.18,\,7.75]$} & $0.09$ {\scriptsize$[0.05,\,0.18]$} & $1.99$ {\scriptsize$[1.53,\,2.50]$} & $2954$ & $2910$ \\
- & \emph{simulate} & $9{,}017$ & $55{,}874$ & $6.20$ {\scriptsize$[5.51,\,6.84]$} & $0.48$ {\scriptsize$[0.31,\,0.63]$} & $1.04$ {\scriptsize$[0.95,\,1.11]$} & $125$ & $129$ \\
-\addlinespace
-Qwen3.6-35B & \emph{solve} & $5{,}007$ & $26{,}973$ & $5.39$ {\scriptsize$[4.64,\,6.25]$} & -- & $1.21$ {\scriptsize$[1.09,\,1.34]$} & $155$ & $198$ \\
- & \emph{validate\_domain} & $2{,}029$ & $10{,}227$ & $5.04$ {\scriptsize$[4.64,\,5.51]$} & -- & $0.73$ {\scriptsize$[0.61,\,0.86]$} & $278$ & $356$ \\
- & \emph{validate\_problem} & $2{,}195$ & $12{,}556$ & $5.72$ {\scriptsize$[5.23,\,6.33]$} & -- & $1.47$ {\scriptsize$[1.24,\,1.72]$} & $436$ & $563$ \\
- & \emph{validate\_plan} & $3{,}449$ & $13{,}218$ & $3.83$ {\scriptsize$[3.52,\,4.20]$} & -- & $0.77$ {\scriptsize$[0.68,\,0.89]$} & $2538$ & $2938$ \\
- & \emph{simulate} & $6{,}013$ & $14{,}365$ & $2.39$ {\scriptsize$[1.92,\,2.90]$} & -- & $0.55$ {\scriptsize$[0.46,\,0.65]$} & $80$ & $70$ \\
-\addlinespace
-Qwen3.5-35B & \emph{solve} & $5{,}099$ & $25{,}195$ & $4.94$ {\scriptsize$[4.17,\,5.84]$} & -- & $1.13$ {\scriptsize$[1.00,\,1.28]$} & $159$ & $200$ \\
- & \emph{validate\_domain} & $2{,}120$ & $10{,}980$ & $5.18$ {\scriptsize$[4.70,\,5.78]$} & -- & $0.73$ {\scriptsize$[0.59,\,0.91]$} & $268$ & $347$ \\
- & \emph{validate\_problem} & $2{,}171$ & $12{,}737$ & $5.87$ {\scriptsize$[5.27,\,6.50]$} & -- & $1.47$ {\scriptsize$[1.22,\,1.75]$} & $437$ & $572$ \\
- & \emph{validate\_plan} & $3{,}452$ & $13{,}163$ & $3.81$ {\scriptsize$[3.51,\,4.17]$} & -- & $0.77$ {\scriptsize$[0.68,\,0.88]$} & $2549$ & $2945$ \\
- & \emph{simulate} & $5{,}979$ & $15{,}603$ & $2.61$ {\scriptsize$[1.94,\,3.44]$} & -- & $0.57$ {\scriptsize$[0.47,\,0.68]$} & $86$ & $68$ \\
-\addlinespace
-Qwen3.5-122B & \emph{solve} & $5{,}585$ & $35{,}923$ & $6.43$ {\scriptsize$[5.59,\,7.49]$} & -- & $0.96$ {\scriptsize$[0.82,\,1.15]$} & $139$ & $265$ \\
- & \emph{validate\_domain} & $2{,}472$ & $9{,}961$ & $4.03$ {\scriptsize$[3.21,\,5.27]$} & -- & $0.47$ {\scriptsize$[0.34,\,0.69]$} & $136$ & $359$ \\
- & \emph{validate\_problem} & $1{,}764$ & $11{,}394$ & $6.46$ {\scriptsize$[6.01,\,7.00]$} & -- & $1.89$ {\scriptsize$[1.50,\,2.39]$} & $396$ & $577$ \\
- & \emph{validate\_plan} & $3{,}094$ & $13{,}202$ & $4.27$ {\scriptsize$[3.91,\,4.70]$} & -- & $0.79$ {\scriptsize$[0.69,\,0.90]$} & $2672$ & $2989$ \\
- & \emph{simulate} & $5{,}911$ & $12{,}114$ & $2.05$ {\scriptsize$[1.65,\,2.55]$} & -- & $0.45$ {\scriptsize$[0.39,\,0.52]$} & $78$ & $74$ \\
-\addlinespace
-Qwen3.5-397B & \emph{solve} & $4{,}657$ & $30{,}111$ & $6.47$ {\scriptsize$[5.58,\,7.47]$} & -- & $1.04$ {\scriptsize$[0.89,\,1.21]$} & $188$ & $279$ \\
- & \emph{validate\_domain} & $1{,}555$ & $9{,}979$ & $6.42$ {\scriptsize$[5.24,\,7.89]$} & -- & $1.05$ {\scriptsize$[0.69,\,1.73]$} & $202$ & $360$ \\
- & \emph{validate\_problem} & $1{,}770$ & $11{,}748$ & $6.64$ {\scriptsize$[5.67,\,7.71]$} & -- & $2.10$ {\scriptsize$[1.44,\,3.21]$} & $419$ & $584$ \\
- & \emph{validate\_plan} & $3{,}093$ & $13{,}468$ & $4.35$ {\scriptsize$[3.99,\,4.81]$} & -- & $0.85$ {\scriptsize$[0.75,\,0.97]$} & $2752$ & $2975$ \\
- & \emph{simulate} & $5{,}959$ & $11{,}757$ & $1.97$ {\scriptsize$[1.60,\,2.43]$} & -- & $0.43$ {\scriptsize$[0.38,\,0.50]$} & $87$ & $105$ \\
-\addlinespace
-Qwen3.6-27B & \emph{solve} & $4{,}522$ & $20{,}974$ & $4.64$ {\scriptsize$[4.19,\,5.13]$} & -- & $0.81$ {\scriptsize$[0.71,\,0.93]$} & $191$ & $278$ \\
- & \emph{validate\_domain} & $1{,}700$ & $9{,}912$ & $5.83$ {\scriptsize$[4.99,\,6.93]$} & -- & $0.81$ {\scriptsize$[0.59,\,1.16]$} & $147$ & $360$ \\
- & \emph{validate\_problem} & $2{,}009$ & $11{,}308$ & $5.63$ {\scriptsize$[5.27,\,6.06]$} & -- & $1.27$ {\scriptsize$[1.07,\,1.50]$} & $478$ & $593$ \\
- & \emph{validate\_plan} & $3{,}253$ & $13{,}208$ & $4.06$ {\scriptsize$[3.71,\,4.47]$} & -- & $0.71$ {\scriptsize$[0.63,\,0.81]$} & $2735$ & $2969$ \\
- & \emph{simulate} & $5{,}908$ & $11{,}875$ & $2.01$ {\scriptsize$[1.62,\,2.50]$} & -- & $0.45$ {\scriptsize$[0.39,\,0.53]$} & $98$ & $124$ \\
-\addlinespace
-Nemotron-3- & \emph{solve} & $3{,}424$ & $87{,}421$ & $25.53$ {\scriptsize$[19.23,\,35.14]$} & -- & $3.39$ {\scriptsize$[2.26,\,5.85]$} & $1$ & $68$ \\
-Nano-30B & \emph{validate\_domain} & $787$ & $13{,}833$ & $17.58$ {\scriptsize$[14.40,\,21.60]$} & -- & $142.64$ {\scriptsize$[94.88,\,199.81]$} & $196$ & $285$ \\
- & \emph{validate\_problem} & $1{,}123$ & $42{,}217$ & $37.59$ {\scriptsize$[32.75,\,42.91]$} & -- & $512.64$ {\scriptsize$[386.54,\,642.50]$} & $390$ & $323$ \\
- & \emph{validate\_plan} & $1{,}319$ & $62{,}648$ & $47.49$ {\scriptsize$[36.63,\,59.36]$} & -- & $902.43$ {\scriptsize$[630.71,\,1202.50]$} & $1593$ & $1222$ \\
- & \emph{simulate} & $4{,}395$ & $72{,}369$ & $16.47$ {\scriptsize$[13.20,\,20.15]$} & -- & $2.62$ {\scriptsize$[1.88,\,3.58]$} & $6$ & $1$ \\
-\bottomrule
-\end{tabular}
-% TODO(Omer): caption is factual and minimal; the wording is yours.
-\caption{Token consumption without tools and with the tools offered (post hoc,
-descriptive). \emph{Tokens per trial}: mean input, thinking and answer tokens of a trial,
-the input summed over the trial's requests. \emph{All tokens}: the with-tools mean over the
-no-tools mean. \emph{Thinking}: the same for thinking tokens; a dash where the model runs
-with thinking off. \emph{Generated}: the same for thinking and answer tokens together.
-Brackets are 95\% bootstrap intervals over the $20$ domains. \emph{Right within
-$4{,}096$}: the trials whose final answer is right and whose every response is within
-$4{,}096$ output tokens, thinking and answer together; a recount of the same stored
-answers, not the result of a run under that cap. Trials per task and arm as in
-Table~\ref{tab:frontier}. No caching discount is applied. Each model is its own corpus:
-the rows are not ranked against each other.}
-\label{tab:tokens}
-\end{table*}
+% tab:tokens moved to paper/supplement_source.tex on 2026-12-12 (Omer: the body keeps about two pages of floats).
 
 
 \outlineflush
@@ -852,7 +738,7 @@ the rows are not ranked against each other.}
 \section{External Check on PlanBench}
 \label{sec:planbench}
 \begin{itemize}
-  \item (2026-12-12) The messages of a PlanBench trial: Table~\ref{tab:prompts}. The user message is the benchmark's own prompt; the system message tells the model, in the tool arm, to translate the task into PDDL and get the answer from the tools.
+  \item (2026-12-12) The messages of a PlanBench trial are in the supplement. The user message is the benchmark's own prompt; the system message tells the model, in the tool arm, to translate the task into PDDL and get the answer from the tools.
   \item What PlanBench shows for the current frontier models: they are right on 96.0--100.0\% of instances alone, so the benchmark gives the tools nothing to add \citep{valmeekam2023planbench}. This agrees with solve in Table~\ref{tab:frontier}.
   \item What it shows for the six hosted open models: the benchmark leaves them room (7.2--61.7\% right alone on Blocksworld, 0.3--4.8\% on Mystery), and what the tools add follows the calling. Four of the six almost never call the planner and gain nothing; the two that call it gain (Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\%). The task is given in words; calling the planner means writing the PDDL first.
   \item For discussion, the effort behind that score (post hoc): the long-thinking models reach it by thinking a lot, and with tools they reach it with little thinking (note on the output cap in Token Consumption). A count over stored answers; no model was run under a smaller cap.
@@ -860,7 +746,7 @@ the rows are not ranked against each other.}
 
 \noindent\textbf{PlanBench with the four frontier models (read 2026-12-03).}
 \begin{itemize}
-  \item The four frontier models of the Results, through the same gateway at their single-task settings: plan generation, Blocksworld and Mystery Blocksworld, 600 instances per domain and arm, tools against matched no tools (Table~\ref{tab:pb-frontier}).
+  \item The four frontier models of the Results, through the same gateway at their single-task settings: plan generation, Blocksworld and Mystery Blocksworld, 600 instances per domain and arm, tools against matched no tools (the PlanBench table of the supplement).
   \item No tools: 96.0--100.0\% of instances right in both domains for all four.
   \item With tools: 99.0--100.0\%.
   \item One difference holds after Holm: Haiku on Mystery, $+3.7$ $[+2.0, +5.3]$ (96.0 $\to$ 99.7\%). Haiku on Blocksworld $+0.8$ $[+0.1, +1.6]$, not after Holm. No difference shown in the other six cells.
@@ -890,72 +776,7 @@ the rows are not ranked against each other.}
 % gateway"; generator tools/reanalysis/planbench_hub_tex.py. The open models' cap recount
 % and token counts: block "Output cap and response time", added 2026-12-06; generator
 % tools/reanalysis/planbench_hub_open_cap_tokens.py.
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}llrrrrrr@{}}
-\toprule
-& & \multicolumn{2}{c}{\textbf{Right (\%)}} & \textbf{Paired difference} &
-\textbf{One arm only} & \textbf{$p$} & \textbf{Planner} \\
-\cmidrule(lr){3-4}
-\textbf{Model} & \textbf{Domain} & \textbf{no-tools} & \textbf{+tool} &
-\textbf{+tool $-$ no-tools} & \textbf{+tool / no-tools} & \textbf{(Holm)} &
-\textbf{called (\%)} \\
-\midrule
-% rows generated by tools/reanalysis/planbench_hub_tex.py (tex/planbench_hub_main.tex) from
-% the output of the frozen analysis of PlanBench through the gateway (package hash
-% 5f508e9c...). Never edit a number by hand.
-GPT~6.2 Sol & Blocksworld & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $100.0$ \\
- & Mystery & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $100.0$ \\
-\addlinespace
-Gemini~3.1 Pro & Blocksworld & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $47.0$ \\
- & Mystery & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $99.0$ {\scriptsize$[97.8,\,99.5]$} & $-0.7$ {\scriptsize$[-1.6,\,+0.3]$} & $2$ / $6$ & $0.58$ & $91.5$ \\
-\addlinespace
-Claude Haiku~5.5 & Blocksworld & $99.2$ {\scriptsize$[98.1,\,99.6]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.8$ {\scriptsize$[+0.1,\,+1.6]$}$^{\dagger}$ & $5$ / $0$ & $0.062$ & $96.0$ \\
- & Mystery & $96.0$ {\scriptsize$[94.1,\,97.3]$} & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $+3.7$ {\scriptsize$[+2.0,\,+5.3]$} & $24$ / $2$ & $2.1\times10^{-5}$ & $95.7$ \\
-\addlinespace
-Claude Sonnet~5.5 & Blocksworld & $99.5$ {\scriptsize$[98.5,\,99.8]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.5$ {\scriptsize$[-0.1,\,+1.1]$} & $3$ / $0$ & $0.5$ & $65.0$ \\
- & Mystery & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $99.8$ {\scriptsize$[99.1,\,100.0]$} & $+0.2$ {\scriptsize$[-0.4,\,+0.7]$} & $2$ / $1$ & $1$ & $94.3$ \\
-\addlinespace
-Qwen3.6-35B & Blocksworld & $25.8$ {\scriptsize$[22.5,\,29.5]$} & $21.5$ {\scriptsize$[18.4,\,25.0]$} & $-4.3$ {\scriptsize$[-8.1,\,-0.6]$} & $54$ / $80$ & $0.045$ & $0.5$ \\
- & Mystery & $1.2$ {\scriptsize$[0.6,\,2.4]$} & $2.7$ {\scriptsize$[1.6,\,4.3]$} & $+1.5$ {\scriptsize$[+0.3,\,+2.7]$} & $11$ / $2$ & $0.045$ & $0.0$ \\
-\addlinespace
-Qwen3.5-35B & Blocksworld & $26.8$ {\scriptsize$[23.4,\,30.5]$} & $21.7$ {\scriptsize$[18.6,\,25.1]$} & $-5.2$ {\scriptsize$[-8.7,\,-1.6]$} & $45$ / $76$ & $0.0062$ & $0.0$ \\
- & Mystery & $1.2$ {\scriptsize$[0.6,\,2.4]$} & $3.0$ {\scriptsize$[1.9,\,4.7]$} & $+1.8$ {\scriptsize$[+0.8,\,+2.9]$} & $11$ / $0$ & $0.002$ & $0.3$ \\
-\addlinespace
-Qwen3.5-122B & Blocksworld & $42.0$ {\scriptsize$[38.1,\,46.0]$} & $35.0$ {\scriptsize$[31.3,\,38.9]$} & $-7.0$ {\scriptsize$[-10.4,\,-3.6]$} & $34$ / $76$ & $1.5\times10^{-4}$ & $0.0$ \\
- & Mystery & $4.8$ {\scriptsize$[3.4,\,6.9]$} & $4.2$ {\scriptsize$[2.8,\,6.1]$} & $-0.7$ {\scriptsize$[-2.4,\,+1.1]$} & $12$ / $16$ & $0.57$ & $0.0$ \\
-\addlinespace
-Qwen3.5-397B & Blocksworld & $61.7$ {\scriptsize$[57.7,\,65.5]$} & $63.8$ {\scriptsize$[59.9,\,67.6]$} & $+2.2$ {\scriptsize$[-2.3,\,+6.7]$} & $102$ / $89$ & $0.39$ & $34.0$ \\
- & Mystery & $3.7$ {\scriptsize$[2.4,\,5.5]$} & $43.2$ {\scriptsize$[39.3,\,47.2]$} & $+39.5$ {\scriptsize$[+35.4,\,+43.6]$} & $244$ / $7$ & $1.3\times10^{-62}$ & $56.2$ \\
-\addlinespace
-Qwen3.6-27B & Blocksworld & $40.0$ {\scriptsize$[36.2,\,44.0]$} & $45.5$ {\scriptsize$[41.6,\,49.5]$} & $+5.5$ {\scriptsize$[+1.5,\,+9.5]$} & $94$ / $61$ & $0.0099$ & $21.5$ \\
- & Mystery & $4.7$ {\scriptsize$[3.2,\,6.7]$} & $10.0$ {\scriptsize$[7.8,\,12.7]$} & $+5.3$ {\scriptsize$[+2.8,\,+7.8]$} & $46$ / $14$ & $8.4\times10^{-5}$ & $7.3$ \\
-\addlinespace
-Nemotron-3- & Blocksworld & $7.2$ {\scriptsize$[5.4,\,9.5]$} & $1.2$ {\scriptsize$[0.6,\,2.4]$} & $-6.0$ {\scriptsize$[-8.0,\,-4.0]$} & $2$ / $38$ & $3.0\times10^{-9}$ & $0.0$ \\
-Nano-30B & Mystery & $0.3$ {\scriptsize$[0.1,\,1.2]$} & $0.3$ {\scriptsize$[0.1,\,1.2]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $0.0$ \\
-\bottomrule
-\end{tabular}
-% TODO(Omer): caption is factual and minimal; the wording of the conditions is yours.
-% NOTE (review 2026-12-10, item N): the label tab:pb-frontier now covers ten models, and this
-% table's intervals are Wilson intervals on the instances while the other tables use a
-% bootstrap over domains (PlanBench has two domains). One clause in the caption or in
-% Grading and Statistics should say why.
-\caption{PlanBench plan generation with the four frontier models and the hosted
-open-weight models, tools against matched
-no tools \citep{valmeekam2023planbench}. Cells are the percentage of the $600$ instances
-of a domain whose delivered plan validates, with Wilson 95\% intervals, graded by the
-benchmark's script using VAL \citep{howey2004val}. \emph{Paired difference}: tools minus
-no tools, paired on the instance, in points, with a 95\% interval. \emph{One arm only}:
-instances right with tools and wrong without, and the reverse. \emph{$p$ (Holm)}:
-exact McNemar test, Holm-adjusted across the two domains of a model. $\dagger$: the
-interval excludes zero and the adjusted $p$ is $0.05$ or more. \emph{Planner called}:
-share of the tool-arm trials that called the planner. Each model ran at its single-task
-settings, through the same gateway, and is its own corpus: the rows are not ranked
-against each other.}
-\label{tab:pb-frontier}
-\end{table*}
+% tab:pb-frontier moved to paper/supplement_source.tex on 2026-12-12 (Omer: the body keeps about two pages of floats).
 
 \outlineflush
 \section{A Second Benchmark: the IPC 2026 Numeric Track}
@@ -965,10 +786,10 @@ against each other.}
 % with PlanBench under one heading). Figures: development/NUMBERS.md, block "IPC 2026
 % numeric track" and its sub-block "Added 2026-12-12 -- post hoc description". The rows of
 % Table ipc26 were generated from the tables of that block by a script, not typed by hand.
-% TODO(Omer): a citation for the IPC 2026 numeric track; refs.bib has no entry yet.
+% The IPC 2026 citation is bonassi2026ipc (the competition's overview paper, arXiv:2612.01395), added 2026-12-12.
 % TODO(Omer): the analysis code and the rows are not on main; whether they are published is yours.
 \begin{itemize}
-  \item (2026-12-12) The messages of an IPC 2026 trial: Table~\ref{tab:prompts}.
+  \item (2026-12-12) The messages of an IPC 2026 trial are in the supplement.
   \item Why it is here: the frontier models solve nearly all of the main benchmark alone (98.0--99.7\%), which leaves the tools no room on plan generation. The numeric track of IPC 2026 is harder: 13 sets of 20 instances, 260 instances.
   \item Six of the ten API models, each its own corpus: GPT, Sonnet and Haiku; Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B. Three arms on the same 260 instances (no tools; tools, plain wording; tools, steered wording), one trial per instance. The frontier and the open-weight models differ in window, cap and thinking, so the two groups are not compared.
   \item The reference point changes. The planner alone (ENHSP, 120\,s) solves 99 of the 260, fewer than GPT, Sonnet and Haiku deliver without tools (238, 175, 126). A fixed pipeline is no upper bound on this benchmark.
@@ -1047,11 +868,12 @@ ranked against each other.}
   \item The frontier models run at their providers' default temperature and thinking; the open-weight models with thinking off at temperature 0.
   \item The output cap: the frontier rows allow long thinking, and some unaided results depend on it (note in Token Consumption).
   \item One tool suite.
+  \item (2026-12-12) An arm whose system message does not tell the model to use the tools was run on IPC 2026 only (its plain arm).
   \item The hosted open-weight models: the host does not state the build or the precision; read as their own block.
   \item The output-cap recount is a count over stored answers; no model was run under a smaller cap.
   \item (review 2026-12-10) Public domains under their own names: the models may have seen them, and the lead runs have no renamed set. (Renamed-domain runs exist for earlier models, another set of runs; supplement.)
   \item (review 2026-12-10) One request per trial; the frontier models answer at default temperature, so run-to-run variation is not measured. The spread over the three wordings is reported.
-  \item (review 2026-12-10) The answer key is the tools' own output. Plans agree with VAL (1{,}731 of 1{,}732); on domain and problem files VAL is more lenient, so ``invalid'' there is the stricter reading.
+  \item (review 2026-12-10) The answer key is the tools' own output. The plans of the plan-validation items agree with VAL (all 1{,}000); on domain and problem files VAL is more lenient, so ``invalid'' there is the stricter reading.
   \item (review 2026-12-10) Checking items: one invalid domain per domain, mostly a parenthesis fault; the five valid plans of a problem are one plan.
   \item (review 2026-12-10) The parking \texttt{total-cost} gap in the simulate reference (Grading and Statistics).
   \item (review 2026-12-10) The tracing result holds for this simulator's output notation and these caps; the interface that does the conversion was not tested.

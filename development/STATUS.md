@@ -41,6 +41,10 @@ his advisors. The paper is also Omer's thesis.
   the runs' manifests). On IPC 2026 that message is the steered arm; the plain arm sends
   the role sentence alone. The Three Arms bullets say so. Omer's call: what this means
   for the wording of RQ2.
+- **Review and advisor check applied (2026-12-12).** The abstract, the Introduction and
+  the Background carry the corrections Omer approved; the term is "PDDL planning tools";
+  the benchmark is "the five-task benchmark". Four floats moved to
+  `paper/supplement_source.tex`; the body keeps about two pages of floats.
 - **Next:** Experimental Setup, then the sections in the order of the tex. 14 sections
   are bullets. Paper deadline 2026-12-14 (UTC-12).
 - **Overleaf.** The Introduction was pushed to Overleaf by hand on 2026-12-12, after a

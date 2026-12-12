@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""LaTeX rows of the paper's table of prompt examples (Table `tab:prompts`).
+"""LaTeX rows of the paper's tables of prompt examples.
 
-    python -m tools.reanalysis.prompt_examples_tex [--out FILE]
+    python -m tools.reanalysis.prompt_examples_tex [--excerpt] [--out FILE]
+
+With --excerpt: the three rows of Table `tab:prompts` in the body (plan generation on the
+five-task benchmark). Without it: the full table, kept in `paper/supplement_source.tex`.
 
 One row per task of the main benchmark, one for PlanBench and one for the IPC 2026
 numeric track. Each row shows the system message of the no-tools arm, the system
@@ -164,13 +167,30 @@ def rows() -> list[str]:
     return out
 
 
+def excerpt_rows() -> list[str]:
+    """Three rows for the single-column table of the body: the two system messages and
+    the user message of plan generation on the five-task benchmark."""
+    need(sha(P.WITH_TOOLS_SYSTEM_BY_TASK["solve"]) == RECORDED[("main", "tools", "solve")],
+         "tool-arm system text of solve differs from the runs' record")
+    need(sha(no_tools_system("solve")) == RECORDED[("main", "no-tools", "solve")],
+         "no-tools system text of solve differs from the runs' record")
+    return [f"System, no tools & {tex(no_tools_system('solve'))} \\\\",
+            r"\addlinespace",
+            f"System, tools offered & {tex(P.WITH_TOOLS_SYSTEM_BY_TASK['solve'])} \\\\",
+            r"\addlinespace",
+            f"User, both arms & {tex(user_message('solve'))} \\\\"]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", help="write the rows here (default: stdout)")
+    ap.add_argument("--excerpt", action="store_true",
+                    help="the three rows of the body's table (plan generation only); "
+                         "without it, the full table of the supplement")
     a = ap.parse_args(argv)
     try:
-        text = "\n".join(rows()) + "\n"
+        text = "\n".join(excerpt_rows() if a.excerpt else rows()) + "\n"
     except Halt as e:
         print(f"halt: {e}", file=sys.stderr)
         return 2
