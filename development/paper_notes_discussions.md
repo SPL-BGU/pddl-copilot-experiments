@@ -3105,3 +3105,12 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Plan simulation, frontier models:** both arms lose alike under a smaller cap, because the trace is still written in the answer.
 - **Wording rules:** "recounted under a cap of", never "at a cap of"; no pooling or ranking; the frontier and the hosted open groups are not compared; not a test.
 - **Open, Omer's:** whether any of it enters the paper (a sentence in Token Consumption and one in Scope of the Claims were recommended in chat), and whether the figure is wanted. His note in the tex stays until he decides.
+
+## 2026-12-12 — The output-cap curve is merged and referred to in the written paragraphs (Omer: "i want to merge it. and refer to it in the paragraphs we alread wrote")
+
+- **Merged:** PR 180 (`tools/reanalysis/hosted_cap_curve.py`, the block "Output-cap curve of the hosted runs" in `NUMBERS.md`). Before the merge the script was run again on the stored results: all four checks passed (100 cells against the token table, 40 frontier cells, 50 differences against the frozen analyses, 40 PlanBench cells), and the quoted figures were reproduced (Gemini, plan generation without tools, 299 as run, 254, 208 and 111 under 6,144, 4,096 and 2,048).
+- **In `paper/main.tex` (branch `paper/cap-curve-refs`):** Background, second paragraph: "and we also recount our results under smaller limits". Introduction, findings paragraph: the recount is named as an analysis made after the runs; without tools the models that think or write at length lose right answers as the limit shrinks; down to 4,096 tokens no comparison of tools against no tools reverses. Outline bullets with the figures in Token Consumption and one clause in Scope of the Claims, for when those sections are written.
+- **Omer's note above the abstract** (the cap analysis) is removed: the analysis is done.
+- **The abstract is not changed:** Omer edits it once before the submission.
+- **Wording that binds:** "recounted under", never "at a cap of"; post hoc; no comparison of the frontier group with the open-weight group; the draft figure is in no tex.
+
