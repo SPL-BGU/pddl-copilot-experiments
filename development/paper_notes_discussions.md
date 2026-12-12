@@ -3139,3 +3139,13 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Applied to the RQ1 draft** (`paper/main.tex`, branch `paper/rq1-plain-findings`). Omer has approved RQ1 paragraphs 1 to 3 in the working doc; paragraphs 4 to 7 are still a first draft, and the `\omer{}` note above the subsection now says so.
 - **Tasks and Test Items:** the bootstrap is no longer named before Grading and Statistics explains it ("Our intervals are computed over the 20 domains").
 - **The same rule holds for RQ2 and the later sections.**
+
+## 2026-12-12 — RQ1 approved and in the tex; rules for the Results (Omer)
+
+- **RQ1 is done.** Omer approved its paragraphs one by one in the working doc. It is eight paragraphs in `paper/main.tex`, and his note at the top of the subsection is removed.
+- **Plan generation is two paragraphs (Omer):** the five-task benchmark, then IPC 2026 with its counts (238, 175 and 126 of 260 without tools; the planner solves 99; Haiku 108 and 97 with tools, with the caveat on set `2048`; Qwen3.5-122B 5, 45 and 22).
+- **Nemotron's paragraph is short (Omer):** its numbers are in the table. "0% success" holds on plan generation and plan simulation only.
+- **Grading and Statistics:** the sentence that the two tool arms are not tested against each other is removed (Omer). The paragraph states that each tool arm is tested against the arm without tools.
+- **No figure of the error directions in the body (Omer agreed):** a figure for the supplement is noted in the handoff.
+- **Post hoc, not in the paper and not in `NUMBERS.md`:** steered against plain on IPC 2026, paired by instance. No difference is established for five models; Qwen3.5-122B delivers 45 (plain) against 22 (steered), -8.9 points [-12.6, -5.1]. In 20 of the 25 instances that only the plain arm delivers, the planner had returned a valid plan in the steered arm; the model went on to call the three validators and 16 of the 20 ended with no room in the window. Omer has not decided whether it gets a sentence. Figures and a draft sentence: `handoff_paper_paragraphs.md`.
+- **RQ2:** a paragraph plan was given to Omer and waits for his approval (copied in the handoff).
