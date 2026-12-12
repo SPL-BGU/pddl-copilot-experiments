@@ -13,11 +13,12 @@
   Consumption 14, PlanBench 20, IPC 2026 18, Discussion 12, Scope of the Claims 19,
   Conclusion 9.
 - **Next:** Experimental Setup, then the sections in the order of the tex. Omer picks.
-- **Git:** `main` at the merge of PR 181 (`c8619fd`, the rewritten abstract), equal to
-  Overleaf. No worktree of this work is left. PR 180 (the output-cap analysis, from
-  another session) is open and waits for Omer's review.
-- **Running elsewhere:** a separate session does the output-cap analysis (a recount of
-  stored answers of the hosted runs, post hoc, no new run) and reports to Omer.
+- **Git:** `main` at the merge of PR 182 (`d15fba7`), equal to Overleaf. No PR is open and
+  no worktree of this work is left.
+- **The output-cap analysis is done and merged** (PR 180; `NUMBERS.md`, block "Output-cap
+  curve of the hosted runs"). It is referred to in the Background and in the
+  Introduction's findings paragraph, and its figures are outline bullets in Token
+  Consumption and Scope of the Claims. Say "recounted under", never "at a cap of".
 
 ## The job
 
