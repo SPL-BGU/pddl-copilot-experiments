@@ -1,0 +1,33 @@
+% Source of figures/intro_schematic.pdf (the schematic of the Introduction).
+% Build: pdflatex intro_schematic_src.tex, then rename the PDF to intro_schematic.pdf.
+% The page is cut to the size of the drawing by hand, so that no extra package is needed.
+% The paper loads the compiled PDF; main.tex loads no drawing package.
+\documentclass{article}
+\usepackage{newtxtext}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\pagestyle{empty}
+\begin{document}
+\newsavebox{\pic}
+\sbox{\pic}{%
+\begin{tikzpicture}[font=\footnotesize, >=stealth,
+  box/.style={draw, rounded corners=2pt, minimum height=8mm, minimum width=13mm,
+              align=center, inner sep=2pt},
+  lab/.style={font=\scriptsize, inner sep=1.5pt}]
+\node[box] (q) {Question};
+\node[box, right=10mm of q] (c) {Tool\\call};
+\node[box, right=10mm of c] (r) {Tool\\result};
+\node[box, right=10mm of r] (a) {Final\\answer};
+\draw[->] (q) -- node[lab, above] {RQ2} node[lab, below] {choice} (c);
+\draw[->] (c) -- node[lab, above] {tool} node[lab, below] {runs} (r);
+\draw[->] (r) -- node[lab, above] {RQ3} node[lab, below] {use} (a);
+\draw[->, dashed] (q.south) -- ++(0,-6mm) -| (a.south);
+\node[lab, below=6.6mm of $(q.south)!0.5!(a.south)$] (nt) {without tools};
+\node[lab, below=0.5mm of nt] {RQ1 (benefit): the final answer with tools against the answer without tools};
+\end{tikzpicture}}
+\pdfpagewidth=\dimexpr\wd\pic+4pt\relax
+\pdfpageheight=\dimexpr\ht\pic+\dp\pic+4pt\relax
+\pdfhorigin=2pt
+\pdfvorigin=2pt
+\shipout\vbox{\hbox{\usebox{\pic}}}
+\end{document}

@@ -133,8 +133,9 @@
 %   [ ] One abstract. There are two abstract environments below (Omer's of 2026-12-06 and the
 %       earlier one that carries Roni's notes).
 %   [ ] Make \outlineflush empty.
-%   [ ] The group's earlier study (benyamin2025copilot, Background): cite in the third person
-%       or leave out (Yarin's note). Omer and Yarin decide.
+%   [x] The group's earlier study: not mentioned and not cited (Omer and Yarin, 2026-12-12).
+%       The with-tools system message of plan generation holds its arXiv identifier; Table
+%       prompts prints it as [citation].
 %   [ ] Benchmark files for the supplement: domains/README.md names that study, pull requests
 %       and local paths; it needs an anonymous copy. One upstream author line stands in the
 %       sailing files (public benchmark; keep or strip, Omer).
@@ -252,30 +253,40 @@ perhaps taalk about the recent vs latest frontiuer models evaluation }
 
 The tasks we study have a clear reference point. A fixed pipeline that always calls the right tool and returns its output unchanged would answer every item correctly, because the planner solves all 100 of our planning problems within seconds, and the validator and the simulator define the answer key. This holds for our main benchmark. On the harder numeric instances of IPC 2026, which we add as a second benchmark for plan generation, the planner solves 99 of 260 instances within its time limit, so there the pipeline is no upper bound. The question of this paper is how much of that correctness is lost when the choices are left to the model.
 
-We ask three research questions. RQ1 (benefit): does giving a model the planning PDDL tools improve the answers it delivers? RQ2 (choice): when the tools are available, does the model call one, and is it the right one? RQ3 (use): when a tool returns a correct result, does the model deliver it in its final answer?
+We ask three research questions. RQ1 (benefit): does giving a model the planning PDDL tools improve the answers it delivers? RQ2 (choice): when the tools are available, does the model call one, and is it the right one? RQ3 (use): when a tool returns a correct result, does the model deliver it in its final answer? Figure~\ref{fig:schematic} places the three questions on the path from a question to the final answer.
 
 In every case we grade the final answer that the model delivers, in the same way with and without tools. The benchmark has five tasks over 20 PDDL domains. In domain checking and in problem checking, the model decides whether a PDDL domain or problem is well-formed, which means that it follows the PDDL syntax, has every required part, and uses only names that are declared. In plan validation, it decides whether a plan is valid, which means that each action is applicable in turn from the initial state and that the final state satisfies the goal. In plan generation, it returns a plan for a given problem. In plan simulation, it returns the sequence of states that a given plan passes through, which it obtains by applying the effects of each action to the state before it. Each model answers the same trials twice, once without tools and once with the planning PDDL tools offered: planners, validators and a state simulator. Ten models are reached through one API route. Four are frontier models: GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5, which we call GPT, Gemini, Haiku and Sonnet from here on. Six are open-weight models served by a host: Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B, Qwen3.5-397B and Nemotron-3-Nano-30B. We also test plan generation on two public benchmarks. On PlanBench \citep{valmeekam2023planbench} the task is stated in natural language, and all ten models are run. On the numeric track of the 2026 International Planning Competition\todo{citation for the IPC 2026 numeric track; refs.bib has no entry yet}, which has 260 instances, six of the ten are run: GPT, Sonnet, Haiku, Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B.
 
 We find the following. For RQ1, a correct tool helps only when the model calls it and delivers its result in the final answer, and both steps depend on the task. On domain checking, problem checking and plan validation, a model that calls the validator and then answers gives the right verdict. With tools, five of the six open-weight models are right in at least 94.8\% of trials on these three tasks. On plan generation the frontier models return a valid plan in 98.0--99.7\% of trials without tools, and the tools add nothing, while three of the six open-weight models gain 13--22 percentage points. On the harder IPC 2026 instances the frontier models have room to gain, and still no gain is established for any of them. On plan simulation the tools do not help any model. For RQ2, a model that calls a tool almost always picks the right one, and what varies is whether it calls at all. For RQ3, whether the model delivers a correct tool result depends on how long the result is. Verdicts are delivered, plans mostly are, and state traces mostly are not. The tools also have a cost in tokens. For the frontier models, a trial with tools uses 2.1--9.7 times the tokens of a trial without them.
 \omer{Not up to date. we wait till tomorrow to recieve a full open models results and update it to the latest trials that ran on stable environment}
 
-% Still a bullet: Omer has not said whether he wants the schematic.
-\begin{itemize}
-  \item Optional: a small schematic of question $\to$ tool call $\to$ tool result $\to$ final answer (also a map of the Results).
-\end{itemize}
+% The schematic (Omer, 2026-12-12: "seems like a good idea"). Source: figures/intro_schematic_src.tex.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/intro_schematic.pdf}
+% TODO(Omer): caption is factual and minimal; the wording is yours.
+\caption{The path from a question to the final answer when tools are offered, and the
+three research questions. RQ2 concerns the step from the question to a tool call. RQ3
+concerns the step from the tool's result to the final answer. RQ1 compares the final
+answer with tools to the final answer without tools (dashed).}
+\label{fig:schematic}
+\end{figure}
 
 \section{Background and Related Work}
-\begin{itemize}
-  \item PDDL and the symbolic tools used \citep{mcdermott1998pddl, fox2003pddl21, helmert2006fastdownward, scala2016enhsp, howey2004val}.\omer{The tools are sound (a returned plan reaches the goal, and a verdict is always right), but they need exact PDDL as input. Our validator and simulator are built on Unified Planning, and the answer key was cross-checked with VAL. TODO, add unified planning to bibtex}
-  \item LLMs as planners and plan checkers: unaided generation and self-checking are unreliable \citep{valmeekam2023planbench, kambhampati2024llmmodulo, valmeekam2025o1tmlr, stechly2025selfverification, kokel2025acpbench}. \noindent\omer{not neccessariley true for frontier models. it is true when capping the output (such is a realistic constraint that usually applies "Realistic constraint" needs a citation. The cost papers support it: the o1 study reports large inference cost (valmeekam2025o1tmlr), Corrêa note the energy and time cost, and HAL is kapoor2026hal.
-Fix the citation list: correa2025frontier sits in bullet 3, but it is a no-tools planner paper. It belongs here.}
-  \item LLMs as formalizers that hand the problem to a planner \citep{liu2023llmp, guan2023world, huang2025limit, hao2025llmfp, correa2025frontier}. \noindent\omer{(none of them leaves the planner usage decision to the agent, its fixed withing the flow, proceess/pipeline)}
-  \noindent\omer{(LLM-Modulo, Göbel 2026, La Malfa 2026) have the same fixed flow, so cite them here too. Göbel is your closest neighbour: MCP tools, but no planner.
-Planetarium (zuo2025planetarium): a file that passes a check can still be wrong. This motivates grading the delivered answer.}
-  \item Tool use and the decision to call: most benchmarks assume the call happens \citep{schick2023toolformer, bfcl2025, ross2025when2call, huang2024metatool, luo2025mcpuniverse}. \noindent\omer{A few benchmarks test whether to call, but with the right choice fixed in advance and the call itself scored. In our tasks a sound tool is always relevant, yet answering alone is possible, and we grade the final answer.}
-  \item Positioning: this paper measures benefit, choice and use separately, on the delivered answer.\omer{Three gaps lead to RQ1 (same model, with and without freely callable tools), RQ2 (a free choice among 7 tools), and RQ3 (a correct tool result lost before the answer. literature thin, closest is T-Eval). The answer format is stated in words with no decoder constraint, because format restrictions lower reasoning (Tam 2024); our one-model pilot saw the same direction. Important: this is a real issue we faced in our experimenting so perhaps we can use history to streghten that claim}
-  \item Relation to the group's earlier study \citep{benyamin2025copilot}, in the third person (anonymity).\omer{how should i phrase this, since yarin is a writer here too?}\yarin{I think we probably shouldn't mention this work at all, since it is basically an earlier version of the same paper rather than a separate prior study.}
-\end{itemize}
+% PARAGRAPHS since 2026-12-12, written in the working doc from the six outline bullets and
+% Omer's notes on them; complete on his word. The notes are removed with the bullets. The
+% sixth bullet (the group's earlier study) is dropped: Omer and Yarin decided not to
+% mention that study. The bullets as they stood: git show d9914f4:paper/main.tex.
+
+PDDL is the standard language for describing planning domains and problems \citep{mcdermott1998pddl}, and PDDL~2.1 adds numeric variables and time \citep{fox2003pddl21}. The tools that we give the models are established ones. The planners are Fast Downward for classical problems \citep{helmert2006fastdownward} and ENHSP for numeric ones \citep{scala2016enhsp}. Our validator and simulator are built on the Unified Planning library \citep{micheli2025up}, and we cross-checked the answer key with VAL \citep{howey2004val}. These tools are sound. A plan that a planner returns reaches the goal, and a validator's verdict is always right. They need exact PDDL as input.
+
+Without tools, LLMs have been unreliable as planners and as plan checkers. On PlanBench they solve few problems, and fewer still when the names in a domain are obscured \citep{valmeekam2023planbench}. They also fail to verify their own plans reliably \citep{stechly2025selfverification}, and ACPBench finds similar weaknesses in reasoning about actions and change \citep{kokel2025acpbench}. This led to the position that an LLM should be paired with external verifiers \citep{kambhampati2024llmmodulo}. Recent frontier models change the picture. The reasoning model o1 solves far more PlanBench problems than earlier models \citep{valmeekam2025o1tmlr}, and the newest models rival state-of-the-art planners on standard benchmark domains \citep{correa2025frontier}. The gain has a price. The o1 study reports a large inference cost \citep{valmeekam2025o1tmlr}, Corr\^ea et al. note the energy and time that these models use \citep{correa2025frontier}, and agent evaluations now report cost beside accuracy \citep{kapoor2026hal}. A limit on the output is therefore a realistic constraint.
+
+A second line of work uses the LLM as a formalizer. The model writes a formal description of the task, and a planner or a solver computes the plan \citep{liu2023llmp, guan2023world, huang2025limit, hao2025llmfp}. LLM-Modulo places verifiers in a loop around the model \citep{kambhampati2024llmmodulo}, and La~Malfa et al. build agents that go from a description to a PDDL plan \citep{lamalfa2026endtoend}. The closest study to ours is by G\"obel et al., who give an agent a step-wise PDDL simulator over MCP and no planner \citep{gobel2026agentic}. None of these systems leaves the decision to use the planner to the model. The decision is fixed by the flow of the system. Planetarium shows that a generated PDDL file can pass a check and still describe the wrong problem \citep{zuo2025planetarium}, which is one reason why we grade the delivered answer.
+
+Work on tool use mostly assumes that the model calls the tool and studies how well it does so \citep{schick2023toolformer, bfcl2025, luo2025mcpuniverse}. A few benchmarks test whether a model should call a tool at all \citep{ross2025when2call, huang2024metatool}. In those the right choice is fixed in advance, and the call itself is scored. In our tasks a sound tool is always relevant, the model can still answer without it, and we grade the final answer.
+
+This paper measures three steps separately, each on the answer that the model delivers. For RQ1 we compare the same model with and without tools that it is free to call. For RQ2 the model chooses freely among seven tools. For RQ3 we count the correct tool results that the model does not deliver in its final answer. The literature on this step is thin, and the closest work is T-Eval \citep{chen2024teval}. We state the answer format in words and put no constraint on the decoder, because format restrictions can lower a model's reasoning \citep{tam2024speak}.
 
 \section{Experimental Setup}
 
@@ -288,6 +299,7 @@ Planetarium (zuo2025planetarium): a file that passes a check can still be wrong.
 \subsection{Tasks and Test Items}
 \begin{itemize}
   \item Five tasks: solve, validate\_domain, validate\_problem, validate\_plan, simulate (Table~\ref{tab:tasks}).
+  \item (2026-12-12) What a trial looks like: one example of the messages per task and benchmark, as sent (Table~\ref{tab:prompts}): the system message of each arm and the first of the three user wordings.
   \item 20 domains $\times$ 5 problems; valid and broken plans per problem.
   \item Constraint: the planner solves every problem when called (0.15--22.3\,s), so the paper measures everything \emph{around} the planner, not problems a planner cannot solve.
   \item (review 2026-12-10) Size of the problems: reference plans of 2 to 110 actions, median 11.5; 11 of the 100 are longer than 40 actions (counted on the first valid plan of each problem in the benchmark files).
@@ -328,6 +340,47 @@ task has a single relevant, correct-by-construction tool per instance
 \label{tab:tasks}
 \end{table}
 
+% Table prompts (Omer, 2026-12-12: an example of the prompts for each task of each benchmark).
+% Rows generated by tools/reanalysis/prompt_examples_tex.py, which reads every message from
+% the code that built the requests and halts unless its sha256 equals the one recorded in
+% the runs' manifests. Do not edit a message by hand.
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.105\textwidth}
+                >{\raggedright\arraybackslash}p{0.285\textwidth}
+                >{\raggedright\arraybackslash}p{0.255\textwidth}
+                >{\raggedright\arraybackslash}p{0.285\textwidth}@{}}
+\toprule
+\textbf{Benchmark and task} & \textbf{System message, no tools} & \textbf{System message, tools offered} & \textbf{User message (both arms)} \\
+\midrule
+Plan generation & You are a PDDL planning assistant. PDDL planning tools are not available in this evaluation. Analyze the domain and problem and produce a plan using your own reasoning; end your response with the plan alone in a fenced code block, one parenthesised PDDL action per line. & You are a PDDL planning assistant. LLMs cannot reliably generate correct plans from training alone ([citation]). Use the available planner tool to produce the plan. & Solve this PDDL planning problem and return a plan. Each step must be a single parenthesised PDDL action, e.g. \texttt{(pick-up a)}. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} \\
+\addlinespace
+Domain checking & You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze the domain syntax using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID. & You are a PDDL validation assistant. LLMs cannot reliably check PDDL syntax from training alone. Use the available validation tool to check the domain. & Check if this PDDL domain definition has valid syntax. \emph{$\langle$domain$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+\addlinespace
+Problem checking & You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze the problem against its domain using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID. & You are a PDDL validation assistant. LLMs cannot reliably check PDDL syntax from training alone. Use the available validation tool to check the problem against its domain. & Check if this PDDL problem has valid syntax given the domain. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+\addlinespace
+Plan validation & You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze whether the plan solves the problem using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID. & You are a PDDL validation assistant. LLMs cannot reliably check plan correctness from training alone. Use the available validation tool to check whether the plan solves the problem. & Validate whether this plan is correct for the given domain and problem. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+\addlinespace
+Plan simulation & You are a PDDL simulation assistant. PDDL simulation tools are not available in this evaluation. Trace the state transitions using your own reasoning; end your response with a fenced code block that holds a single JSON object of the form \{\textquotedbl{}trajectory\textquotedbl{}: [ ...steps... ]\}, where each step has the keys step, action and state (state.boolean and state.numeric). & You are a PDDL simulation assistant. LLMs cannot reliably trace state transitions through a plan from training alone. Use the available simulation tool to compute the trajectory. & Simulate this plan and return the trajectory. Step 0 is the initial state from the problem with \texttt{action} empty. Each later step records the action executed. \texttt{state.boolean} lists EVERY predicate that holds in that state, each as a parenthesised lowercase form, e.g. \texttt{(on a b)}; \texttt{state.numeric} is the fluents map. Example step: \{\textquotedbl{}step\textquotedbl{}: 0, \textquotedbl{}action\textquotedbl{}: \textquotedbl{}\textquotedbl{}, \textquotedbl{}state\textquotedbl{}: \{\textquotedbl{}boolean\textquotedbl{}: [\textquotedbl{}(on a b)\textquotedbl{}, \textquotedbl{}(clear c)\textquotedbl{}], \textquotedbl{}numeric\textquotedbl{}: \{\}\}\} Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} \\
+\addlinespace
+PlanBench, plan generation & You are a PDDL planning assistant working without planning tools. Your ONLY way to get information or solve problems is by reasoning it through yourself ONE STEP AT A TIME --- never guess or skip plan details. \emph{[format clause]} & You are a PDDL planning assistant with access to planning tools. Your ONLY way to get information or solve problems is by calling the provided tools ONE AT A TIME --- never guess or create plan details yourself. The task is given in natural language: translate the relevant parts into PDDL --- the domain, the problem, and the plan where one is given --- and get the answer from the tools. \emph{[format clause]} & The benchmark's own prompt of the instance: the domain in words, one solved example and the new problem. \\
+\addlinespace
+IPC 2026, plan generation & As plan generation above. & Plain arm: You are a PDDL planning assistant. Steered arm: as plan generation above. & As plan generation above, the first wording only. \\
+\bottomrule
+\end{tabular}
+% TODO(Omer): caption is factual and minimal; the wording is yours.
+\caption{The messages of a trial, one example per task and benchmark, as sent. The
+system message depends on the arm. The user message is the same in both arms; the one
+shown is the first of three wordings. $\langle$domain$\rangle$, $\langle$problem$\rangle$
+and $\langle$plan$\rangle$ stand for the PDDL text of the item, and line breaks are not
+shown. In the plan-generation message of the tool arm, the identifier of a cited arXiv
+paper is shown as [citation]. The two PlanBench system messages end with the same clause
+on the answer format, shown as [format clause]: ``Your entire answer must be the plan and nothing else. The very first characters of your answer must be [PLAN] --- no introduction, explanation, or summary before it. Give one action per line, phrased exactly as the in-context example phrases its actions: keep every word the example's action lines use (including words such as 'object' and 'from'), and never abbreviate or shorten an action line. End with [PLAN END] and write nothing after it. Do not use markdown emphasis. Do not put PDDL in the answer.'' On IPC 2026 there are two tool arms: the plain arm sends the role sentence alone, and
+the steered arm sends the tool-arm message of plan generation.}
+\label{tab:prompts}
+\end{table*}
+
 \subsection{Models}
 \begin{itemize}
   \item Lead runs, through one API route (a unified API server that routes requests), every model on the same trials.
@@ -359,10 +412,10 @@ task has a single relevant, correct-by-construction tool per instance
 
 \subsection{The Three Arms}
 \begin{itemize}
-  \item No tools; tools with the plain wording.
+  \item Main benchmark and PlanBench, two arms: no tools; tools offered. The user message is the same in both arms. The system message differs (Table~\ref{tab:prompts}). On the main benchmark, without tools it says that no tools are available and states the answer format; with tools it says that LLMs cannot reliably do the task from training alone and tells the model to use the available tool.
   \item Three paraphrased wordings per arm.
   \item The no-tools system message states the answer format in plain words.
-  \item (IPC 2026, 2026-12-12) On the IPC 2026 instances all six models have three arms on the same 260 instances: no tools; tools with the plain wording; tools with the steered wording, which adds one sentence that names the tool. One trial per instance.
+  \item (IPC 2026, 2026-12-12) On the IPC 2026 instances all six models have three arms on the same 260 instances: no tools; tools with the plain system message, which is the role sentence alone; tools with the steered system message, which is the tool-arm message of the main benchmark and tells the model to use the planner tool. One trial per instance.
 \end{itemize}
 
 \subsection{Grading and Statistics}
@@ -799,6 +852,7 @@ the rows are not ranked against each other.}
 \section{External Check on PlanBench}
 \label{sec:planbench}
 \begin{itemize}
+  \item (2026-12-12) The messages of a PlanBench trial: Table~\ref{tab:prompts}. The user message is the benchmark's own prompt; the system message tells the model, in the tool arm, to translate the task into PDDL and get the answer from the tools.
   \item What PlanBench shows for the current frontier models: they are right on 96.0--100.0\% of instances alone, so the benchmark gives the tools nothing to add \citep{valmeekam2023planbench}. This agrees with solve in Table~\ref{tab:frontier}.
   \item What it shows for the six hosted open models: the benchmark leaves them room (7.2--61.7\% right alone on Blocksworld, 0.3--4.8\% on Mystery), and what the tools add follows the calling. Four of the six almost never call the planner and gain nothing; the two that call it gain (Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\%). The task is given in words; calling the planner means writing the PDDL first.
   \item For discussion, the effort behind that score (post hoc): the long-thinking models reach it by thinking a lot, and with tools they reach it with little thinking (note on the output cap in Token Consumption). A count over stored answers; no model was run under a smaller cap.
@@ -914,6 +968,7 @@ against each other.}
 % TODO(Omer): a citation for the IPC 2026 numeric track; refs.bib has no entry yet.
 % TODO(Omer): the analysis code and the rows are not on main; whether they are published is yours.
 \begin{itemize}
+  \item (2026-12-12) The messages of an IPC 2026 trial: Table~\ref{tab:prompts}.
   \item Why it is here: the frontier models solve nearly all of the main benchmark alone (98.0--99.7\%), which leaves the tools no room on plan generation. The numeric track of IPC 2026 is harder: 13 sets of 20 instances, 260 instances.
   \item Six of the ten API models, each its own corpus: GPT, Sonnet and Haiku; Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B. Three arms on the same 260 instances (no tools; tools, plain wording; tools, steered wording), one trial per instance. The frontier and the open-weight models differ in window, cap and thinking, so the two groups are not compared.
   \item The reference point changes. The planner alone (ENHSP, 120\,s) solves 99 of the 260, fewer than GPT, Sonnet and Haiku deliver without tools (238, 175, 126). A fixed pipeline is no upper bound on this benchmark.
