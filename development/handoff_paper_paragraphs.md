@@ -11,9 +11,10 @@
   comment on its heading, and his note at the top of the subsection is removed).
 - **Still bullets, 8 sections:** RQ2 6, RQ3 22, Token Consumption 14, PlanBench 20,
   IPC 2026 18, Discussion 12, Scope of the Claims 19, Conclusion 9.
-- **Next: RQ2.** A paragraph plan was given to Omer in chat and is NOT approved yet (it is
-  copied below). Get his approval, then have a subagent write the first draft to a scratch
-  file, read it, and put it in a new tab "Results: RQ2". Then RQ3 and the rest in the
+- **Next: RQ2.** Omer approved the paragraph plan below on 2026-12-12 (Nemotron in the
+  table only; the unexplained gap left to the supplement). The first draft is written by a
+  subagent to a scratch file, read by the session, and put in a new tab "Results: RQ2",
+  where Omer revises it. Then RQ3 and the rest in the
   order of the tex, each with a plan first.
 - **Length (Omer, 2026-12-12):** drafts may run long. He and his advisors decide later
   what is shortened or moved to the supplement. Do not cut for length. He does shorten a
@@ -21,7 +22,7 @@
 - **Git:** `main` at the merge of the pull request "RQ1 approved", equal to Overleaf. No
   PR is open and no worktree is left.
 
-## The RQ2 plan as given to Omer (not approved; about 490 words, five paragraphs)
+## The RQ2 plan, approved by Omer on 2026-12-12 (about 490 words, five paragraphs)
 
 1. **The question and the two things we measure (about 80 words).** All seven tools are
    offered in every trial and each task has one tool that fits it. Two quantities are kept
@@ -97,8 +98,9 @@ as the registered analysis (it reproduces the registered counts first). Script a
   message the model calls the planner once and writes the plan (two rounds). With the
   steered message it also calls validate_domain, validate_problem and validate_plan; every
   call repeats the PDDL; 16 of the 20 end with no room in the window and 19 hold no plan.
-- Omer asked whether this is worth a sentence and has not decided. If he says yes: first a
-  block in `NUMBERS.md` marked post hoc, then the sentence in the IPC 2026 section. Draft:
+- **Decided by Omer, 2026-12-12: no sentence on Qwen3.5-122B.** The check stays out of the
+  paper and out of `NUMBERS.md`. Do not raise it again. The draft that was offered, for the
+  record only:
   "Compared after the fact, the two tool arms differ for one model only. Qwen3.5-122B
   delivers 45 plans with the plain message and 22 with the steered one. With the steered
   message it also checks the domain, the problem and the plan, each call repeats the PDDL

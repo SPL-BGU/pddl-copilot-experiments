@@ -3149,3 +3149,8 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **No figure of the error directions in the body (Omer agreed):** a figure for the supplement is noted in the handoff.
 - **Post hoc, not in the paper and not in `NUMBERS.md`:** steered against plain on IPC 2026, paired by instance. No difference is established for five models; Qwen3.5-122B delivers 45 (plain) against 22 (steered), -8.9 points [-12.6, -5.1]. In 20 of the 25 instances that only the plain arm delivers, the planner had returned a valid plan in the steered arm; the model went on to call the three validators and 16 of the 20 ended with no room in the window. Omer has not decided whether it gets a sentence. Figures and a draft sentence: `handoff_paper_paragraphs.md`.
 - **RQ2:** a paragraph plan was given to Omer and waits for his approval (copied in the handoff).
+
+## 2026-12-12 — RQ2 plan approved; no sentence on Qwen3.5-122B (Omer)
+
+- **RQ2:** Omer approved the five-paragraph plan (Nemotron-3-Nano-30B in the table only; the cases where the right tool was called and returned no right result are left to the supplement as not determined).
+- **IPC 2026, steered against plain:** no sentence in the paper (Omer). The post hoc check stays out of the paper and out of `NUMBERS.md`.

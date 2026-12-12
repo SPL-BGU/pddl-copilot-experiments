@@ -29,10 +29,10 @@ his advisors. The paper is also Omer's thesis.
   correction is named only where it disagrees with the interval.
 - **Still bullets:** RQ2, RQ3, Token Consumption, PlanBench, IPC 2026, Discussion, Scope of
   the Claims, Conclusion (8 sections).
-- **Next:** RQ2. Its paragraph plan is in `handoff_paper_paragraphs.md` and waits for
-  Omer's approval.
-- **Open with Omer:** whether the post hoc comparison of the two tool arms on IPC 2026
-  (one model differs, Qwen3.5-122B) gets a sentence; figures and draft in the handoff.
+- **Next:** RQ2. Omer approved its paragraph plan (`handoff_paper_paragraphs.md`); the
+  first draft goes into a new tab of the working doc for him to revise.
+- **Decided (Omer):** the post hoc comparison of the two tool arms on IPC 2026 gets no
+  sentence in the paper.
 
 ## State on 2026-12-12, late: Experimental Setup is paragraphs; RQ1 is a first draft
 
