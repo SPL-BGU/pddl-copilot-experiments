@@ -193,7 +193,8 @@ Each section's bullets are turned into paragraphs, one section at a time.
 
 ### How to update the progress bar
 
-`update` on the widget with `{"kind":"draft-edit","edits":[…]}` and then
+`update` on the widget with `engine: "widget"` and
+`{"kind":"draft-edit","edits":[{"quote":{"exact":"…"},"replacement":"…"}]}`, and then
 `{"kind":"publish"}`. The states are one array, `const st = ['d','d','d','b',…]` (`d`
 done, `w` being written, `b` bullets), one entry per section in the order of the paper.
 Change the entry, the title (twice: `aria-label` and the first `<text>`), the section's
