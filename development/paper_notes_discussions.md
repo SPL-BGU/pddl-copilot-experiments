@@ -3082,3 +3082,9 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **The experiment that was not run** (asked by Omer): the interface converts the simulator's output into the notation of the answer and returns the trace itself, so that the model does not rewrite it. It came from Omer's abstract of 2026-12-06 and the review of 2026-12-10 and is a bullet of the Conclusion.
 - **Still in the tex, Omer's:** his two notes above the abstract (the cap analysis; a sequence of tasks).
 
+## 2026-12-12 — The sequence of tasks is dropped; the cap analysis goes ahead beside the writing (Omer)
+
+- **Decided (Omer, 2026-12-12):** "i dont see us doing the sequence of tasks. i think its too complex and there is no time." His note on it is removed from `paper/main.tex`.
+- **Decided (Omer, 2026-12-12):** the cap analysis (how the right answers change with the output-token cap) can run while the paper is written, in a separate session, and is discussed if it finds something meaningful. It is a recount of stored answers of the hosted runs, post hoc, with no new run. His note on it stays in the tex until the analysis is read.
+- **Asked, not decided:** the cost of the experiment in which the simulator's output arrives in the notation of the answer. Estimate given in chat from the runs' spend records: the plan-simulation tool arm (300 trials) cost about 39 dollars for GPT, 53 for Gemini, 51 for Sonnet and 3 for Haiku on 2026-12-02; the hosted open-weight models are not priced.
+
