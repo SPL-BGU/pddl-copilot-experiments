@@ -29,8 +29,9 @@ his advisors. The paper is also Omer's thesis.
   correction is named only where it disagrees with the interval.
 - **Still bullets:** RQ2, RQ3, Token Consumption, PlanBench, IPC 2026, Discussion, Scope of
   the Claims, Conclusion (8 sections).
-- **Next:** RQ2. Omer approved its paragraph plan (`handoff_paper_paragraphs.md`); the
-  first draft goes into a new tab of the working doc for him to revise.
+- **RQ2** is a first draft of five paragraphs in the working doc (tab "Results: RQ2"),
+  written to the plan Omer approved. He has not revised it and it is not in `main.tex`.
+- **Next:** Omer revises RQ2 in the doc; then RQ3 onward, each with a paragraph plan first.
 - **Decided (Omer):** the post hoc comparison of the two tool arms on IPC 2026 gets no
   sentence in the paper.
 

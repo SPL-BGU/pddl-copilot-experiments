@@ -11,10 +11,15 @@
   comment on its heading, and his note at the top of the subsection is removed).
 - **Still bullets, 8 sections:** RQ2 6, RQ3 22, Token Consumption 14, PlanBench 20,
   IPC 2026 18, Discussion 12, Scope of the Claims 19, Conclusion 9.
-- **Next: RQ2.** Omer approved the paragraph plan below on 2026-12-12 (Nemotron in the
-  table only; the unexplained gap left to the supplement). The first draft is written by a
-  subagent to a scratch file, read by the session, and put in a new tab "Results: RQ2",
-  where Omer revises it. Then RQ3 and the rest in the
+- **RQ2 is a first draft in the working doc, tab "Results: RQ2"** (tab `0ab7dcd9-f704`,
+  body `42030c5c-c78d`): five paragraphs, 640 words, written to the plan below, which Omer
+  approved on 2026-12-12. Omer has not revised it. It is NOT in `main.tex`. Next: read his
+  comments in that tab, revise with him, and sync when every heading has his checkmark.
+  Two counts in paragraph 2 come from the frozen output and are not in `NUMBERS.md` (on plan
+  validation Qwen3.6-35B and Qwen3.5-35B each have one trial that called only another tool:
+  2,649 of 2,650 and 2,636 of 2,637 trials with a call; files
+  `results/hosted-logs/analysis_2026-12-04_runB/` and `analysis_2026-12-05_open_6/`, key
+  `tool_choice`). Add them to `NUMBERS.md` before the paragraph goes into the tex. Then RQ3 and the rest in the
   order of the tex, each with a plan first.
 - **Length (Omer, 2026-12-12):** drafts may run long. He and his advisors decide later
   what is shortened or moved to the supplement. Do not cut for length. He does shorten a
@@ -171,6 +176,8 @@ Each section's bullets are turned into paragraphs, one section at a time.
   - **Experimental Setup** (tab `a57323ae-94f3`, body `0950de9b-cbc6`): the ten
     paragraphs under their bullets, with Omer's comment threads. In the tex since
     2026-12-12; the tab is kept until Omer says to delete it.
+  - **Results: RQ2** (tab `0ab7dcd9-f704`, body `42030c5c-c78d`): the five first-draft
+    paragraphs under their bullets.
   - **Results: RQ1** (tab `bba4bd32-ce92`, body `9a89917f-6940`): the eight approved
     paragraphs under their bullets, with copies of the three tables. In the tex since
     2026-12-12; the tab is kept until Omer says to delete it.
