@@ -5,16 +5,17 @@
 
 ## Where things stand
 
-- **Written, in `paper/main.tex` and on Overleaf:** the abstract (Omer's, corrected on
-  2026-12-12), the Introduction (six paragraphs and the schematic `fig:schematic`), and
+- **Written, in `paper/main.tex` and on Overleaf:** the abstract (rewritten as one
+  paragraph on 2026-12-12 and checked against the tables; Omer may still revise it), the Introduction (six paragraphs and the schematic `fig:schematic`), and
   Background and Related Work (five paragraphs).
 - **Still bullets, 14 sections, 193 bullets:** The Tools 3, Tasks and Test Items 17,
   Models 21, The Arms 4, Grading and Statistics 7, RQ1 21, RQ2 6, RQ3 22, Token
   Consumption 14, PlanBench 20, IPC 2026 18, Discussion 12, Scope of the Claims 19,
   Conclusion 9.
 - **Next:** Experimental Setup, then the sections in the order of the tex. Omer picks.
-- **Git:** `main` at the merge of PR 179 (`0c80e9f`), equal to Overleaf. No PR is open and
-  no worktree of this work is left.
+- **Git:** `main` at the merge of PR 181 (`c8619fd`, the rewritten abstract), equal to
+  Overleaf. No worktree of this work is left. PR 180 (the output-cap analysis, from
+  another session) is open and waits for Omer's review.
 - **Running elsewhere:** a separate session does the output-cap analysis (a recount of
   stored answers of the hosted runs, post hoc, no new run) and reports to Omer.
 
@@ -159,8 +160,9 @@ From the review by the gateway model and the advisor's check (notes log, 2026-12
 - The list "BEFORE SUBMISSION" in the comments of `main.tex`: the second abstract,
   `\addcommentstrue`, `\outlineflush`, the frontier cap value, the model identifiers, the
   anonymous archive (mask the arXiv identifier in the prompts).
-- The abstract says "On the PDDL benchmark" and "deterministic planning tools"; the body
-  says "the five-task benchmark" and "PDDL planning tools". His wording.
+- The abstract field of the submission system: Omer edits it once, before the
+  submission. Each edit there alerts the reviewers, so do not suggest repeated edits.
+- The abstract says "deterministic tools"; the body says "PDDL planning tools". His wording.
 
 ## Things that are easy to get wrong
 
