@@ -171,11 +171,7 @@
 % =====================================================================
 
 \begin{abstract}
-We compare ten large language models (LLMs), four frontier and six open-weight, with and without access to deterministic planning tools. Across 20 PDDL domains, we test five tasks: domain checking, problem checking, plan validation, plan generation, and plan simulation. We also test natural-language plan generation separately on PlanBench, and plan generation on the harder numeric instances of IPC 2026.
-
-On the PDDL benchmark, frontier models already exceed 97\% accuracy on plan generation and plan validation without tools. Tool access yields no statistically significant gain on either task. It improves problem checking for two of the four frontier models and domain checking for one. Among the six open-weight models, five reach over 98\% accuracy on plan validation with tools, and three gain 13--22 percentage points on plan generation. When models call a tool, they almost always select the appropriate one. They differ in how often they call one at all. On PlanBench, four of the six open-weight models almost never call the planner, while the two that do call it improve their plan-generation accuracy in at least one of the two domains. On the 260 IPC 2026 instances, where three frontier models solve 48--92\% without tools, tool access again yields no gain for them.
-
-Tool access yields no statistically significant gain in plan simulation for any model. Depending on the frontier model, the simulator returns the correct state sequence in 287--298 of 300 trials. Yet 27--50\% of those trials end in a wrong answer. The model must convert the sequence into the required notation and write it out in full. Across the five PDDL tasks, frontier models use fewer thinking tokens with tools, but resending the conversation history brings total token usage to 2.1--9.7 times the unaided total.
+Large language models (LLMs) are increasingly asked to solve planning problems, for which the planning community already has deterministic tools. We study whether an LLM that can call these tools delivers better answers. We compare ten LLMs, four frontier and six open-weight, with and without the tools on five tasks over 20 PDDL domains: domain checking, problem checking, plan validation, plan generation, and plan simulation, which asks for the sequence of states that a plan passes through. We find that a tool helps only when the model calls it and delivers its result in the final answer. The tools improve plan validation and both checking tasks for five of the six open-weight models, and problem checking for two of the four frontier models. On plan generation from PDDL they help three open-weight models and no frontier model, even on harder IPC 2026 instances that leave two frontier models room to improve. On PlanBench, four of the six open-weight models almost never call the planner. On plan simulation the tools help no model. For the frontier models the simulator returns the correct state sequence in 287--298 of 300 trials, yet 27--50\% of those trials end in a wrong answer. The model must convert the sequence into the required notation and write it out in full. A trial with tools also uses more tokens on every one of the five tasks.
 \end{abstract}
 
 \begin{abstract}
@@ -199,6 +195,22 @@ Our results show ..}
 
 \end{abstract}
 
+% 2026-12-12, evening (Omer: the abstract sounded too technical; "Push the abstract to main"): the
+% first abstract above is rewritten as one paragraph: motivation, the question, the setup, the main
+% claim, then the findings with counts in words and one measured figure (plan simulation). Every
+% statement was checked against the tables by a second model and by the session:
+%   five of six open-weight models gain on plan validation and both checking tasks (the five Qwen
+%     models, each after Holm; Nemotron-3-Nano-30B on domain checking only);
+%   two of four frontier models gain on problem checking (GPT +11.2, Haiku +5.8, after Holm);
+%   plan generation from PDDL: three open-weight models gain (+13.0, +16.7, +22.3), no frontier
+%     model; on IPC 2026 Sonnet and Haiku deliver 175 and 126 of 260 without tools and gain nothing;
+%     "from PDDL" leaves out Haiku's gain on PlanBench Mystery (+3.7);
+%   PlanBench: 3, 2, 0 and 0 planner calls in 1,200 trials for four of the six open-weight models;
+%   plan simulation: no model with tools ahead; 287--298 of 300 and 27.1--50.0% (frontier);
+%   tokens: a trial with tools uses more tokens in all 50 model-and-task cells.
+% Omer edits the abstract field of the submission system once, before the submission, and not
+% at every change here (each edit there alerts the reviewers). The comment lines below describe
+% the abstract of 2026-12-06 and its corrections of this morning; they are kept as the record.
 % 2026-12-12 (Omer, after the review and the advisor's check): the three points of wording listed
 % below are corrected; IPC 2026 is named in the first and second paragraphs; the sentence on the
 % experiment that was not run is removed (it stays in the Conclusion); "thinking tokens".

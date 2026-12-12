@@ -5,8 +5,8 @@
 
 ## Where things stand
 
-- **Written, in `paper/main.tex` and on Overleaf:** the abstract (Omer's, corrected on
-  2026-12-12), the Introduction (six paragraphs and the schematic `fig:schematic`), and
+- **Written, in `paper/main.tex` and on Overleaf:** the abstract (rewritten as one
+  paragraph on 2026-12-12 and checked against the tables; Omer may still revise it), the Introduction (six paragraphs and the schematic `fig:schematic`), and
   Background and Related Work (five paragraphs).
 - **Still bullets, 14 sections, 193 bullets:** The Tools 3, Tasks and Test Items 17,
   Models 21, The Arms 4, Grading and Statistics 7, RQ1 21, RQ2 6, RQ3 22, Token
@@ -159,8 +159,9 @@ From the review by the gateway model and the advisor's check (notes log, 2026-12
 - The list "BEFORE SUBMISSION" in the comments of `main.tex`: the second abstract,
   `\addcommentstrue`, `\outlineflush`, the frontier cap value, the model identifiers, the
   anonymous archive (mask the arXiv identifier in the prompts).
-- The abstract says "On the PDDL benchmark" and "deterministic planning tools"; the body
-  says "the five-task benchmark" and "PDDL planning tools". His wording.
+- The abstract field of the submission system: Omer edits it once, before the
+  submission. Each edit there alerts the reviewers, so do not suggest repeated edits.
+- The abstract says "deterministic tools"; the body says "PDDL planning tools". His wording.
 
 ## Things that are easy to get wrong
 
