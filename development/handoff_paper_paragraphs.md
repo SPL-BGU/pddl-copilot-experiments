@@ -1,24 +1,62 @@
 # Handoff: turning the paper's outline bullets into paragraphs
 
-**Rewritten on the evening of 2026-12-12 for a fresh session.** Paper deadline: 2026-12-14
+**Rewritten late on 2026-12-12 for a fresh session.** Paper deadline: 2026-12-14
 (ICAPS 2027, UTC-12). Read this file, then `STATUS.md`, then open the working doc.
 
 ## Where things stand
 
-- **Written, in `paper/main.tex` and on Overleaf:** the abstract (rewritten as one
-  paragraph on 2026-12-12 and checked against the tables; Omer may still revise it), the Introduction (six paragraphs and the schematic `fig:schematic`), and
-  Background and Related Work (five paragraphs).
-- **Still bullets, 14 sections, 193 bullets:** The Tools 3, Tasks and Test Items 17,
-  Models 21, The Arms 4, Grading and Statistics 7, RQ1 21, RQ2 6, RQ3 22, Token
-  Consumption 14, PlanBench 20, IPC 2026 18, Discussion 12, Scope of the Claims 19,
-  Conclusion 9.
-- **Next:** Experimental Setup, then the sections in the order of the tex. Omer picks.
-- **Git:** `main` at the merge of PR 182 (`d15fba7`), equal to Overleaf. No PR is open and
-  no worktree of this work is left.
-- **The output-cap analysis is done and merged** (PR 180; `NUMBERS.md`, block "Output-cap
-  curve of the hosted runs"). It is referred to in the Background and in the
-  Introduction's findings paragraph, and its figures are outline bullets in Token
-  Consumption and Scope of the Claims. Say "recounted under", never "at a cap of".
+- **Written and approved, in `paper/main.tex` and on Overleaf:** the abstract, the
+  Introduction, Background and Related Work, and **Experimental Setup** (five
+  subsections, paragraphs since 2026-12-12; Omer approved paragraphs 1 to 8 and 10, and
+  paragraph 9, the analysis, was rewritten twice on his comments and went in with the
+  rest on his word "push all").
+- **First draft in `main.tex`, not revised by Omer:** RQ1, seven paragraphs. An
+  `\omer{}` note at the top of the subsection says so. Do not mark RQ1 as done. Its tab
+  in the working doc ("Results: RQ1") holds the same text under its bullets.
+- **Still bullets, 8 sections:** RQ2 6, RQ3 22, Token Consumption 14, PlanBench 20,
+  IPC 2026 18, Discussion 12, Scope of the Claims 19, Conclusion 9.
+- **Next:** Omer revises RQ1 in the doc; then RQ2, RQ3 and the rest in the order of the
+  tex. For each section he first wants a paragraph plan (numbered list, word budget,
+  body against supplement) to approve, then the draft.
+- **Length (Omer, 2026-12-12):** drafts may run long. He and his advisors decide later
+  what is shortened or moved to the supplement. Do not cut for length.
+- **Git:** `main` at the merge of the pull request "Experimental Setup as paragraphs;
+  RQ1 first draft", equal to Overleaf. No PR is open and no worktree is left.
+
+## Decisions of the late session of 2026-12-12 (Omer)
+
+1. **All ten models stay** in the body's tables and the abstract (a second model checked
+   it: only Qwen3.6-35B shows nothing of its own, and dropping it saves 0.1 page). Prose
+   states findings on nine models; Nemotron-3-Nano-30B has one passage, the last
+   paragraph of RQ1.
+2. **"Versions of the prompt"**, never "wordings", in prose and captions.
+3. **No dates in the body.** The supplement gives the dates beside the model identifiers.
+4. **The host's build and precision** is a limitation: it goes to Scope of the Claims,
+   not the Setup. A draft sentence is in a resolved comment thread of the Setup tab.
+5. **Statistics in plain words.** Omer does not accept a method named without its
+   reason ("95% bootstrap interval", "Holm-adjusted", "Wald", "McNemar"). Say what a
+   step is for, then how it is done. Short examples are welcome.
+6. **Validator release 0.1.5** is what the runs used (every manifest; tool-suite commit
+   `5e4f9c0`). `main` of the tool suite is at 0.1.6, which accepts capitalised names
+   that 0.1.5 rejects on two domains. Omer: no recount, it does not change a
+   conclusion. One line for the supplement's list of known faults.
+7. **Every with-tools trial offers all seven tools**, in every corpus on disk (checked).
+8. **Facts confirmed from the manifests:** answer cap 8,192 (plan generation) and 6,144
+   (other tasks) for both groups, counted on the visible answer for the frontier models;
+   on IPC 2026 the frontier answer cap is 49,152; at most ten rounds of tool calls; an
+   open-weight trial also ends with no answer when the window has no room.
+
+## For the supplement, collected while writing the Setup and RQ1
+
+VAL on the domain and problem files (184 of 238); the counts of invalid items by fault;
+the 101 different valid plans among 500 files; the right answers per version of the
+prompt; the model identifiers, run dates and commits; the names of the tests (Wald
+interval, exact McNemar, exact sign-flip) and the number of bootstrap repetitions (not
+confirmed for the hosted analysis; a sibling analysis uses 10,000); the three IPC 2026
+amendments and the 80 rows graded by the VAL fallback; both grades of the `total-cost`
+check with the GPT and Sonnet intervals; the validator's capitalised-name fault; the
+error counts by class for the six open-weight models; the audit of Nemotron's 88
+answers; the frontier answers over the cap on plan simulation (or RQ3).
 
 ## The job
 
@@ -46,6 +84,14 @@ Each section's bullets are turned into paragraphs, one section at a time.
     Introduction, kept as first drafts for RQ1, RQ2, RQ3 and Token Consumption.
   - **Figures** (tab `64a70872-acc8`, body `cb5659e9-b001`): `fig:hosted-by-task` and its
     drafts, and a list of tables.
+  - **Experimental Setup** (tab `a57323ae-94f3`, body `0950de9b-cbc6`): the ten
+    paragraphs under their bullets, with Omer's comment threads. In the tex since
+    2026-12-12; the tab is kept until Omer says to delete it.
+  - **Results: RQ1** (tab `bba4bd32-ce92`, body `9a89917f-6940`): the seven first-draft
+    paragraphs under their bullets. Omer revises here.
+- Omer comments in the doc. Read the threads with the comments query on the tab's body,
+  change the text, and reply in each thread. Another session may answer `@Claude`
+  comments in the same threads; read a thread to its end before acting.
 - Omer edits the doc between turns. Start every turn that touches a tab with
   `{"kind":"view","sinceRev":<last rev>}`.
 
@@ -121,6 +167,11 @@ From the review by the gateway model and the advisor's check (notes log, 2026-12
   (without set `2048` the Holm p is 0.053).
 - **Section references print nothing** because the sections are unnumbered. Name the
   section in words.
+- **A drafting subagent works well for a first draft** (RQ1 was written that way): give
+  it the approved plan, the style rules of this file and `NUMBERS.md` as the only source
+  of numbers, have it write to a scratch file with a list of checks, then read the draft
+  and put it in a new tab. Three RQ1 bullets disagreed with `NUMBERS.md`; expect the
+  same in the later sections.
 - **The drafts tab:** its IPC 2026 sentence quotes 45 for Qwen3.5-122B. That is the plain
   arm; the steered arm gives 22, and both gains hold.
 

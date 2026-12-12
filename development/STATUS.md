@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-12 (the Introduction is paragraphs). "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-12, late (Experimental Setup is paragraphs; RQ1 is a first draft). "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -20,6 +20,18 @@ his advisors. The paper is also Omer's thesis.
   into `main.tex` when he says it is done (`handoff_paper_paragraphs.md`).
 - **The paper asks three questions.** RQ1: do the tools help? RQ2: does the model pick
   the right tool? RQ3: does it use what the tool returns?
+
+## State on 2026-12-12, late: Experimental Setup is paragraphs; RQ1 is a first draft
+
+- **Experimental Setup** is paragraphs in `paper/main.tex` and on Overleaf, written in the
+  working doc and revised with Omer paragraph by paragraph.
+- **RQ1** is a first draft of seven paragraphs in `main.tex`, under an `\omer{}` note that
+  says he has not revised it. It is not done.
+- **Still bullets:** RQ2, RQ3, Token Consumption, PlanBench, IPC 2026, Discussion, Scope of
+  the Claims, Conclusion (8 sections).
+- **The roster stays at ten models** (Omer, after a check by a second model).
+- **Next:** Omer revises RQ1; then RQ2 onward, each with a paragraph plan first. Start
+  from `handoff_paper_paragraphs.md`. The section below is the state of this morning.
 
 ## State on 2026-12-12: the Introduction is paragraphs; every later section is still bullets
 
