@@ -624,6 +624,10 @@ models.}
 % of the tool's result" and "Hosted runs, RQ2: the classes of tool choice, by what was called
 % and by grade" (post hoc, 2026-12-13); the PlanBench and IPC 2026 counts are those of their
 % own sections. The bullets as they stood: git show c1cf9b4:paper/main.tex.
+% Later on 2026-12-13 (Omer): the bulleted lists became prose (pull request 191), the
+% paragraphs on PlanBench and IPC 2026 moved up to follow the trials with no call, and
+% the IPC 2026 paragraph gained the planner calls of the other five models (post hoc;
+% development/NUMBERS.md, block "IPC26-PLANNER-CALLS"; tools/reanalysis/ipc26_planner_calls.py).
 In every trial with tools the model is offered all seven tools, and each task has one tool that fits it. We ask two questions and keep them apart. The first is how often a model calls a tool at all. The second is which tool it calls when it does. Table~\ref{tab:frontier} and Table~\ref{tab:hosted-open} give, under the heading ``Right tool'', the share of trials that called the task's tool in the column ``called'', and the share that called it and no other tool in the column ``alone''. Both are shares of all trials with tools, so a trial with no call lowers them just as a trial with the wrong tool does. Below we count the two cases separately. We state the findings for nine models. The tenth, Nemotron-3-Nano-30B, has its rows in Table~\ref{tab:hosted-open} and is reported in its own passage under RQ1.
 
 When a model calls a tool, it almost always calls the right one. To see this we set aside the trials with no call and take, among the rest, the share that called the task's tool. On domain checking, problem checking, plan validation and plan simulation, the nine models called the task's tool in all such trials but two. On plan generation the model has to pick between two planners, classical and numeric, and we count only the planner that fits the domain as the task's tool. There the share is 97.7\% for GPT, 95.7\% for Gemini, 83.1\% for Haiku and 98.3\% for Sonnet. For the five Qwen models it is 86.4--94.7\%.
@@ -634,6 +638,14 @@ What varies is whether they call. The system message of the arm with tools tells
 
 In a trial with no call the answer is the model's own, and what this costs depends on how good the model is without tools. Gemini, Haiku and Sonnet lose almost nothing. Gemini's verdict is right in 449 of its 450 such trials on plan validation. On plan generation Gemini's plan is valid in all 19 such trials, Haiku's in 21 of 22 and Sonnet's in all 9. Qwen3.6-35B and Qwen3.5-35B also lose little on plan validation, where their verdicts are right in 337 of 350 and in 347 of 363 trials with no call. On plan generation they lose more. Qwen3.6-35B delivers a valid plan in 13 of its 40 trials with no call, against 195 of the 232 trials that called the right planner. For Qwen3.5-35B the counts are 13 of 50 against 193 of 216.
 
+On the other two benchmarks calling varies more.
+
+\textbf{PlanBench.} The task is stated in natural language. On its Blocksworld domain Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, and both return a valid plan in 100.0\% of trials with tools. GPT and Haiku on both domains, and Gemini and Sonnet on Mystery Blocksworld, call the planner in at least 91.5\% of trials. Three Qwen models almost never call the planner. Over the two domains, Qwen3.6-35B calls it in 3 of 1{,}200 trials, Qwen3.5-35B in 2 and Qwen3.5-122B in none. Qwen3.6-27B calls it in 21.5\% of the Blocksworld trials and in 7.3\% of the Mystery Blocksworld trials. Qwen3.5-397B calls it in 34.0\% of the Blocksworld trials and in 56.2\% of the Mystery Blocksworld trials.
+
+\textbf{IPC 2026.} One arm with tools has a system message that does not ask for the tool. With it GPT calls a planner in 17 of 260 trials, and with the message that asks for the tool it calls in all 260. The other five models call a planner in most trials with either message. Each of them calls in at least 166 of the 260 trials when the message does not ask for the tool, and in at least 179 when it does. The supplement gives the counts for each model.
+
+The shares on the five-task benchmark above were measured with a message that asks for the call, so they show how often a model follows that request. The PlanBench table of the supplement gives the share of trials that called the planner for every model. Table~\ref{tab:ipc26} gives, for IPC 2026, the trials in which a planner returned a valid plan.
+
 The models also call more tools than the task needs. We count the trials that called the task's tool together with another tool, which is the difference between the columns ``called'' and ``alone''.
 
 Outside plan generation the frontier models rarely do this. The count is at most 4 trials in every cell but three. Haiku adds a call in 186 of 600 trials on problem checking, each time the domain validator. On plan validation Haiku adds a call in 127 of 3{,}000 trials and Sonnet in 30, in most of them the simulation tool.
@@ -641,14 +653,6 @@ Outside plan generation the frontier models rarely do this. The count is at most
 On plan generation extra calls are common. The frontier models call the right planner with another tool in 11--36 of 300 trials. The five Qwen models do so in 135--245. In most of these trials the added tool is the plan validator. Qwen3.5-122B also calls the domain and problem validators in 204 of these trials, and Qwen3.5-397B in 162.
 
 Extra calls cost tokens for every model, and for the Qwen models they come with lost answers. An extra call is no error in itself. Each call repeats the PDDL text, and we count the tokens in the section on token consumption. For the Qwen models, which run in a window of 16{,}384 tokens, answers are also lost more often in these trials. On plan generation, among the trials that called the right planner, Qwen3.5-122B has a wrong final answer in 28 of the 245 trials with another tool and in none of the 36 with no other tool. Qwen3.5-35B, Qwen3.5-397B and Qwen3.6-27B show the same contrast, with 15 to 22 wrong answers among their trials with another tool and at most 1 among their trials with no other tool. For Qwen3.6-35B the two shares are close, 28 of 160 against 9 of 72. Most of the wrong answers with another tool stopped for length. The comparison is descriptive, because the trials with an extra call may also be the longer problems.
-
-On the other two benchmarks calling varies more.
-
-\textbf{PlanBench.} The task is stated in natural language. On its Blocksworld domain Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, and both return a valid plan in 100.0\% of trials with tools. GPT and Haiku on both domains, and Gemini and Sonnet on Mystery Blocksworld, call the planner in at least 91.5\% of trials. Three Qwen models almost never call the planner. Over the two domains, Qwen3.6-35B calls it in 3 of 1{,}200 trials, Qwen3.5-35B in 2 and Qwen3.5-122B in none. Qwen3.6-27B calls it in 21.5\% of the Blocksworld trials and in 7.3\% of the Mystery Blocksworld trials. Qwen3.5-397B calls it in 34.0\% of the Blocksworld trials and in 56.2\% of the Mystery Blocksworld trials.
-
-\textbf{IPC 2026.} One arm with tools has a system message that does not ask for the tool. With it GPT calls a planner in 17 of 260 trials, and with the message that asks for the tool it calls in all 260.
-
-The shares on the five-task benchmark above were measured with a message that asks for the call, so they show how often a model follows that request. The PlanBench table of the supplement gives the share of trials that called the planner for every model. Table~\ref{tab:ipc26} gives, for IPC 2026, the trials in which a planner returned a valid plan.
 
 \subsection{RQ3: Does the Model Use the Tool's Output?}
 \label{sec:rq3}
