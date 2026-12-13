@@ -726,6 +726,12 @@ def _ipc_paired() -> dict:
 
 def block_ipc26_without_2048(src: Sources) -> str:
     paired = _ipc_paired()
+    h, rows = md_table("#### IPC 2026: valid planner plans that were not delivered, with and "
+                       "without the set that holds a solution (trials)")
+    c_valid = col(h, "planner plan valid, without the set")
+    c_lost = col(h, "not delivered, without the set")
+    undelivered = {(BY_NAME[r[0]], r[1]): r for r in rows}
+    need(len(undelivered) == 12, "IPC without 2048: 12 rows of undelivered planner plans")
     out = {}
     for k in IPC:
         d = {arm: _ipc_without(src, k, arm, "2048") for arm in ("no-tools", "tools-plain",
@@ -751,6 +757,14 @@ def block_ipc26_without_2048(src: Sources) -> str:
                 cells += [f"${r[6]}$ {{\\scriptsize$[{wald[1]},\\,{wald[2]}]$}}",
                           f"${r[8]}$ / ${r[9]}$", pval(r[10])]
         cells.append(f"${d['tools-plain'][1]}$ / ${d['tools'][1]}$")
+        lost = {}
+        for arm_json, arm in (("tools-plain", "plain"), ("tools", "steered")):
+            r = undelivered[(k, arm)]
+            need(int(r[c_valid]) == d[arm_json][1],
+                 f"IPC without 2048, {k} {arm}: planner plans in NUMBERS.md {r[c_valid]} "
+                 f"against the frozen readout {d[arm_json][1]}")
+            lost[arm] = int(r[c_lost])
+        cells.append(f"${lost['plain']}$ / ${lost['steered']}$")
         out[k] = [" & ".join(cells) + " \\\\"]
     return model_rows(out, IPC)
 

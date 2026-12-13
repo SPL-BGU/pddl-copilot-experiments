@@ -2161,31 +2161,31 @@ Claude Haiku~5.5 & plain & \texttt{coins/pfile08} & changed PDDL & $37.6$ \\
 
 Each of the 20 problem files of one set begins with a comment that gives a sequence of moves that solves the problem. No other set has such a line. Table~\ref{tab:ipc26-without} gives the counts of Table~2 of the paper on the other 240 instances. For Haiku the two $p$-values are 0.253 and 0.0265, and Holm's correction over the two gives 0.053, so the drop is no longer established. The three Qwen models deliver no plan on this set in any arm, so their counts of delivered plans are those of Table~2. These counts are post hoc.
 
-\gap{the trials in which a valid planner plan was not delivered, without this set (the last column of Table~2); the record holds this count for all 260 instances only}
+The last column gives, of the trials in which a planner returned a valid plan, those whose final answer holds no valid plan.
 
 \begin{table*}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
 \toprule
-& \multicolumn{3}{c}{\textbf{Delivered valid plans, of 240}} & \multicolumn{3}{c}{\textbf{Plain minus no tools}} & \multicolumn{3}{c}{\textbf{Steered minus no tools}} & \textbf{Planner plan} \\
+& \multicolumn{3}{c}{\textbf{Delivered valid plans, of 240}} & \multicolumn{3}{c}{\textbf{Plain minus no tools}} & \multicolumn{3}{c}{\textbf{Steered minus no tools}} & \textbf{Planner plan} & \textbf{Not} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
-\textbf{Model} & no tools & plain & steered & points & one arm only & $p$ & points & one arm only & $p$ & \textbf{valid} \\
+\textbf{Model} & no tools & plain & steered & points & one arm only & $p$ & points & one arm only & $p$ & \textbf{valid} & \textbf{delivered} \\
 \midrule
 %% BEGIN GENERATED: ipc26-without-2048
-GPT~6.2 Sol & $218$ & $221$ & $225$ & $+1.25$ {\scriptsize$[-2.11,\,+4.61]$} & $10$ / $7$ & $0.629$ & $+2.92$ {\scriptsize$[-0.22,\,+6.06]$} & $11$ / $4$ & $0.118$ & $4$ / $92$ \\
-Claude Sonnet~5.5 & $158$ & $145$ & $153$ & $-5.42$ {\scriptsize$[-12.07,\,+1.23]$} & $27$ / $40$ & $0.142$ & $-2.08$ {\scriptsize$[-8.76,\,+4.60]$} & $31$ / $36$ & $0.625$ & $65$ / $82$ \\
-Claude Haiku~5.5 & $116$ & $106$ & $96$ & $-4.17$ {\scriptsize$[-10.58,\,+2.24]$} & $26$ / $36$ & $0.253$ & $-8.33$ {\scriptsize$[-15.28,\,-1.39]$} & $27$ / $47$ & $0.0265$ & $59$ / $73$ \\
+GPT~6.2 Sol & $218$ & $221$ & $225$ & $+1.25$ {\scriptsize$[-2.11,\,+4.61]$} & $10$ / $7$ & $0.629$ & $+2.92$ {\scriptsize$[-0.22,\,+6.06]$} & $11$ / $4$ & $0.118$ & $4$ / $92$ & $0$ / $1$ \\
+Claude Sonnet~5.5 & $158$ & $145$ & $153$ & $-5.42$ {\scriptsize$[-12.07,\,+1.23]$} & $27$ / $40$ & $0.142$ & $-2.08$ {\scriptsize$[-8.76,\,+4.60]$} & $31$ / $36$ & $0.625$ & $65$ / $82$ & $15$ / $21$ \\
+Claude Haiku~5.5 & $116$ & $106$ & $96$ & $-4.17$ {\scriptsize$[-10.58,\,+2.24]$} & $26$ / $36$ & $0.253$ & $-8.33$ {\scriptsize$[-15.28,\,-1.39]$} & $27$ / $47$ & $0.0265$ & $59$ / $73$ & $19$ / $26$ \\
 \addlinespace
-Qwen3.5-397B & $14$ & $20$ & $25$ & -- & -- & -- & -- & -- & -- & $73$ / $72$ \\
-Qwen3.5-122B & $5$ & $45$ & $22$ & -- & -- & -- & -- & -- & -- & $81$ / $77$ \\
-Qwen3.5-35B & $19$ & $9$ & $11$ & -- & -- & -- & -- & -- & -- & $19$ / $57$ \\
+Qwen3.5-397B & $14$ & $20$ & $25$ & -- & -- & -- & -- & -- & -- & $73$ / $72$ & $54$ / $50$ \\
+Qwen3.5-122B & $5$ & $45$ & $22$ & -- & -- & -- & -- & -- & -- & $81$ / $77$ & $38$ / $56$ \\
+Qwen3.5-35B & $19$ & $9$ & $11$ & -- & -- & -- & -- & -- & -- & $19$ / $57$ & $15$ / $48$ \\
 %% END GENERATED: ipc26-without-2048
 \bottomrule
 \end{tabular}}
-\caption{IPC 2026 without the set whose problem files hold a solution in a comment: the 240 instances of the other twelve sets. \emph{Delivered}: instances whose final answer holds a plan that the validator accepts. \emph{Points}: the arm with tools minus the arm without tools in percentage points, paired on the instance, with a Wald 95\% interval. \emph{One arm only}: instances delivered by the arm with tools only, and by the arm without tools only. \emph{$p$}: exact McNemar test, not corrected. \emph{Planner plan valid}: trials in which a planner returned a valid plan, plain / steered. A dash: not computed for this model without the set. The model delivers no plan on the set in any arm, so the instances that it delivers in one arm only are those of all 260 instances. Post hoc.}
+\caption{IPC 2026 without the set whose problem files hold a solution in a comment: the 240 instances of the other twelve sets. \emph{Delivered}: instances whose final answer holds a plan that the validator accepts. \emph{Points}: the arm with tools minus the arm without tools in percentage points, paired on the instance, with a Wald 95\% interval. \emph{One arm only}: instances delivered by the arm with tools only, and by the arm without tools only. \emph{$p$}: exact McNemar test, not corrected. \emph{Planner plan valid}: trials in which a planner returned a valid plan, plain / steered. \emph{Not delivered}: of those, trials whose final answer holds no valid plan, plain / steered. A dash: not computed for this model without the set. The model delivers no plan on the set in any arm, so the instances that it delivers in one arm only are those of all 260 instances. Post hoc.}
 \label{tab:ipc26-without}
 \end{table*}
 
