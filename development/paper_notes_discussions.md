@@ -3232,3 +3232,10 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **For the supplement, still to add:** a table of the recount under every limit. The supplement source has the token table and the 4,096 figures only.
 - **Pages:** `main.tex` compiles to 15 pages with the forced page breaks (16 before).
 
+## 2026-12-13 — The supplement table that Token Consumption points to (Omer)
+
+- **Asked by Omer:** add the missing table. The fifth paragraph of Token Consumption says "the supplement gives the recount for every limit", and the supplement source had the 4,096 figures only.
+- **Added to `paper/supplement_source.tex`:** Table `tab:cap-frontier` (four frontier models, five tasks), Table `tab:cap-open` (six open-weight models, five tasks) and Table `tab:cap-planbench` (ten models, two domains). Each cell is "no tools / tools", for the limits 1,024, 2,048, 4,096, 6,144, 8,192 and 16,384 output tokens per response and as run.
+- **Rows:** by `tools/reanalysis/hosted_cap_curve_tex.py` from tables 1 and 4 of the block "Output-cap curve of the hosted runs" of `NUMBERS.md`. Nothing is counted again. The script halts unless the counts that the section states (Gemini 299 and 208, 299 and 295; GPT 299; Mystery Blocksworld 598, 300 and 585) are the ones in the tables.
+- **Page count asked the same day:** with Discussion, Scope of the Claims and Conclusion set as the drafted prose, the note macros off and no forced page break, `main.tex` compiles to 14 pages: 12 before the references (the text ends on page 10, Tables 4 to 6 fill pages 11 and 12) and 2 of references. The limit is 8 pages before the references.
+

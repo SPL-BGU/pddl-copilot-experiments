@@ -79,8 +79,10 @@ his advisors. The paper is also Omer's thesis.
   answer with no verdict make its 68 wrong answers; the new table shows it).
 - **Token Consumption is in the tex (branch `paper/token-consumption`):** six paragraphs,
   approved by Omer on 2026-12-13 with no comment. The note on the output cap is folded into
-  its fifth paragraph. For the supplement: the recount under every limit (the supplement
-  source has the 4,096 figures only), the time per trial, the median thinking tokens.
+  its fifth paragraph. The supplement source holds the recount under every limit since
+  2026-12-13 (Tables `tab:cap-frontier`, `tab:cap-open`, `tab:cap-planbench`; branch
+  `paper/supplement-cap-table`). Still for the supplement: the time per trial, the median
+  thinking tokens.
 - **First drafts of Discussion, Scope of the Claims and Conclusion are in the working doc**
   (tab "Drafts: Token Consumption to Conclusion"), written under the rules of the finished
   sections. They wait for Omer and are still bullets in the tex.
