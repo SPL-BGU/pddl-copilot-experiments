@@ -16,6 +16,7 @@ Lead data (Results, RQ1 to RQ3), the gateway runs:
 - "PlanBench through the gateway"
 - "Token consumption of the hosted runs" and "Output cap and response time"
 - "Hosted simulate, the answers that are not an exact trace" and "Hosted simulate with `total-cost` ignored" (post hoc, in no tex)
+- "Hosted simulate, two recounts" (the rule on length waived; what differs in the first state and under which version of the prompt; post hoc, in no tex)
 - "IPC 2026 numeric track" (solve on 260 numeric instances, three frontier and three hosted open models; registered; in tex since 2026-12-12 as outline bullets and Table `tab:ipc26`, branch `paper/ipc26-bullets`)
 
 Supporting block (Local Models), the cluster runs:
@@ -4988,6 +4989,202 @@ Problems whose `:init` sets a numeric fluent that no state of the answer key hol
 | Qwen3.5-397B | 35.0 [21.3, 50.0] | 35.3 [24.0, 47.3] | +0.3 [-10.0, +9.7] | 36.3 [22.0, 51.7] | 35.3 [24.0, 47.3] | -1.0 [-11.0, +8.7] | -1.3 |
 | Nemotron-3-Nano-30B | 2.3 [0.7, 4.3] | 0.3 [0.0, 1.0] | -2.0 [-3.7, -0.7] | 2.3 [0.7, 4.3] | 0.3 [0.0, 1.0] | -2.0 [-3.7, -0.7] | +0.0 |
 <!-- END GENERATED: HOSTED-SIMULATE-TOTAL-COST -->
+
+## Hosted simulate, two recounts: the rule on length waived, and what differs in the first state — ten models (added 2026-12-13; post hoc, not registered; in no tex)
+
+Provenance: `tools/reanalysis/hosted_simulate_recounts.py` on the simulate trials of the ten
+complete hosted runs (Runs A, C, D, E, B, H, I, J, K, N; 300 trials per arm). Asked by Omer on
+2026-12-13 after three reviews of the full draft (`icaps_review_consolidated_2026-12-13.md`,
+items 3 and 4). The script rebuilds the registered grade from the stored answers (equal to
+the exported grade on all 6,000 trials), reproduces the trial and right counts of every
+simulate cell and the tool-right and answer-wrong counts of the frozen outputs, and halts on
+any difference. The outputs are kept locally (`results/hosted-logs/simulate_recounts_2026-12-13/`)
+and are not in git.
+
+- **The registered figures stand.** This block changes no grade. Quote a figure from it only
+  with its label ("with the rule on length waived", "on the versions of the prompt that
+  name the numeric part") and beside the registered figure.
+- **Recount 1, the rule on length waived (an answer over the cap is graded on what it
+  holds).** No model has the tools ahead: no interval lies above zero. The four frontier
+  differences go from -4.3 to -5.3 [-10.7, +0.0] (GPT), from +7.3 to +4.0 [-5.0, +16.0]
+  (Gemini), from +0.0 to -3.0 [-13.0, +7.7] (Haiku) and from -7.3 [-15.0, +3.3] to -16.3
+  [-28.0, -3.0] (Sonnet). Each moves toward the arm without tools, because that arm has
+  more exact answers over the cap (47 against 44, 46 against 36, 37 against 28, 62 against
+  35). The open models have no answer over the cap, so their figures do not change.
+- **Recount 1, tool right and answer wrong (tool arm).** With the rule waived the share is
+  18.8% for GPT (56 of 298), 14.7% for Gemini (43 of 292), 40.1% for Haiku (115 of 287) and
+  38.2% for Sonnet (113 of 296); registered 33.6, 27.1, 49.8 and 50.0.
+- **Recount 2, the first state.** In the answers whose first state has the key's predicates
+  and a different numeric part, **no frontier answer and no Qwen answer changes a value**
+  (the column "a value differs" is 0 in all eighteen cells; Nemotron without tools has 9).
+  The answers leave fluents out, or add `total-cost` on parking, or both. Frontier models
+  with tools: GPT 30 leave out and 11 add; Gemini 11 leave out; Haiku 29 leave out; Sonnet 44
+  leave out, 4 add and 5 do both.
+- **What is left out.** GPT and Gemini write no numeric value at all in these answers (30 of
+  30 and 11 of 11 with tools). Haiku and Sonnet mostly leave out only constants, fluents
+  with one value in every state of the key such as `max_x` or `max_int` (25 of 29 and 34 of
+  44 with tools; 50 of 50 and 22 of 22 without tools).
+- **The version of the prompt.** The second of the three versions of the simulate prompt
+  names `state.boolean` only and shows the numeric part as an empty map in its example; the
+  first and the third add "`state.numeric` is the fluents map". Every answer of GPT and
+  Gemini that leaves fluents out is under the second version (GPT 30 of 30 with tools, 12 of
+  12 without; Gemini 11 of 11, 1 of 1). For Haiku it is 18 of 29 with tools and 30 of 50
+  without; for Sonnet 33 of 44 and 16 of 22. No version says that every numeric fluent must
+  be listed.
+- **On the 200 pairs of the two versions that name the numeric part (a subset of the same
+  trials, same registered grade):** GPT -1.5 [-3.0, +0.0], Gemini **+9.5 [+2.0, +21.0]**,
+  Haiku +3.5 [-5.0, +14.5], Sonnet -2.5 [-9.5, +6.0]. Gemini's interval lies above zero on
+  this subset; with the rule on length waived it is +6.5 [-2.5, +19.0]. No test and no
+  correction were run on a subset. On the 100 pairs of the second version the differences
+  are -10.0, +3.0, -7.0 and -17.0. For Qwen3.5-122B the split is +2.0 [-11.0, +14.5] against
+  -24.0 [-41.0, -8.0], and for Qwen3.5-397B +6.0 [-8.5, +20.0] against -11.0 [-21.0, -2.0].
+- **Stale after this block:** "in most of them only the numeric values differ" read as
+  wrong values, and "the numeric values of the first state are converted wrongly" (RQ3 and
+  Discussion of the draft of 2026-12-13). Nothing is converted wrongly; fluents are left
+  out, most often under the version of the prompt that does not name them.
+- **Do NOT** write "the tools help no model on plan simulation under any reading": on the
+  subset above Gemini's interval is above zero. The registered statement (all 300 trials,
+  Holm over five tasks) is that no difference with the tools ahead is established. Do NOT
+  quote a subset figure as a result of a test. Do NOT pool or rank the models. Do NOT
+  replace a registered simulate figure with a recounted one.
+
+<!-- BEGIN GENERATED: HOSTED-SIMULATE-RECOUNTS (do not edit by hand; rerun the generator) -->
+*Generated by `tools/reanalysis/hosted_simulate_recounts.py`. Post hoc and descriptive (Omer, 2026-12-13); not registered. **No grade is changed: the registered figures stand** (the exact trace, and an answer over the cap on the visible answer is wrong). The registered grade is rebuilt from the stored answers and equals the exported grade on every trial; every cell's trial and right counts and every tool-right count equal the frozen outputs. "Rule waived" = the registered rule without the clause on the answer's length; nothing else is relaxed. "And `total-cost` ignored" also drops from the answer the fluents the answer key lacks (parking/p01; parking/p02; parking/p03; parking/p04; parking/p05). Intervals: 95% domain-cluster bootstrap; differences are tools minus no tools on the same problem and wording. No test and no Holm adjustment on a recounted grade. Each model is its own corpus; nothing is pooled or ranked.*
+
+#### Hosted simulate, rule on length waived: right answers per arm (of 300)
+
+| model | arm | right, registered | answers over the cap | of those, the exact trace | right, rule waived | right, rule waived and `total-cost` ignored |
+|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 211 (70.3 [56.0, 83.3]) | 66 | 47 | 258 (86.0 [73.7, 95.3]) | 273 (91.0 [84.0, 97.0]) |
+| GPT 6.2 Sol | tools | 198 (66.0 [53.7, 78.3]) | 50 | 44 | 242 (80.7 [70.7, 89.7]) | 253 (84.3 [76.3, 92.0]) |
+| Gemini 3.1 Pro | no tools | 194 (64.7 [51.3, 78.0]) | 80 | 46 | 240 (80.0 [67.0, 91.3]) | 253 (84.3 [73.3, 94.0]) |
+| Gemini 3.1 Pro | tools | 216 (72.0 [60.7, 83.3]) | 62 | 36 | 252 (84.0 [76.0, 91.3]) | 252 (84.0 [76.0, 91.3]) |
+| Claude Haiku 5.5 | no tools | 144 (48.0 [34.0, 62.7]) | 92 | 37 | 181 (60.3 [46.3, 74.3]) | 193 (64.3 [50.7, 78.0]) |
+| Claude Haiku 5.5 | tools | 144 (48.0 [34.3, 62.3]) | 61 | 28 | 172 (57.3 [45.7, 69.3]) | 172 (57.3 [45.7, 69.3]) |
+| Claude Sonnet 5.5 | no tools | 170 (56.7 [42.3, 70.3]) | 102 | 62 | 232 (77.3 [64.3, 88.7]) | 247 (82.3 [72.3, 91.3]) |
+| Claude Sonnet 5.5 | tools | 148 (49.3 [36.7, 62.7]) | 72 | 35 | 183 (61.0 [51.0, 71.3]) | 187 (62.3 [51.7, 73.0]) |
+| Qwen3.6-35B | no tools | 104 (34.7 [20.7, 49.7]) | 0 | 0 | 104 (34.7 [20.7, 49.7]) | 106 (35.3 [21.7, 50.0]) |
+| Qwen3.6-35B | tools | 73 (24.3 [14.0, 35.7]) | 0 | 0 | 73 (24.3 [14.0, 35.7]) | 74 (24.7 [14.7, 35.7]) |
+| Qwen3.6-27B | no tools | 122 (40.7 [25.0, 57.0]) | 0 | 0 | 122 (40.7 [25.0, 57.0]) | 129 (43.0 [28.0, 58.7]) |
+| Qwen3.6-27B | tools | 126 (42.0 [28.0, 56.0]) | 0 | 0 | 126 (42.0 [28.0, 56.0]) | 126 (42.0 [28.0, 56.0]) |
+| Qwen3.5-35B | no tools | 107 (35.7 [21.3, 50.7]) | 0 | 0 | 107 (35.7 [21.3, 50.7]) | 111 (37.0 [23.0, 51.7]) |
+| Qwen3.5-35B | tools | 72 (24.0 [15.3, 33.3]) | 0 | 0 | 72 (24.0 [15.3, 33.3]) | 72 (24.0 [15.3, 33.3]) |
+| Qwen3.5-122B | no tools | 97 (32.3 [18.3, 47.7]) | 0 | 0 | 97 (32.3 [18.3, 47.7]) | 101 (33.7 [20.0, 48.7]) |
+| Qwen3.5-122B | tools | 77 (25.7 [17.0, 34.3]) | 0 | 0 | 77 (25.7 [17.0, 34.3]) | 77 (25.7 [17.0, 34.3]) |
+| Qwen3.5-397B | no tools | 105 (35.0 [21.3, 50.0]) | 0 | 0 | 105 (35.0 [21.3, 50.0]) | 109 (36.3 [22.0, 51.7]) |
+| Qwen3.5-397B | tools | 106 (35.3 [24.0, 47.3]) | 0 | 0 | 106 (35.3 [24.0, 47.3]) | 106 (35.3 [24.0, 47.3]) |
+| Nemotron-3-Nano-30B | no tools | 7 (2.3 [0.7, 4.3]) | 0 | 0 | 7 (2.3 [0.7, 4.3]) | 7 (2.3 [0.7, 4.3]) |
+| Nemotron-3-Nano-30B | tools | 1 (0.3 [0.0, 1.0]) | 0 | 0 | 1 (0.3 [0.0, 1.0]) | 1 (0.3 [0.0, 1.0]) |
+
+#### Hosted simulate, rule on length waived: tools minus no tools (points)
+
+| model | pairs | registered | rule waived | rule waived and `total-cost` ignored |
+|---|---|---|---|---|
+| GPT 6.2 Sol | 300 | -4.3 [-9.0, +0.7] | -5.3 [-10.7, +0.0] | -6.7 [-11.0, -2.7] |
+| Gemini 3.1 Pro | 300 | +7.3 [-0.3, +18.0] | +4.0 [-5.0, +16.0] | -0.3 [-6.3, +6.3] |
+| Claude Haiku 5.5 | 300 | +0.0 [-7.3, +9.3] | -3.0 [-13.0, +7.7] | -7.0 [-15.0, +0.0] |
+| Claude Sonnet 5.5 | 300 | -7.3 [-15.0, +3.3] | -16.3 [-28.0, -3.0] | -20.0 [-28.7, -11.7] |
+| Qwen3.6-35B | 300 | -10.3 [-17.0, -3.7] | -10.3 [-17.0, -3.7] | -10.7 [-17.3, -4.0] |
+| Qwen3.6-27B | 300 | +1.3 [-12.0, +16.3] | +1.3 [-12.0, +16.3] | -1.0 [-12.3, +10.3] |
+| Qwen3.5-35B | 300 | -11.7 [-20.7, -3.3] | -11.7 [-20.7, -3.3] | -13.0 [-22.0, -4.7] |
+| Qwen3.5-122B | 300 | -6.7 [-20.0, +6.3] | -6.7 [-20.0, +6.3] | -8.0 [-20.7, +4.0] |
+| Qwen3.5-397B | 300 | +0.3 [-10.0, +9.7] | +0.3 [-10.0, +9.7] | -1.0 [-11.0, +8.7] |
+| Nemotron-3-Nano-30B | 300 | -2.0 [-3.7, -0.7] | -2.0 [-3.7, -0.7] | -2.0 [-3.7, -0.7] |
+
+#### Hosted simulate, rule on length waived: tool right and final answer wrong (tool arm)
+
+| model | tool right | answer wrong, registered | share, registered | answer wrong, rule waived | share, rule waived | answer wrong, rule waived and `total-cost` ignored | share |
+|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | 298 | 100 | 33.6 [20.9, 46.1] | 56 | 18.8 [9.7, 28.9] | 45 | 15.1 [7.5, 23.2] |
+| Gemini 3.1 Pro | 292 | 79 | 27.1 [15.5, 38.6] | 43 | 14.7 [7.4, 22.8] | 43 | 14.7 [7.4, 22.8] |
+| Claude Haiku 5.5 | 287 | 143 | 49.8 [35.1, 64.2] | 115 | 40.1 [28.2, 51.7] | 115 | 40.1 [28.2, 51.7] |
+| Claude Sonnet 5.5 | 296 | 148 | 50.0 [36.6, 63.1] | 113 | 38.2 [27.7, 48.3] | 109 | 36.8 [25.9, 47.6] |
+| Qwen3.6-35B | 259 | 199 | 76.8 [65.8, 86.7] | 199 | 76.8 [65.8, 86.7] | 199 | 76.8 [65.8, 86.7] |
+| Qwen3.6-27B | 293 | 167 | 57.0 [42.9, 71.3] | 167 | 57.0 [42.9, 71.3] | 167 | 57.0 [42.9, 71.3] |
+| Qwen3.5-35B | 257 | 198 | 77.0 [67.4, 86.1] | 198 | 77.0 [67.4, 86.1] | 198 | 77.0 [67.4, 86.1] |
+| Qwen3.5-122B | 290 | 213 | 73.4 [64.6, 82.5] | 213 | 73.4 [64.6, 82.5] | 213 | 73.4 [64.6, 82.5] |
+| Qwen3.5-397B | 294 | 188 | 63.9 [51.9, 75.5] | 188 | 63.9 [51.9, 75.5] | 188 | 63.9 [51.9, 75.5] |
+| Nemotron-3-Nano-30B | 80 | 79 | 98.8 [96.3, 100.0] | 79 | 98.8 [96.3, 100.0] | 79 | 98.8 [96.3, 100.0] |
+
+#### Hosted simulate: what differs when the first state differs in the numeric part (trials)
+
+Base: the answers that are not right under the registered grade and whose first state is not the answer key's ("initial state differs" of the block on how the answers end), and of those the ones whose first state has the key's predicates ("numeric only"). "Leaves out": the answer lacks numeric fluents that the key holds and nothing else differs in that state. "Adds": it holds fluents the key lacks and nothing else differs. A constant is a fluent with one value in every state of the key. "Right but for constants left out": a reading of the answer equals the key in full once the constants it never writes are dropped from the key; the two columns split these by the answer's length. The count of "leaves out" is followed by its split over the three versions of the prompt, in their order (version 1 names the numeric part; version 2 shows it only as an empty map in its example; version 3 names the numeric part).
+
+| model | arm | initial state differs | numeric only | leaves out (by version of the prompt) | of those, only constants | of those, no numeric value written | adds | of those, only fluents the key lacks | a value differs | leaves out and adds | right but for constants left out, within the cap | right but for constants left out, over the cap |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 27 | 27 | 12 (0 / 12 / 0) | 0 | 12 | 15 | 15 | 0 | 0 | 0 | 0 |
+| GPT 6.2 Sol | tools | 41 | 41 | 30 (0 / 30 / 0) | 0 | 30 | 11 | 11 | 0 | 0 | 0 | 0 |
+| Gemini 3.1 Pro | no tools | 14 | 14 | 1 (0 / 1 / 0) | 1 | 0 | 13 | 13 | 0 | 0 | 0 | 0 |
+| Gemini 3.1 Pro | tools | 12 | 11 | 11 (0 / 11 / 0) | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Claude Haiku 5.5 | no tools | 73 | 65 | 50 (6 / 30 / 14) | 50 | 0 | 12 | 12 | 0 | 3 | 30 | 8 |
+| Claude Haiku 5.5 | tools | 47 | 29 | 29 (5 / 18 / 6) | 25 | 4 | 0 | 0 | 0 | 0 | 19 | 2 |
+| Claude Sonnet 5.5 | no tools | 38 | 37 | 22 (2 / 16 / 4) | 22 | 0 | 15 | 15 | 0 | 0 | 10 | 8 |
+| Claude Sonnet 5.5 | tools | 74 | 53 | 44 (8 / 33 / 3) | 34 | 10 | 4 | 4 | 0 | 5 | 21 | 6 |
+| Qwen3.6-35B | no tools | 37 | 27 | 4 (0 / 3 / 1) | 4 | 0 | 10 | 10 | 0 | 13 | 2 | 0 |
+| Qwen3.6-35B | tools | 12 | 11 | 10 (0 / 10 / 0) | 10 | 0 | 1 | 1 | 0 | 0 | 8 | 0 |
+| Qwen3.6-27B | no tools | 54 | 54 | 2 (0 / 1 / 1) | 2 | 0 | 14 | 14 | 0 | 38 | 1 | 0 |
+| Qwen3.6-27B | tools | 1 | 1 | 1 (0 / 1 / 0) | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Qwen3.5-35B | no tools | 44 | 34 | 13 (3 / 5 / 5) | 13 | 0 | 11 | 11 | 0 | 10 | 5 | 0 |
+| Qwen3.5-35B | tools | 14 | 13 | 13 (0 / 11 / 2) | 11 | 2 | 0 | 0 | 0 | 0 | 8 | 0 |
+| Qwen3.5-122B | no tools | 88 | 84 | 24 (5 / 12 / 7) | 24 | 0 | 13 | 13 | 0 | 47 | 10 | 0 |
+| Qwen3.5-122B | tools | 3 | 2 | 2 (0 / 2 / 0) | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Qwen3.5-397B | no tools | 82 | 79 | 15 (1 / 5 / 9) | 15 | 0 | 6 | 6 | 0 | 58 | 7 | 0 |
+| Qwen3.5-397B | tools | 18 | 18 | 18 (0 / 18 / 0) | 0 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Nemotron-3-Nano-30B | no tools | 193 | 34 | 14 (8 / 0 / 6) | 10 | 1 | 0 | 0 | 9 | 11 | 0 | 0 |
+| Nemotron-3-Nano-30B | tools | 4 | 0 | 0 (0 / 0 / 0) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+#### Hosted simulate: by whether the version of the prompt names the numeric part (right answers, and tools minus no tools in points)
+
+The same trials and the same grades, split by the version of the prompt. A subset of the registered trials, not a registered contrast.
+
+| model | versions of the prompt | pairs | right, no tools / tools | difference, registered | right with the rule waived, no tools / tools | difference, rule waived |
+|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | names the numeric part | 200 | 145 / 142 | -1.5 [-3.0, +0.0] | 178 / 177 | -0.5 [-1.5, +0.0] |
+| GPT 6.2 Sol | does not | 100 | 66 / 56 | -10.0 [-24.0, +4.0] | 80 / 65 | -15.0 [-31.0, +1.0] |
+| Gemini 3.1 Pro | names the numeric part | 200 | 127 / 146 | +9.5 [+2.0, +21.0] | 159 / 172 | +6.5 [-2.5, +19.0] |
+| Gemini 3.1 Pro | does not | 100 | 67 / 70 | +3.0 [-7.0, +13.0] | 81 / 80 | -1.0 [-13.0, +12.0] |
+| Claude Haiku 5.5 | names the numeric part | 200 | 101 / 108 | +3.5 [-5.0, +14.5] | 128 / 133 | +2.5 [-8.5, +14.5] |
+| Claude Haiku 5.5 | does not | 100 | 43 / 36 | -7.0 [-16.0, +1.0] | 53 / 39 | -14.0 [-25.0, -3.0] |
+| Claude Sonnet 5.5 | names the numeric part | 200 | 117 / 112 | -2.5 [-9.5, +6.0] | 160 / 139 | -10.5 [-20.0, +0.0] |
+| Claude Sonnet 5.5 | does not | 100 | 53 / 36 | -17.0 [-31.0, +0.0] | 72 / 44 | -28.0 [-47.0, -8.0] |
+| Qwen3.6-35B | names the numeric part | 200 | 68 / 47 | -10.5 [-19.5, -2.0] | 68 / 47 | -10.5 [-19.5, -2.0] |
+| Qwen3.6-35B | does not | 100 | 36 / 26 | -10.0 [-20.0, -1.0] | 36 / 26 | -10.0 [-20.0, -1.0] |
+| Qwen3.6-27B | names the numeric part | 200 | 80 / 85 | +2.5 [-11.0, +18.0] | 80 / 85 | +2.5 [-11.0, +18.0] |
+| Qwen3.6-27B | does not | 100 | 42 / 41 | -1.0 [-16.0, +15.0] | 42 / 41 | -1.0 [-16.0, +15.0] |
+| Qwen3.5-35B | names the numeric part | 200 | 71 / 49 | -11.0 [-20.5, -2.5] | 71 / 49 | -11.0 [-20.5, -2.5] |
+| Qwen3.5-35B | does not | 100 | 36 / 23 | -13.0 [-25.0, -1.0] | 36 / 23 | -13.0 [-25.0, -1.0] |
+| Qwen3.5-122B | names the numeric part | 200 | 65 / 69 | +2.0 [-11.0, +14.5] | 65 / 69 | +2.0 [-11.0, +14.5] |
+| Qwen3.5-122B | does not | 100 | 32 / 8 | -24.0 [-41.0, -8.0] | 32 / 8 | -24.0 [-41.0, -8.0] |
+| Qwen3.5-397B | names the numeric part | 200 | 72 / 84 | +6.0 [-8.5, +20.0] | 72 / 84 | +6.0 [-8.5, +20.0] |
+| Qwen3.5-397B | does not | 100 | 33 / 22 | -11.0 [-21.0, -2.0] | 33 / 22 | -11.0 [-21.0, -2.0] |
+| Nemotron-3-Nano-30B | names the numeric part | 200 | 7 / 1 | -3.0 [-5.5, -1.0] | 7 / 1 | -3.0 [-5.5, -1.0] |
+| Nemotron-3-Nano-30B | does not | 100 | 0 / 0 | +0.0 [+0.0, +0.0] | 0 / 0 | +0.0 [+0.0, +0.0] |
+
+#### Hosted simulate: the fluents left out most often (name: answers)
+
+| model | arm | fluents left out, by name |
+|---|---|---|
+| GPT 6.2 Sol | no tools | `x`: 5, `y`: 5, `battery-level`: 4, `battery-level-full`: 4, `capacity`: 4, `distance`: 4, `fast-burn`: 4, `fuel`: 4 |
+| GPT 6.2 Sol | tools | `x`: 15, `y`: 15, `max_int`: 9, `max_x`: 9, `max_y`: 9, `min_x`: 9, `min_y`: 9, `current_load`: 6 |
+| Gemini 3.1 Pro | no tools | `xl`: 1, `yl`: 1, `zl`: 1 |
+| Gemini 3.1 Pro | tools | `x`: 7, `y`: 6, `battery-level`: 4, `battery-level-full`: 4, `max_x`: 4, `max_y`: 4, `max_z`: 4, `min_x`: 4 |
+| Claude Haiku 5.5 | no tools | `max_x`: 19, `max_y`: 19, `min_x`: 19, `min_y`: 19, `xl`: 15, `yl`: 15, `zl`: 15, `max_z`: 14 |
+| Claude Haiku 5.5 | tools | `max_x`: 10, `max_y`: 10, `min_x`: 10, `min_y`: 10, `max_z`: 8, `min_z`: 8, `xl`: 8, `yl`: 8 |
+| Claude Sonnet 5.5 | no tools | `xl`: 11, `yl`: 11, `zl`: 11, `max_x`: 10, `max_y`: 10, `max_z`: 10, `min_x`: 10, `min_y`: 10 |
+| Claude Sonnet 5.5 | tools | `max_x`: 15, `max_y`: 15, `min_x`: 15, `min_y`: 15, `max_int`: 11, `max_z`: 10, `min_z`: 10, `x`: 10 |
+| Qwen3.6-35B | no tools | `battery-level-full`: 3, `max_x`: 3, `max_y`: 3, `max_z`: 3, `min_x`: 3, `min_y`: 3, `min_z`: 3, `xl`: 3 |
+| Qwen3.6-35B | tools | `max_x`: 5, `max_y`: 5, `min_x`: 5, `min_y`: 5, `distance`: 3, `capacity`: 2, `fast-burn`: 2, `slow-burn`: 2 |
+| Qwen3.6-27B | no tools | `capacity`: 1, `distance`: 1, `fast-burn`: 1, `load_limit`: 1, `slow-burn`: 1, `zoom-limit`: 1 |
+| Qwen3.6-27B | tools | `battery-level-full`: 1, `max_x`: 1, `max_y`: 1, `max_z`: 1, `min_x`: 1, `min_y`: 1, `min_z`: 1, `xl`: 1 |
+| Qwen3.5-35B | no tools | `xl`: 7, `yl`: 7, `zl`: 7, `battery-level-full`: 6, `max_x`: 6, `max_y`: 6, `max_z`: 6, `min_x`: 6 |
+| Qwen3.5-35B | tools | `max_x`: 8, `max_y`: 8, `min_x`: 8, `min_y`: 8, `capacity`: 3, `distance`: 3, `fast-burn`: 3, `slow-burn`: 3 |
+| Qwen3.5-122B | no tools | `distance`: 9, `weight`: 9, `xl`: 6, `yl`: 6, `zl`: 6, `load_limit`: 4, `battery-level-full`: 2, `capacity`: 1 |
+| Qwen3.5-122B | tools | `current_load`: 1, `fuel-cost`: 1, `load_limit`: 1, `max_x`: 1, `max_y`: 1, `min_x`: 1, `min_y`: 1, `weight`: 1 |
+| Qwen3.5-397B | no tools | `battery-level-full`: 8, `max_x`: 8, `max_y`: 8, `max_z`: 8, `min_x`: 8, `min_y`: 8, `min_z`: 8, `xl`: 8 |
+| Qwen3.5-397B | tools | `x`: 11, `y`: 9, `capacity`: 5, `distance`: 5, `fast-burn`: 5, `fuel`: 5, `onboard`: 5, `slow-burn`: 5 |
+| Nemotron-3-Nano-30B | no tools | `weight`: 7, `x`: 3, `y`: 3, `distance`: 2, `xl`: 2, `yl`: 2, `zl`: 2, `capacity`: 1 |
+| Nemotron-3-Nano-30B | tools | – |
+<!-- END GENERATED: HOSTED-SIMULATE-RECOUNTS -->
 
 ## Hosted runs, RQ2: the classes of tool choice, by what was called and by grade — ten models (added 2026-12-13; post hoc, descriptive, not registered; in tex with the RQ2 paragraphs, branch `paper/rq2-approved`)
 
