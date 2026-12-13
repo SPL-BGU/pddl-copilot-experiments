@@ -3224,3 +3224,11 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Sent to the supplement by the drafts:** the IPC 2026 counts without the set whose files carry a solution (three numbers per model in respective order break the number rule); the ladder of output limits; the time per trial.
 - **Left out on the standing rules:** the renamed-domain runs of earlier models and "a single sentence decides whether it is called" (both rest on local models).
 
+## 2026-12-13 — Token Consumption approved and in the tex (Omer)
+
+- **Omer:** "Token consumption is well written, no comments." The six paragraphs of the working doc go into `paper/main.tex` and `paper/main_with_notes.tex` word for word (branch `paper/token-consumption`).
+- **What the section holds:** what is counted; more tokens with tools for every model on every task (1.97 to 9.65 times for the nine models; the input 6.7 to 26.8 times); thinking and generated tokens; an example price of five to one; the recount under smaller limits on the output; IPC 2026 and PlanBench.
+- **The note on the output cap** that stood under the bullets is folded into the fifth paragraph. Its other items (the median thinking tokens on Mystery Blocksworld, the time per trial, the full ladder of limits) go to the supplement.
+- **For the supplement, still to add:** a table of the recount under every limit. The supplement source has the token table and the 4,096 figures only.
+- **Pages:** `main.tex` compiles to 15 pages with the forced page breaks (16 before).
+

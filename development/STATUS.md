@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-13 (RQ1, RQ2 and RQ3 are approved and in the tex, with their bulleted lists turned into prose; Token Consumption is next). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-13 (RQ1, RQ2 and RQ3 are approved and in the tex, with their bulleted lists turned into prose; Token Consumption is approved and in the tex; Discussion, Scope of the Claims and Conclusion are drafted in the doc). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -77,11 +77,14 @@ his advisors. The paper is also Omer's thesis.
   the tex. Left as they are: the layout of the RQ2 page until the last sections are written,
   and GPT's count on problem checking (64 valid problems rejected, 3 invalid accepted and 1
   answer with no verdict make its 68 wrong answers; the new table shows it).
-- **First drafts of the four sections left are in the working doc (2026-12-13):** Token
-  Consumption, Discussion, Scope of the Claims and Conclusion, in the tab "Drafts: Token
-  Consumption to Conclusion", written under the rules of the finished sections for Omer to
-  sweep. They are still bullets in the tex until he approves.
-- **Still bullets:** Token Consumption, Discussion, Scope of the Claims, Conclusion
+- **Token Consumption is in the tex (branch `paper/token-consumption`):** six paragraphs,
+  approved by Omer on 2026-12-13 with no comment. The note on the output cap is folded into
+  its fifth paragraph. For the supplement: the recount under every limit (the supplement
+  source has the 4,096 figures only), the time per trial, the median thinking tokens.
+- **First drafts of Discussion, Scope of the Claims and Conclusion are in the working doc**
+  (tab "Drafts: Token Consumption to Conclusion"), written under the rules of the finished
+  sections. They wait for Omer and are still bullets in the tex.
+- **Still bullets:** Discussion, Scope of the Claims, Conclusion
   (4 sections). The PlanBench and IPC 2026 bullets for them are in `main_with_notes.tex`.
 - **Next:** Token Consumption.
 
