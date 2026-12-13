@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-12, end of day (RQ1 is paragraphs and approved; RQ2 is next). "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-13 (RQ1 and RQ2 are approved and in the tex; RQ3 is next). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -20,6 +20,26 @@ his advisors. The paper is also Omer's thesis.
   into `main.tex` when he says it is done (`handoff_paper_paragraphs.md`).
 - **The paper asks three questions.** RQ1: do the tools help? RQ2: does the model pick
   the right tool? RQ3: does it use what the tool returns?
+
+## State on 2026-12-13: RQ2 is approved; RQ3 is next
+
+- **RQ2** is in `paper/main.tex` (branch `paper/rq2-approved`), approved by Omer paragraph
+  by paragraph in the working doc. It was revised after a review he received: the two kinds
+  of miss on plan generation, what a trial with no call costs, extra calls counted as
+  "called" minus "alone" with the tools named, and the PlanBench and IPC 2026 counts in
+  place of "varies in the same way".
+- **Layout (Omer):** the models are told apart by short lists with the names in bold, in
+  the doc and in the tex.
+- **Nemotron-3-Nano-30B** has one pointer sentence in RQ2 and no figure there (Omer).
+- **The new counts are post hoc** and are in `NUMBERS.md`, block "Hosted runs, RQ2: the
+  classes of tool choice, by what was called and by grade", from
+  `tools/reanalysis/hosted_rq2_classes.py`, which reproduces the frozen class counts and
+  right counts of every cell or halts.
+- **Caption of Table `tab:frontier`:** one clause added on why, on solve, the trials with a
+  right tool result can outnumber the trials that called the task's tool.
+- **Still bullets:** RQ3, Token Consumption, PlanBench, IPC 2026, Discussion, Scope of the
+  Claims, Conclusion (7 sections).
+- **Next:** RQ3, with a paragraph plan first.
 
 ## State on 2026-12-12, end of day: RQ1 is approved; RQ2 is next
 

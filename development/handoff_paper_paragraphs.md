@@ -1,41 +1,27 @@
 # Handoff: turning the paper's outline bullets into paragraphs
 
-**Rewritten at the end of 2026-12-12 for a fresh session.** Paper deadline: 2026-12-14
+**Rewritten at the end of 2026-12-12 for a fresh session; state updated 2026-12-13.** Paper deadline: 2026-12-14
 (ICAPS 2027, UTC-12). Read this file, then `STATUS.md`, then open the working doc.
 
 ## Where things stand
 
 - **Written and approved, in `paper/main.tex` and on Overleaf:** the abstract, the
-  Introduction, Background and Related Work, Experimental Setup, and **RQ1** (eight
-  paragraphs; Omer approved each one in the working doc on 2026-12-12 with a checkmark
-  comment on its heading, and his note at the top of the subsection is removed).
-- **Still bullets, 8 sections:** RQ2 6, RQ3 22, Token Consumption 14, PlanBench 20,
-  IPC 2026 18, Discussion 12, Scope of the Claims 19, Conclusion 9.
-- **RQ2 was revised on 2026-12-13 after a review Omer received** (laid in the tab as five
-  open suggestions, one per paragraph, each with a note on the review point it answers; the
-  draft itself is unchanged until Omer accepts them on their cards). The new
-  counts are post hoc, from the trial logs joined with the registered per-trial grades
-  (`results/hosted-logs/token_consumption_*/frozen_grades_*.json`); scripts and output in
-  `results/hosted-logs/rq2_review_checks_2026-12-13/` (local, git-ignored). They reproduce the
-  frozen class counts and the registered totals. **They are not in `NUMBERS.md`: add a block
-  before RQ2 goes into the tex.** Open with Omer: a Nemotron sentence in RQ2 (the reviewer asks,
-  his rule says RQ1 only); a clause in the two table captions on why, on solve, "tool right"
-  can exceed "called" (the numeric planner solves classical domains).
-- **RQ2 is a first draft in the working doc, tab "Results: RQ2"** (tab `0ab7dcd9-f704`,
-  body `42030c5c-c78d`): five paragraphs, 640 words, written to the plan below, which Omer
-  approved on 2026-12-12. Omer has not revised it. It is NOT in `main.tex`. Next: read his
-  comments in that tab, revise with him, and sync when every heading has his checkmark.
-  Two counts in paragraph 2 come from the frozen output and are not in `NUMBERS.md` (on plan
-  validation Qwen3.6-35B and Qwen3.5-35B each have one trial that called only another tool:
-  2,649 of 2,650 and 2,636 of 2,637 trials with a call; files
-  `results/hosted-logs/analysis_2026-12-04_runB/` and `analysis_2026-12-05_open_6/`, key
-  `tool_choice`). Add them to `NUMBERS.md` before the paragraph goes into the tex. Then RQ3 and the rest in the
-  order of the tex, each with a plan first.
-- **Length (Omer, 2026-12-12):** drafts may run long. He and his advisors decide later
-  what is shortened or moved to the supplement. Do not cut for length. He does shorten a
-  paragraph himself when its numbers repeat a table (see the Nemotron paragraph).
-- **Git:** `main` at the merge of the pull request "RQ1 approved", equal to Overleaf. No
-  PR is open and no worktree is left.
+  Introduction, Background and Related Work, Experimental Setup, **RQ1** (eight paragraphs,
+  approved 2026-12-12) and **RQ2** (approved 2026-12-13; branch `paper/rq2-approved`).
+- **Still bullets, 7 sections:** RQ3 22, Token Consumption 14, PlanBench 20, IPC 2026 18,
+  Discussion 12, Scope of the Claims 19, Conclusion 9.
+- **RQ2, how it ended (2026-12-13).** The first draft was revised after a review Omer
+  received, laid as suggestions in the tab "Results: RQ2" (tab `0ab7dcd9-f704`, body
+  `42030c5c-c78d`), and accepted by him card by card. He asked for the models to be told
+  apart by bullets and bold, so the tex has short itemized lists with bold labels. The cost
+  of an extra call is its own paragraph and opens with the claim (his comment). Nemotron has
+  one pointer sentence. The post hoc counts are in `NUMBERS.md`, block "Hosted runs, RQ2: the
+  classes of tool choice, by what was called and by grade" (`tools/reanalysis/hosted_rq2_classes.py`).
+  The caption of Table `tab:frontier` has one new clause on solve.
+- **How Omer wants changes to an existing draft (2026-12-13):** as suggestions in the doc
+  first (`"suggest":true`), not written in. An in-page link works only inside its own tab,
+  so each Results tab carries its own copies of the tables it cites.
+- **Next: RQ3.** Give a paragraph plan first and wait for his approval.
 
 ## The RQ2 plan, approved by Omer on 2026-12-12 (about 490 words, five paragraphs)
 
