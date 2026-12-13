@@ -3247,3 +3247,13 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Raised with Omer and still his to decide:** no sentence on Nemotron-3-Nano-30B in these sections; the last sentence of the Conclusion (the bullet marked "optionally"); the IPC 2026 counts without the set that carries a solution are sent to the supplement.
 - **Length:** in submission settings `main.tex` is 14 pages, 12 before the references (the limit is 8).
 
+## 2026-12-13 — Three reviews of the full draft, and two recounts of simulate (Omer)
+
+- **Asked by Omer:** combine two reviews of the full draft with a third, independent one, and settle one review and one revision plan. Result: `icaps_review_consolidated_2026-12-13.md`; the third review is `reference/icaps_review_third_2026-12-13.md`. All three score the draft -1 and none asks for a new run.
+- **Five "table errors" of the two supplied reviews are misreadings of the PDF** (the Sonnet columns of Table 6, raw LaTeX, the Table 5 columns, signs in Table 3, two spellings). The third review recomputed every table against the prose and found no wrong figure.
+- **Omer: "run the two recounts you recommend."** Done as `tools/reanalysis/hosted_simulate_recounts.py`, block "Hosted simulate, two recounts" of `NUMBERS.md` (pull request 196, branch `analysis/simulate-recounts`). Post hoc; the registered figures stand.
+- **Recount 1, the rule on length waived:** no model has the tools ahead, and each frontier difference moves toward the arm without tools (GPT -5.3, Gemini +4.0, Haiku -3.0, Sonnet -16.3 [-28.0, -3.0]). The share of right simulator results that are lost falls from 27.1 to 50.0% to 14.7 to 40.1% for the frontier models.
+- **Recount 2, the first state:** no frontier or Qwen answer changes a numeric value there. The answers leave numeric fluents out, or add `total-cost` on parking. The sentences of RQ3 and the Discussion that speak of values "converted wrongly" do not hold as written.
+- **Found on the way:** the second of the three versions of the simulate prompt does not name the numeric part, and the omissions cluster there (all of GPT's and Gemini's). On the two versions that name it, Gemini's interval is above zero (+9.5 [+2.0, +21.0], a subset with no test). So "the tools help no model on plan simulation" holds as the registered statement and not under every reading.
+- **Still Omer's to decide:** the wording of the corrected sentences, whether the prompt versions get a sentence in Scope of the Claims, and D1 to D6 of the consolidated review.
+

@@ -18,6 +18,35 @@ Answer in the `> ANSWER:` lines where a decision is yours.
 
 ---
 
+## 0. Update, 2026-12-13 evening: the two recounts are run
+
+Omer asked for items 3 and 4. Both are now in `NUMBERS.md`, block "Hosted simulate, two
+recounts", from `tools/reanalysis/hosted_simulate_recounts.py` (pull request 196). The
+script reproduces every registered count or halts. Where this section and F1 or F3 below
+differ, this section is right: F1 and F3 were quick counts.
+
+- **Item 3, the rule on length waived.** No model has the tools ahead. Tools minus no
+  tools: GPT -5.3 [-10.7, +0.0], Gemini +4.0 [-5.0, +16.0], Haiku -3.0 [-13.0, +7.7],
+  Sonnet -16.3 [-28.0, -3.0]. Right simulator results that are lost: GPT 18.8%, Gemini
+  14.7%, Haiku 40.1%, Sonnet 38.2% (registered 33.6, 27.1, 49.8, 50.0).
+- **Item 4, the first state.** No frontier or Qwen answer changes a numeric value in the
+  first state. The answers leave fluents out or add `total-cost` on parking. GPT and Gemini
+  leave out the whole numeric part; Haiku and Sonnet mostly leave out constants.
+- **New, and it matters.** The second of the three versions of the simulate prompt does not
+  name the numeric part. Every such answer of GPT and Gemini is under that version, and
+  most of Haiku's and Sonnet's. It hits the arm with tools harder for GPT (30 answers
+  against 12) and Sonnet (33 against 16).
+- **A limit on the headline.** On the two versions that name the numeric part, Gemini's
+  interval is above zero: +9.5 [+2.0, +21.0], a subset of 200 pairs with no test. The
+  other three frontier intervals include zero (GPT -1.5, Haiku +3.5, Sonnet -2.5). "The
+  tools help no model on plan simulation" holds as the registered statement over all 300
+  trials. It should not be written as true under every reading.
+- **What this asks of the paper** (wording is Omer's): correct the two sentences on values
+  "converted wrongly" (RQ3, Discussion); one sentence in Scope of the Claims on the prompt
+  version; the waived figures beside the registered ones in RQ3.
+
+---
+
 ## 1. Bottom line
 
 - **All three reviews give the same score: -1 (weak reject), close to borderline.** All
