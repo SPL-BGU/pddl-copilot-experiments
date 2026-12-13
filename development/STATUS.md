@@ -54,14 +54,17 @@ his advisors. The paper is also Omer's thesis.
   the tables. Both copies of the paper carry them.
 - **Layout fix:** `\outlineflush` now resets the column height after its `\clearpage`. Without
   it LaTeX printed the first column of the RQ2 page stretched over a third of its height.
-- **RQ3** is in the tex (branch `paper/rq3-and-number-layout`), five paragraphs approved by
+- **RQ3** is in the tex and on Overleaf (pull request 190, merged), five paragraphs approved by
   Omer on 2026-12-13, with the IPC 2026 material on plans lost after a valid planner result.
 - **How numbers are laid out (Omer's comments and an independent reader, 2026-12-13):** a
   number stands beside its model's name; no list of numbers "in respective order" longer than
   two; one range per sentence; no with-tools range beside a without-tools range; the exact
   counts stay in the tables. Applied to RQ1, RQ2 and RQ3 through suggestions he accepted.
 - **Open, on Omer's condition for the lists:** whether the bulleted lists in RQ1 to RQ3 read
-  as too structured for ICAPS. A reviewer reading by a subagent was asked for on 2026-12-13.
+  as too structured for ICAPS. A subagent read the PDF as an ICAPS reviewer on 2026-12-13:
+  acceptable with changes; RQ1 fine; RQ2 and the middle of RQ3 too list-heavy; a table for the
+  grids and sentences for the two-item lists (the list of recommendations is at the top of
+  `handoff_paper_paragraphs.md`).
   The reading by the gateway's reviewer model could not run that day: the gateway answered
   403 to every request. Omer decides after seeing the PDF.
 - **Still bullets:** Token Consumption, Discussion, Scope of the Claims, Conclusion

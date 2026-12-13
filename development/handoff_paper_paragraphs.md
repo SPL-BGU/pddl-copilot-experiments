@@ -3,11 +3,81 @@
 **Rewritten at the end of 2026-12-12 for a fresh session; state updated 2026-12-13.** Paper deadline: 2026-12-14
 (ICAPS 2027, UTC-12). Read this file, then `STATUS.md`, then open the working doc.
 
+## Start here (written 2026-12-13 for the next session)
+
+Omer continues in a fresh session with two jobs: **refine the finished sections** and
+**write the next ones**. Everything below this block is still valid; this block is the
+short version.
+
+**State.** In `paper/main.tex` and on Overleaf, approved: abstract, Introduction, Background,
+Experimental Setup, RQ1, RQ2, RQ3 (pull request 190, merged 2026-12-13; Overleaf equals
+`main`). Still bullets in `main.tex`: Token Consumption, Discussion, Scope of the Claims,
+Conclusion. The PlanBench and IPC 2026 sections are gone from `main.tex`; their bullets are
+in `main_with_notes.tex` between NOTES-ONLY markers and feed the four sections left.
+
+**Job 1: the lists in RQ1 to RQ3 (open decision of Omer).** He approved the bulleted layout
+on the condition that a reviewer's reading finds it not "too structured", and after seeing
+the PDF. A subagent read the PDF as an ICAPS reviewer on 2026-12-13. Verdict: acceptable with
+changes; RQ1 fine; RQ2 (about 65% lists, 8 lists) and the middle of RQ3 read like a lab
+report; it would mark clarity down, not change its vote. The gateway's reviewer model could
+not be asked that day (403 on every request, the model list included); Omer may refresh the
+access and ask again (skill `paper-review`, with a `--focus` that says the lists are
+finished text). Its recommendation per list, to lay as suggestions in the doc if Omer agrees:
+
+| List (first words) | Recommendation |
+|---|---|
+| RQ1 "GPT rejects 81 valid domains" | a 4 by 4 table (frontier model by valid/invalid domains and problems), in the supplement if space is short; one sentence with the GPT case stays |
+| RQ1 "Qwen3.5-397B and Qwen3.6-27B call the planner" (PlanBench) | two short paragraphs, no nesting; "lower by 4.3 to 7.0 percentage points" and the supplement table for the rest |
+| RQ2 "Domain checking, problem checking..." / "Plan generation." | sentences (two items are no list) |
+| RQ2 "The numeric planner on a classical domain." / "No planner." | sentences with "first" and "second" |
+| RQ2 "GPT, Qwen3.5-122B and Qwen3.6-27B call a tool" and "Gemini, Haiku and Sonnet lose almost nothing" | one table: nine models; plan generation, no call of 300 and valid plans among those; plan-validation counts stay as single-model sentences |
+| RQ2 "Haiku adds a call in 186 of 600" | two sentences; the Gemini note belongs in the caption of Table `tab:frontier` |
+| RQ2 "The frontier models call the right planner with another tool" | one sentence plus the table |
+| RQ2 "Qwen3.6-35B: wrong in 28 of 160" | table (five Qwen models; with another tool and with no other tool, wrong and trials); can be two more columns of the table above |
+| RQ2 "PlanBench." / "IPC 2026." | two paragraphs with run-in bold headings |
+| RQ3 "Verdicts." / "Plans." / "Sequences of states." | keep as three paragraphs with run-in headings, no bullets |
+| RQ3 "GPT, Gemini, Haiku and Sonnet lose 27.1-50.0%" | two or three sentences; it repeats Table `tab:lost-traces` |
+| RQ3 "Every state right, and the answer complete" | keep as the one list (kinds of outcome) |
+| RQ3 "GPT loses almost none: 0 of 4" (IPC 2026) | sentences plus a supplement table (model by plan-length bin) |
+
+Other points of form from the same reading: no nested lists; one style of bold label; drop
+"are as follows" and "the list below gives"; state a denominator once per paragraph; the
+text says "plan generation" and "sequence of states" while the tables say `solve`, "trace"
+and "oracle"; the Nemotron pointer is repeated in RQ2 and RQ3; the RQ2 opening explains two
+table columns that the caption already explains. It estimates that the lists cost three
+quarters of a column to one column against prose, and that the finished part with Tables 3
+to 6 already fills about nine pages.
+
+**Small gaps found on 2026-12-13, not fixed yet.** (1) The RQ2 list on whether models call
+covers eight of nine models: Qwen3.5-397B makes no call in 2 trials, both on plan simulation
+(`NUMBERS.md`, "Tool choice and use of the tool's result"). (2) GPT's error counts on problem
+checking in RQ1 add to 67 while 88.7% implies 68 wrong answers; check the verdict-errors
+table of `NUMBERS.md` for a trial with no verdict before a reviewer asks. (3) Table
+`tab:lost-traces` says "over the cap" and "cap or no room"; the RQ3 text now says "complete
+and longer than the cap" and "cut off, or no room left". Omer was offered a rename of the
+two headers and has not answered. (4) The tab "Paper so far" is behind the tex for RQ1 to
+RQ3 (a note at its end says so); refresh it once the lists are settled.
+
+**Job 2: the next sections,** in this order: Token Consumption, Scope of the Claims,
+Discussion, Conclusion. For each: read its bullets in `main.tex` and the matching PlanBench
+and IPC 2026 bullets in `main_with_notes.tex`; give Omer a paragraph plan or, if he asks, a
+draft in a new tab; follow the number rules below and the reviewer's advice on form (lead
+sentence, few lists, a table for a grid).
+
+**How Omer works with the doc (confirmed again on 2026-12-13).** Changes to a draft go in as
+suggestions (`"suggest":true`), one card per paragraph or list; he accepts on the card. A
+comment sent to Claude arrives as its own turn: answer in that thread, one line in chat. He
+merges some pull requests himself; otherwise ask "merge?" for each one. After a merge, check
+that the Overleaf sync ran and that Overleaf equals `main` for `main.tex`,
+`main_with_notes.tex` and `refs.bib`. Look at the rendered PDF page of every section brought
+into the tex. A compiled preview can be sent to him with SendUserFile from
+`results/paper-preview/`.
+
 ## Where things stand
 
 - **Written and approved, in `paper/main.tex` and on Overleaf:** the abstract, the
   Introduction, Background and Related Work, Experimental Setup, **RQ1** (eight paragraphs,
-  approved 2026-12-12) and **RQ2** (approved 2026-12-13; branch `paper/rq2-approved`).
+  approved 2026-12-12), **RQ2** and **RQ3** (both approved 2026-12-13; pull requests 186 and 190).
 - **Still bullets, 4 sections in `main.tex`:** Token Consumption 14, Discussion 12,
   Scope of the Claims 19, Conclusion 9. The bullets of PlanBench (20) and IPC 2026 (18) are
   in `main_with_notes.tex` only (see "Structure" below).
@@ -56,8 +126,8 @@
   height. A bare `\\clearpage` before a subsection left the first column of the next page with
   about a third of its height, and the text was printed stretched. Look at the rendered page
   of a section after bringing it into the tex.
-- **RQ3 is written and approved (2026-12-13)** and is in both tex files (branch
-  `paper/rq3-and-number-layout`). Its tab is "Results: RQ3" (tab `6df73b54-8a48`, body
+- **RQ3 is written and approved (2026-12-13)** and is in both tex files (pull request
+  190, merged). Its tab is "Results: RQ3" (tab `6df73b54-8a48`, body
   `78718d85-6595`). Omer asked for the draft directly, with no separate plan step.
 - **Rules for laying out numbers, to follow in every section from now on** (Omer's comments
   on RQ2 and RQ3 and an independent reader's sweep, 2026-12-13): a number beside its model's
