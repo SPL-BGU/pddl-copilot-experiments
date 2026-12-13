@@ -424,3 +424,17 @@ Same rule as the nt-ster scripts above: **do not repair them.**
 | `results/planbench/wt-anthropic-20260801/README.md` | `development/planbench/planbench_wt_results_20260803.md` | part of the committed data archive; the archive is left exactly as published |
 | everything already under `archive/` and `reference/`, including the files moved in this wave | bare names and pre-move paths | tier rule: moving a file in is fine, rewriting its body is not |
 
+## 2026-12-13: the 8-page text becomes the paper (Omer)
+
+| old path | new path |
+|---|---|
+| `paper/main_8page.tex` | `paper/main_with_notes.tex` (with its comments and note macros) and `paper/main.tex` (the same text without them) |
+| `paper/main.tex` (the long text) | `paper/main_long.tex` |
+| `paper/main_with_notes.tex` (the long text with notes) | `paper/main_long_with_notes.tex` |
+
+In every log entry, handoff, review and script written before this date, `paper/main.tex`
+means the long text and `main_8page.tex` the 8-page text. Scripts that name `paper/main.tex`
+in a docstring were left as they are (`tools/reanalysis/rq1_tex.py` is part of a hashed
+package); the code paths that read the long text's tables were moved to `main_long.tex`
+(`hosted_compact_table_tex.py`, the copy markers of `supplement.tex`, four tests).
+

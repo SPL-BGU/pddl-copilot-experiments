@@ -14,7 +14,7 @@ This directory holds the paper.
 - **Structure:** the paper asks three questions: do the tools help (RQ1), does the model
   pick the right tool (RQ2), does it use what the tool returns (RQ3). The Results answer
   them in that order.
-- **Two files since 2026-12-13:** `main.tex` is the paper, with no comments, TODO marks or note macros in its finished sections (the title, the abstract, Introduction to RQ2 on that date). `main_with_notes.tex` is the same paper with all of them kept, the notes of Omer and his colleagues included. A finished section goes into both: clean into `main.tex`, and with its comments into `main_with_notes.tex`. Both are on Overleaf.
+- **The paper is the 8-page text since 2026-12-13 (Omer):** `main.tex` is the paper, with no comments, TODO marks or note macros. `main_with_notes.tex` is the same text with all of them kept, the notes of Omer and his colleagues included. A change goes into both. The long text that was `main.tex` until that day is the legacy pair `main_long.tex` and `main_long_with_notes.tex`; the lines below that describe outline mode and the supplement's raw material are about it. All are on Overleaf.
 - **Outline mode (2026-12-01):** `main.tex` holds a bullet list per section for Omer to write; the prose draft that stood there is in `draft_prose_2026-12-01.tex` (not compiled, not on Overleaf).
 - **`supplement_source.tex`:** raw material for the supplement. It holds the text that
   left `main.tex` on 2026-11-25, word for word: the Supporting Analyses section, the
@@ -63,6 +63,9 @@ This directory holds the paper.
 paper/
   README.md               # this file
   main.tex                # THE manuscript. Edit this file. Never replace it with a template.
+  main_with_notes.tex     # the same text with comments and note macros; keep it equal to main.tex
+  main_long.tex           # legacy: the long text (main.tex until 2026-12-13); source of generated tables
+  main_long_with_notes.tex  # legacy: the long text with the colleagues' notes
   supplement_source.tex   # raw material for the supplement; not compiled
   supplement.tex          # the supplementary PDF's source; compiles on its own (latexmk -pdf supplement.tex)
   refs.bib                # bibliography
@@ -77,7 +80,7 @@ over `main.tex`.** That would overwrite the manuscript.
 
 ## What syncs to Overleaf
 
-Only `main.tex`, `refs.bib`, `aaai2027.sty`, `aaai2027.bst` and `figures/*.pdf`. Nothing
+`main.tex`, `main_with_notes.tex`, `supplement.tex`, `main_long.tex`, `main_long_with_notes.tex`, `refs.bib`, `aaai2027.sty`, `aaai2027.bst` and `figures/*.pdf`. Nothing
 else in this directory reaches Overleaf; `supplement_source.tex` does not. The sync
 copies files and never deletes one, so a figure removed from `figures/` stays on Overleaf
 until someone removes it there by hand.
