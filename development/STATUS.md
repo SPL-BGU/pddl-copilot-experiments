@@ -45,8 +45,9 @@ his advisors. The paper is also Omer's thesis.
   stated twice. The Setup introduces the benchmarks; tokens go to Token Consumption; the
   caveats (set `2048`, `petri-net`, the memory cap, the window) go to Scope of the Claims;
   the "reading" bullets go to the Discussion. The IPC 2026 table stays in the body and the
-  PlanBench table in the supplement. The two sections' bullets stay in `main.tex` until
-  their content is placed.
+  PlanBench table in the supplement. On 2026-12-13 Omer had the two sections removed from
+  `main.tex`. Their bullets are kept, and still printed, in `main_with_notes.tex`, between
+  `NOTES-ONLY` markers. Table `tab:ipc26` stays in both files.
 - **In the tex for this change (accepted by Omer, 2026-12-13; branch `paper/fold-benchmarks`):**
   Setup, a paragraph that introduces PlanBench and how it is analysed; RQ1, a PlanBench
   paragraph and a pointer to Table `tab:ipc26`; RQ2, two more calling figures and pointers to

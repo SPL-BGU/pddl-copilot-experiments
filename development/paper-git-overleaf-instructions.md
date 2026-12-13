@@ -139,7 +139,10 @@ of Omer and his colleagues. Both are on Overleaf; Overleaf compiles `main.tex`. 
 is finished, its clean text goes into `main.tex` and the same text, with the comments around
 it, goes into `main_with_notes.tex`. A colleague's new note on Overleaf may land in either
 file: after a `pull`, keep it in `main_with_notes.tex` and take it out of a finished section
-of `main.tex`.
+of `main.tex`. Text that belongs in the notes copy only (on 2026-12-13, the two old sections on
+PlanBench and IPC 2026) sits there between the comment lines `% BEGIN NOTES-ONLY: <name>` and
+`% END NOTES-ONLY: <name>`; `tests/test_paper_copies.py` drops what lies between them before it
+compares the two files, and `main.tex` carries no such marker.
 
 Two things to know about what does not sync:
 

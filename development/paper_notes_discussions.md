@@ -3181,4 +3181,5 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Approved text is touched only through suggestions:** laid in the working doc for the Setup, RQ1 and RQ2; nothing is in `main.tex` until Omer accepts them.
 - **Accepted by Omer the same day and brought into both tex files:** the PlanBench paragraph and the sentence on its analysis in the Setup, the PlanBench paragraph in RQ1, two calling figures and the table pointers in RQ2.
 - **Layout:** RQ2 was printed in a stretched first column on Overleaf. Cause: after the `\clearpage` of `\outlineflush`, LaTeX kept a reduced height for the first column. The macro now resets it.
+- **Later the same day (2026-12-13), on Omer's word:** the two sections are removed from `paper/main.tex`. Their bullets are kept, and still printed, in `paper/main_with_notes.tex`, between `% BEGIN NOTES-ONLY` and `% END NOTES-ONLY` comment lines, which `tests/test_paper_copies.py` drops before it compares the two files. Table `tab:ipc26` stays in both files at the same place, so the table numbers do not change.
 
