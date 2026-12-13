@@ -47,10 +47,12 @@ his advisors. The paper is also Omer's thesis.
   the "reading" bullets go to the Discussion. The IPC 2026 table stays in the body and the
   PlanBench table in the supplement. The two sections' bullets stay in `main.tex` until
   their content is placed.
-- **Open suggestions in the working doc for this change (not in the tex):** Setup, a
-  paragraph that introduces PlanBench and one sentence on how it is analysed; RQ1, a
-  PlanBench paragraph and a reworded pointer; RQ2, two more calling figures and a reworded
-  pointer. Omer reviews them on their cards.
+- **In the tex for this change (accepted by Omer, 2026-12-13; branch `paper/fold-benchmarks`):**
+  Setup, a paragraph that introduces PlanBench and how it is analysed; RQ1, a PlanBench
+  paragraph and a pointer to Table `tab:ipc26`; RQ2, two more calling figures and pointers to
+  the tables. Both copies of the paper carry them.
+- **Layout fix:** `\outlineflush` now resets the column height after its `\clearpage`. Without
+  it LaTeX printed the first column of the RQ2 page stretched over a third of its height.
 - **Still bullets:** RQ3, Token Consumption, Discussion, Scope of the Claims, Conclusion
   (5 sections).
 - **Next:** RQ3, with a paragraph plan first that includes the IPC 2026 material on plans

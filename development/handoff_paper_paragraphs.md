@@ -38,13 +38,15 @@
   Consumption, Discussion, Scope of the Claims, Conclusion. The bullets of the two old
   sections stay in `main.tex` until their content is placed; remove each section from the
   tex only when Omer says so.
-- **Open suggestions for this change, laid 2026-12-13, waiting for Omer:** tab Experimental
-  Setup (a PlanBench paragraph after the IPC 2026 paragraph; one sentence in Grading and
-  Statistics), tab Results: RQ1 (the pointer sentence of the IPC 2026 paragraph reworded; a
-  PlanBench paragraph after it), tab Results: RQ2 (two calling figures in the PlanBench
-  bullet; the last sentence points to the tables). When he accepts them: bring them into
-  `main.tex` by PR, with "Paper so far" updated, and drop the `\\section` of a benchmark only
-  once all of its bullets have a home.
+- **The suggestions for this change were accepted by Omer on 2026-12-13 and are in both tex
+  files** (branch `paper/fold-benchmarks`): the PlanBench paragraph and the sentence on its
+  analysis in the Setup, the PlanBench paragraph in RQ1, the two calling figures and the table
+  pointers in RQ2. Drop the `\\section` of a benchmark from the tex only once all of its
+  bullets have a home, and only on his word.
+- **Layout trap (2026-12-13):** `\\outlineflush` is `\\clearpage` plus a reset of the column
+  height. A bare `\\clearpage` before a subsection left the first column of the next page with
+  about a third of its height, and the text was printed stretched. Look at the rendered page
+  of a section after bringing it into the tex.
 - **Next: RQ3.** Give a paragraph plan first and wait for his approval. It includes the IPC
   2026 bullets marked "Carrying (RQ3 on this benchmark)" and the post hoc ones on long plans.
 
