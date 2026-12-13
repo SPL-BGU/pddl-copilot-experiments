@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-13 (RQ1, RQ2 and RQ3 are approved and in the tex, with their bulleted lists turned into prose; every section of `main.tex` is prose: Discussion is approved, Scope of the Claims and Conclusion are first drafts that Omer revises in the tex). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-13, evening (three reviews combined; two recounts and three simulate changes on `main`; an 8-page text, the approved text fixes, four counts and the supplement in four open pull requests). "State on 2026-12-13, evening" is the current state, and `handoff_reviews_and_submission.md` is where a new session starts; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -20,6 +20,28 @@ his advisors. The paper is also Omer's thesis.
   into `main.tex` when he says it is done (`handoff_paper_paragraphs.md`).
 - **The paper asks three questions.** RQ1: do the tools help? RQ2: does the model pick
   the right tool? RQ3: does it use what the tool returns?
+
+## State on 2026-12-13, evening: reviewed, an 8-page text built, four pull requests open
+
+**Start from `handoff_reviews_and_submission.md`.** The sections below this one describe
+the morning of 2026-12-13 and earlier.
+
+- **Every section of `paper/main.tex` is prose.** Three reviews of the full draft were
+  combined (`icaps_review_consolidated_2026-12-13.md`); all three score it -1 and none asks
+  for a new run.
+- **On `main` since the morning:** two recounts of plan simulation (`NUMBERS.md`, "Hosted
+  simulate, two recounts") and three simulate changes in the long text.
+- **Open pull requests, to merge in this order:** 199 (four counts after the reviews), 200
+  (the approved text fixes in the long text), 201 (`paper/supplement.tex`, 33 pages), and
+  198 (`paper/main_8page.tex`) only after Omer has discussed it.
+- **The 8-page text is 0.7 column over 8 pages** since the approved fixes went in. Omer's
+  rule: an approved fix is added and the length reported; nothing is cut to make it fit
+  again.
+- **Omer's decisions on 29 open items** are in a Claude Doc (link in the handoff): 24
+  approved, 2 rejected, 2 to discuss.
+- **Left:** the two rows to discuss; the length; the results archive, which does not exist
+  and cannot be the raw folders; the Setup details that the call asks for in the main
+  paper; the supplement's three marked gaps and the tables of the four counts.
 
 ## State on 2026-12-13: RQ2 is approved; RQ3 is next
 
