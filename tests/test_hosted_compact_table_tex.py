@@ -29,7 +29,7 @@ def test_a_dagger_or_an_interval_over_zero_is_not_bold():
 
 
 def test_the_paper_tables_give_ten_models_and_every_figure_of_the_full_tables():
-    tex = (REPO / "paper" / "main.tex").read_text()
+    tex = (REPO / "paper" / "main_long.tex").read_text()
     out = CT.render(tex)
     assert out.count("\\begin{tabular}") == 2
     rows = [CT.parse_row(l) for label, _ in CT.GROUPS for l in CT.table_rows(tex, label)]
@@ -43,7 +43,7 @@ def test_the_paper_tables_give_ten_models_and_every_figure_of_the_full_tables():
 
 
 def test_a_table_with_a_missing_row_halts():
-    tex = (REPO / "paper" / "main.tex").read_text()
+    tex = (REPO / "paper" / "main_long.tex").read_text()
     first = CT.table_rows(tex, "tab:frontier")[0]
     with pytest.raises(SystemExit):
         CT.render(tex.replace(first, ""))

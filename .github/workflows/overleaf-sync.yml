@@ -22,6 +22,9 @@ on:
     paths:
       - paper/main.tex
       - paper/main_with_notes.tex
+      - paper/supplement.tex
+      - paper/main_long.tex
+      - paper/main_long_with_notes.tex
       - paper/refs.bib
       - paper/aaai2027.sty
       - paper/aaai2027.bst

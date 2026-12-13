@@ -1,17 +1,17 @@
-"""paper/main.tex and paper/main_with_notes.tex are the same paper (since 2026-12-13).
+"""Each text of the paper is kept in two files that must hold the same LaTeX.
 
-main.tex carries no comments, TODO marks or note macros in its finished sections;
-main_with_notes.tex keeps them. Two kinds of text are in the notes copy only:
+Since 2026-12-13 the paper is the 8-page text: `paper/main.tex` carries no comments and no
+note macros, and `paper/main_with_notes.tex` is the same text with them. The long text is
+kept as a legacy pair, `paper/main_long.tex` and `paper/main_long_with_notes.tex`, under
+the rule it had while it was the paper: two kinds of text are in its notes copy only,
 
 - the earlier abstract (the one that carries Roni's notes);
 - whatever lies between a pair of marker lines
-  ``% BEGIN NOTES-ONLY: <name>`` and ``% END NOTES-ONLY: <name>``. On 2026-12-13 these
-  are the two outline sections on PlanBench and on IPC 2026, which were removed from
-  main.tex when their results were written inside the RQ sections.
+  ``% BEGIN NOTES-ONLY: <name>`` and ``% END NOTES-ONLY: <name>``.
 
-With the comments, the note macros and these notes-only parts taken out, the two files
-must hold the same LaTeX. This test fails when a paragraph outside the markers was
-changed in one file and not in the other. main.tex itself must carry no marker.
+With the comments, the note macros and these notes-only parts taken out, the two files of
+a pair must hold the same LaTeX. A test fails when a paragraph was changed in one file of
+a pair and not in the other.
 """
 import re
 from pathlib import Path
@@ -115,9 +115,20 @@ def test_drop_notes_only_refuses_markers_that_do_not_pair(lines):
         drop_notes_only("\n".join(lines))
 
 
-def test_the_two_copies_hold_the_same_paper():
+def test_the_paper_and_its_notes_copy_hold_the_same_text():
     main = (PAPER / "main.tex").read_text()
     notes = (PAPER / "main_with_notes.tex").read_text()
+    head = main[:main.index(r"\begin{document}")]
+    assert not any(l.lstrip().startswith("%") and l.strip() != "%" for l in main.split("\n"))
+    for macro in NOTE_MACROS:
+        assert "\\" + macro + "{" not in main and "newcommand{\\" + macro + "}" not in head
+    assert notes_only_blocks(main) == notes_only_blocks(notes) == []
+    assert body(notes) == body(main)
+
+
+def test_the_two_copies_of_the_long_text_hold_the_same_text():
+    main = (PAPER / "main_long.tex").read_text()
+    notes = (PAPER / "main_long_with_notes.tex").read_text()
     # the earlier abstract, kept in the notes copy only because it carries Roni's notes
     first = notes.index(r"\end{abstract}") + len(r"\end{abstract}")
     second_end = notes.index(r"\end{abstract}", first) + len(r"\end{abstract}")

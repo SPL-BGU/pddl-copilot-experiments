@@ -126,23 +126,21 @@ only the real project files, so the Overleaf file tree stays clean.
 
 ## What the bridge syncs
 
-`main.tex`, `main_with_notes.tex`, `refs.bib`, `aaai2027.sty`, `aaai2027.bst`, `figures/*.pdf`
-(the `FILES` array in `sync_overleaf.sh`). Repo-only docs and `authorkit27/` are intentionally
-excluded. `paper/` compiles standalone (`cd paper && latexmk -pdf main`).
-`make_overleaf_zip.sh` is only for *creating* a fresh Overleaf project; ongoing sync is
-the bridge.
+`main.tex`, `main_with_notes.tex`, `supplement.tex`, `main_long.tex`, `main_long_with_notes.tex`,
+`refs.bib`, `aaai2027.sty`, `aaai2027.bst`, `figures/*.pdf` (the `FILES` array in
+`sync_overleaf.sh`). Repo-only docs and `authorkit27/` are intentionally excluded. `paper/`
+compiles standalone (`cd paper && latexmk -pdf main`). `make_overleaf_zip.sh` is only for
+*creating* a fresh Overleaf project; ongoing sync is the bridge.
 
-**Two copies of the paper since 2026-12-13 (Omer).** `main.tex` is the paper, and its
-finished sections carry no comments, no TODO marks and no note macros. `main_with_notes.tex`
-is the same paper with all of them kept: the working comments, the TODO marks and the notes
-of Omer and his colleagues. Both are on Overleaf; Overleaf compiles `main.tex`. When a section
-is finished, its clean text goes into `main.tex` and the same text, with the comments around
-it, goes into `main_with_notes.tex`. A colleague's new note on Overleaf may land in either
-file: after a `pull`, keep it in `main_with_notes.tex` and take it out of a finished section
-of `main.tex`. Text that belongs in the notes copy only (on 2026-12-13, the two old sections on
-PlanBench and IPC 2026) sits there between the comment lines `% BEGIN NOTES-ONLY: <name>` and
-`% END NOTES-ONLY: <name>`; `tests/test_paper_copies.py` drops what lies between them before it
-compares the two files, and `main.tex` carries no such marker.
+**The paper is the 8-page text since 2026-12-13 (Omer).** `main.tex` is the paper, the
+8-page submission, with no comments and no note macros. `main_with_notes.tex` is the same
+text with the working comments and the notes of Omer and his colleagues; a change of the
+paper goes into both, and `tests/test_paper_copies.py` fails when they differ. Overleaf
+compiles `main.tex`. The long text, which was `main.tex` until that day, is kept as a
+legacy pair: `main_long.tex` and `main_long_with_notes.tex` (the colleagues' notes on the
+long text are in the second). Its tables are still the source of the paper's compact
+table and of tables copied into the supplement, so do not delete it. `supplement.tex` is
+the supplementary document.
 
 Two things to know about what does not sync:
 

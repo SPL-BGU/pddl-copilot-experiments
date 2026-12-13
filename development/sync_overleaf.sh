@@ -19,9 +19,11 @@ SRC="$ROOT/paper"
 CLONE="${OVERLEAF_CLONE:-$ROOT/../pddl-copilot-paper-overleaf}"
 
 # The files that constitute the Overleaf project (repo-only clutter is excluded).
-# main_with_notes.tex is the paper with the working comments and the colleagues' notes;
-# main.tex is clean in the finished sections (since 2026-12-13).
-FILES=(main.tex main_with_notes.tex refs.bib aaai2027.sty aaai2027.bst)
+# main.tex is the paper, the 8-page submission, without comments or note macros;
+# main_with_notes.tex is the same text with the working comments and the colleagues' notes;
+# supplement.tex is the supplementary document. The long text is kept as a legacy pair,
+# main_long.tex and main_long_with_notes.tex (all since 2026-12-13).
+FILES=(main.tex main_with_notes.tex supplement.tex main_long.tex main_long_with_notes.tex refs.bib aaai2027.sty aaai2027.bst)
 
 ensure_clone() {
   if [ ! -d "$CLONE/.git" ]; then
