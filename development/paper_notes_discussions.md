@@ -3284,3 +3284,12 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 
 - **Omer: "Merge 196 and 197."** Both are on `main`: the two simulate recounts with their block in `NUMBERS.md`, and the three approved simulate changes in `paper/main.tex` and `paper/main_with_notes.tex`. The merge of 197 starts the Overleaf sync.
 - **Omer on length, the same evening:** when an approved revision goes into the 8-page text, add it and do not cut something else to make it fit again; the status is looked at together before any further cut. Pull request 198 (the 8-page text) stays open.
+
+## 2026-12-13 — Omer's decisions on the 29 open items (the status doc)
+
+Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wrote "I checked my decisions". No note and no comment was left on any row. The rows are those of the doc; the same items are in `icaps_review_consolidated_2026-12-13.md`.
+
+- **Approve (24 rows):** 2 to 6 (the 8-page text as built: the table of prompts out, the shorter paragraph on the rule on length, the second paragraph of the Discussion out, the drafted paragraphs for him to revise in the tex, the compact table); 9 (planner settings and "in this configuration"); 10 (Nemotron's count on PlanBench in RQ2, which reopens for one clause his decision that Nemotron has no figure there); 12 (the user message states the format in both arms); 13 (VAL on domain and problem files in the body); 14 (Table ipc26, sub-columns for plain and steered); 15 (Haiku without the set with a solution, in the caption); 16 (one sentence in Scope on the 13 sets); 18 (domain names, planner versions and hardware in the supplement, with a pointer); 19 (related work, each entry checked first); 20 (the three fixes of the long text); 21 (polish); 22 to 25 (the four counts over stored answers); 26 (keep the mask of the arXiv identifier, in everything uploaded); 27 (build the supplement); 28 (anonymity pass); 29 (read the ICAPS 2027 call).
+- **Reject (2 rows):** 11 (no change of the abstract for Haiku's gain on domain checking); 17 (no sentence on why the open-weight models ran with thinking off and a 16,384-token window).
+- **Discuss (2 rows):** 1 (merging pull request 198) and 7 (putting `main_8page.tex` on Overleaf). Nothing is done on these until he says.
+- **Row 8 (length):** no decision asked. His rule stands: an approved fix is added and the new length is reported; nothing is cut to make it fit again.
