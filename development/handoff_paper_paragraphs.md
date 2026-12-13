@@ -8,7 +8,7 @@
 - **Written and approved, in `paper/main.tex` and on Overleaf:** the abstract, the
   Introduction, Background and Related Work, Experimental Setup, **RQ1** (eight paragraphs,
   approved 2026-12-12) and **RQ2** (approved 2026-12-13; branch `paper/rq2-approved`).
-- **Still bullets, 5 sections in `main.tex`:** RQ3 22, Token Consumption 14, Discussion 12,
+- **Still bullets, 4 sections in `main.tex`:** Token Consumption 14, Discussion 12,
   Scope of the Claims 19, Conclusion 9. The bullets of PlanBench (20) and IPC 2026 (18) are
   in `main_with_notes.tex` only (see "Structure" below).
 - **RQ2, how it ended (2026-12-13).** The first draft was revised after a review Omer
@@ -56,9 +56,24 @@
   height. A bare `\\clearpage` before a subsection left the first column of the next page with
   about a third of its height, and the text was printed stretched. Look at the rendered page
   of a section after bringing it into the tex.
-- **Next: RQ3.** Give a paragraph plan first and wait for his approval. It includes the IPC
-  2026 bullets marked "Carrying (RQ3 on this benchmark)" and the post hoc ones on long plans.
-  Read them in `main_with_notes.tex`.
+- **RQ3 is written and approved (2026-12-13)** and is in both tex files (branch
+  `paper/rq3-and-number-layout`). Its tab is "Results: RQ3" (tab `6df73b54-8a48`, body
+  `78718d85-6595`). Omer asked for the draft directly, with no separate plan step.
+- **Rules for laying out numbers, to follow in every section from now on** (Omer's comments
+  on RQ2 and RQ3 and an independent reader's sweep, 2026-12-13): a number beside its model's
+  name; no "respective order" list longer than two; one range per sentence, with "at least"
+  or "at most" when one end carries the point; no with-tools range beside a without-tools
+  range; "percentage points" for a difference, never bare "points"; a model is named only
+  where it stands out and the table holds the exact counts; no "x ± delta" across models.
+  State the base of a share first ("When the tool returns the right verdict, the final answer
+  is wrong in ...").
+- **Open: are the lists too structured for ICAPS?** Omer approved the lists on the condition
+  that a reviewer reads them for this and that he sees the PDF. A subagent reviewer was asked;
+  the gateway's reviewer model could not be reached on 2026-12-13 (403 on every request, the
+  model list included). If he decides against the lists, fold them back into sentences that
+  keep the rules above, or move the per-model counts into small tables.
+- **Next: Token Consumption.** Its bullets are in `main.tex`; the PlanBench and IPC 2026
+  bullets on tokens are in `main_with_notes.tex` between the NOTES-ONLY markers.
 
 ## The RQ2 plan, approved by Omer on 2026-12-12 (about 490 words, five paragraphs)
 

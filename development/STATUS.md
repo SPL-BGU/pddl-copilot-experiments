@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-13 (RQ1 and RQ2 are approved and in the tex; RQ3 is next). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-13 (RQ1, RQ2 and RQ3 are approved and in the tex; Token Consumption is next). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -54,10 +54,19 @@ his advisors. The paper is also Omer's thesis.
   the tables. Both copies of the paper carry them.
 - **Layout fix:** `\outlineflush` now resets the column height after its `\clearpage`. Without
   it LaTeX printed the first column of the RQ2 page stretched over a third of its height.
-- **Still bullets:** RQ3, Token Consumption, Discussion, Scope of the Claims, Conclusion
-  (5 sections).
-- **Next:** RQ3, with a paragraph plan first that includes the IPC 2026 material on plans
-  lost after a valid tool result.
+- **RQ3** is in the tex (branch `paper/rq3-and-number-layout`), five paragraphs approved by
+  Omer on 2026-12-13, with the IPC 2026 material on plans lost after a valid planner result.
+- **How numbers are laid out (Omer's comments and an independent reader, 2026-12-13):** a
+  number stands beside its model's name; no list of numbers "in respective order" longer than
+  two; one range per sentence; no with-tools range beside a without-tools range; the exact
+  counts stay in the tables. Applied to RQ1, RQ2 and RQ3 through suggestions he accepted.
+- **Open, on Omer's condition for the lists:** whether the bulleted lists in RQ1 to RQ3 read
+  as too structured for ICAPS. A reviewer reading by a subagent was asked for on 2026-12-13.
+  The reading by the gateway's reviewer model could not run that day: the gateway answered
+  403 to every request. Omer decides after seeing the PDF.
+- **Still bullets:** Token Consumption, Discussion, Scope of the Claims, Conclusion
+  (4 sections). The PlanBench and IPC 2026 bullets for them are in `main_with_notes.tex`.
+- **Next:** Token Consumption.
 
 ## State on 2026-12-12, end of day: RQ1 is approved; RQ2 is next
 
