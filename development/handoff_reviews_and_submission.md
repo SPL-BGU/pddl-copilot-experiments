@@ -66,8 +66,9 @@ then `STATUS.md`.
   values). Generator `tools/reanalysis/supplement_tables_tex.py`.
 - **The ICAPS 2027 call was read** (row 29). The facts are in `paper_notes_discussions.md`,
   entry "Work on the approved rows". Check a quote on the page before relying on it.
-- **Previews** (local, not in git): `results/paper-preview/main_8page_2026-12-13_with_fixes.pdf`,
-  `supplement_2026-12-13.pdf`, `compact_tables_mock_2026-12-13.png`.
+- **Previews** (local, not in git): `results/paper-preview/main_8page_2026-12-13_final_fixes.pdf`
+  and `supplement_2026-12-13_with_counts.pdf` (the newest, evening of 2026-12-13);
+  `compact_tables_mock_2026-12-13.png`.
 
 ## State of the files
 
@@ -114,8 +115,8 @@ Pull request 198 holds the commits of 200 as well, so merge 200 first.
    to the supplement for several of them. Raised with Omer, not changed.
 5. **The supplement's gaps.** Marked in the PDF: the public source of ten of the 20
    domains; the hardware; one column of the IPC 2026 table without the set that holds a
-   solution. Also missing: tables for the four counts of pull request 199 (RQ3 now points
-   to the first of them).
+   solution. The tables for the four counts of pull request 199 were added on the evening
+   of 2026-12-13 (pull request 201 now holds 199's commits; 39 pages, 46 tables).
 6. **Facts only Omer can give:** which machine ran the tool server (the hardware); the
    public source of the ten domains.
 7. **Three places where the record and the data differ:**
