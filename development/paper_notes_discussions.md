@@ -3361,3 +3361,10 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **Length:** handed to a separate session on Omer's request ("Fit the paper into 8 pages"). It proposes cuts and applies only what he chooses.
 - **The last gap of the supplement** (one column of the IPC 2026 table without the set whose files hold a solution): Omer wants it filled. It needs the delivered grade per instance, which the archive build exports; it is filled after that build.
 - **Worktrees:** Omer approved their removal. The temporary ones of this session are removed as they finish; `.claude/worktrees/agent-adfef001447ad6337` goes when the archive build no longer reads it.
+
+## 2026-12-13 — The 8-page text brought within 8 pages (Omer chose the cuts)
+
+- **Measured:** the content ended 52 column lines past page 8 (about 0.9 of a column; the earlier figure of 0.5 was too low).
+- **Omer chose** all thirteen repeats that were listed and three cuts of content. Repeats removed: the Setup paragraph on the 300 valid and 60 invalid domain trials; the first sentence of Grading; "We report the result in three parts"; "On the other two benchmarks calling varies more"; in the Discussion the second paragraph, two counts of the third and the sentence on thinking; in the Scope "Each instance was tried once", the sentence on the set with a solution in a comment, "The planner solves each of them within seconds" and "The plain arm was run on IPC 2026 only"; two sentences of the Table 2 caption; the task-by-task summary of the Conclusion (one drafted sentence in its place).
+- **Content that left the paper:** the wrong verdicts by direction of Gemini, Haiku and Sonnet (the supplement's table holds them); two sentences on the first state in RQ3 (in the supplement); the Background sentences that cite Katz et al. and Wang et al.
+- **Result:** the content ends 4 lines before the end of page 8. One quote of the supplement now cites the RQ1 sentence on the set with a solution in a comment. Reworded sentences are drafts for Omer.
