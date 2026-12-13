@@ -745,42 +745,30 @@ ranked against each other.}
 
 \subsection{Token Consumption}
 \label{sec:tokens}
-\begin{itemize}
-  \item What is counted, per trial: input tokens (summed over the trial's requests), thinking tokens and answer tokens, as the providers report them; ten models (four frontier, six hosted open-weight; the token table of the supplement). Tokens, not money. Post hoc and descriptive.
-  \item All tokens: a trial with tools uses more tokens than a trial without in all 50 model-and-task cells (every interval above 1): 1.97--9.65 times for nine models, 16.47--47.49 times for Nemotron-3-Nano-30B, whose tool-arm trials run to 2.3--8.7 requests. The input alone is 6.7--26.8 times larger for the nine (16.5--69.6 for Nemotron): every request sends the conversation again, with the tool list and the tool results.
-  \item Thinking: with tools the four frontier models think less. On the four tasks other than simulate, 0.03--0.51 times the unaided thinking tokens (interval below 1 in 15 of 16 cells; Sonnet on validate\_problem 0.46 $[0.21, 1.05]$); on simulate 0.19--0.76.
-  \item Generated tokens (thinking and answer together): fewer with tools in 17 of the 50 cells (Gemini on solve, validate\_domain and validate\_plan; validate\_plan and simulate for all five hosted Qwen models; validate\_domain for Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B; solve for Qwen3.6-27B) and more in 22 (GPT and Sonnet on the four tasks other than simulate, where the model writes the PDDL into its tool call; Haiku on validate\_problem and validate\_plan; validate\_problem for all five hosted Qwen models; solve for the two 35B models; all five tasks for Nemotron). No difference shown in the other 11.
-  \item A range of prices: with an output token priced at five times an input token, the tools arm costs less per trial in one cell whose interval is below 1 (Qwen3.5-397B on simulate, 0.82 $[0.69, 0.97]$), shows no difference in six (Gemini on solve and validate\_domain; simulate for the other four hosted Qwen models; 0.78--1.07) and costs more in the other 43: up to 8.7 times for nine models, up to 65 times for Nemotron. The tools are not cheaper in tokens.
-  \item The same answers recounted under a cap of 4{,}096 output tokens per response: the unaided arm loses right answers where it thinks or writes at length, and the tools arm mostly keeps them. Solve, right of 300, no tools / tools: Gemini 208 / 295 (as run 299 / 299); Qwen3.5-122B 139 / 265 (as run 215 / 265); Qwen3.6-27B 191 / 278 (as run 239 / 278). A count over stored answers; no model was run under that cap.
-  \item (IPC 2026, 2026-12-12) The same direction on the IPC 2026 instances (post hoc): input per trial 2.1 to 22.4 times the unaided input, and all tokens per delivered plan higher with tools in 11 of the 12 tool arms (the section on IPC 2026).
-\end{itemize}
-% TODO(Omer): where this sits is yours (here, in the Discussion, or in the supplement); you
-% said on 2026-12-05 that it is not dropped. Post hoc: nothing in this subsection is a
-% registered figure. Figures: development/NUMBERS.md, block "Token consumption of the
-% hosted runs"; generators tools/reanalysis/hosted_token_consumption.py and
-% tools/reanalysis/hosted_token_consumption_tex.py.
-\noindent\textbf{Note for discussion: the output cap (post hoc, 2026-12-03).}
-\begin{itemize}
-  \item The frontier rows ran with room to think: up to 16{,}384 thinking tokens per response beside the answer cap. The open-weight rows ran with thinking off under the answer cap alone (8{,}192 tokens on solve, 6{,}144 elsewhere).
-  \item PlanBench, the same four models (the PlanBench table of the supplement), as run: 96.0--100.0\% right without tools in both domains.
-  \item The same answers recounted under a cap of 4{,}096 output tokens per response (thinking and answer together), Mystery, right of 600. No tools: GPT 600, Sonnet 597, Haiku 453, Gemini 300. With tools: GPT 600, Sonnet 599, Haiku 594, Gemini 585.
-  \item Median thinking tokens per unaided Mystery answer: GPT 105, Sonnet 874, Haiku 2{,}419, Gemini 4{,}070.
-  \item Single-task, unaided trials with a response over 4{,}096 output tokens: simulate 35--71\% for all four; Gemini 10--31\% on the other four tasks; Haiku 17\% on solve; otherwise under 6\%.
-  \item Model time per trial is recorded. Median seconds on validate\_plan, no tools / tools: GPT 2.2 / 15.9; Gemini 19.6 / 17.9; Haiku 6.1 / 8.6; Sonnet 4.6 / 9.4.
-  \item Consider showing the cap effect: right answers against the cap, per model and arm (one small table or figure).
-  \item (2026-12-12) The cap curve (post hoc; \texttt{development/NUMBERS.md}, ``Output-cap curve of the hosted runs''): right answers recounted under a ladder of caps from 1{,}024 to 16{,}384 output tokens per response.
-  \begin{itemize}
-    \item Without tools, plan generation, right of 300, as run / under 4{,}096: Gemini 299 / 208; Haiku 294 / 244; the five Qwen models 205--259 / 139--191. GPT loses none down to 2{,}048; Sonnet none down to 4{,}096.
-    \item With tools the right answers hold under 4{,}096 and are lost under 2{,}048 and 1{,}024, because the model writes the PDDL into its call (the largest response of a tool-arm trial is the call; median 649--2{,}105 output tokens off simulate). The tools move the need for an output budget into the call.
-    \item From 4{,}096 up to the run no comparison of tools against no tools reverses; the reading of the interval is the same in 39 of the 50 model-and-task pairs, and in 9 of the other 11 a smaller cap moves the difference toward the tools.
-    \item Simulate, frontier models: both arms lose alike under a smaller cap, because the trace is still written in the answer.
-  \end{itemize}
-\end{itemize}
-% TODO(Omer): decide whether and where the cap is discussed. The recount is post hoc (the
-% same stored answers; a model given a smaller budget might have answered differently).
-% Figures: development/NUMBERS.md, block "Output cap and response time"; generator
-% tools/reanalysis/hosted_cap_latency.py.
-% tab:tokens moved to paper/supplement_source.tex on 2026-12-12 (Omer: the body keeps about two pages of floats).
+% PARAGRAPHS since 2026-12-13: drafted by the session from the outline bullets and from the
+% PlanBench and IPC 2026 bullets on tokens, in the working doc, and approved there by Omer
+% with no comment (2026-12-13). Post hoc and descriptive: nothing in this subsection is a
+% registered figure. Findings on nine models; Nemotron-3-Nano-30B is in the supplement's
+% token table only. Figures: development/NUMBERS.md, blocks "Token consumption of the hosted
+% runs", "Output cap and response time", "Output-cap curve of the hosted runs", and for the
+% last paragraph the IPC 2026 post hoc block and the open models' PlanBench block.
+% Generators: tools/reanalysis/hosted_token_consumption.py, hosted_cap_latency.py and
+% hosted_cap_curve.py. "17, 17 and 11 of 45" and "38, six and one of 45" are the 50-cell
+% counts with Nemotron's five cells taken out. The bullets of this subsection and of the
+% note on the output cap as they stood: git show f1025c0:paper/main.tex. Left to the
+% supplement: the time per trial, the median thinking tokens on Mystery Blocksworld, the
+% ladder of limits. tab:tokens is in paper/supplement_source.tex since 2026-12-12 (Omer).
+The tools also have a cost, and we count it in tokens. For each trial we add up the input tokens of all its requests, the thinking tokens and the answer tokens, as the provider reports them. We count tokens because prices differ between providers and change over time, and we come to prices at the end of this section. The counts were made after the runs and are descriptive. The token table of the supplement gives them for each model, task and arm.
+
+A trial with tools uses more tokens than a trial without tools, for every model on every task. For the nine models it uses 1.97 to 9.65 times as many. The increase is in the input. Each request sends the whole conversation again, with the list of tools and the results of the earlier calls, and a trial that calls a tool has at least two requests. The input of a trial with tools is 6.7 to 26.8 times the input of a trial without tools.
+
+What the model itself writes changes in two directions. The frontier models think less with tools. On the four tasks other than plan simulation, their thinking tokens with tools are 0.03 to 0.51 times those without tools. Gemini, for example, thinks for 3{,}400 tokens on average in a trial of plan generation without tools and for 672 with tools. On plan simulation the ratio is 0.19 to 0.76. The answer grows, because the model writes the PDDL text into its call. Taken together, the tokens that a model generates are fewer with tools in 17 of the 45 pairs of a model and a task, more in 17, and show no difference in 11. GPT and Sonnet generate more on the four tasks other than plan simulation. The five Qwen models generate fewer on plan validation and on plan simulation.
+
+Whether a trial with tools also costs more money depends on the price of an output token against an input token. As an example we price an output token at five times an input token. At this ratio a trial with tools costs more in 38 of the 45 pairs, by up to 8.7 times. In six pairs no difference is shown. In one pair it costs less: for Qwen3.5-397B on plan simulation the cost with tools is 0.82 times the cost without tools, with an interval from 0.69 to 0.97. The tools therefore do not make a trial cheaper.
+
+These comparisons depend on how much output a model is allowed, so we recount the stored answers under smaller limits. An answer counts under a limit when it is right and every response of its trial is within the limit, thinking and answer together. No model was run under a smaller limit, and a model with less room might have answered differently, so the recount describes the stored answers and is no result of a run. Without tools, the models that think or write at length lose right answers as the limit shrinks. On plan generation Gemini has 299 valid plans of 300 as run and 208 when recounted under a limit of 4{,}096 tokens, while GPT keeps all of its 299. With tools the right answers hold under that limit, and Gemini keeps 295 of its 299. Under smaller limits they are lost as well, because the model writes the PDDL into its call and the call needs room. From a limit of 4{,}096 tokens up to the limits of the runs, no comparison of tools against no tools reverses. PlanBench shows the same dependence. Recounted under 4{,}096 tokens, Gemini is right on 300 of the 600 Mystery Blocksworld instances without tools, against 598 as run, and on 585 with tools. On plan simulation the frontier models lose right answers in both arms alike, because the sequence of states is still written in the answer. The supplement gives the recount for every limit.
+
+The other two benchmarks show the same direction. On IPC 2026 the input of a trial with tools is 2.1 to 22.4 times the input of a trial without tools, and the tokens spent for each delivered plan are higher with tools in 11 of the 12 arms with tools. On PlanBench, the models that almost never call the planner still use more than four times the tokens when the tools are offered, because the list of tools is sent with every request.
 
 
 \outlineflush

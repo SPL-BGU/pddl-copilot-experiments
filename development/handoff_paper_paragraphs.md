@@ -11,8 +11,7 @@ short version.
 
 **State.** In `paper/main.tex` and on Overleaf, approved: abstract, Introduction, Background,
 Experimental Setup, RQ1, RQ2, RQ3 (pull request 190, merged 2026-12-13; Overleaf equals
-`main`). Still bullets in `main.tex`: Token Consumption, Discussion, Scope of the Claims,
-Conclusion. The PlanBench and IPC 2026 sections are gone from `main.tex`; their bullets are
+`main`). Still bullets in `main.tex`: Discussion, Scope of the Claims, Conclusion. The PlanBench and IPC 2026 sections are gone from `main.tex`; their bullets are
 in `main_with_notes.tex` between NOTES-ONLY markers and feed the four sections left.
 
 **Job 1: the lists in RQ1 to RQ3. Done on 2026-12-13.** Omer accepted 15 suggestions in the
@@ -38,7 +37,10 @@ and longer than the cap" and "cut off, or no room left". Omer was offered a rena
 two headers and has not answered. (4) The tab "Paper so far" is behind the tex for RQ1 to
 RQ3 (a note at its end says so); refresh it once the lists are settled.
 
-**Job 2: the four sections left. First drafts are in the doc (2026-12-13).** Omer asked for
+**Token Consumption is done (2026-12-13):** approved by Omer with no comment and in both tex
+files (branch `paper/token-consumption`). Three sections are left.
+
+**Job 2: the sections left. First drafts are in the doc (2026-12-13).** Omer asked for
 all four at once, to sweep over them: Token Consumption (six paragraphs), Discussion (five),
 Scope of the Claims (four) and Conclusion (two), in the tab "Drafts: Token Consumption to
 Conclusion" (tab `2200d7f4-1068`, body `73e662d9-95a5`). Each paragraph has its own heading
@@ -48,7 +50,8 @@ approved text goes into both tex files on a short branch, by pull request, merge
 word for that pull request (on 2026-12-13 he waived the question for pull request 192 only). The
 drafts point to the supplement for: the token table, the recount under every limit, the
 spread over the prompt versions, and the IPC 2026 counts without the set that carries a
-solution. Check that the supplement source holds each before the section goes in.
+solution. Of these the supplement source holds the token table; the recount under every
+limit and the IPC 2026 counts without that set are still to add. Check that the supplement source holds each before the section goes in.
 
 **How Omer works with the doc (confirmed again on 2026-12-13).** Changes to a draft go in as
 suggestions (`"suggest":true`), one card per paragraph or list; he accepts on the card. A
