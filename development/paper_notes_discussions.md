@@ -3267,3 +3267,15 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **The page count, measured the same evening:** 22.2 columns against 16.0; two routes are in section 0b of `icaps_review_consolidated_2026-12-13.md` and wait for Omer.
 
 - **Later the same evening, Omer: "I accept the suggestions."** The sentence on answers without tools stays in RQ3, Scope of the Claims keeps both sentences, and no table pointer is added. Pull request 197 stands as drafted.
+
+## 2026-12-13 — The 8-page text is built, Route B (Omer)
+
+- **Omer: "yes, build it with route B."** Result: `paper/main_8page.tex`, a new file cut from `paper/main.tex` (pull request 198, branch `paper/eight-pages`, built on top of pull request 197). The long text in `main.tex` and `main_with_notes.tex` is not touched.
+- **Length:** 10 pages, 8 of content and 2 of references; the reference list starts at the top of page 9. No slack: one more line of text moves content onto page 9. Preview: `results/paper-preview/main_8page_2026-12-13.pdf`.
+- **Measured before the cut:** 22.2 columns (text 17.19, tables and figure 5.02) against a limit of 16.0; with the simulate sentences 22.4.
+- **The compact table (`tab:rates`)** replaces Tables `tab:frontier` and `tab:hosted-open` in the body: one row per model, the five tasks as column groups; right without tools, with tools and the difference on top (bold = holds after Holm; dagger as before), called, alone and lost below. Rows by `tools/reanalysis/hosted_compact_table_tex.py` from the two full tables of `main.tex`; the bold rule was checked against the frozen outputs (24 of 50 contrasts hold after Holm, none of them with an interval that includes zero).
+- **Out of the body, into `paper/supplement_source.tex`** (45 marked blocks, word for word): the two full tables, Table `tab:lost-traces`, Table `tab:prompts`, Table `tab:tasks`, the paragraphs on extra calls, most of Token Consumption, the reading of the states of all 300 answers, the explanation of the interval and the test, the second paragraph of the Discussion, and single sentences named in the markers.
+- **Different from the plan put to Omer:** Table `tab:prompts` was to stay and did not fit; The Arms describes the two system messages in words. The moves that were costed at 4.95 columns gave less, because the task definitions and the model names had to move from the Introduction to the Setup.
+- **The shortened paragraphs are drafts for Omer to revise** (Introduction, Background, Grading and Statistics, the parking paragraph, RQ2, RQ3, Scope of the Claims).
+- **Open:** whether `main_8page.tex` joins the Overleaf sync list; the text fixes of the consolidated review that wait for a decision (planner settings, Nemotron on PlanBench, the VAL count) and the room they need; the supplement is still raw material.
+
