@@ -8,7 +8,8 @@
 %%   * A block between "%% BEGIN COPIED: <label> from <path>" and "%% END COPIED: <label>"
 %%     holds a table copied by the same script from the named tex file.
 %% Text. A passage under the comment "the author's text of paper/main.tex" is a paragraph
-%% of the long text, word for word. A closing sentence of the form "The supplement gives
+%% of the long text, word for word, unless the comment says that some words were changed
+%% to those of the 8-page paper. A closing sentence of the form "The supplement gives
 %% ..." was left out of three of them, and a table of this document is named instead.
 %% The preamble is the one of paper/main.tex without the note macros.
 
@@ -58,7 +59,7 @@
 
 \noindent This document holds the tables and paragraphs that the paper points to. Its sections follow the order of the paper, and each one starts with the sentence of the paper that it supports. ``The paper'' is the main text, and ``Table~1'' and ``Table~2'' are its two tables. The tables here are numbered S1, S2 and so on.
 
-The tables use the short names of the five tasks: \emph{solve} is plan generation, \emph{validate\_domain} is domain checking, \emph{validate\_problem} is problem checking, \emph{validate\_plan} is plan validation and \emph{simulate} is plan simulation. As in the paper, GPT, Gemini, Haiku and Sonnet stand for GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5. Each model is its own corpus. No table pools the models or ranks them. An analysis that was made after the results were seen is marked as such where it stands.
+The tables use the short names of the five tasks: \emph{solve} is plan generation, \emph{validate\_domain} is domain checking, \emph{validate\_problem} is problem checking, \emph{validate\_plan} is plan validation and \emph{simulate} is plan simulation. As in the paper, GPT, Gemini, Haiku and Sonnet stand for GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5. The models are not pooled, and the rows of a table are not ranked against each other or against the rows of another table. Every analysis that was added after the results were seen is marked post hoc.
 
 % =====================================================================
 \section{Tasks and Test Items}
@@ -72,18 +73,18 @@ The tables use the short names of the five tasks: \emph{solve} is plan generatio
 \footnotesize
 \begin{tabular}{@{}lp{0.62\columnwidth}@{}}
 \toprule
-\textbf{Task} & \textbf{Graded correct iff (vs.\ deterministic oracle)} \\
+\textbf{Task} & \textbf{The answer is right when} \\
 \midrule
-solve            & returned plan is certified valid (goal reached, all preconditions hold) \\
-validate\_domain & VALID/INVALID verdict matches the oracle \\
-validate\_problem & verdict matches the oracle \\
-validate\_plan   & verdict matches the oracle \\
-simulate         & full state trajectory equals the oracle's (canonical form; no partial credit) \\
+solve            & the validator accepts the plan (the goal is reached and every precondition holds) \\
+validate\_domain & the VALID or INVALID verdict matches the validator's \\
+validate\_problem & the verdict matches the validator's \\
+validate\_plan   & the verdict matches the validator's \\
+simulate         & the sequence of states equals the simulator's in full (in a standard form; no partial credit) \\
 \bottomrule
 \end{tabular}
-\caption{The five single-tool-use tasks and their strict success criteria. Each
-task has a single relevant, correct-by-construction tool per instance
-(\emph{solve} selects the classical or numeric planner).}
+\caption{The five tasks and when an answer is right. Each task has one tool
+that fits it (in plan generation, the classical or the numeric planner, whichever fits
+the domain).}
 \label{tab:tasks}
 \end{table}
 %% END COPIED: tab:tasks
@@ -161,7 +162,7 @@ Another change (older files written by hand) & $9$ \\
 % The next passage is the author's text of paper/main.tex (the long text), word for word.
 Two tasks repeat an item. In plan validation each problem has five different broken plans, and its valid plan is shown five times, which keeps valid and broken plans equal in number. In domain checking, the same valid domain is shown with each of its five problems, so 300 of the 360 trials hold a valid domain and 60 hold an invalid one. A model that always answers ``valid'' is right in 83.3\% of them. Problem checking is balanced as well. Our intervals are computed over the 20 domains, so repeated items do not narrow them.
 
-The counts are these. Of the 500 files that hold a valid plan, 101 are different. The five valid plans of a problem are the same plan in 99 of the 100 problems, and one problem has two different plans. All 500 broken plans are different, and so are the 100 problems. An arm of domain checking has 360 trials: 300 show a valid domain and 60 show an invalid one.
+The counts are these. Of the 500 files that hold a valid plan, 101 are distinct. The five valid plans of a problem are the same plan in 99 of the 100 problems, and one problem has two different plans. All 500 broken plans are different, and so are the 100 problems. An arm of domain checking has 360 trials: 300 show a valid domain and 60 show an invalid one.
 
 \subsection{VAL on the Domain and Problem Files}
 
@@ -247,13 +248,13 @@ Nemotron-3-Nano-30B & \texttt{nvidia/nemotron-3-nano-30b-a3b} & 2026-12-02 to 20
 %% END GENERATED: models
 \bottomrule
 \end{tabular}
-\caption{The ten models, the identifier of each model as sent in the request, and the days on which the requests of each benchmark were sent. A dash: the model was not run on IPC 2026. The identifier is given without the prefix that the gateway adds.}
+\caption{The ten models, the identifier of each model as sent in the request, and the days on which the requests of each benchmark were sent. A dash: the model was not run on IPC 2026. The requests were sent through a unified API server that routes requests. The identifier is given without the prefix that the API server adds.}
 \label{tab:models}
 \end{table*}
 
 Table~\ref{tab:models} gives the identifiers and the dates. The frontier models received no setting for temperature or thinking, so each ran at its provider's default. The open-weight models ran with thinking off and at temperature~0. Their window of 16{,}384 tokens was kept by the client, which measured each request before it was sent. The host of the open-weight models does not state the build or the numeric precision of the weights.
 
-\textbf{Commits.} The commit of the tool suite and the commit of the harness are written in the manifest of every run, and the manifests are part of the released material. We do not print the identifiers here, because a commit identifier can be searched.
+\textbf{Commits.} The commit of the tool suite and the commit of the harness are written in the manifest of every run, and the manifests are part of the released material. We do not print the identifiers here, to keep the submission anonymous.
 
 \textbf{Planners.} The planners are called through Unified Planning 1.3.0 \citep{micheli2025up}. The classical planner is Fast Downward \citep{helmert2006fastdownward}, through the package up-fast-downward 0.5.2. Its default search is lazy greedy search with the context-enhanced additive heuristic. The model may choose one of two other searches in its call: A* with the LM-cut heuristic, or lazy greedy search with the FF heuristic. The numeric planner is ENHSP \citep{scala2016enhsp}, through the package up-enhsp 0.1.0, with its default engine, greedy best-first search with the additive heuristic. A planner call has a limit of 120 seconds.
 
@@ -401,10 +402,10 @@ IPC 2026, plan generation & As plan generation above. & Plain arm: You are a PDD
 system message depends on the arm. The user message is the same in both arms; the one
 shown is the first of three versions. $\langle$domain$\rangle$, $\langle$problem$\rangle$
 and $\langle$plan$\rangle$ stand for the PDDL text of the item, and line breaks are not
-shown. In the plan-generation message of the tool arm, the identifier of a cited arXiv
+shown. In the plan-generation message of the arm with tools, the identifier of a cited arXiv
 paper is shown as [citation]. The two PlanBench system messages end with the same clause
-on the answer format, shown as [format clause]: ``Your entire answer must be the plan and nothing else. The very first characters of your answer must be [PLAN] --- no introduction, explanation, or summary before it. Give one action per line, phrased exactly as the in-context example phrases its actions: keep every word the example's action lines use (including words such as 'object' and 'from'), and never abbreviate or shorten an action line. End with [PLAN END] and write nothing after it. Do not use markdown emphasis. Do not put PDDL in the answer.'' On IPC 2026 there are two tool arms: the plain arm sends the role sentence alone, and
-the steered arm sends the tool-arm message of plan generation.}
+on the answer format, shown as [format clause]: ``Your entire answer must be the plan and nothing else. The very first characters of your answer must be [PLAN] --- no introduction, explanation, or summary before it. Give one action per line, phrased exactly as the in-context example phrases its actions: keep every word the example's action lines use (including words such as 'object' and 'from'), and never abbreviate or shorten an action line. End with [PLAN END] and write nothing after it. Do not use markdown emphasis. Do not put PDDL in the answer.'' On IPC 2026 there are two arms with tools: the plain arm sends the role sentence alone, and
+the steered arm sends the plan-generation message of the arm with tools.}
 \label{tab:prompts-full}
 \end{table*}
 %% END COPIED: tab:prompts-full
@@ -466,20 +467,20 @@ The second is whether the difference could be due to chance. If the tools made n
 
 The analysis plan of IPC 2026 was fixed in writing on 2026-12-06, before any answer was read. It was changed three times. No change touched what a model sees: the messages, the tools and the tool calls stayed the same.
 
-\textbf{First change, 2026-12-07: a limit on the time of a grade.} On long answers the validator of the tool suite did not end. A grade now has a limit of 600 seconds. Past the limit, or when the validator gives no verdict, the plan is graded by VAL \citep{howey2004val} under the same limit. An answer that neither validator grades counts as wrong. One of the 13 sets has no second validator, because VAL does not read its domain. A trial that the gateway does not answer in three tries counts as wrong and is not asked again. A try counts when the request ran into its time limit or failed at least 60 seconds after it was sent. Gemini, which the first plan listed, is not analysed on this benchmark. This change was written before any outcome was read. In the final runs VAL graded the delivered plan of 80 trials, 66 in the runs of the frontier models and 14 in the runs of the Qwen models, and no delivered plan was left without a grade.
+\textbf{First change, 2026-12-07: a limit on the time of a grade.} On long answers the validator of the tool suite did not finish. A grade now has a limit of 600 seconds. Past the limit, or when the validator gives no verdict, the plan is graded by VAL \citep{howey2004val} under the same limit. An answer that neither validator grades counts as wrong. One of the 13 sets has no second validator, because VAL does not read its domain. A trial that the API server does not answer in three tries counts as wrong and is not asked again. A try counts when the request ran into its time limit or failed at least 60 seconds after it was sent. Gemini, which the first plan listed, is not analysed on this benchmark. This change was written before any outcome was read. In the final runs VAL graded the delivered plan of 80 trials, 66 in the runs of the frontier models and 14 in the runs of the Qwen models, and no delivered plan was left without a grade.
 
 \textbf{Second change, 2026-12-08: a memory limit.} Each process of the tool server, and each process that grades, has a limit of 8\,GB. A tool call that passes the limit is stopped, and the model receives a tool error. The trial goes on and is graded as any other. This change was also written before any outcome was read. Section~\ref{sup:scope} gives the number of calls that were stopped.
 
-\textbf{Third change, 2026-12-10: three open-weight models.} Qwen3.5-35B, Qwen3.5-122B and Qwen3.5-397B were added, each at its settings of the five-task benchmark: thinking off, temperature~0, a window of 16{,}384 tokens and an answer cap of 8{,}192 tokens. This change was made after the result of the three frontier models was seen. The code that ran and analysed the three models was fixed before any of their answers existed. A trial whose next request has no room in the window ends without an answer and counts as wrong.
+\textbf{Third change, 2026-12-10: three open-weight models.} Qwen3.5-35B, Qwen3.5-122B and Qwen3.5-397B were added, each at its settings of the five-task benchmark: thinking off, temperature~0, a window of 16{,}384 tokens and a cap of 8{,}192 tokens. This change was made after the result of the three frontier models was seen. The code that ran and analysed the three models was fixed before any of their answers existed. A trial whose next request has no room in the window ends without an answer and counts as wrong.
 
 \subsection{Plan Simulation Under Both Grades for the Parking Cost Counter}
 
 \supports{Grading and Statistics}{With the counter ignored, each difference between the arms stays the same or moves toward the arm without tools, by at most 4.3 percentage points, and no model is reliably better with tools (both grades in the supplement).}
 
-% The next passage is the author's text of paper/main.tex (the long text), word for word.
-The reference traces of plan simulation have one known gap. The five parking problems set a cost counter to zero in the initial state, written \texttt{(= (total-cost) 0)}, and no action changes it. The simulator does not include this counter in the states that it returns, so the reference trace does not contain it. A model that correctly writes \texttt{(= (total-cost) 0)} in every state therefore differs from the reference and is graded wrong. This can happen in 15 of the 300 trials of an arm. We found the gap after the grading rule was fixed, so the results that we report use the rule unchanged. As a check, we graded the answers again with the counter ignored. Each difference between the arms then stays the same or moves toward the arm without tools, by at most 4.3 percentage points. Under either grade, no model is reliably better with tools.
+% The next passage is the author's text of paper/main.tex (the long text), with some words changed to those of the 8-page paper.
+The reference sequences of plan simulation have one known gap. The five parking problems set a cost counter to zero in the initial state, written \texttt{(= (total-cost) 0)}, and no action changes it. The simulator does not include this counter in the states that it returns, so the reference sequence does not contain it. A model that correctly writes \texttt{(= (total-cost) 0)} in every state therefore differs from the reference and is graded wrong. This can happen in 15 of the 300 trials of an arm. We found the gap after the grading rule was fixed, so the results that we report use the rule unchanged. As a check, we graded the answers again with the counter ignored. Each difference between the arms then stays the same or moves toward the arm without tools, by at most 4.3 percentage points. Under either grade, no model is reliably better with tools.
 
-Table~\ref{tab:totalcost-all} gives both grades on all 300 trials of an arm, and Table~\ref{tab:totalcost-trials} gives the 15 trials on the parking problems. The check was made after the results were seen. With the counter ignored, the interval of the difference lies below zero for GPT and for Sonnet. We ran no test on this grade.
+Table~\ref{tab:totalcost-all} gives both grades on all 300 trials of an arm, and Table~\ref{tab:totalcost-trials} gives the 15 trials on the parking problems. The check is post hoc. With the counter ignored, the interval of the difference lies below zero for GPT and for Sonnet. We ran no test on this grade.
 
 \begin{table*}[t]
 \centering
@@ -558,11 +559,11 @@ Tables~\ref{tab:frontier} and~\ref{tab:hosted-open} are the full form of Table~1
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
-& & \multicolumn{2}{c}{\textbf{Delivered right (\%)}} & \textbf{Paired difference} &
-\multicolumn{2}{c}{\textbf{Right tool (\%)}} & \multicolumn{2}{c}{\textbf{Tool right,}} \\
+& & \multicolumn{2}{c}{\textbf{Right (\%)}} & \textbf{Paired difference} &
+\multicolumn{2}{c}{\textbf{Task's tool (\%)}} & \multicolumn{2}{c}{\textbf{Tool right,}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){6-7}
-\textbf{Model} & \textbf{Task} & \textbf{no-tools} & \textbf{+tool} &
-\textbf{+tool $-$ no-tools} & \textbf{called} & \textbf{alone} &
+\textbf{Model} & \textbf{Task} & \textbf{no tools} & \textbf{tools} &
+\textbf{tools $-$ no tools} & \textbf{called} & \textbf{alone} &
 \multicolumn{2}{c}{\textbf{answer wrong (\%)}} \\
 \midrule
 GPT & \emph{solve} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $99.3$ {\scriptsize$[98.3,\,100.0]$} & $-0.3$ {\scriptsize$[-1.7,\,+0.7]$} & $97.7$ {\scriptsize$[93.0,\,100.0]$} & $89.0$ & $2$ / $300$ & $0.7$ \\
@@ -591,27 +592,25 @@ Sonnet~5.5 & \emph{validate\_domain} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $1
 \bottomrule
 \end{tabular}
 \caption{GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5 on the five
-tasks (delivered final answers). Each model was run in two arms, without tools and with
-the seven tools offered under the three versions of the prompt, on the same $4{,}560$ trials in
-each arm: $300$ on \emph{solve}, $360$ on \emph{validate\_domain}, $600$ on
-\emph{validate\_problem}, $3{,}000$ on \emph{validate\_plan} and $300$ on \emph{simulate}.
-\emph{Delivered right}: share of an arm's trials whose final answer is right. \emph{Paired
-difference}: tools minus no tools, paired on the trial, in points. \emph{Right tool,
-called}: share of the tool-arm trials that called the task's tool, alone or with others.
-\emph{Alone}: share that called the task's tool and no other. On \emph{solve}
-the task's tool is the planner that fits the domain; a call to the other planner can also
-return a valid plan, so on \emph{solve} the trials with a right tool result can outnumber the
-trials that called the task's tool. \emph{Tool right, answer wrong}: the
-tool-arm trials whose final answer is wrong, out of those in which a tool call returned
-the right result, and that share in percent. Brackets are 95\% domain-cluster bootstrap
-intervals. $\dagger$: the interval excludes zero, and the $p$-value of the exact sign-flip
-test over the domains, Holm-adjusted across the five tasks of a model, is $0.05$ or more.
-These rows were collected under conditions that differ from those of the open-weight
-models: the four models were reached through one inference gateway, as live requests in
-both arms; the temperature and the thinking setting are each provider's default; the
-weights are hosted; and the output cap applies to the visible answer, an answer over it
-being counted wrong. Each model is its own corpus: the rows are not ranked against each
-other or against the open-weight models.}
+tasks. The final answer is graded. Each model answered the same $4{,}560$ trials in two
+arms, without tools and with the seven tools offered, under the three versions of the
+prompt: $300$ in plan generation, $360$ in domain checking, $600$ in problem checking,
+$3{,}000$ in plan validation and $300$ in plan simulation. \emph{Right}: the share of an
+arm's trials whose final answer is right. \emph{Paired difference}: tools minus no tools in
+percentage points, paired on the trial. \emph{Task's tool, called}: the share of the trials
+with tools that called the task's tool, alone or with others. \emph{Alone}: the share that
+called the task's tool and no other. In plan generation the task's tool is the planner that
+fits the domain. A call to the other planner can also return a valid plan, so there the
+trials with a right tool result can outnumber the trials that called the task's tool.
+\emph{Tool right, answer wrong}: of the trials with tools in which a tool call returned the
+right result, those whose final answer is wrong, and that share in percent. Brackets are
+95\% intervals from a bootstrap that resamples whole domains. $\dagger$: the interval
+excludes zero, and the $p$-value of the exact sign-flip test over the domains, after Holm's
+correction over the five tasks of a model, is $0.05$ or more. These models ran under
+settings that differ from those of the open-weight models. They were reached through the API server, as live
+requests in both arms. The temperature and the thinking setting are each provider's
+default, and the models run at their providers. The cap applies to the visible answer, and
+an answer over the cap is graded wrong.}
 \label{tab:frontier}
 \end{table*}
 %% END COPIED: tab:frontier
@@ -623,11 +622,11 @@ other or against the open-weight models.}
 \setlength{\tabcolsep}{1.5pt}
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
-& & \multicolumn{2}{c}{\textbf{Delivered right (\%)}} & \textbf{Paired difference} &
-\multicolumn{2}{c}{\textbf{Right tool (\%)}} & \multicolumn{2}{c}{\textbf{Tool right,}} \\
+& & \multicolumn{2}{c}{\textbf{Right (\%)}} & \textbf{Paired difference} &
+\multicolumn{2}{c}{\textbf{Task's tool (\%)}} & \multicolumn{2}{c}{\textbf{Tool right,}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){6-7}
-\textbf{Model} & \textbf{Task} & \textbf{no-tools} & \textbf{+tool} &
-\textbf{+tool $-$ no-tools} & \textbf{called} & \textbf{alone} &
+\textbf{Model} & \textbf{Task} & \textbf{no tools} & \textbf{tools} &
+\textbf{tools $-$ no tools} & \textbf{called} & \textbf{alone} &
 \multicolumn{2}{c}{\textbf{answer wrong (\%)}} \\
 \midrule
 Qwen3.6-35B & \emph{solve} & $68.3$ {\scriptsize$[56.0,\,79.7]$} & $75.7$ {\scriptsize$[69.0,\,82.3]$} & $+7.3$ {\scriptsize$[-0.7,\,+15.7]$} & $77.3$ {\scriptsize$[69.3,\,85.0]$} & $24.0$ & $32$ / $227$ & $14.1$ \\
@@ -667,20 +666,18 @@ Nano-30B & \emph{validate\_domain} & $54.4$ {\scriptsize$[40.0,\,68.9]$} & $79.2
  & \emph{simulate} & $2.3$ {\scriptsize$[0.7,\,4.3]$} & $0.3$ {\scriptsize$[0.0,\,1.0]$} & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$}$^{\dagger}$ & $91.7$ {\scriptsize$[84.3,\,97.7]$} & $30.3$ & $79$ / $80$ & $98.8$ \\
 \bottomrule
 \end{tabular}
-\caption{Open-weight models served by a host, on the five tasks (delivered final
-answers). Each model was run in two arms, without tools and with the seven tools offered
-under the three versions of the prompt, on the same $4{,}560$ trials in each arm as in
-Table~\ref{tab:frontier}. \emph{Delivered right}, \emph{Paired difference} and \emph{Tool
-right, answer wrong} are as in Table~\ref{tab:frontier}. \emph{Right tool, called}: share
-of the tool-arm trials that called the task's tool, alone or with others; \emph{alone}:
-share that called it and no other; both as in Table~\ref{tab:frontier}. Brackets
-are 95\% domain-cluster bootstrap intervals. $\dagger$ is as in Table~\ref{tab:frontier}.
-The models were reached through the same inference gateway, at these settings:
-thinking off, temperature 0, a $16{,}384$-token
-window, and an answer cap of $8{,}192$ tokens on \emph{solve} and $6{,}144$ on the other
-tasks. The host does not state the build or the precision of the weights. Each model
-is its own corpus: the rows are not ranked against each other or against the frontier
-models.}
+\caption{Open-weight models served by a host, on the five tasks. The final answer is
+graded. Each model answered the same $4{,}560$ trials in two arms as in
+Table~\ref{tab:frontier}, without tools and with the seven tools offered, under the three
+versions of the prompt. \emph{Right}, \emph{Paired difference} and \emph{Tool right, answer
+wrong} are as in Table~\ref{tab:frontier}. \emph{Task's tool, called}: the share of the
+trials with tools that called the task's tool, alone or with others; \emph{alone}: the
+share that called it and no other; both as in Table~\ref{tab:frontier}. Brackets are 95\%
+intervals from a bootstrap that resamples whole domains. $\dagger$ is as in
+Table~\ref{tab:frontier}. The models were reached through the same API server, at these
+settings: thinking off, temperature 0, a $16{,}384$-token window, and a cap of $8{,}192$
+tokens in plan generation and $6{,}144$ in the other tasks. The host does not state the
+build or the precision of the weights.}
 \label{tab:hosted-open}
 \end{table*}
 %% END COPIED: tab:hosted-open
@@ -829,8 +826,7 @@ both arms (counts of trials). \emph{Valid rejected}: valid inputs that the model
 invalid. \emph{Invalid accepted}: invalid inputs that the model calls valid. \emph{No
 verdict}: answers that state no verdict, on valid and invalid inputs together; they are
 graded wrong. An arm has $300$ valid and $60$ invalid inputs on domain checking, $300$
-and $300$ on problem checking, and $1{,}500$ and $1{,}500$ on plan validation. Each
-model is its own corpus: the rows are not ranked against each other.}
+and $300$ on problem checking, and $1{,}500$ and $1{,}500$ on plan validation.}
 \label{tab:verdict-errors}
 \end{table*}
 %% END COPIED: tab:verdict-errors
@@ -841,7 +837,7 @@ model is its own corpus: the rows are not ranked against each other.}
 
 Section~\ref{sup:items} reports that VAL accepts 10 of the 20 invalid domains and 44 of the 100 invalid problems, and that it cannot read two invalid problems. Table~\ref{tab:val-wrong} splits the wrong answers of the arm without tools by what VAL says of the file. In an arm, domain checking has 30 trials on invalid files that VAL rejects as well and 30 on invalid files that VAL accepts. Problem checking has 162 and 132, and 6 trials on the two files that VAL cannot read. No frontier model is wrong on an invalid file that VAL rejects as well. Sonnet accepts one invalid problem that VAL cannot read.
 
-Table~\ref{tab:val-agree} gives the difference between the arms on all trials and on the trials where VAL judges the file as our validator does. These are 330 of the 360 pairs of domain checking and 462 of the 600 pairs of problem checking. Both counts were made after the results were seen. The second difference is on a subset of the same trials, and no test was run on it.
+Table~\ref{tab:val-agree} gives the difference between the arms on all trials and on the trials where VAL judges the file as our validator does. These are 330 of the 360 pairs of domain checking and 462 of the 600 pairs of problem checking. Both counts are post hoc. The second difference is on a subset of the same trials, and no test was run on it.
 
 \begin{table*}[t]
 \centering
@@ -870,7 +866,7 @@ Nemotron-3-Nano-30B & $137$ & $12$ & $15$ & $0$ & $81$ & $20$ & $106$ & $3$ \\
 %% END GENERATED: val-wrong
 \bottomrule
 \end{tabular}
-\caption{Wrong answers without tools on domain checking and on problem checking, by what VAL says of the file (trials). \emph{Valid file}: the file is valid, and VAL accepts every valid file. The other three columns are wrong answers on invalid files. Made after the results were seen; no grade is changed.}
+\caption{Wrong answers without tools on domain checking and on problem checking, by what VAL says of the file (trials). \emph{Valid file}: the file is valid, and VAL accepts every valid file. The other three columns are wrong answers on invalid files. Post hoc; no grade is changed.}
 \label{tab:val-wrong}
 \end{table*}
 
@@ -899,7 +895,7 @@ Nemotron-3-Nano-30B & $+24.7$ {\scriptsize$[+7.5,\,+40.6]$} & $+27.6$ {\scriptsi
 %% END GENERATED: val-agree
 \bottomrule
 \end{tabular}
-\caption{Tools minus no tools in percentage points, paired on the trial, on all trials and on the trials where VAL judges the file as our validator does. Brackets are 95\% intervals from the bootstrap over the 20 domains. The difference on all trials is the one of the paper. The difference where VAL agrees is on a subset chosen after the results were seen, and no test was run on it.}
+\caption{Tools minus no tools in percentage points, paired on the trial, on all trials and on the trials where VAL judges the file as our validator does. Brackets are 95\% intervals from the bootstrap over the 20 domains. The difference on all trials is the one of the paper. The difference where VAL agrees is on a post hoc subset, and no test was run on it.}
 \label{tab:val-agree}
 \end{table*}
 
@@ -925,8 +921,8 @@ On Mystery Blocksworld, Qwen3.6-35B and Qwen3.5-35B are each right on 7 of 600 i
 & & \multicolumn{2}{c}{\textbf{Right (\%)}} & \textbf{Paired difference} &
 \textbf{One arm only} & \textbf{$p$} & \textbf{Planner} \\
 \cmidrule(lr){3-4}
-\textbf{Model} & \textbf{Domain} & \textbf{no-tools} & \textbf{+tool} &
-\textbf{+tool $-$ no-tools} & \textbf{+tool / no-tools} & \textbf{(Holm)} &
+\textbf{Model} & \textbf{Domain} & \textbf{no tools} & \textbf{tools} &
+\textbf{tools $-$ no tools} & \textbf{tools / no tools} & \textbf{(Holm)} &
 \textbf{called (\%)} \\
 \midrule
 GPT~6.2 Sol & Blocksworld & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $100.0$ \\
@@ -960,18 +956,16 @@ Nemotron-3- & Blocksworld & $7.2$ {\scriptsize$[5.4,\,9.5]$} & $1.2$ {\scriptsiz
 Nano-30B & Mystery & $0.3$ {\scriptsize$[0.1,\,1.2]$} & $0.3$ {\scriptsize$[0.1,\,1.2]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $0.0$ \\
 \bottomrule
 \end{tabular}
-\caption{PlanBench plan generation with the four frontier models and the hosted
-open-weight models, tools against matched
-no tools \citep{valmeekam2023planbench}. Cells are the percentage of the $600$ instances
-of a domain whose delivered plan validates, with Wilson 95\% intervals, graded by the
-benchmark's script using VAL \citep{howey2004val}. \emph{Paired difference}: tools minus
-no tools, paired on the instance, in points, with a 95\% interval. \emph{One arm only}:
-instances right with tools and wrong without, and the reverse. \emph{$p$ (Holm)}:
-exact McNemar test, Holm-adjusted across the two domains of a model. $\dagger$: the
-interval excludes zero and the adjusted $p$ is $0.05$ or more. \emph{Planner called}:
-share of the tool-arm trials that called the planner. Each model ran at its single-task
-settings, through the same gateway, and is its own corpus: the rows are not ranked
-against each other.}
+\caption{PlanBench plan generation, all ten models, with tools and without
+\citep{valmeekam2023planbench}. Cells are the percentage of the $600$ instances of a domain
+whose final answer holds a valid plan, with Wilson 95\% intervals, graded by the
+benchmark's script, which checks the plan with VAL \citep{howey2004val}. \emph{Paired
+difference}: tools minus no tools in percentage points, paired on the instance, with a
+95\% interval. \emph{One arm only}: instances right with tools and wrong without, and the
+reverse. \emph{$p$ (Holm)}: exact McNemar test, after Holm's correction over the two
+domains of a model. $\dagger$: the interval excludes zero and the corrected $p$ is $0.05$
+or more. \emph{Planner called}: the share of the trials with tools that called the planner.
+Each model ran at its settings of the five-task benchmark, through the same API server.}
 \label{tab:pb-frontier}
 \end{table*}
 %% END COPIED: tab:pb-frontier
@@ -985,7 +979,7 @@ against each other.}
 
 \supports{RQ2}{What varies is whether they call.}
 
-Table~\ref{tab:rq2-classes} splits the trials with tools of every model and task into four classes: no call, the task's tool and no other, the task's tool with another tool, and other tools only. The columns ``called'' and ``alone'' of Table~1 are shares of these counts. The split into classes was fixed before the runs. The counts by what else was called, and by the grade of the final answer, were made after the results were seen.
+Table~\ref{tab:rq2-classes} splits the trials with tools of every model and task into four classes: no call, the task's tool and no other, the task's tool with another tool, and other tools only. The columns ``called'' and ``alone'' of Table~1 are shares of these counts. The split into classes was fixed before the runs. The counts by what else was called, and by the grade of the final answer, are post hoc.
 
 % The next passage is the author's text of paper/main.tex (the long text), word for word.
 On plan generation, Qwen3.6-35B makes no call in 40 of 300 trials and Qwen3.5-35B in 50. Gemini makes no call in 19 of these 300 trials, Haiku in 22 and Sonnet in 9.
@@ -1016,7 +1010,7 @@ Nemotron-3-Nano-30B & $0$ & $25$ & $153$ & $122$ & $0$ & $360$ & $0$ & $0$ & $0$
 %% END GENERATED: rq2-classes
 \bottomrule
 \end{tabular}}
-\caption{Trials of the arm with tools by what was called (counts of trials; the number of trials of a task is in parentheses). \emph{None}: no tool call. \emph{Alone}: the task's tool and no other tool. \emph{With}: the task's tool and at least one other tool. \emph{Other}: tools were called and the task's tool was not. On \emph{solve} the task's tool is the planner that fits the domain.}
+\caption{Trials of the arm with tools by what was called (counts of trials; the number of trials of a task is in parentheses). \emph{None}: no tool call. \emph{Alone}: the task's tool and no other tool. \emph{With}: the task's tool and at least one other tool. \emph{Other}: tools were called and the task's tool was not. In plan generation the task's tool is the planner that fits the domain.}
 \label{tab:rq2-classes}
 \end{table*}
 
@@ -1055,7 +1049,7 @@ Nemotron-3-Nano-30B & -- & $5$ / $25$ & $63$ / $153$ & $90$ & $20$ & $0$ / $122$
 %% END GENERATED: rq2-solve
 \bottomrule
 \end{tabular}}
-\caption{Plan generation, the arm with tools (300 trials per model): the final answer by what was called. \emph{Right / trials}: trials whose final answer holds a valid plan, out of the trials of the class. \emph{Of them, length}: the wrong answers that stopped for length, at the cap on the answer or with no room left in the window. \emph{Other planner}: the misses that called the planner that does not fit the domain; for the nine models other than Nemotron-3-Nano-30B this is the numeric planner on a classical domain. \emph{No planner}: the misses that called no planner. A dash: the class has no trial. The counts by grade were made after the results were seen. The trials of a class are not a random set, so a difference between two classes is a description.}
+\caption{Plan generation, the arm with tools (300 trials per model): the final answer by what was called. \emph{Right / trials}: trials whose final answer holds a valid plan, out of the trials of the class. \emph{Of them, length}: the wrong answers that stopped for length, at the cap or with no room left in the window. \emph{Other planner}: the misses that called the planner that does not fit the domain; for the nine models other than Nemotron-3-Nano-30B this is the numeric planner on a classical domain. \emph{No planner}: the misses that called no planner. A dash: the class has no trial. The counts by grade are post hoc. The trials of a class are not a random set, so a difference between two classes is a description.}
 \label{tab:rq2-solve}
 \end{table*}
 
@@ -1088,8 +1082,7 @@ Qwen3.5-35B & $166$ & $234$ & $185$ & $243$ \\
 \caption{IPC 2026, the two arms with tools: trials of $260$ in which the model called a
 planner at least once, and trials in which it called any tool. \emph{Plain}: the system
 message holds only the sentence stating the model's role. \emph{Steered}: the system
-message tells the model to use the tool. The counts were made after the results were
-seen. Each model is its own corpus: the rows are not ranked against each other.}
+message tells the model to use the tool. The counts are post hoc.}
 \label{tab:ipc26-calls}
 \end{table*}
 %% END COPIED: tab:ipc26-calls
@@ -1098,14 +1091,14 @@ seen. Each model is its own corpus: the rows are not ranked against each other.}
 
 \supports{RQ2}{On plan generation the five Qwen models do so in 135--245 of 300 trials, and in most of them the added tool is the plan validator. Each call repeats the PDDL text. The supplement gives the counts and the answers that are lost in these trials.}
 
-% The next passage is the author's text of paper/main.tex (the long text), word for word.
+% The next passage is the author's text of paper/main.tex (the long text), with some words changed to those of the 8-page paper.
 The models also call more tools than the task needs. We count the trials that called the task's tool together with another tool, which is the difference between the columns ``called'' and ``alone''.
 
-Outside plan generation the frontier models rarely do this. The count is at most 4 trials in every cell but three. Haiku adds a call in 186 of 600 trials on problem checking, each time the domain validator. On plan validation Haiku adds a call in 127 of 3{,}000 trials and Sonnet in 30, in most of them the simulation tool.
+Outside plan generation the frontier models rarely do this. The count is at most 4 trials in every cell but three. Haiku adds a call in 186 of 600 trials on problem checking, each time the domain validator. On plan validation Haiku adds a call in 127 of 3{,}000 trials and Sonnet in 30, in most of them the state simulator.
 
 On plan generation extra calls are common. The frontier models call the right planner with another tool in 11--36 of 300 trials. The five Qwen models do so in 135--245. In most of these trials the added tool is the plan validator. Qwen3.5-122B also calls the domain and problem validators in 204 of these trials, and Qwen3.5-397B in 162.
 
-Extra calls cost tokens for every model, and for the Qwen models they come with lost answers. An extra call is no error in itself. Each call repeats the PDDL text, and we count the tokens in the section on token consumption. For the Qwen models, which run in a window of 16{,}384 tokens, answers are also lost more often in these trials. On plan generation, among the trials that called the right planner, Qwen3.5-122B has a wrong final answer in 28 of the 245 trials with another tool and in none of the 36 with no other tool. Qwen3.5-35B, Qwen3.5-397B and Qwen3.6-27B show the same contrast, with 15 to 22 wrong answers among their trials with another tool and at most 1 among their trials with no other tool. For Qwen3.6-35B the two shares are close, 28 of 160 against 9 of 72. Most of the wrong answers with another tool stopped for length. The comparison is descriptive, because the trials with an extra call may also be the longer problems.
+Extra calls cost tokens for every model, and for the Qwen models they come with lost answers. An extra call is not an error in itself. Each call repeats the PDDL text, and we count the tokens in the section on token consumption. For the Qwen models, which run in a window of 16{,}384 tokens, answers are also lost more often in these trials. On plan generation, among the trials that called the right planner, Qwen3.5-122B has a wrong final answer in 28 of the 245 trials with another tool and in none of the 36 with no other tool. Qwen3.5-35B, Qwen3.5-397B and Qwen3.6-27B show the same contrast, with 15 to 22 wrong answers among their trials with another tool and at most 1 among their trials with no other tool. For Qwen3.6-35B the two shares are close, 28 of 160 against 9 of 72. Most of the wrong answers with another tool stopped for length. The comparison is descriptive, because the trials with an extra call may also be the longer problems.
 
 Table~\ref{tab:rq2-classes} gives the trials with another tool for every task, in its columns ``with''. Table~\ref{tab:rq2-solve-others} gives the other tools that were called on plan generation, and Table~\ref{tab:rq2-solve} the wrong answers in these trials.
 
@@ -1149,7 +1142,7 @@ Nemotron-3-Nano-30B & $153$ & $111$ & $117$ & $99$ & $124$ & $5$ & $78$ \\
 
 \supports{RQ1}{On plan validation, 1{,}079 of its 3{,}000 trials call the validator and get no right result, because the call lacks an argument or carries a plan or a PDDL text that is not the item's.}
 
-Table~\ref{tab:called-not-right} takes the trials with tools that called the task's tool, which in plan generation is a planner, and in which no call returned the right result. It gives the reason of the last call to that tool. The model writes the plan and the PDDL text into the call itself, so we compare the text of the call with the text of the item. Comments and spacing are ignored and the case of the letters is kept, because the validator reads names as written. No differing text is the item's once case is ignored. For Nemotron-3-Nano-30B on plan validation, 380 of the 1{,}079 trials sent a call without a required argument, 355 sent a plan that is not the item's, and 344 sent a domain or a problem that is not the item's. The count was made after the results were seen, and it changes no grade.
+Table~\ref{tab:called-not-right} takes the trials with tools that called the task's tool, which in plan generation is a planner, and in which no call returned the right result. It gives the reason of the last call to that tool. The model writes the plan and the PDDL text into the call itself, so we compare the text of the call with the text of the item. Comments and spacing are ignored and the case of the letters is kept, because the validator reads names as written. Ignoring the case of the letters does not make any of the differing texts equal to the item's. For Nemotron-3-Nano-30B on plan validation, 380 of the 1{,}079 trials sent a call without a required argument, 355 sent a plan that is not the item's, and 344 sent a domain or a problem that is not the item's. The count is post hoc, and it changes no grade.
 
 \begin{table*}[t]
 \centering
@@ -1226,7 +1219,7 @@ Nemotron-3-Nano-30B & \emph{solve} & $300$ & $214$ & $138$ & $76$ & $24$ & $48$ 
 %% END GENERATED: called-not-right
 \bottomrule
 \end{tabular}}
-\caption{The arm with tools: trials that called the task's tool and in which no call returned the right result. \emph{Tool right}: a call returned the right result. \emph{No argument}: the tool answered that a required argument is missing. \emph{Other error}: the tool answered with another error. \emph{Plan differs}: the tool ran on a plan that is not the item's. \emph{PDDL differs}: the plan is the item's, or the task has none, and the domain or the problem in the call is not the item's. \emph{As given}: the tool ran on the item's own texts and its result is not the right one. In \emph{solve} the last planner call is described, and \emph{as given} means that the planner ran on the item's own files and returned no valid plan. Made after the results were seen.}
+\caption{The arm with tools: trials that called the task's tool and in which no call returned the right result. \emph{Tool right}: a call returned the right result. \emph{No argument}: the tool answered that a required argument is missing. \emph{Other error}: the tool answered with another error. \emph{Plan differs}: the tool ran on a plan that is not the item's. \emph{PDDL differs}: the plan is the item's, or the task has none, and the domain or the problem in the call is not the item's. \emph{As given}: the tool ran on the item's own texts and its result is not the right one. In \emph{solve} the last planner call is described, and \emph{as given} means that the planner ran on the item's own files and returned no valid plan. Post hoc.}
 \label{tab:called-not-right}
 \end{table*}
 
@@ -1247,7 +1240,7 @@ Table~\ref{tab:lost-traces} takes the trials with tools in which the simulator r
 \multicolumn{4}{c}{\textbf{How the wrong answers ended (trials)}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-8}
 \textbf{Model} & \textbf{right} & \textbf{trials} & \textbf{\%} & \textbf{over the cap} &
-\textbf{trace differs} & \textbf{no readable trace} & \textbf{cap or no room} \\
+\textbf{sequence differs} & \textbf{no readable sequence} & \textbf{cap or no room} \\
 \midrule
 GPT~6.2 Sol & $298$ & $100$ & $33.6$ & $50$ & $35$ & $15$ & $0$ \\
 Gemini~3.1 Pro & $292$ & $79$ & $27.1$ & $57$ & $0$ & $12$ & $10$ \\
@@ -1262,26 +1255,25 @@ Qwen3.6-27B & $293$ & $167$ & $57.0$ & $0$ & $1$ & $3$ & $163$ \\
 Nemotron-3-Nano-30B & $80$ & $79$ & $98.8$ & $0$ & $4$ & $49$ & $26$ \\
 \bottomrule
 \end{tabular}
-\caption{How the lost traces ended on \emph{simulate}, tool arm, one row per model.
-\emph{Tool right}: trials in which a tool call returned the right trace. \emph{Answer
-wrong}: of those, the trials whose final answer is wrong, and that share in percent, as in
-Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. The other columns split those trials by
-how they ended. \emph{Over the cap}: the visible answer is over the output cap.
-\emph{Trace differs}: a trace was read and differs from the reference. \emph{No readable
-trace}: the grader read no trace in the answer. \emph{Cap or no room}: the response stopped
-at the output cap, or the context window had no room left for it. No lost trace of any
-model ended at the ten-turn limit. Each model is its own corpus: the rows are not
-ranked against each other.}
+\caption{How the lost sequences ended in plan simulation, in the arm with tools, one row
+per model. \emph{Tool right}: trials in which a tool call returned the right sequence of
+states. \emph{Answer wrong}: of those, the trials whose final answer is wrong, and that
+share in percent, as in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. The other
+columns split those trials by how they ended. \emph{Over the cap}: the visible answer is
+over the cap. \emph{Sequence differs}: a sequence was read and differs from the reference.
+\emph{No readable sequence}: the grader read no sequence in the answer. \emph{Cap or no
+room}: the response stopped at the cap, or the context window had no room left for it. No
+lost sequence of any model ended at the limit of ten rounds.}
 \label{tab:lost-traces}
 \end{table*}
 %% END COPIED: tab:lost-traces
 
-\subsection{The Grade Without the Rule on Length}
+\subsection{The Grade Without the Cap}
 
 \supports{RQ3}{Sonnet's moves the most, from $-7.3$ to $-16.3$ percentage points, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. With the cap or without it, no model is better with tools (the four differences in the supplement).}
 
-% The next passage is the author's text of paper/main.tex (the long text), word for word.
-The rule on length is ours, so we also graded the answers of the frontier models without it, in an analysis made after the results were seen. An answer over the cap is then graded on what it holds. The share of right sequences that are lost falls to 18.8\% for GPT, 14.7\% for Gemini, 40.1\% for Haiku and 38.2\% for Sonnet. The comparison of the two arms does not improve for the tools. The arm without tools has more complete and right answers over the cap, so each of the four differences moves toward it. GPT's difference goes from $-4.3$ to $-5.3$ percentage points and Gemini's from $+7.3$ to $+4.0$. Haiku's goes from $0.0$ to $-3.0$, and Sonnet's from $-7.3$ to $-16.3$, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. Under it, as under the rule, no model is better with tools.
+% The next passage is the author's text of paper/main.tex (the long text), with some words changed to those of the 8-page paper.
+The cap is our choice, so we also graded the answers of the frontier models without it, in a post hoc analysis. An answer over the cap is then graded on what it holds. The share of right sequences that are lost falls to 18.8\% for GPT, 14.7\% for Gemini, 40.1\% for Haiku and 38.2\% for Sonnet. The comparison of the two arms does not improve for the tools. The arm without tools has more complete and right answers over the cap, so each of the four differences moves toward it. GPT's difference goes from $-4.3$ to $-5.3$ percentage points and Gemini's from $+7.3$ to $+4.0$. Haiku's goes from $0.0$ to $-3.0$, and Sonnet's from $-7.3$ to $-16.3$, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. With the cap or without it, no model is better with tools.
 
 Table~\ref{tab:rq3-waived-arms} gives the right answers of each arm under both grades, and Table~\ref{tab:rq3-waived-diff} the differences and the lost sequences. The open-weight models have no answer over the cap, so their figures do not change.
 
@@ -1291,7 +1283,7 @@ Table~\ref{tab:rq3-waived-arms} gives the right answers of each arm under both g
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
-& & \multicolumn{2}{c}{\textbf{Right, grade of the paper}} & \multicolumn{2}{c}{\textbf{Answers over the cap}} & \multicolumn{2}{c}{\textbf{Right, rule on length waived}} \\
+& & \multicolumn{2}{c}{\textbf{Right, grade of the paper}} & \multicolumn{2}{c}{\textbf{Answers over the cap}} & \multicolumn{2}{c}{\textbf{Right, cap waived}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
 \textbf{Model} & \textbf{Arm} & \textbf{trials} & \textbf{\%} & \textbf{all} & \textbf{exact sequence} & \textbf{trials} & \textbf{\%} \\
 \midrule
@@ -1320,7 +1312,7 @@ Nemotron-3-Nano-30B & no tools & $7$ & $2.3$ {\scriptsize$[0.7,\,4.3]$} & $0$ & 
 %% END GENERATED: rq3-waived-arms
 \bottomrule
 \end{tabular}
-\caption{Plan simulation with the rule on length waived: right answers of 300 trials per arm. \emph{Grade of the paper}: the exact sequence of states, and an answer over the cap on the answer is wrong. \emph{Answers over the cap}: all such answers, and those among them that hold the exact sequence. \emph{Rule on length waived}: an answer over the cap is graded on what it holds. Brackets are 95\% intervals from the bootstrap over the 20 domains. The recount was made after the results were seen, and no test was run on it.}
+\caption{Plan simulation with the cap waived: right answers of 300 trials per arm. \emph{Grade of the paper}: the exact sequence of states, and an answer over the cap is wrong. \emph{Answers over the cap}: all such answers, and those among them that hold the exact sequence. \emph{Cap waived}: an answer over the cap is graded on what it holds. Brackets are 95\% intervals from the bootstrap over the 20 domains. The recount is post hoc, and no test was run on it.}
 \label{tab:rq3-waived-arms}
 \end{table*}
 
@@ -1332,7 +1324,7 @@ Nemotron-3-Nano-30B & no tools & $7$ & $2.3$ {\scriptsize$[0.7,\,4.3]$} & $0$ & 
 \toprule
 & \multicolumn{2}{c}{\textbf{Tools minus no tools}} & & \multicolumn{4}{c}{\textbf{Tool right, answer wrong}} \\
 \cmidrule(lr){2-3}\cmidrule(lr){5-8}
-& \textbf{grade of} & \textbf{rule} & \textbf{Tool} & \multicolumn{2}{c}{\textbf{grade of the paper}} & \multicolumn{2}{c}{\textbf{rule waived}} \\
+& \textbf{grade of} & \textbf{cap} & \textbf{Tool} & \multicolumn{2}{c}{\textbf{grade of the paper}} & \multicolumn{2}{c}{\textbf{cap waived}} \\
 \textbf{Model} & \textbf{the paper} & \textbf{waived} & \textbf{right} & \textbf{trials} & \textbf{\%} & \textbf{trials} & \textbf{\%} \\
 \midrule
 %% BEGIN GENERATED: rq3-waived-diff
@@ -1350,7 +1342,7 @@ Nemotron-3-Nano-30B & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$} & $-2.0$ {\scriptsize$
 %% END GENERATED: rq3-waived-diff
 \bottomrule
 \end{tabular}
-\caption{Plan simulation with the rule on length waived. \emph{Tools minus no tools}: the difference in percentage points, paired on the trial, under each grade. \emph{Tool right, answer wrong}: of the trials with tools in which the simulator returned the right sequence, those whose final answer is wrong, and that share. Brackets are 95\% intervals from the bootstrap over the 20 domains. No test was run on the recounted grade.}
+\caption{Plan simulation with the cap waived. \emph{Tools minus no tools}: the difference in percentage points, paired on the trial, under each grade. \emph{Tool right, answer wrong}: of the trials with tools in which the simulator returned the right sequence, those whose final answer is wrong, and that share. Brackets are 95\% intervals from the bootstrap over the 20 domains. No test was run on the recounted grade.}
 \label{tab:rq3-waived-diff}
 \end{table*}
 
@@ -1358,7 +1350,7 @@ Nemotron-3-Nano-30B & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$} & $-2.0$ {\scriptsize$
 
 \supports{Scope of the Claims}{For 15 of the 100 problems no stored answer of any model is right, while at least one answer of a frontier model is the exact sequence and over the cap, so on these problems the cap may leave no room for a right answer.}
 
-Each of the 100 problems of plan simulation has 60 stored answers, from ten models, two arms and three versions of the prompt. Table~\ref{tab:cap-groups} sorts the problems by these answers. For 79 problems at least one answer is right under the grade of the paper. For 15 problems no answer is right, and at least one answer of a frontier model is the exact sequence and longer than the cap. For 6 problems no stored answer is the exact sequence. Table~\ref{tab:cap-problems} lists the 21 problems of the last two groups. The count is a lower bound on what the rule on length allows, because an answer that fits the cap may exist that no model wrote. It was made after the results were seen, and it changes no grade.
+Each of the 100 problems of plan simulation has 60 stored answers, from ten models, two arms and three versions of the prompt. Table~\ref{tab:cap-groups} sorts the problems by these answers. For 79 problems at least one answer is right under the grade of the paper. For 15 problems no answer is right, and at least one answer of a frontier model is the exact sequence and over the cap. For 6 problems no stored answer is the exact sequence. Table~\ref{tab:cap-problems} lists the 21 problems of the last two groups. The count is a lower bound on what the cap allows, because an answer that fits the cap may exist that no model wrote. It is post hoc, and it changes no grade.
 
 \begin{table}[t]
 \centering
@@ -1375,7 +1367,7 @@ No exact sequence & $6$ & $3$ & $28$--$112$ \\
 %% END GENERATED: simulate-cap-groups
 \bottomrule
 \end{tabular}
-\caption{The 100 problems of plan simulation by their 60 stored answers. \emph{Right}: at least one stored answer is right. \emph{Over the cap only}: no stored answer is right, and at least one answer of a frontier model is the exact sequence and longer than the cap. \emph{No exact sequence}: no stored answer is the exact sequence. \emph{Numeric}: problems of the group with numeric fluents. \emph{States}: the shortest and the longest reference sequence of the group, in states. Made after the results were seen.}
+\caption{The 100 problems of plan simulation by their 60 stored answers. \emph{Right}: at least one stored answer is right. \emph{Over the cap only}: no stored answer is right, and at least one answer of a frontier model is the exact sequence and over the cap. \emph{No exact sequence}: no stored answer is the exact sequence. \emph{Numeric}: problems of the group with numeric fluents. \emph{States}: the shortest and the longest reference sequence of the group, in states. Post hoc.}
 \label{tab:cap-groups}
 \end{table}
 
@@ -1414,7 +1406,7 @@ No exact sequence & $6$ & $3$ & $28$--$112$ \\
 %% END GENERATED: simulate-cap-problems
 \bottomrule
 \end{tabular}
-\caption{The 21 problems of plan simulation for which none of the 60 stored answers is right. \emph{States}: the length of the reference sequence. \emph{Exact and over the cap}: stored answers that are the exact sequence and longer than the cap. The first 15 problems have such an answer and the last 6 have none.}
+\caption{The 21 problems of plan simulation for which none of the 60 stored answers is right. \emph{States}: the length of the reference sequence. \emph{Exact and over the cap}: stored answers that are the exact sequence and over the cap. The first 15 problems have such an answer and the last 6 have none.}
 \label{tab:cap-problems}
 \end{table}
 
@@ -1422,10 +1414,10 @@ No exact sequence & $6$ & $3$ & $28$--$112$ \\
 
 \supports{RQ3}{At most 8 answers for a model have the first state right and a later state wrong (counts in the supplement).}
 
-% The next passage is the author's text of paper/main.tex (the long text), word for word.
-To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description was made after the results were seen, and it is no score. Its counts are over all answers, so they differ from those of Table~\ref{tab:lost-traces}, which counts only the lost sequences and gives each one reason. For each of the four models, 29 to 44 answers have every state right and are complete and longer than the cap, so they are wrong by the rule on length only. When a state is wrong, it is usually the first one. The first state differs from the reference in 12 answers for Gemini and in 41 to 74 for each of the other three. In most of these answers the predicates of the first state are right and its numeric part is not. No such answer holds a wrong numeric value. The answer leaves numeric values out, or on the parking problems it adds the cost counter that the reference lacks. GPT has 41 such answers, of which 30 leave out every numeric value of the state and 11 add the counter. Haiku and Sonnet mostly leave out constants, values that no action changes. At most 8 answers for a model have the first state right and a later state wrong. The other wrong answers end early with every state so far right, or hold no sequence that can be read, which is the case for 67 answers of Haiku.
+% The next passage is the author's text of paper/main.tex (the long text), with some words changed to those of the 8-page paper.
+To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description is post hoc and is not a score. Its counts are over all answers, so they differ from those of Table~\ref{tab:lost-traces}, which counts only the lost sequences and gives each one reason. For each of the four models, 29 to 44 answers have every state right and are complete and over the cap, so they are wrong because of the cap only. When a state is wrong, it is usually the first one. The first state differs from the reference in 12 answers for Gemini and in 41 to 74 for each of the other three. In most of these answers the predicates of the first state are right and its numeric part is not. No such answer holds a wrong numeric value. The answer leaves numeric values out, or on the parking problems it adds the cost counter that the reference lacks. GPT has 41 such answers, of which 30 leave out every numeric value of the state and 11 add the counter. Haiku and Sonnet mostly leave out constants, values that no action changes. At most 8 answers for a model have the first state right and a later state wrong. The other wrong answers end early with every state so far right, or hold no sequence that can be read, which is the case for 67 answers of Haiku.
 
-Table~\ref{tab:rq3-ends} gives this reading for all ten models and both arms. It was made after the results were seen, and it is no score.
+Table~\ref{tab:rq3-ends} gives this reading for all ten models and both arms. It is post hoc and is not a score.
 
 \begin{table*}[t]
 \centering
@@ -1462,7 +1454,7 @@ Nemotron-3-Nano-30B & no tools & $7$ & $0$ & $0$ & $3$ & $193$ & $34$ & $88$ & $
 %% END GENERATED: rq3-ends
 \bottomrule
 \end{tabular}
-\caption{Plan simulation: a reading of the states of all 300 answers of an arm (counts of answers). \emph{Right}: the exact sequence, the grade of the paper. The other columns split the answers that are not right. \emph{Every state right, over the cap}: the answer is complete, every state is right, and it is wrong by the rule on length only. \emph{Ends early, right so far}: the answer stops before the end of the plan and every state it holds is right. \emph{First state differs}: the first state is not the reference's; \emph{numeric part only}: of those, the answers whose first state has the predicates of the reference. \emph{A later state wrong}: the first state is right and a later one is not. \emph{No sequence}: no sequence can be read. The columns other than \emph{numeric part only} sum to 300. This reading also reads an answer that was cut off.}
+\caption{Plan simulation: a reading of the states of all 300 answers of an arm (counts of answers). \emph{Right}: the exact sequence, the grade of the paper. The other columns split the answers that are not right. \emph{Every state right, over the cap}: the answer is complete, every state is right, and it is wrong because of the cap only. \emph{Ends early, right so far}: the answer stops before the end of the plan and every state it holds is right. \emph{First state differs}: the first state is not the reference's; \emph{numeric part only}: of those, the answers whose first state has the predicates of the reference. \emph{A later state wrong}: the first state is right and a later one is not. \emph{No sequence}: no sequence can be read. The columns other than \emph{numeric part only} sum to 300. This reading also reads an answer that was cut off.}
 \label{tab:rq3-ends}
 \end{table*}
 
@@ -1470,7 +1462,7 @@ Nemotron-3-Nano-30B & no tools & $7$ & $0$ & $0$ & $3$ & $193$ & $34$ & $88$ & $
 
 \supports{Scope of the Claims}{The second of the three versions of the plan-simulation prompt does not name the numeric part of a state, and most of the frontier models' answers that leave numeric values out were given under it. On the other two versions Gemini's difference is $+9.5$ percentage points, with an interval from $+2.0$ to $+21.0$, on a post hoc subset that we did not test.}
 
-Table~\ref{tab:rq3-first-state} takes the answers whose first state has the predicates of the reference and a different numeric part, and counts what differs. Table~\ref{tab:rq3-by-version} splits the trials by the version of the prompt. Both were made after the results were seen.
+Table~\ref{tab:rq3-first-state} takes the answers whose first state has the predicates of the reference and a different numeric part, and counts what differs. Table~\ref{tab:rq3-by-version} splits the trials by the version of the prompt. Both are post hoc.
 
 \begin{table*}[t]
 \centering
@@ -1518,7 +1510,7 @@ Nemotron-3-Nano-30B & no tools & $193$ & $34$ & $14$ & $8$ / $0$ / $6$ & $10$ & 
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
-& & & \multicolumn{2}{c}{\textbf{Grade of the paper}} & \multicolumn{2}{c}{\textbf{Rule on length waived}} \\
+& & & \multicolumn{2}{c}{\textbf{Grade of the paper}} & \multicolumn{2}{c}{\textbf{Cap waived}} \\
 \cmidrule(lr){4-5}\cmidrule(lr){6-7}
 \textbf{Model} & \textbf{Versions} & \textbf{Pairs} & \textbf{right, no tools / tools} & \textbf{difference} & \textbf{right, no tools / tools} & \textbf{difference} \\
 \midrule
@@ -1547,7 +1539,7 @@ Nemotron-3-Nano-30B & first and third & $200$ & $7$ / $1$ & $-3.0$ {\scriptsize$
 %% END GENERATED: rq3-by-version
 \bottomrule
 \end{tabular}
-\caption{Plan simulation by the version of the prompt. \emph{First and third}: the two versions that name the numeric part of a state. \emph{Second}: the version that does not. \emph{Right}: right answers without tools and with tools. \emph{Difference}: tools minus no tools in percentage points, paired on the trial, with a 95\% interval from the bootstrap over the 20 domains. The split is a subset of the same trials, chosen after the results were seen, and no test was run on it.}
+\caption{Plan simulation by the version of the prompt. \emph{First and third}: the two versions that name the numeric part of a state. \emph{Second}: the version that does not. \emph{Right}: right answers without tools and with tools. \emph{Difference}: tools minus no tools in percentage points, paired on the trial, with a 95\% interval from the bootstrap over the 20 domains. The split is a post hoc subset of the same trials, and no test was run on it.}
 \label{tab:rq3-by-version}
 \end{table*}
 
@@ -1575,11 +1567,11 @@ What the model itself writes changes in two directions. The frontier models thin
 \renewcommand{\arraystretch}{0.94}
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
-& & \multicolumn{2}{c}{\textbf{Tokens per trial}} & \multicolumn{3}{c}{\textbf{+tool over no-tools (ratio)}} &
+& & \multicolumn{2}{c}{\textbf{Tokens per trial}} & \multicolumn{3}{c}{\textbf{tools over no tools (ratio)}} &
 \multicolumn{2}{c}{\textbf{Right within 4{,}096}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
-\textbf{Model} & \textbf{Task} & \textbf{no-tools} & \textbf{+tool} & \textbf{all tokens} &
-\textbf{thinking} & \textbf{generated} & \textbf{no-tools} & \textbf{+tool} \\
+\textbf{Model} & \textbf{Task} & \textbf{no tools} & \textbf{tools} & \textbf{all tokens} &
+\textbf{thinking} & \textbf{generated} & \textbf{no tools} & \textbf{tools} \\
 \midrule
 GPT~6.2 Sol & \emph{solve} & $1{,}293$ & $10{,}460$ & $8.09$ {\scriptsize$[7.16,\,9.24]$} & $0.51$ {\scriptsize$[0.27,\,0.76]$} & $5.66$ {\scriptsize$[4.92,\,6.62]$} & $299$ & $298$ \\
  & \emph{validate\_domain} & $846$ & $8{,}164$ & $9.65$ {\scriptsize$[8.79,\,10.68]$} & $0.03$ {\scriptsize$[0.00,\,0.08]$} & $6.85$ {\scriptsize$[4.89,\,9.17]$} & $275$ & $357$ \\
@@ -1642,17 +1634,15 @@ Nano-30B & \emph{validate\_domain} & $787$ & $13{,}833$ & $17.58$ {\scriptsize$[
  & \emph{simulate} & $4{,}395$ & $72{,}369$ & $16.47$ {\scriptsize$[13.20,\,20.15]$} & -- & $2.62$ {\scriptsize$[1.88,\,3.58]$} & $6$ & $1$ \\
 \bottomrule
 \end{tabular}
-\caption{Token consumption without tools and with the tools offered (post hoc,
-descriptive). \emph{Tokens per trial}: mean input, thinking and answer tokens of a trial,
-the input summed over the trial's requests. \emph{All tokens}: the with-tools mean over the
-no-tools mean. \emph{Thinking}: the same for thinking tokens; a dash where the model runs
+\caption{Token consumption without tools and with the tools offered (post hoc). \emph{Tokens per trial}: mean input, thinking and answer tokens of a trial,
+the input summed over the trial's requests. \emph{All tokens}: the mean with tools over the
+mean without tools. \emph{Thinking}: the same for thinking tokens; a dash where the model runs
 with thinking off. \emph{Generated}: the same for thinking and answer tokens together.
 Brackets are 95\% bootstrap intervals over the $20$ domains. \emph{Right within
 $4{,}096$}: the trials whose final answer is right and whose every response is within
 $4{,}096$ output tokens, thinking and answer together; a recount of the same stored
-answers, not the result of a run under that cap. Trials per task and arm as in
-Table~\ref{tab:frontier}. No caching discount is applied. Each model is its own corpus:
-the rows are not ranked against each other.}
+answers, not the result of a run under that limit. Trials per task and arm as in
+Table~\ref{tab:frontier}. No caching discount is applied.}
 \label{tab:tokens}
 \end{table*}
 %% END COPIED: tab:tokens
@@ -1891,9 +1881,8 @@ of its trial is within the limit, thinking and answer together. \emph{As run}: t
 the run. The recount was made after the runs on the stored answers. No model was run under
 a smaller limit, and a model with less room might have answered differently, so no column
 is the result of a run. The runs of these models
-capped the visible answer at $8{,}192$ tokens on \emph{solve} and $6{,}144$ on the other
-tasks, with up to $16{,}384$ thinking tokens beside it. Each model is its own corpus: the rows are not ranked
-against each other.}
+capped the visible answer at $8{,}192$ tokens in plan generation and $6{,}144$ in the other
+tasks, with up to $16{,}384$ thinking tokens beside it.}
 \label{tab:cap-frontier}
 \end{table*}
 %% END COPIED: tab:cap-frontier
@@ -1955,9 +1944,8 @@ of its trial is within the limit, thinking and answer together. \emph{As run}: t
 the run. The recount was made after the runs on the stored answers. No model was run under
 a smaller limit, and a model with less room might have answered differently, so no column
 is the result of a run. These models ran with thinking
-off and a limit of $8{,}192$ tokens on \emph{solve} and $6{,}144$ on the other tasks, so
-their columns at or above those values equal the run. Each model is its own corpus: the rows are not ranked
-against each other.}
+off and a cap of $8{,}192$ tokens in plan generation and $6{,}144$ in the other tasks, so
+their columns at or above those values equal the run.}
 \label{tab:cap-open}
 \end{table*}
 %% END COPIED: tab:cap-open
@@ -2000,8 +1988,7 @@ Nemotron-3-Nano-30B & Blocksworld & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ & $43$ 
 \caption{PlanBench plan generation, right answers of $600$ instances per domain, recounted
 under smaller limits on the output. Each cell gives the arm without tools and the arm with
 tools, \emph{no tools / tools}. The recount is the one of Table~\ref{tab:cap-frontier}: it
-was made after the runs on the stored answers, and no column is the result of a run. Each
-model is its own corpus: the rows are not ranked against each other.}
+was made after the runs on the stored answers, and no column is the result of a run.}
 \label{tab:cap-planbench}
 \end{table*}
 %% END COPIED: tab:cap-planbench
@@ -2052,7 +2039,7 @@ Qwen3.5-35B & no tools & $3{,}296$ {\scriptsize$(2{,}662)$} & $7{,}603$ {\script
 %% END GENERATED: ipc26-tokens
 \bottomrule
 \end{tabular}
-\caption{IPC 2026: tokens of a trial, 260 trials per arm. \emph{Input}: summed over the requests of a trial. \emph{Output}: the output tokens of a trial. \emph{Times no tools}: the mean of the arm over the mean of the arm without tools. \emph{Per delivered plan}: all tokens of the arm divided by its delivered valid plans. The counts were made after the results were seen.}
+\caption{IPC 2026: tokens of a trial, 260 trials per arm. \emph{Input}: summed over the requests of a trial. \emph{Output}: the output tokens of a trial. \emph{Times no tools}: the mean of the arm over the mean of the arm without tools. \emph{Per delivered plan}: all tokens of the arm divided by its delivered valid plans. The counts are post hoc.}
 \label{tab:ipc26-tokens}
 \end{table*}
 
@@ -2100,11 +2087,11 @@ Nemotron-3-Nano-30B & Blocksworld & $70$ & $6$ & $1.00$ & $823$ & $4{,}419$ & $5
 
 \supports{Scope of the Claims}{The count of 99 instances comes from one run of the planner by itself, in one configuration and with a limit of 120 seconds. In the trials the same planner, given the same files, solved three more instances within that limit, and a longer limit or another configuration may solve more.}
 
-Table~\ref{tab:ipc26-planner-inputs} takes the trials of a tool arm in which a planner returned a valid plan, which are the counts of Table~2 of the paper. It splits them by whether the planner alone solved the instance in its one run, and by what the last planner call that returned a plan was given: the instance's own domain and problem, or PDDL that the model changed. The texts are compared with comments and spacing ignored.
+Table~\ref{tab:ipc26-planner-inputs} takes the trials of an arm with tools in which a planner returned a valid plan, which are the counts of Table~2 of the paper. It splits them by whether the planner alone solved the instance in its one run, and by what the last planner call that returned a plan was given: the instance's own domain and problem, or PDDL that the model changed. The texts are compared with comments and spacing ignored.
 
 On three instances that the run of the planner alone did not solve, a planner call with the instance's own files returned a valid plan: \texttt{coins/pfile08} in 8 trials, after 51.3 to 59.1 seconds, \texttt{expedition/pfile3} in 11 trials, after 81.3 to 94.8 seconds, and \texttt{line-exchange-snp/4\_5\_25\_50} in 3 trials, after 111.3 to 116.9 seconds. Sonnet's steered arm has all three, and they are the difference between its 102 valid planner plans and the 99 instances that the planner solves alone. Table~\ref{tab:ipc26-planner-claude} lists the trials of Sonnet and Haiku on instances that the planner alone does not solve.
 
-GPT differs from the other five models. With the steered message, 83 of its 95 valid planner plans come from PDDL that it changed, and 22 of them are on instances that the planner alone does not solve. For each of the other five models at most 7 valid planner plans of an arm come from changed PDDL. The counts were made after the results were seen, and nothing is graded by them.
+GPT differs from the other five models. With the steered message, 83 of its 95 valid planner plans come from PDDL that it changed, and 22 of them are on instances that the planner alone does not solve. For each of the other five models at most 7 valid planner plans of an arm come from changed PDDL. The counts are post hoc, and nothing is graded by them.
 
 \begin{table*}[t]
 \centering
@@ -2137,7 +2124,7 @@ Qwen3.5-35B & plain & $19$ & $18$ & $0$ & $1$ & $0$ \\
 %% END GENERATED: ipc26-planner-inputs
 \bottomrule
 \end{tabular}
-\caption{IPC 2026: the trials of a tool arm in which a planner returned a valid plan, by whether the planner alone solves the instance within 120 seconds (99 of the 260 instances) and by what the planner was given in the trial. \emph{Own files}: the instance's own domain and problem. \emph{Changed PDDL}: a domain or a problem that the model changed. Made after the results were seen.}
+\caption{IPC 2026: the trials of an arm with tools in which a planner returned a valid plan, by whether the planner alone solves the instance within 120 seconds (99 of the 260 instances) and by what the planner was given in the trial. \emph{Own files}: the instance's own domain and problem. \emph{Changed PDDL}: a domain or a problem that the model changed. Post hoc.}
 \label{tab:ipc26-planner-inputs}
 \end{table*}
 
@@ -2172,7 +2159,7 @@ Claude Haiku~5.5 & plain & \texttt{coins/pfile08} & changed PDDL & $37.6$ \\
 
 \supports{Scope of the Claims}{One of the 13 sets has problem files that begin with a comment giving a solution, and Haiku's lower count with tools rests in part on this set, as RQ1 notes. The supplement gives the counts without it.}
 
-Each of the 20 problem files of one set begins with a comment that gives a sequence of moves that solves the problem. No other set has such a line. Table~\ref{tab:ipc26-without} gives the counts of Table~2 of the paper on the other 240 instances. For Haiku the two $p$-values are 0.253 and 0.0265, and Holm's correction over the two gives 0.053, so the drop is no longer established. The three Qwen models deliver no plan on this set in any arm, so their counts of delivered plans are those of Table~2. These counts were made after the results were seen.
+Each of the 20 problem files of one set begins with a comment that gives a sequence of moves that solves the problem. No other set has such a line. Table~\ref{tab:ipc26-without} gives the counts of Table~2 of the paper on the other 240 instances. For Haiku the two $p$-values are 0.253 and 0.0265, and Holm's correction over the two gives 0.053, so the drop is no longer established. The three Qwen models deliver no plan on this set in any arm, so their counts of delivered plans are those of Table~2. These counts are post hoc.
 
 \gap{the trials in which a valid planner plan was not delivered, without this set (the last column of Table~2); the record holds this count for all 260 instances only}
 
@@ -2198,7 +2185,7 @@ Qwen3.5-35B & $19$ & $9$ & $11$ & -- & -- & -- & -- & -- & -- & $19$ / $57$ \\
 %% END GENERATED: ipc26-without-2048
 \bottomrule
 \end{tabular}}
-\caption{IPC 2026 without the set whose problem files hold a solution in a comment: the 240 instances of the other twelve sets. \emph{Delivered}: instances whose final answer holds a plan that the validator accepts. \emph{Points}: the tool arm minus no tools, paired on the instance, with a Wald 95\% interval. \emph{One arm only}: instances delivered by the tool arm only, and by the arm without tools only. \emph{$p$}: exact McNemar test, not corrected. \emph{Planner plan valid}: trials in which a planner returned a valid plan, plain / steered. A dash: not computed for this model without the set. The model delivers no plan on the set in any arm, so the instances that it delivers in one arm only are those of all 260 instances. Made after the results were seen.}
+\caption{IPC 2026 without the set whose problem files hold a solution in a comment: the 240 instances of the other twelve sets. \emph{Delivered}: instances whose final answer holds a plan that the validator accepts. \emph{Points}: the arm with tools minus the arm without tools in percentage points, paired on the instance, with a Wald 95\% interval. \emph{One arm only}: instances delivered by the arm with tools only, and by the arm without tools only. \emph{$p$}: exact McNemar test, not corrected. \emph{Planner plan valid}: trials in which a planner returned a valid plan, plain / steered. A dash: not computed for this model without the set. The model delivers no plan on the set in any arm, so the instances that it delivers in one arm only are those of all 260 instances. Post hoc.}
 \label{tab:ipc26-without}
 \end{table*}
 
@@ -2206,7 +2193,7 @@ Qwen3.5-35B & $19$ & $9$ & $11$ & -- & -- & -- & -- & -- & -- & $19$ / $57$ \\
 
 \supports{Scope of the Claims}{A memory limit of 8\,GB on the tool server stopped 14 tool calls in the runs of the frontier models. [\ldots] The lower count of Qwen3.5-35B with the plain message in Table~2 rests on one other set (in the supplement).}
 
-Table~2 of the paper shows Qwen3.5-35B lower with the plain message. Twelve of its 19 plans without tools are on one set. On this set no planner call returned a valid plan to Qwen3.5-35B in either arm with tools, and the same holds for Sonnet, Haiku and the other two Qwen models. For GPT a planner call returned a valid plan in 4 of the 20 trials of the steered arm and in none with the plain message. On the other 240 instances no difference is shown for Qwen3.5-35B (Table~\ref{tab:ipc26-petri}). The split was made after the results were seen.
+Table~2 of the paper shows Qwen3.5-35B lower with the plain message. Twelve of its 19 plans without tools are on one set. On this set no planner call returned a valid plan to Qwen3.5-35B in either arm with tools, and the same holds for Sonnet, Haiku and the other two Qwen models. For GPT a planner call returned a valid plan in 4 of the 20 trials of the steered arm and in none with the plain message. On the other 240 instances no difference is shown for Qwen3.5-35B (Table~\ref{tab:ipc26-petri}). The split is post hoc.
 
 The memory limit of 8\,GB on the tool server stopped 14 tool calls in the runs of the frontier models, 13 of them on that set. Twelve of the 14 were calls to the plan validator and two were calls to the classical planner. No call was stopped in the runs of the Qwen models.
 
@@ -2226,7 +2213,7 @@ The other twelve sets & $240$ & $7$ & $6$ & $11$ & $-0.42$ {\scriptsize$[-2.24,\
 %% END GENERATED: ipc26-petri
 \bottomrule
 \end{tabular}
-\caption{Qwen3.5-35B on IPC 2026, split by one set. \emph{Points}: the tool arm minus no tools, paired on the instance, with a Wald 95\% interval. \emph{$p$}: exact McNemar test, not corrected. Made after the results were seen.}
+\caption{Qwen3.5-35B on IPC 2026, split by one set. \emph{Points}: the arm with tools minus the arm without tools in percentage points, paired on the instance, with a Wald 95\% interval. \emph{$p$}: exact McNemar test, not corrected. Post hoc.}
 \label{tab:ipc26-petri}
 \end{table*}
 

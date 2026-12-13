@@ -1297,18 +1297,196 @@ def splice(tex: Path, made: dict[str, str]) -> list[str]:
 # is filled with the float of <path> (relative to the repository) that holds
 # \\label{<label>}. Comment lines are left out. The edits below are applied, each of which
 # must match: "versions of the prompt" is the paper's word for the three user messages.
+# The other edits put the headers and captions in the words of the 8-page paper (the cap,
+# sequence of states, post hoc, the API server); the statement that the rows are not
+# ranked stands once, in the opening paragraph of the supplement.
+_NOT_RANKED = " Each model is its own corpus: the rows are not ranked\nagainst each other."
+_TOOL_HEADS = [(r"""\multicolumn{2}{c}{\textbf{Delivered right (\%)}} & \textbf{Paired difference} &
+\multicolumn{2}{c}{\textbf{Right tool (\%)}}""",
+                r"""\multicolumn{2}{c}{\textbf{Right (\%)}} & \textbf{Paired difference} &
+\multicolumn{2}{c}{\textbf{Task's tool (\%)}}"""),
+               (r"""\textbf{no-tools} & \textbf{+tool} &
+\textbf{+tool $-$ no-tools}""",
+                r"""\textbf{no tools} & \textbf{tools} &
+\textbf{tools $-$ no tools}""")]
 COPY_EDITS = {
     "tab:prompts-full": [("the first of three wordings", "the first of three versions"),
                          ("the first wording only", "the first version only"),
                          # at \\footnotesize the table and its caption are taller than a page
-                         ("\\footnotesize\n", "\\scriptsize\n")],
-    "tab:tasks": [],
+                         ("\\footnotesize\n", "\\scriptsize\n"),
+                         ("message of the tool arm,", "message of the arm with tools,"),
+                         ("there are two tool arms:", "there are two arms with tools:"),
+                         ("sends the tool-arm message of plan generation.",
+                          "sends the plan-generation message of the arm with tools.")],
+    "tab:tasks": [(r"""\textbf{Task} & \textbf{Graded correct iff (vs.\ deterministic oracle)} \\
+\midrule
+solve            & returned plan is certified valid (goal reached, all preconditions hold) \\
+validate\_domain & VALID/INVALID verdict matches the oracle \\
+validate\_problem & verdict matches the oracle \\
+validate\_plan   & verdict matches the oracle \\
+simulate         & full state trajectory equals the oracle's (canonical form; no partial credit) \\""",
+                   r"""\textbf{Task} & \textbf{The answer is right when} \\
+\midrule
+solve            & the validator accepts the plan (the goal is reached and every precondition holds) \\
+validate\_domain & the VALID or INVALID verdict matches the validator's \\
+validate\_problem & the verdict matches the validator's \\
+validate\_plan   & the verdict matches the validator's \\
+simulate         & the sequence of states equals the simulator's in full (in a standard form; no partial credit) \\"""),
+                  (r"""\caption{The five single-tool-use tasks and their strict success criteria. Each
+task has a single relevant, correct-by-construction tool per instance
+(\emph{solve} selects the classical or numeric planner).}""",
+                   r"""\caption{The five tasks and when an answer is right. Each task has one tool
+that fits it (in plan generation, the classical or the numeric planner, whichever fits
+the domain).}""")],
+    "tab:frontier": _TOOL_HEADS + [
+        (r"""\caption{GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5 on the five
+tasks (delivered final answers). Each model was run in two arms, without tools and with
+the seven tools offered under the three versions of the prompt, on the same $4{,}560$ trials in
+each arm: $300$ on \emph{solve}, $360$ on \emph{validate\_domain}, $600$ on
+\emph{validate\_problem}, $3{,}000$ on \emph{validate\_plan} and $300$ on \emph{simulate}.
+\emph{Delivered right}: share of an arm's trials whose final answer is right. \emph{Paired
+difference}: tools minus no tools, paired on the trial, in points. \emph{Right tool,
+called}: share of the tool-arm trials that called the task's tool, alone or with others.
+\emph{Alone}: share that called the task's tool and no other. On \emph{solve}
+the task's tool is the planner that fits the domain; a call to the other planner can also
+return a valid plan, so on \emph{solve} the trials with a right tool result can outnumber the
+trials that called the task's tool. \emph{Tool right, answer wrong}: the
+tool-arm trials whose final answer is wrong, out of those in which a tool call returned
+the right result, and that share in percent. Brackets are 95\% domain-cluster bootstrap
+intervals. $\dagger$: the interval excludes zero, and the $p$-value of the exact sign-flip
+test over the domains, Holm-adjusted across the five tasks of a model, is $0.05$ or more.
+These rows were collected under conditions that differ from those of the open-weight
+models: the four models were reached through one inference gateway, as live requests in
+both arms; the temperature and the thinking setting are each provider's default; the
+weights are hosted; and the output cap applies to the visible answer, an answer over it
+being counted wrong. Each model is its own corpus: the rows are not ranked against each
+other or against the open-weight models.}""",
+         r"""\caption{GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5 on the five
+tasks. The final answer is graded. Each model answered the same $4{,}560$ trials in two
+arms, without tools and with the seven tools offered, under the three versions of the
+prompt: $300$ in plan generation, $360$ in domain checking, $600$ in problem checking,
+$3{,}000$ in plan validation and $300$ in plan simulation. \emph{Right}: the share of an
+arm's trials whose final answer is right. \emph{Paired difference}: tools minus no tools in
+percentage points, paired on the trial. \emph{Task's tool, called}: the share of the trials
+with tools that called the task's tool, alone or with others. \emph{Alone}: the share that
+called the task's tool and no other. In plan generation the task's tool is the planner that
+fits the domain. A call to the other planner can also return a valid plan, so there the
+trials with a right tool result can outnumber the trials that called the task's tool.
+\emph{Tool right, answer wrong}: of the trials with tools in which a tool call returned the
+right result, those whose final answer is wrong, and that share in percent. Brackets are
+95\% intervals from a bootstrap that resamples whole domains. $\dagger$: the interval
+excludes zero, and the $p$-value of the exact sign-flip test over the domains, after Holm's
+correction over the five tasks of a model, is $0.05$ or more. These models ran under
+settings that differ from those of the open-weight models. They were reached through the API server, as live
+requests in both arms. The temperature and the thinking setting are each provider's
+default, and the models run at their providers. The cap applies to the visible answer, and
+an answer over the cap is graded wrong.}""")],
+    "tab:hosted-open": _TOOL_HEADS + [
+        (r"""\caption{Open-weight models served by a host, on the five tasks (delivered final
+answers). Each model was run in two arms, without tools and with the seven tools offered
+under the three versions of the prompt, on the same $4{,}560$ trials in each arm as in
+Table~\ref{tab:frontier}. \emph{Delivered right}, \emph{Paired difference} and \emph{Tool
+right, answer wrong} are as in Table~\ref{tab:frontier}. \emph{Right tool, called}: share
+of the tool-arm trials that called the task's tool, alone or with others; \emph{alone}:
+share that called it and no other; both as in Table~\ref{tab:frontier}. Brackets
+are 95\% domain-cluster bootstrap intervals. $\dagger$ is as in Table~\ref{tab:frontier}.
+The models were reached through the same inference gateway, at these settings:
+thinking off, temperature 0, a $16{,}384$-token
+window, and an answer cap of $8{,}192$ tokens on \emph{solve} and $6{,}144$ on the other
+tasks. The host does not state the build or the precision of the weights. Each model
+is its own corpus: the rows are not ranked against each other or against the frontier
+models.}""",
+         r"""\caption{Open-weight models served by a host, on the five tasks. The final answer is
+graded. Each model answered the same $4{,}560$ trials in two arms as in
+Table~\ref{tab:frontier}, without tools and with the seven tools offered, under the three
+versions of the prompt. \emph{Right}, \emph{Paired difference} and \emph{Tool right, answer
+wrong} are as in Table~\ref{tab:frontier}. \emph{Task's tool, called}: the share of the
+trials with tools that called the task's tool, alone or with others; \emph{alone}: the
+share that called it and no other; both as in Table~\ref{tab:frontier}. Brackets are 95\%
+intervals from a bootstrap that resamples whole domains. $\dagger$ is as in
+Table~\ref{tab:frontier}. The models were reached through the same API server, at these
+settings: thinking off, temperature 0, a $16{,}384$-token window, and a cap of $8{,}192$
+tokens in plan generation and $6{,}144$ in the other tasks. The host does not state the
+build or the precision of the weights.}""")],
+    "tab:verdict-errors": [(" Each\nmodel is its own corpus: the rows are not ranked against "
+                            "each other.}", "}")],
+    "tab:pb-frontier": [
+        (r"""\textbf{no-tools} & \textbf{+tool} &
+\textbf{+tool $-$ no-tools} & \textbf{+tool / no-tools}""",
+         r"""\textbf{no tools} & \textbf{tools} &
+\textbf{tools $-$ no tools} & \textbf{tools / no tools}"""),
+        (r"""\caption{PlanBench plan generation with the four frontier models and the hosted
+open-weight models, tools against matched
+no tools \citep{valmeekam2023planbench}. Cells are the percentage of the $600$ instances
+of a domain whose delivered plan validates, with Wilson 95\% intervals, graded by the
+benchmark's script using VAL \citep{howey2004val}. \emph{Paired difference}: tools minus
+no tools, paired on the instance, in points, with a 95\% interval. \emph{One arm only}:
+instances right with tools and wrong without, and the reverse. \emph{$p$ (Holm)}:
+exact McNemar test, Holm-adjusted across the two domains of a model. $\dagger$: the
+interval excludes zero and the adjusted $p$ is $0.05$ or more. \emph{Planner called}:
+share of the tool-arm trials that called the planner. Each model ran at its single-task
+settings, through the same gateway, and is its own corpus: the rows are not ranked
+against each other.}""",
+         r"""\caption{PlanBench plan generation, all ten models, with tools and without
+\citep{valmeekam2023planbench}. Cells are the percentage of the $600$ instances of a domain
+whose final answer holds a valid plan, with Wilson 95\% intervals, graded by the
+benchmark's script, which checks the plan with VAL \citep{howey2004val}. \emph{Paired
+difference}: tools minus no tools in percentage points, paired on the instance, with a
+95\% interval. \emph{One arm only}: instances right with tools and wrong without, and the
+reverse. \emph{$p$ (Holm)}: exact McNemar test, after Holm's correction over the two
+domains of a model. $\dagger$: the interval excludes zero and the corrected $p$ is $0.05$
+or more. \emph{Planner called}: the share of the trials with tools that called the planner.
+Each model ran at its settings of the five-task benchmark, through the same API server.}""")],
     # a full-width float, so that it shares a page with the tables around it
     "tab:ipc26-calls": [("\\begin{table}[t]", "\\begin{table*}[t]"),
-                        ("\\end{table}", "\\end{table*}")],
+                        ("\\end{table}", "\\end{table*}"),
+                        ("The counts were made after the results were\nseen. Each model is "
+                         "its own corpus: the rows are not ranked against each other.}",
+                         "The counts are post hoc.}")],
+    "tab:lost-traces": [
+        (r"\textbf{trace differs} & \textbf{no readable trace}",
+         r"\textbf{sequence differs} & \textbf{no readable sequence}"),
+        (r"""\caption{How the lost traces ended on \emph{simulate}, tool arm, one row per model.
+\emph{Tool right}: trials in which a tool call returned the right trace. \emph{Answer
+wrong}: of those, the trials whose final answer is wrong, and that share in percent, as in
+Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. The other columns split those trials by
+how they ended. \emph{Over the cap}: the visible answer is over the output cap.
+\emph{Trace differs}: a trace was read and differs from the reference. \emph{No readable
+trace}: the grader read no trace in the answer. \emph{Cap or no room}: the response stopped
+at the output cap, or the context window had no room left for it. No lost trace of any
+model ended at the ten-turn limit. Each model is its own corpus: the rows are not
+ranked against each other.}""",
+         r"""\caption{How the lost sequences ended in plan simulation, in the arm with tools, one row
+per model. \emph{Tool right}: trials in which a tool call returned the right sequence of
+states. \emph{Answer wrong}: of those, the trials whose final answer is wrong, and that
+share in percent, as in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. The other
+columns split those trials by how they ended. \emph{Over the cap}: the visible answer is
+over the cap. \emph{Sequence differs}: a sequence was read and differs from the reference.
+\emph{No readable sequence}: the grader read no sequence in the answer. \emph{Cap or no
+room}: the response stopped at the cap, or the context window had no room left for it. No
+lost sequence of any model ended at the limit of ten rounds.}""")],
     # 50 rows and a long caption: a little less space between the rows, to fit a page
     "tab:tokens": [("\\setlength{\\tabcolsep}{2.5pt}\n",
-                    "\\setlength{\\tabcolsep}{2.5pt}\n\\renewcommand{\\arraystretch}{0.94}\n")],
+                    "\\setlength{\\tabcolsep}{2.5pt}\n\\renewcommand{\\arraystretch}{0.94}\n"),
+                   (r"\textbf{+tool over no-tools (ratio)}", r"\textbf{tools over no tools (ratio)}"),
+                   (r"\textbf{no-tools} & \textbf{+tool} & \textbf{all tokens}",
+                    r"\textbf{no tools} & \textbf{tools} & \textbf{all tokens}"),
+                   (r"\textbf{generated} & \textbf{no-tools} & \textbf{+tool}",
+                    r"\textbf{generated} & \textbf{no tools} & \textbf{tools}"),
+                   ("offered (post hoc,\ndescriptive).", "offered (post hoc)."),
+                   ("the with-tools mean over the\nno-tools mean.",
+                    "the mean with tools over the\nmean without tools."),
+                   ("a run under that cap.", "a run under that limit."),
+                   (" Each model is its own corpus:\nthe rows are not ranked against each other.}",
+                    "}")],
+    "tab:cap-frontier": [("on \\emph{solve} and $6{,}144$ on the other",
+                          "in plan generation and $6{,}144$ in the other"),
+                         (_NOT_RANKED + "}", "}")],
+    "tab:cap-open": [("a limit of $8{,}192$ tokens on \\emph{solve} and $6{,}144$ on the other tasks",
+                      "a cap of $8{,}192$ tokens in plan generation and $6{,}144$ in the other tasks"),
+                     (_NOT_RANKED + "}", "}")],
+    "tab:cap-planbench": [(" Each\nmodel is its own corpus: the rows are not ranked against "
+                           "each other.}", "}")],
 }
 
 
