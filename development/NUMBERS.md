@@ -17,6 +17,7 @@ Lead data (Results, RQ1 to RQ3), the gateway runs:
 - "Token consumption of the hosted runs" and "Output cap and response time"
 - "Hosted simulate, the answers that are not an exact trace" and "Hosted simulate with `total-cost` ignored" (post hoc, in no tex)
 - "Hosted simulate, two recounts" (the rule on length waived; what differs in the first state and under which version of the prompt; post hoc, in no tex)
+- "Four counts after the reviews" (called and no right result; the planner's inputs on IPC 2026; checking against VAL; simulate and the cap; post hoc, in no tex)
 - "IPC 2026 numeric track" (solve on 260 numeric instances, three frontier and three hosted open models; registered; in tex since 2026-12-12 as outline bullets and Table `tab:ipc26`, branch `paper/ipc26-bullets`)
 
 Supporting block (Local Models), the cluster runs:
@@ -5185,6 +5186,256 @@ The same trials and the same grades, split by the version of the prompt. A subse
 | Nemotron-3-Nano-30B | no tools | `weight`: 7, `x`: 3, `y`: 3, `distance`: 2, `xl`: 2, `yl`: 2, `zl`: 2, `capacity`: 1 |
 | Nemotron-3-Nano-30B | tools | – |
 <!-- END GENERATED: HOSTED-SIMULATE-RECOUNTS -->
+
+## Four counts after the reviews: called and no right result, the planner's inputs on IPC 2026, checking against VAL, simulate and the cap (added 2026-12-13; post hoc, not registered; in no tex)
+
+Asked by Omer on 2026-12-13 (rows 22 to 25 of the status doc; `icaps_review_consolidated_2026-12-13.md`).
+Four generators, each of which reproduces the registered counts it touches or halts:
+`tools/reanalysis/hosted_called_not_right.py`, `ipc26_planner_inputs.py`,
+`hosted_verdicts_vs_val.py` and `hosted_simulate_cap_reach.py`. Outputs kept locally in
+`results/hosted-logs/review_counts_2026-12-13/`. No grade is changed by any of them.
+
+- **Called and no right result (tool arm).** For the four frontier models every such trial
+  sent a text that is not the item's. On plan validation the plan in the call differs from
+  the item's plan in all 41 trials of GPT, all 17 of Gemini, all 57 of Haiku and all 10 of
+  Sonnet. On simulate it is the plan again (2, 4, 13 and 4 trials). On problem checking the
+  domain or problem text differs (1, 0, 5 and 3 trials). No frontier call returned a tool
+  error, and none ran on the item's own texts with a wrong result.
+- **The five Qwen models** show the same kinds, in at most 39 trials of a cell. Calls with a
+  missing argument occur for Qwen3.6-35B (5 trials) and Qwen3.5-35B (6). Two simulate
+  trials of Qwen3.5-35B on pogo_stick ran on the item's texts and got a structure error
+  (plans are compared there with case folded, so a change of case alone is not seen).
+- **Nemotron-3-Nano-30B, plan validation:** 1,079 trials called the validator and got no
+  right result: 380 calls arrived with a required argument missing, 355 carried a plan that
+  is not the item's, 344 a domain or problem text that is not the item's. On simulate the
+  195 such trials split 26, 65 and 104; on problem checking 117 split 12 and 105; on domain
+  checking 68 split 2 and 66; on solve 76 split 24 missing arguments, 48 other errors and 4
+  changed texts. **Stale after this:** "it keeps calling tools until the limit of ten
+  rounds" as the whole reason for Nemotron's losses. On plan validation more trials are
+  lost before a right tool result (1,079) than after one (688).
+- **On an invalid domain a model can remove the fault while it copies.** The validator then
+  answers "valid" for a text that is no longer the item's. In 19 trials Nemotron sent the
+  valid domain in place of the invalid one, and Qwen3.5-35B did so in 1 (a count made while
+  the script was written, by comparing the text sent with the valid file; the table counts
+  these under "PDDL differs").
+- **IPC 2026, 102 against 99.** The 99 is the count of one run of the planner alone. In the
+  trials the same planner, given the instance's own files, returned a valid plan on three
+  instances that run did not solve: `coins/pfile08` (8 trials, 51.3 to 59.1 s),
+  `expedition/pfile3` (11 trials, 81.3 to 94.8 s) and `line-exchange-snp/4_5_25_50` (3
+  trials, 111.3 to 116.9 s). Sonnet's steered arm has all three: 97 + 2 on instances the
+  planner solves alone (2 with changed PDDL) and 3 on these. So the extra plans come from
+  the planner's own run-to-run time on the same files, and for Sonnet and Haiku rarely from
+  changed PDDL. GPT is different: with the steered message 83 of its 95 valid planner plans
+  come from changed PDDL, 22 of them on instances the planner alone does not solve.
+- **Checking against VAL.** VAL accepts 30 of the 60 trials' invalid domain files per arm
+  (10 of 20 files) and 132 of the 300 invalid problem trials (44 of 100 files); 2 problem
+  files crash it. **Every wrong answer of a frontier model on an invalid item is on a file
+  that VAL accepts** (GPT 4 and 4, Gemini 0 and 3, Haiku 7 and 24, Sonnet 0 and 11, plus 1
+  on a file VAL cannot read). The frontier models' other errors are valid files that they
+  reject, where VAL agrees with the key.
+- **On the trials where VAL agrees with the key** (330 of 360 on domain checking, 462 of
+  600 on problem checking; a subset, no test): GPT on problem checking +13.9 [+4.6, +24.2]
+  (registered +11.2); Haiku on domain checking +9.4 [+2.1, +20.3] (registered +10.6) and on
+  problem checking +3.5 [+0.7, +6.9] (registered +5.8). Sonnet's +1.5 on problem checking
+  is +0.0 there. The five Qwen models keep a gain on problem checking with an interval
+  above zero, and it is smaller: +5.4 to +21.6 against +18.5 to +30.0 registered.
+- **Simulate and the cap.** Of the 100 problems, 79 have at least one stored answer that is
+  right within the cap (ten models, two arms, three versions). For 15 no stored answer is
+  right and at least one frontier answer is the exact trace over the cap. For 6 no stored
+  answer is the exact trace. A lower bound: a fitting answer may exist that no model wrote.
+- **Do NOT** write that the tool returned a wrong result: in the frontier trials the tool was
+  right about the text it was given. Do NOT quote a difference on the VAL subset as a tested
+  result. Do NOT write "the planner solves 99" as the limit of the planner under 120
+  seconds: it is the count of one run. Do NOT pool or rank the models.
+
+<!-- BEGIN GENERATED: HOSTED-CALLED-NOT-RIGHT (do not edit by hand; rerun the generator) -->
+*Generated by `tools/reanalysis/hosted_called_not_right.py`. Post hoc and descriptive (Omer, 2026-12-13); not registered. Tool arm of the hosted runs. "Tool right" is the stored grade of the tool row and equals the frozen outputs in every cell. "Called, no right result": the trials that called the task's tool (a planner on solve) and in which no call returned the right result; the reason is that of the last call to the task's tool. "No argument": the tool answered that a required argument is missing. "Plan differs": the tool ran on a plan that is not the item's. "PDDL differs": the plan is the item's (or the task has none) and the domain or problem text is not the item's. "As given": the tool ran on the item's own texts. Texts are compared with comments and spacing ignored and with the case of the letters kept, because the validator reads names as written; "case only" counts the differing texts that are the item's once case is ignored. On solve the last planner call is described, and "as given" there means that the planner ran on the item's own files and returned no valid plan. Each model is its own corpus.*
+
+#### Hosted runs: the task's tool called and no right result (tool arm, trials)
+
+| model | task | trials | called the task's tool | tool right | called, no right result | no argument | other error | plan differs | PDDL differs | of the differing, case only | as given |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | solve | 300 | 300 | 300 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPT 6.2 Sol | validate_domain | 360 | 360 | 360 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPT 6.2 Sol | validate_problem | 600 | 600 | 599 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| GPT 6.2 Sol | validate_plan | 3000 | 3000 | 2959 | 41 | 0 | 0 | 41 | 0 | 0 | 0 |
+| GPT 6.2 Sol | simulate | 300 | 300 | 298 | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
+| Gemini 3.1 Pro | solve | 300 | 281 | 281 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Gemini 3.1 Pro | validate_domain | 360 | 360 | 360 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Gemini 3.1 Pro | validate_problem | 600 | 600 | 600 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Gemini 3.1 Pro | validate_plan | 3000 | 2550 | 2533 | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Gemini 3.1 Pro | simulate | 300 | 296 | 292 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| Claude Haiku 5.5 | solve | 300 | 241 | 241 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Claude Haiku 5.5 | validate_domain | 360 | 360 | 360 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Claude Haiku 5.5 | validate_problem | 600 | 600 | 595 | 5 | 0 | 0 | 0 | 5 | 0 | 0 |
+| Claude Haiku 5.5 | validate_plan | 3000 | 2996 | 2939 | 57 | 0 | 0 | 57 | 0 | 0 | 0 |
+| Claude Haiku 5.5 | simulate | 300 | 300 | 287 | 13 | 0 | 0 | 13 | 0 | 0 | 0 |
+| Claude Sonnet 5.5 | solve | 300 | 287 | 287 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Claude Sonnet 5.5 | validate_domain | 360 | 360 | 360 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Claude Sonnet 5.5 | validate_problem | 600 | 600 | 597 | 3 | 0 | 0 | 0 | 3 | 0 | 0 |
+| Claude Sonnet 5.5 | validate_plan | 3000 | 2977 | 2967 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Claude Sonnet 5.5 | simulate | 300 | 300 | 296 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| Qwen3.6-35B | solve | 300 | 232 | 227 | 5 | 3 | 0 | 0 | 2 | 0 | 0 |
+| Qwen3.6-35B | validate_domain | 360 | 360 | 358 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
+| Qwen3.6-35B | validate_problem | 600 | 570 | 556 | 14 | 0 | 0 | 0 | 14 | 0 | 0 |
+| Qwen3.6-35B | validate_plan | 3000 | 2649 | 2610 | 39 | 1 | 0 | 32 | 6 | 0 | 0 |
+| Qwen3.6-35B | simulate | 300 | 274 | 259 | 15 | 1 | 0 | 12 | 2 | 0 | 0 |
+| Qwen3.6-27B | solve | 300 | 300 | 300 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Qwen3.6-27B | validate_domain | 360 | 360 | 360 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Qwen3.6-27B | validate_problem | 600 | 600 | 593 | 7 | 0 | 0 | 0 | 7 | 0 | 0 |
+| Qwen3.6-27B | validate_plan | 3000 | 3000 | 2970 | 30 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Qwen3.6-27B | simulate | 300 | 300 | 293 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Qwen3.5-35B | solve | 300 | 216 | 214 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Qwen3.5-35B | validate_domain | 360 | 360 | 353 | 7 | 0 | 0 | 0 | 7 | 0 | 0 |
+| Qwen3.5-35B | validate_problem | 600 | 579 | 568 | 11 | 0 | 0 | 0 | 11 | 0 | 0 |
+| Qwen3.5-35B | validate_plan | 3000 | 2636 | 2605 | 31 | 0 | 0 | 28 | 3 | 0 | 0 |
+| Qwen3.5-35B | simulate | 300 | 275 | 257 | 18 | 4 | 0 | 10 | 2 | 0 | 2 |
+| Qwen3.5-122B | solve | 300 | 300 | 300 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Qwen3.5-122B | validate_domain | 360 | 360 | 360 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Qwen3.5-122B | validate_problem | 600 | 600 | 579 | 21 | 0 | 0 | 0 | 21 | 0 | 0 |
+| Qwen3.5-122B | validate_plan | 3000 | 3000 | 2989 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Qwen3.5-122B | simulate | 300 | 300 | 290 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Qwen3.5-397B | solve | 300 | 300 | 300 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Qwen3.5-397B | validate_domain | 360 | 360 | 360 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Qwen3.5-397B | validate_problem | 600 | 600 | 593 | 7 | 0 | 0 | 0 | 7 | 0 | 0 |
+| Qwen3.5-397B | validate_plan | 3000 | 3000 | 2979 | 21 | 0 | 0 | 14 | 7 | 0 | 0 |
+| Qwen3.5-397B | simulate | 300 | 298 | 294 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| Nemotron-3-Nano-30B | solve | 300 | 214 | 138 | 76 | 24 | 48 | 0 | 4 | 0 | 0 |
+| Nemotron-3-Nano-30B | validate_domain | 360 | 360 | 292 | 68 | 2 | 0 | 0 | 66 | 0 | 0 |
+| Nemotron-3-Nano-30B | validate_problem | 600 | 567 | 450 | 117 | 12 | 0 | 0 | 105 | 0 | 0 |
+| Nemotron-3-Nano-30B | validate_plan | 3000 | 2999 | 1920 | 1079 | 380 | 0 | 355 | 344 | 0 | 0 |
+| Nemotron-3-Nano-30B | simulate | 300 | 275 | 80 | 195 | 26 | 0 | 65 | 104 | 0 | 0 |
+<!-- END GENERATED: HOSTED-CALLED-NOT-RIGHT -->
+
+<!-- BEGIN GENERATED: IPC26-PLANNER-INPUTS (do not edit by hand; rerun the generator) -->
+*Generated by `tools/reanalysis/ipc26_planner_inputs.py`. Post hoc and descriptive (Omer, 2026-12-13); not registered; nothing graded. The trials of a tool arm in which a planner returned a valid plan (the counts of Table `tab:ipc26`, reproduced), split by whether the planner alone solves the instance within 120 seconds (99 of the 260), and by what the last planner call with a plan was given: the instance's own domain and problem (comments and spacing ignored) or changed PDDL. Each cell is "own files / changed PDDL". Each model is its own corpus.*
+
+#### IPC 2026: valid planner plans by what the planner was given (trials)
+
+| model | arm | valid planner plans | planner solves the instance alone: own files / changed PDDL | planner alone reaches its limit: own files / changed PDDL |
+|---|---|---|---|---|
+| GPT 6.2 Sol | plain | 4 | 1 / 2 | 1 / 0 |
+| GPT 6.2 Sol | steered | 95 | 12 / 61 | 0 / 22 |
+| Claude Sonnet 5.5 | plain | 85 | 76 / 6 | 2 / 1 |
+| Claude Sonnet 5.5 | steered | 102 | 97 / 2 | 3 / 0 |
+| Claude Haiku 5.5 | plain | 79 | 77 / 0 | 1 / 1 |
+| Claude Haiku 5.5 | steered | 93 | 91 / 0 | 2 / 0 |
+| Qwen3.5-397B | plain | 73 | 68 / 2 | 3 / 0 |
+| Qwen3.5-397B | steered | 72 | 69 / 1 | 2 / 0 |
+| Qwen3.5-122B | plain | 81 | 77 / 1 | 3 / 0 |
+| Qwen3.5-122B | steered | 77 | 73 / 2 | 2 / 0 |
+| Qwen3.5-35B | plain | 19 | 18 / 0 | 1 / 0 |
+| Qwen3.5-35B | steered | 57 | 54 / 1 | 2 / 0 |
+
+#### IPC 2026: the Claude trials with a valid planner plan on an instance the planner alone does not solve
+
+| model | arm | instance | planner was given | planner time (s) |
+|---|---|---|---|---|
+| Claude Sonnet 5.5 | plain | coins/pfile08 | own files | 56.4 |
+| Claude Sonnet 5.5 | plain | coins/pfile20 | changed PDDL | 0.5 |
+| Claude Sonnet 5.5 | plain | expedition/pfile3 | own files | 84.1 |
+| Claude Sonnet 5.5 | steered | coins/pfile08 | own files | 54.6 |
+| Claude Sonnet 5.5 | steered | expedition/pfile3 | own files | 84.4 |
+| Claude Sonnet 5.5 | steered | line-exchange-snp/4_5_25_50 | own files | 113.9 |
+| Claude Haiku 5.5 | plain | coins/pfile08 | changed PDDL | 37.6 |
+| Claude Haiku 5.5 | plain | expedition/pfile3 | own files | 84.5 |
+| Claude Haiku 5.5 | steered | coins/pfile08 | own files | 54.6 |
+| Claude Haiku 5.5 | steered | expedition/pfile3 | own files | 82.6 |
+
+Instances that the planner alone does not solve and on which a planner call with the instance's own files returned a valid plan, over the six models and both arms: 3 (`coins/pfile08` in 8 trials, 51.3 to 59.1 s; `expedition/pfile3` in 11 trials, 81.3 to 94.8 s; `line-exchange-snp/4_5_25_50` in 3 trials, 111.3 to 116.9 s).
+<!-- END GENERATED: IPC26-PLANNER-INPUTS -->
+
+<!-- BEGIN GENERATED: HOSTED-VERDICTS-VS-VAL (do not edit by hand; rerun the generator) -->
+*Generated by `tools/reanalysis/hosted_verdicts_vs_val.py`. Post hoc and descriptive (Omer, 2026-12-13); not registered; no grade is changed. The grades are the registered ones and every cell's counts equal the frozen outputs. VAL's verdict on each file is that of the cross-check of 2026-10-27. "VAL agrees": VAL judges the file as the answer key does. Per arm, on invalid items: validate_domain: 30 trials on invalid files that VAL rejects too, 30 on invalid files that VAL accepts, 0 on files VAL cannot read; validate_problem: 162 trials on invalid files that VAL rejects too, 132 on invalid files that VAL accepts, 6 on files VAL cannot read. Intervals: 95% domain-cluster bootstrap. The difference on a subset is not a registered contrast and no test is run on it. Each model is its own corpus.*
+
+#### Hosted runs: wrong answers without tools on domain and problem checking, by what VAL says of the file (trials)
+
+| model | task | wrong on valid files | wrong on invalid files that VAL rejects too | wrong on invalid files that VAL accepts | wrong on invalid files VAL cannot read |
+|---|---|---|---|---|---|
+| GPT 6.2 Sol | validate_domain | 81 | 0 | 4 | 0 |
+| GPT 6.2 Sol | validate_problem | 64 | 0 | 4 | 0 |
+| Gemini 3.1 Pro | validate_domain | 26 | 0 | 0 | 0 |
+| Gemini 3.1 Pro | validate_problem | 7 | 0 | 3 | 0 |
+| Claude Haiku 5.5 | validate_domain | 31 | 0 | 7 | 0 |
+| Claude Haiku 5.5 | validate_problem | 16 | 0 | 24 | 0 |
+| Claude Sonnet 5.5 | validate_domain | 1 | 0 | 0 | 0 |
+| Claude Sonnet 5.5 | validate_problem | 0 | 0 | 11 | 1 |
+| Qwen3.6-35B | validate_domain | 62 | 2 | 17 | 0 |
+| Qwen3.6-35B | validate_problem | 32 | 14 | 117 | 0 |
+| Qwen3.6-27B | validate_domain | 200 | 4 | 4 | 0 |
+| Qwen3.6-27B | validate_problem | 21 | 4 | 90 | 3 |
+| Qwen3.5-35B | validate_domain | 67 | 5 | 16 | 0 |
+| Qwen3.5-35B | validate_problem | 32 | 6 | 121 | 0 |
+| Qwen3.5-122B | validate_domain | 212 | 0 | 11 | 0 |
+| Qwen3.5-122B | validate_problem | 87 | 13 | 100 | 2 |
+| Qwen3.5-397B | validate_domain | 138 | 2 | 14 | 0 |
+| Qwen3.5-397B | validate_problem | 65 | 7 | 102 | 0 |
+| Nemotron-3-Nano-30B | validate_domain | 137 | 12 | 15 | 0 |
+| Nemotron-3-Nano-30B | validate_problem | 81 | 20 | 106 | 3 |
+
+#### Hosted runs: tools minus no tools on all trials and on the trials where VAL agrees with the answer key (points)
+
+| model | task | pairs | difference, all trials (registered) | pairs where VAL agrees | difference where VAL agrees |
+|---|---|---|---|---|---|
+| GPT 6.2 Sol | validate_domain | 360 | +22.8 [+7.8, +39.7] | 330 | +23.6 [+7.1, +43.5] |
+| GPT 6.2 Sol | validate_problem | 600 | +11.2 [+4.2, +19.3] | 462 | +13.9 [+4.6, +24.2] |
+| Gemini 3.1 Pro | validate_domain | 360 | +7.2 [+0.6, +15.3] | 330 | +7.9 [+0.6, +17.0] |
+| Gemini 3.1 Pro | validate_problem | 600 | +1.5 [+0.0, +4.0] | 462 | +1.5 [+0.0, +4.6] |
+| Claude Haiku 5.5 | validate_domain | 360 | +10.6 [+3.1, +20.6] | 330 | +9.4 [+2.1, +20.3] |
+| Claude Haiku 5.5 | validate_problem | 600 | +5.8 [+3.5, +8.5] | 462 | +3.5 [+0.7, +6.9] |
+| Claude Sonnet 5.5 | validate_domain | 360 | +0.3 [+0.0, +0.8] | 330 | +0.3 [+0.0, +0.9] |
+| Claude Sonnet 5.5 | validate_problem | 600 | +1.5 [+0.2, +2.8] | 462 | +0.0 [+0.0, +0.0] |
+| Qwen3.6-35B | validate_domain | 360 | +21.4 [+13.3, +30.0] | 330 | +18.8 [+9.8, +29.0] |
+| Qwen3.6-35B | validate_problem | 600 | +22.0 [+18.5, +25.7] | 462 | +8.7 [+4.2, +13.9] |
+| Qwen3.6-27B | validate_domain | 360 | +57.8 [+43.6, +70.8] | 330 | +61.8 [+45.5, +77.2] |
+| Qwen3.6-27B | validate_problem | 600 | +18.5 [+14.7, +22.7] | 462 | +5.4 [+2.0, +9.4] |
+| Qwen3.5-35B | validate_domain | 360 | +20.8 [+11.1, +31.1] | 330 | +19.7 [+9.3, +31.2] |
+| Qwen3.5-35B | validate_problem | 600 | +21.8 [+18.8, +25.2] | 462 | +7.6 [+3.2, +12.8] |
+| Qwen3.5-122B | validate_domain | 360 | +61.7 [+47.2, +74.7] | 330 | +64.2 [+48.0, +79.4] |
+| Qwen3.5-122B | validate_problem | 600 | +30.0 [+22.5, +37.5] | 462 | +21.6 [+11.8, +31.8] |
+| Qwen3.5-397B | validate_domain | 360 | +42.8 [+28.3, +57.5] | 330 | +42.4 [+25.5, +59.6] |
+| Qwen3.5-397B | validate_problem | 600 | +26.3 [+21.7, +31.2] | 462 | +15.4 [+7.0, +24.6] |
+| Nemotron-3-Nano-30B | validate_domain | 360 | +24.7 [+7.5, +40.6] | 330 | +27.6 [+7.4, +46.5] |
+| Nemotron-3-Nano-30B | validate_problem | 600 | -11.0 [-21.2, -1.2] | 462 | -19.0 [-31.4, -7.0] |
+<!-- END GENERATED: HOSTED-VERDICTS-VS-VAL -->
+
+<!-- BEGIN GENERATED: HOSTED-SIMULATE-CAP-REACH (do not edit by hand; rerun the generator) -->
+*Generated by `tools/reanalysis/hosted_simulate_cap_reach.py`. Post hoc and descriptive (Omer, 2026-12-13); not registered; no grade is changed. Stored answers of the hosted runs on simulate, per problem (ten models, two arms, three versions of the prompt). "Within the cap": at least one answer is right under the registered grade. "Only over": none is right, and at least one answer of a frontier model is the exact trace and over the cap on the visible answer. "Neither": no stored answer is the exact trace. A lower bound on what is possible under the rule on length; no tokenizer is assumed.*
+
+#### Hosted simulate: problems by whether a stored answer reaches the exact trace within the cap
+
+| group | problems (of 100) | of them numeric | states in the trace, smallest to largest |
+|---|---|---|---|
+| within the cap | 79 | 38 | 3 to 83 |
+| only over | 15 | 9 | 17 to 87 |
+| neither | 6 | 3 | 28 to 112 |
+
+#### Hosted simulate: the problems with no right answer in any stored trial
+
+| problem | states in the trace | numeric fluents | answers | exact trace over the cap |
+|---|---|---|---|---|
+| barman/p03 | 35 | no | 60 | 16 |
+| barman/p04 | 60 | no | 60 | 7 |
+| barman/p05 | 66 | no | 60 | 7 |
+| counters/p01 | 74 | yes | 60 | 12 |
+| delivery/p03 | 31 | yes | 60 | 14 |
+| delivery/p04 | 46 | yes | 60 | 5 |
+| delivery/p05 | 47 | yes | 60 | 6 |
+| depot/p04 | 32 | yes | 60 | 13 |
+| drone/p03 | 40 | yes | 60 | 7 |
+| farmland/p01 | 17 | yes | 60 | 16 |
+| gardening/p03 | 87 | yes | 60 | 10 |
+| pogo_stick/p02 | 24 | yes | 60 | 21 |
+| rovers/p02 | 21 | no | 60 | 24 |
+| tpp/p03 | 29 | no | 60 | 15 |
+| tpp/p04 | 31 | no | 60 | 12 |
+| depot/p01 | 112 | yes | 60 | 0 |
+| drone/p04 | 65 | yes | 60 | 0 |
+| drone/p05 | 111 | yes | 60 | 0 |
+| rovers/p04 | 28 | no | 60 | 0 |
+| rovers/p05 | 35 | no | 60 | 0 |
+| tpp/p05 | 37 | no | 60 | 0 |
+<!-- END GENERATED: HOSTED-SIMULATE-CAP-REACH -->
 
 ## Hosted runs, RQ2: the classes of tool choice, by what was called and by grade — ten models (added 2026-12-13; post hoc, descriptive, not registered; in tex with the RQ2 paragraphs, branch `paper/rq2-approved`)
 
