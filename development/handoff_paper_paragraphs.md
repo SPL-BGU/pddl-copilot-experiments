@@ -23,19 +23,16 @@ The reasons, what left the prose and what was added are in `paper_notes_discussi
 form holds: a lead sentence, the pattern with one anchor number, the exceptions by name, a
 pointer to the table, run-in bold headings where parts are parallel, and no bulleted list.
 
-**Left from that change.** (a) The supplement has to carry the verdict-error counts of the
-four frontier models beside those of the Qwen models: RQ1 now says "the supplement gives the
-counts for all nine models". (b) In the tab "Results: RQ3" the three parts Verdicts, Plans
-and Sequences of states are still shown as a bulleted list (the doc takes no suggestion that
-only removes bullets; a comment there says so); the tex has them as three paragraphs.
-(c) On the RQ2 page the second column is stretched between paragraphs; see the notes log.
-(d) Raised with Omer, no answer yet: moving the PlanBench and IPC 2026 calling results
-higher in RQ2, and giving the plain-message calling counts of all six models on IPC 2026.
+**Left from that change: settled by Omer on 2026-12-13** (branch `paper/rq2-order-ipc-calls`;
+the notes log has the entry "Six open points after the lists became prose"). The supplement
+source holds Table `tab:verdict-errors` and Table `tab:ipc26-calls`. In RQ2 the paragraphs on
+PlanBench and IPC 2026 follow the trials with no call, and the IPC 2026 paragraph gives the
+planner calls of all six models. The tabs "Results: RQ2" and "Results: RQ3" of the doc match
+the tex. The layout of the RQ2 page is left until the last sections are written.
 
 **Small gaps found on 2026-12-13, not fixed yet.** (1) Closed on 2026-12-13: RQ2 now says that Qwen3.5-397B
-calls a tool in all but 2 trials. (2) GPT's error counts on problem
-checking in RQ1 add to 67 while 88.7% implies 68 wrong answers; check the verdict-errors
-table of `NUMBERS.md` for a trial with no verdict before a reviewer asks. (3) Table
+calls a tool in all but 2 trials. (2) Closed on 2026-12-13: GPT's 68 wrong answers on problem
+checking are 64 valid problems rejected, 3 invalid accepted and 1 answer with no verdict. (3) Table
 `tab:lost-traces` says "over the cap" and "cap or no room"; the RQ3 text now says "complete
 and longer than the cap" and "cut off, or no room left". Omer was offered a rename of the
 two headers and has not answered. (4) The tab "Paper so far" is behind the tex for RQ1 to

@@ -5445,6 +5445,24 @@ Provenance: `results/ipc26-numeric-readout/posthoc-20261212/posthoc.py` (local, 
 | Qwen3.5-35B | petri-net | tools, plain | 7 | 6 | 240 | -0.42 | [-2.24, +1.41] | 2 | 3 | 1 |
 | Qwen3.5-35B | petri-net | tools, steered | 7 | 11 | 240 | +1.67 | [-1.38, +4.72] | 9 | 5 | 0.424 |
 
+
+### Added 2026-12-13: the trials that called a planner, by model and tool arm (post hoc; in tex in RQ2 and in the supplement's Table `tab:ipc26-calls`)
+
+Asked after a review of the RQ2 paragraphs: the IPC 2026 paragraph gave the count for GPT 6.2 Sol only (17 and 260 of 260). Generator: `tools/reanalysis/ipc26_planner_calls.py`, run on the stored rows of the six models (`results/ipc26-numeric`, local and git-ignored). It halts unless the two ways of counting a planner call agree in every trial and unless the count of valid planner plans is the registered one of Table `tab:ipc26`. **Reading:** with the plain message five of the six models call a planner in at least 166 of the 260 trials; GPT 6.2 Sol calls in 17. Each model is its own corpus.
+
+<!-- BEGIN GENERATED: IPC26-PLANNER-CALLS (do not edit by hand; rerun the generator) -->
+Post hoc and descriptive (2026-12-13); a count over the stored rows, nothing graded. Trials of 260 per arm. "A planner": at least one call to `classic_planner` or `numeric_planner`. "Any tool": at least one tool call of any kind. "Both planners": the trial called both. "Valid planner plan": the registered count of Table `tab:ipc26`, reproduced as a check. Each model is its own corpus.
+
+| model | plain: a planner | plain: any tool | plain: both planners | plain: valid planner plan | steered: a planner | steered: any tool | steered: both planners | steered: valid planner plan |
+|---|---|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | 17 | 24 | 0 | 4 | 260 | 260 | 50 | 95 |
+| Claude Sonnet 5.5 | 207 | 234 | 6 | 85 | 257 | 259 | 6 | 102 |
+| Claude Haiku 5.5 | 216 | 226 | 12 | 79 | 246 | 255 | 15 | 93 |
+| Qwen3.5-397B | 173 | 239 | 1 | 73 | 179 | 237 | 2 | 72 |
+| Qwen3.5-122B | 260 | 260 | 1 | 81 | 241 | 260 | 3 | 77 |
+| Qwen3.5-35B | 166 | 185 | 39 | 19 | 234 | 243 | 23 | 57 |
+<!-- END GENERATED: IPC26-PLANNER-CALLS -->
+
 ## Matched run — solve and simulate, no tools and both tool arms collected in one job (added 2026-11-26; registered, `reference/matched_run_prereg.md`; in no tex yet)
 
 > **Mark added 2026-12-07 (Omer; nothing above or below is rewritten):** the simulate grade in the paper is the exact trace, in every table and figure. The "states" columns of this block (share of states right, strict and lenient) are a separate description of the answers that are not exact, kept for a later discussion; since this date they are in no body table or figure and are not quoted as a simulate score.

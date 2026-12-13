@@ -68,9 +68,15 @@ his advisors. The paper is also Omer's thesis.
   left in RQ1 to RQ3. RQ3 keeps "Verdicts", "Plans" and "Sequences of states" as run-in
   headings, and RQ2 keeps "PlanBench" and "IPC 2026" the same way. What left the prose and
   what was added is in `paper_notes_discussions.md`.
-- **Follows from it, not done:** the supplement has to carry the verdict-error counts of the
-  four frontier models beside those of the Qwen models, because RQ1 now says "the supplement
-  gives the counts for all nine models".
+- **Six open points from that change, decided by Omer on 2026-12-13 (branch
+  `paper/rq2-order-ipc-calls`):** the supplement source now holds Table `tab:verdict-errors`
+  (wrong verdicts by direction, ten models, both arms) and Table `tab:ipc26-calls`; in RQ2 the
+  paragraphs on PlanBench and IPC 2026 follow the trials with no call; the IPC 2026 paragraph
+  gives the planner calls of all six models (post hoc; GPT calls in 17 of 260 trials with the
+  plain message, the other five in at least 166); the tab "Results: RQ3" of the doc matches
+  the tex. Left as they are: the layout of the RQ2 page until the last sections are written,
+  and GPT's count on problem checking (64 valid problems rejected, 3 invalid accepted and 1
+  answer with no verdict make its 68 wrong answers; the new table shows it).
 - **Still bullets:** Token Consumption, Discussion, Scope of the Claims, Conclusion
   (4 sections). The PlanBench and IPC 2026 bullets for them are in `main_with_notes.tex`.
 - **Next:** Token Consumption.
