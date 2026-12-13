@@ -3352,3 +3352,10 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **Not applied (Omer: "good"):** the lost share with the cap waived in the abstract; naming the instruction of the tool arm in the abstract; "room to gain" for Sonnet.
 - **Length:** the reference list of the 8-page text starts about 0.5 column after the end of page 8.
 - **A grading trap found while preparing the archive:** the stored field `success` is not the paper's grade. It differs from Table 1 in 38 of 50 cells and from the delivered counts of IPC 2026 in the tool arms. The paper's grade per trial is in the frozen grade files (`results/hosted-logs/token_consumption_*/frozen_grades_*.json`) and, for IPC 2026 and PlanBench, in the frozen analyses. Any export of trials must take `right` from there.
+
+## 2026-12-13 — The 8-page text brought within 8 pages (Omer chose the cuts)
+
+- **Measured:** the content ended 52 column lines past page 8 (about 0.9 of a column; the earlier figure of 0.5 was too low).
+- **Omer chose** all thirteen repeats that were listed and three cuts of content. Repeats removed: the Setup paragraph on the 300 valid and 60 invalid domain trials; the first sentence of Grading; "We report the result in three parts"; "On the other two benchmarks calling varies more"; in the Discussion the second paragraph, two counts of the third and the sentence on thinking; in the Scope "Each instance was tried once", the sentence on the set with a solution in a comment, "The planner solves each of them within seconds" and "The plain arm was run on IPC 2026 only"; two sentences of the Table 2 caption; the task-by-task summary of the Conclusion (one drafted sentence in its place).
+- **Content that left the paper:** the wrong verdicts by direction of Gemini, Haiku and Sonnet (the supplement's table holds them); two sentences on the first state in RQ3 (in the supplement); the Background sentences that cite Katz et al. and Wang et al.
+- **Result:** the content ends 4 lines before the end of page 8. One quote of the supplement now cites the RQ1 sentence on the set with a solution in a comment. Reworded sentences are drafts for Omer.
