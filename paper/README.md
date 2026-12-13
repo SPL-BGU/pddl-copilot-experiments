@@ -46,6 +46,14 @@ This directory holds the paper.
   verdict-error figure without the earlier Claude rows), and
   `rq1_figures.py` for figures. `paper/figures/make_paper_figures.py` draws the funnel
   figure and the figures of the supplement material.
+- **`supplement.tex`** is the source of the supplementary PDF. It holds what the paper says
+  "the supplement gives". Its tables stand between `%% BEGIN GENERATED` or `%% BEGIN COPIED`
+  markers and are written by `tools/reanalysis/supplement_tables_tex.py --splice
+  paper/supplement.tex` (rows from `development/NUMBERS.md` and the frozen outputs named on
+  the command line; whole tables copied from `main.tex` and `supplement_source.tex`).
+  `tests/test_supplement_tables_tex.py` fails when a table in the tex is not the
+  generator's output. A promised item with no source in the record is printed as
+  "[To be added: ...]". It does not sync to Overleaf.
 - **What is left to do** is in `development/STATUS.md`. **Which value of a figure to quote**
   is in `development/NUMBERS.md`. Check both before a number goes into the text.
 
@@ -56,6 +64,7 @@ paper/
   README.md               # this file
   main.tex                # THE manuscript. Edit this file. Never replace it with a template.
   supplement_source.tex   # raw material for the supplement; not compiled
+  supplement.tex          # the supplementary PDF's source; compiles on its own (latexmk -pdf supplement.tex)
   refs.bib                # bibliography
   aaai2027.sty            # style file, lives next to main.tex. Do not hand-edit.
   aaai2027.bst            # bibliography style. Do not hand-edit.

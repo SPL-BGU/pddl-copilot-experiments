@@ -1,5 +1,6 @@
 # LaTeX build artifacts from the working files (kit PDFs under authorkit27/ are kept).
 /main.pdf
+/supplement.pdf
 *.aux
 *.bbl
 *.blg
