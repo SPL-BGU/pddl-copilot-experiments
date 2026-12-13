@@ -44,8 +44,8 @@ Scope of the Claims (four) and Conclusion (two), in the tab "Drafts: Token Consu
 Conclusion" (tab `2200d7f4-1068`, body `73e662d9-95a5`). Each paragraph has its own heading
 for his checkmark, and an italic note under each section says what was left out and which
 counts are derived. None of it is in the tex. Next: his comments and approvals; then the
-approved text goes into both tex files on a short branch (he said on 2026-12-13 that a pull
-request for approved text may be merged without asking again; ask if in doubt). The
+approved text goes into both tex files on a short branch, by pull request, merged on his
+word for that pull request (on 2026-12-13 he waived the question for pull request 192 only). The
 drafts point to the supplement for: the token table, the recount under every limit, the
 spread over the prompt versions, and the IPC 2026 counts without the set that carries a
 solution. Check that the supplement source holds each before the section goes in.
