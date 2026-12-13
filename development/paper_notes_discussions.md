@@ -3239,3 +3239,11 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Rows:** by `tools/reanalysis/hosted_cap_curve_tex.py` from tables 1 and 4 of the block "Output-cap curve of the hosted runs" of `NUMBERS.md`. Nothing is counted again. The script halts unless the counts that the section states (Gemini 299 and 208, 299 and 295; GPT 299; Mystery Blocksworld 598, 300 and 585) are the ones in the tables.
 - **Page count asked the same day:** with Discussion, Scope of the Claims and Conclusion set as the drafted prose, the note macros off and no forced page break, `main.tex` compiles to 14 pages: 12 before the references (the text ends on page 10, Tables 4 to 6 fill pages 11 and 12) and 2 of references. The limit is 8 pages before the references.
 
+## 2026-12-13 — Discussion, Scope of the Claims and Conclusion are in the tex (Omer)
+
+- **Omer:** "Discussion is approved", and then "sync all the sections, I'll revise them afterwards". All three go into `paper/main.tex` and `paper/main_with_notes.tex` word for word from the working doc (branch `paper/discussion-scope-conclusion`).
+- **State of each:** Discussion, five paragraphs, approved. Scope of the Claims, four paragraphs, and Conclusion, two paragraphs, are first drafts and not approved paragraph by paragraph; Omer revises them in the tex. The header comments in `main_with_notes.tex` say which is which.
+- **Every section of `main.tex` is now prose.** The bullets as they stood: `git show f325ffa:paper/main.tex`.
+- **Raised with Omer and still his to decide:** no sentence on Nemotron-3-Nano-30B in these sections; the last sentence of the Conclusion (the bullet marked "optionally"); the IPC 2026 counts without the set that carries a solution are sent to the supplement.
+- **Length:** in submission settings `main.tex` is 14 pages, 12 before the references (the limit is 8).
+

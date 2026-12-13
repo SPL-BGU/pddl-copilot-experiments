@@ -896,58 +896,46 @@ ranked against each other.}
 
 \outlineflush
 \section{Discussion}
-\begin{itemize}
-  \item The three answers as one picture: the planner is not the bottleneck on these problems; the model's decision to call and its ability to carry the result are.
-  \item A correct tool helps only as far as the model calls it and carries its result into the answer. Checking: a right verdict when the model calls the validator and then answers (nine of ten API models; Nemotron-3-Nano-30B calls and does not stop). Planning: a gain for the models that are weak alone and call the planner; none for the frontier models on problems this small; on PlanBench a gain for the two open models that call the planner and none for the four that do not. Tracing: none.
-  \item Why checking gains even for strong models: alone, GPT is right on 76.4\% of domains and the hosted Qwen3.5-122B on 38.1\%; with the tool both are at 99\% or more.
-  \item Where tools help most (short outputs: verdicts, plans) and where not (long outputs: traces). The order is the same in both blocks, frontier and open-weight.
-  \item In the frontier block a model that skips the tool is still right, and a right trace is still lost in 27.1--50.0\% of trials.
-  \item For discussion (post hoc): with tools the long-thinking frontier models think far less for the same score (output-cap note).
-  \item (review 2026-12-10) Against a fixed pipeline: a pipeline that always calls the tool and returns its output is right on every item here. The agent falls short of it in two places, not calling and not carrying. That gap is what the paper measures.
-  \item (review 2026-12-10) The tracing result is about the interface: the answers fail at the writing-out (over the cap with every state right; the first state's numeric values; no room left), rarely at a later state.
-  \item (IPC 2026, 2026-12-12) The missing gain on plan generation at the frontier is not only a ceiling effect. On the IPC 2026 numeric instances Sonnet and Haiku deliver 175 and 126 of 260 alone, have room to gain, and deliver no more with tools. A planner returned a valid plan in 79 to 102 of their trials, and 21 to 45 of those plans did not reach the answer.
-  \item (IPC 2026, 2026-12-12) Two bullets above hold for the main benchmark only: ``the planner is not the bottleneck on these problems'' and ``a pipeline that always calls the tool and returns its output is right on every item here''. On the IPC 2026 instances the planner solves 99 of 260, fewer than the three frontier models alone, so there the planner is a limit too.
-  \item (IPC 2026, 2026-12-12) Long outputs are lost on plan generation as well: planner plans of more than 150 steps mostly do not reach Haiku's answer (post hoc). The order verdicts, plans, traces is an order of length.
-  \item For tool designers: the form and size of a tool's output decide whether its correctness reaches the user.
-\end{itemize}
+% PARAGRAPHS since 2026-12-13: drafted by the session from the outline bullets in the working
+% doc and approved there by Omer (2026-12-13). No new number: every figure is recalled from
+% RQ1 to RQ3 and their tables. Nemotron-3-Nano-30B has no sentence here (its one passage is
+% in RQ1); "a single sentence decides whether it is called" is left out, because its
+% evidence was a local model. The bullets as they stood: git show f325ffa:paper/main.tex.
+The three answers fit one picture. On the five-task benchmark the planner solves every problem, and the validator and the simulator define the answer key. A fixed pipeline that always calls the right tool and returns its output would therefore be right on every item. A model that is given the same tools falls short of this pipeline in two places: it may not call the tool, and it may not deliver the tool's result. The gap between the model and the pipeline is what this paper measures. On IPC 2026 the reference point is different. There the planner solves 99 of the 260 instances, fewer than each of the three frontier models delivers without tools, so the planner is a limit as well.
+
+How much is lost depends on the task. On the checking tasks, a model that calls the validator and then answers gives the right verdict. This helps strong models too. Without tools GPT is right in 76.4\% of the trials on domain checking and Qwen3.5-122B in 38.1\%, and with tools both are right in more than 99\%. On plan generation the tools add where the model is weak without them and calls the planner. They add nothing for the frontier models on the five-task benchmark, and nothing on PlanBench for the three Qwen models that almost never call the planner. On plan simulation the tools help no model.
+
+A ceiling does not fully explain the missing gain of the frontier models on plan generation. On IPC 2026 Sonnet delivers 175 valid plans of 260 without tools and Haiku 126, so both have room to gain, and neither delivers more with tools. A planner returned a valid plan to them in 79 to 102 trials of an arm, and in 21 to 45 of those trials the plan did not reach the answer.
+
+What decides whether a tool's result reaches the answer is its length. A verdict almost always reaches it, a plan usually does, and a sequence of states often does not. The order is the same for the frontier models and for the Qwen models. It also holds inside plan generation. On IPC 2026, when the planner's plan has more than 150 steps, Haiku delivers a valid plan for 7 of the 35 such instances with the plain message, against 22 without tools. For the frontier models a skipped call costs almost nothing, because their own answer is usually right, and still a right sequence of states is lost in 27.1--50.0\% of the trials. The lost sequences fail where the model writes them out. The answer is longer than the cap, or the numeric values of the first state are converted wrongly, and a later state is rarely the first to go wrong. The result on plan simulation is therefore a result about the interface that we tested.
+
+For the design of tools, the correctness of a tool is necessary and it is not enough. The form and the size of the tool's output decide whether its result reaches the user. Two properties of our tools made delivery harder. The simulator returns the states in a notation that the model has to convert. Every tool takes the PDDL as text, so each call repeats it, and no call can be made when the files nearly fill the window. The tools also change how much a model thinks: with tools the frontier models think far less, as the section on token consumption shows.
 
 \section{Scope of the Claims}
-\begin{itemize}
-  \item Small, solvable problems: the frontier models solve nearly all of them alone, so the paper does not say what the tools add on problems they cannot solve.
-  \item The simulate tool's notation and the 16K window.
-  \item The frontier models run at their providers' default temperature and thinking; the open-weight models with thinking off at temperature 0.
-  \item The output cap: the frontier rows allow long thinking, and some unaided results depend on it (note in Token Consumption).
-  \item One tool suite.
-  \item (2026-12-12) An arm whose system message does not tell the model to use the tools was run on IPC 2026 only (its plain arm).
-  \item The hosted open-weight models: the host does not state the build or the precision; read as their own block.
-  \item The output-cap recount is a count over stored answers; no model was run under a smaller cap. Under 1{,}024 tokens the call itself does not fit, and the unaided arm is ahead in 14 of the 50 pairs (4 as run).
-  \item (review 2026-12-10) Public domains under their own names: the models may have seen them, and the lead runs have no renamed set. (Renamed-domain runs exist for earlier models, another set of runs; supplement.)
-  \item (review 2026-12-10) One request per trial; the frontier models answer at default temperature, so run-to-run variation is not measured. The spread over the three wordings is reported.
-  \item (review 2026-12-10) The answer key is the tools' own output. The plans of the plan-validation items agree with VAL (all 1{,}000); on domain and problem files VAL is more lenient, so ``invalid'' there is the stricter reading.
-  \item (review 2026-12-10) Checking items: one invalid domain per domain, mostly a parenthesis fault; the five valid plans of a problem are one plan.
-  \item (review 2026-12-10) The parking \texttt{total-cost} gap in the simulate reference (Grading and Statistics).
-  \item (review 2026-12-10) The tracing result holds for this simulator's output notation and these caps; the interface that does the conversion was not tested.
-  \item (IPC 2026, 2026-12-12) IPC 2026, set \texttt{2048}: each of its 20 problem files begins with a comment that gives a solution sequence; no other set has such a line. Delivered without that set, of 240, no tools / plain / steered (post hoc): GPT 218 / 221 / 225; Sonnet 158 / 145 / 153; Haiku 116 / 106 / 96. The three open-weight models deliver 0 of its 20 in every arm. Haiku's registered ``lower with tools in both arms'' rests in part on this set.
-  \item (IPC 2026, 2026-12-12) IPC 2026: the three open-weight models were added after the frontier models' result was seen (an amendment; runner and analysis were frozen before any of their rows existed), and two interim looks at finished Qwen arms were taken before the final run.
-  \item (IPC 2026, 2026-12-12) IPC 2026: one trial per instance, so run-to-run variation is not measured. The open-weight models' 16{,}384-token window and answer cap limit what they can send and deliver; their unaided counts are not a measure of capability.
-  \item (IPC 2026, 2026-12-12) IPC 2026: a memory cap of 8\,GB on each tool-server and grading process stopped 14 tool calls in the frontier runs (13 on \texttt{petri-net}) and none in the open-weight runs. No planner call returns a valid plan on \texttt{petri-net} for any model.
-  \item (IPC 2026, 2026-12-12) IPC 2026, post hoc items: the split by whether the planner solves the instance, the plan-length bins (chosen after the rows were seen), what a lost answer held, the tokens, and the figures with one set left out.
-\end{itemize}
+% PARAGRAPHS since 2026-12-13, FIRST DRAFT: drafted by the session from the outline bullets
+% and from the IPC 2026 bullets, and put in the tex on Omer's word before his revision
+% ("sync all the sections, I'll revise them afterwards"). NOT yet approved paragraph by
+% paragraph. Left to the supplement: the IPC 2026 counts without the set whose files carry a
+% solution (GPT 218, 221 and 225 of 240; Sonnet 158, 145 and 153; Haiku 116, 106 and 96), the
+% names of the two sets (2048 and petri-net), the spread over the prompt versions. Left out:
+% the renamed-domain runs of earlier models (local block). "14 of the 50 pairs" counts all
+% ten models. The bullets as they stood: git show f325ffa:paper/main.tex.
+The problems of the five-task benchmark are small and solvable. The planner solves each of them within seconds, and the frontier models solve nearly all of them without tools. The benchmark therefore says nothing about what the tools add on problems that a model cannot solve, and IPC 2026 covers this for plan generation only. The domains are public and appear under their own names, so the models may have seen them, and we did not run a version with renamed domains for these models. The checking items are narrow. Each domain has one invalid version, in most cases with an unbalanced parenthesis, and the five valid plans of a problem are the same plan. The answer key is the output of our own tools. For the plans it agrees with VAL on all 1{,}000 items. On domain and problem files VAL is more lenient than our validator, so ``invalid'' in those two tasks follows the stricter reading.
+
+The two groups of models ran under different settings. The frontier models ran at their providers' default temperature and thinking. The open-weight models ran with thinking off, at temperature 0, in a window of 16{,}384 tokens. We therefore do not compare the groups. The host of the open-weight models does not state the build or the numeric precision of the weights that it serves. Each trial was sampled once, so we do not measure how much a result changes from run to run. The supplement reports the spread over the three versions of the prompt. The frontier models were allowed long thinking, and some of their results without tools depend on it, as the recount in the section on token consumption shows. That recount is made on stored answers. Under a limit of 1{,}024 tokens a call that carries the PDDL often does not fit, and the arm without tools is then ahead in 14 of the 50 pairs of a model and a task, against 4 as run.
+
+We tested one suite of tools and one way of offering it. In the arm with tools the system message tells the model to use the tool, so the shares of trials with a call show how often a model follows that request. An arm whose message does not ask for the tool was run on IPC 2026 only. The result on plan simulation holds for the notation in which our simulator returns the states, for the cap on the answer and for the window of the open-weight models. We did not test an interface that does the conversion. The reference sequences of the five parking problems lack a cost counter, as the Setup describes, and under either grade no model is better with tools.
+
+Several limits apply to IPC 2026. Each instance was tried once in each arm. One of the 13 sets has problem files that begin with a comment giving a solution, and Haiku's lower count with tools rests in part on this set, as RQ1 notes. The supplement gives all counts without it. The three Qwen models were added after the result of the frontier models was seen. The code that ran and analysed them was fixed before any of their answers existed, and we looked twice at finished arms of these models before the final run. Their window of 16{,}384 tokens and their cap on the answer limit what they can send and deliver. Without tools, 190 to 232 of their 260 answers end at the cap, so their counts without tools do not measure what they can plan. Table~\ref{tab:ipc26} shows Qwen3.5-35B lower with the plain message. Twelve of its 19 plans without tools are on one set, on which no planner call returns a valid plan for any model, and on the other 240 instances no difference is shown. A memory limit of 8\,GB on the tool server stopped 14 tool calls in the runs of the frontier models, 13 of them on that set. The counts by plan length, by what a lost answer held, by whether the planner solves the instance, and of planner calls were made after the results were seen.
 
 \section{Conclusion}
-\begin{itemize}
-  \item The claim in one line: a correct tool helps only as far as the model calls it and carries its result into the answer.
-  \item The three answers in three sentences:
-  \begin{itemize}
-    \item Checking: when a model calls the validator and then answers, its verdict is right (nine of ten API models; Nemotron-3-Nano-30B calls and does not stop).
-    \item Planning: the tools add where the model is weak alone and calls the planner. They add nothing at the frontier on problems this small, and nothing where the model does not call.
-    \item Tracing: the tools do not help. A correct tool result still has to reach the answer, and long results mostly do not.
-  \end{itemize}
-  \item Future work: larger problems where the planner can fail; tools whose output is shaped for the model.
-  \item (review 2026-12-10; the abstract states this) The next experiment: the interface does the conversion and returns the trace in the answer's notation. Not run.
-  \item (IPC 2026, 2026-12-12) Planning, on harder numeric instances (IPC 2026): the tools add nothing for three frontier models that have room to gain (238, 175 and 126 of 260 alone; the planner alone solves 99), and one of three open-weight models gains. ``Larger problems where the planner can fail'' in the future-work bullet above is now partly in the paper.
-  \item Optionally: should the tool's result go straight into the answer, with the model only choosing the tool and checking the result?
-\end{itemize}
+% PARAGRAPHS since 2026-12-13, FIRST DRAFT: drafted by the session from the outline bullets,
+% and put in the tex on Omer's word before his revision. NOT yet approved paragraph by
+% paragraph. The last sentence is the bullet he had marked "optionally". The bullets as they
+% stood: git show f325ffa:paper/main.tex.
+We asked whether an LLM that can call sound PDDL planning tools delivers better answers than the same LLM without them. A correct tool helps only when the model calls it and delivers its result in the final answer. On the checking tasks, a model that calls the validator and then answers gives the right verdict. On plan generation, the tools add where the model is weak without them and calls the planner. They add nothing for the frontier models, on the small problems of the five-task benchmark and on the harder instances of IPC 2026, where Sonnet and Haiku have room to gain. On plan simulation the tools help no model, because the sequence of states that the simulator returns is long and often does not reach the answer. A trial with tools also uses more tokens on every task.
+
+Two directions follow. The first is to test larger problems, on which a planner can fail and the comparison with the model changes, as it begins to on IPC 2026. The second is to shape the output of a tool for the model. The next experiment is one in which the interface converts the simulator's output into the notation of the answer and returns the sequence itself, so that the model does not rewrite it. We did not run it. A more general question is whether a tool's result should go straight into the answer, with the model only choosing the tool and checking the result.
 
 \bibliography{refs}
 
