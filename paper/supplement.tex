@@ -254,7 +254,7 @@ Nemotron-3-Nano-30B & \texttt{nvidia/nemotron-3-nano-30b-a3b} & 2026-12-02 to 20
 
 Table~\ref{tab:models} gives the identifiers and the dates. The frontier models received no setting for temperature or thinking, so each ran at its provider's default. The open-weight models ran with thinking off and at temperature~0. Their window of 16{,}384 tokens was kept by the client, which measured each request before it was sent. The host of the open-weight models does not state the build or the numeric precision of the weights.
 
-\textbf{Commits.} The commit of the tool suite and the commit of the harness are written in the manifest of every run, and the manifests are part of the released material. We do not print the identifiers here, to keep the submission anonymous.
+\textbf{Commits.} The commit of the tool suite and the commit of the harness are recorded with every run. We do not print the identifiers here or in the released material, to keep the submission anonymous. The released material gives the settings of every run.
 
 \textbf{Planners.} The planners are called through Unified Planning 1.3.0 \citep{micheli2025up}. The classical planner is Fast Downward \citep{helmert2006fastdownward}, through the package up-fast-downward 0.5.2. Its default search is lazy greedy search with the context-enhanced additive heuristic. The model may choose one of two other searches in its call: A* with the LM-cut heuristic, or lazy greedy search with the FF heuristic. The numeric planner is ENHSP \citep{scala2016enhsp}, through the package up-enhsp 0.1.0, with its default engine, greedy best-first search with the additive heuristic. A planner call has a limit of 120 seconds.
 
