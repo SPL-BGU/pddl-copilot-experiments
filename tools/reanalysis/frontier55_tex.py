@@ -55,7 +55,10 @@ def read_filed(path: Path) -> dict:
 
 def diff(b: dict) -> str:
     """A paired difference in points, formatted as `rq1_tex.ci` formats a rate, signed."""
-    return f"${b['est']:+.1f}$ {{\\scriptsize$[{b['lo']:+.1f},\\,{b['hi']:+.1f}]$}}"
+    est = f"{b['est']:+.1f}"
+    if est in ("+0.0", "-0.0"):          # a difference that rounds to zero carries no sign
+        est = "0.0"
+    return f"${est}$ {{\\scriptsize$[{b['lo']:+.1f},\\,{b['hi']:+.1f}]$}}"
 
 
 def not_after_holm(c: dict) -> bool:
