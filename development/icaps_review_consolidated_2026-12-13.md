@@ -47,6 +47,87 @@ differ, this section is right: F1 and F3 were quick counts.
 
 ---
 
+## 0b. The page count, measured (2026-12-13, late)
+
+Measured by compiling `paper/main.tex` in submission settings (notes off, no forced page
+breaks) and variants of it with blocks taken out. A column is half a page; the limit of 8
+pages is 16.0 columns. Paragraph sizes are scaled from the measured length of their
+section.
+
+**Where the 22.2 columns are now** (the PDF shows 12 pages because the last tables sit on
+pages of their own):
+
+| Part | Columns |
+|---|---|
+| Title and abstract | 0.66 |
+| Introduction | 2.17 |
+| Background and Related Work | 1.17 |
+| Experimental Setup (Tools 0.27, Tasks 1.14, Models 0.56, Arms 0.32, Grading 1.08) | 3.40 |
+| RQ1 | 2.11 |
+| RQ2 | 2.03 |
+| RQ3 | 1.82 |
+| Token Consumption | 1.21 |
+| Discussion | 0.99 |
+| Scope of the Claims | 1.16 |
+| Conclusion | 0.45 |
+| **Text in all** | **17.19** |
+| Figure 1 | 0.24 |
+| Table 1, tasks | 0.28 |
+| Table 2, prompts | 0.42 |
+| Table 3, frontier | 1.33 |
+| Table 4, open-weight | 1.47 |
+| Table 5, lost traces | 0.71 |
+| Table 6, IPC 2026 | 0.57 |
+| **Tables and figure in all** | **5.02** |
+
+- **The text alone is over the limit**: 17.19 columns against 16.0, before any table.
+- **To cut: about 6.7 columns.** 6.2 to reach 16.0, and about 0.5 for what the reviews ask
+  to add (planner settings, the VAL count, the recount sentences, the prompt version,
+  Nemotron on PlanBench).
+
+**What each move saves** (the first four need no new sentence):
+
+| Move | Saves |
+|---|---|
+| Table 5 to the supplement (its paragraph in RQ3 stays) | 0.71 |
+| Table 1 becomes two sentences | 0.23 |
+| RQ2, the four paragraphs on extra calls, to the supplement | 0.55 |
+| Token Consumption keeps its first two paragraphs; thinking, price, the recount and the other benchmarks go to the supplement | 0.94 |
+| RQ3, the reading of all 300 answers, becomes two sentences (it changes anyway, item 4) | 0.31 |
+| Grading and Statistics, the two explanatory paragraphs become three sentences | 0.32 |
+| The parking paragraph becomes two sentences, details to the supplement | 0.20 |
+| Tasks, the paragraph on repeated items becomes one sentence | 0.14 |
+| Introduction, the paragraph that lists tasks and models again becomes two sentences | 0.44 |
+| Introduction, the findings paragraph shortened | 0.26 |
+| Background shortened | 0.32 |
+| Discussion and Conclusion, the overlap removed | 0.34 |
+| Scope, the IPC 2026 paragraph halved, details to the supplement | 0.19 |
+| **Sum** | **4.95** |
+
+**This is 1.7 columns short, so the tables decide.** Two routes:
+
+- **Route A, Tables 3 and 4 stay as they are.** Halving their captions gives 0.40. The
+  remaining 1.3 would have to come from Table 2 (0.42), the two RQ2 paragraphs on the kinds
+  of miss and the cost of no call (0.40), the paragraph on the direction of the errors
+  (0.30) and the PlanBench paragraphs of RQ1 (0.20). These are things the third review says
+  to protect.
+- **Route B, one compact pair of tables in the body, Tables 3 and 4 in full in the
+  supplement.** One row per model and one column group per task: on top the share right
+  without tools, with tools and the difference (bold when it holds after the correction, a
+  dagger as now); below it the share that called the tool, called it alone, and lost a right
+  result. Measured at 1.09 columns against 2.80 now, so it saves 1.71. Every headline
+  number stays in the body; the intervals and the counts move to the supplement. A mock
+  built from the present numbers: `results/paper-preview/compact_tables_mock_2026-12-13.png`.
+  With the 4.95 above this gives 6.66, which reaches the limit with Table 2, Table 6,
+  Figure 1 and every protected paragraph kept.
+
+**Recommendation: Route B.** It is the only route that reaches 8 pages without removing
+something the reviews call the paper's strength.
+
+> ANSWER (route A or B; and whether I draft the shortened paragraphs for you to revise):
+
+---
+
 ## 1. Bottom line
 
 - **All three reviews give the same score: -1 (weak reject), close to borderline.** All
