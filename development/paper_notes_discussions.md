@@ -3257,3 +3257,12 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Found on the way:** the second of the three versions of the simulate prompt does not name the numeric part, and the omissions cluster there (all of GPT's and Gemini's). On the two versions that name it, Gemini's interval is above zero (+9.5 [+2.0, +21.0], a subset with no test). So "the tools help no model on plan simulation" holds as the registered statement and not under every reading.
 - **Still Omer's to decide:** the wording of the corrected sentences, whether the prompt versions get a sentence in Scope of the Claims, and D1 to D6 of the consolidated review.
 
+## 2026-12-13 — The simulate sentences after the recounts are approved and drafted (Omer)
+
+- **Omer approved three changes** ("These are approved"): correct the two sentences on values "converted wrongly" (RQ3, Discussion); a sentence in Scope of the Claims on the version of the prompt; the figures without the rule on length beside the registered ones in RQ3. The wording is his; the text in the tex is a draft for him to revise.
+- **In `paper/main.tex` and `paper/main_with_notes.tex`** (pull request 197, branch `paper/simulate-recount-sentences`): RQ3 gains a paragraph on the grade without the rule on length (lost shares 18.8, 14.7, 40.1 and 38.2%; the four differences; no test) and its paragraph on the states now says that no answer holds a wrong numeric value and that values are left out; the Discussion sentence follows; Scope of the Claims gains two sentences (the second version of the prompt; Gemini +9.5 [+2.0, +21.0] on the other two, a subset that was not tested).
+- **One sentence goes beyond the three and is his to keep or strike:** "Answers without tools leave them out as well, so this loss does not come from the simulator's notation alone" (RQ3). It rests on the no-tools counts of the recount (GPT 12, Gemini 1, Haiku 50, Sonnet 22 answers that leave fluents out).
+- **No table pointer was added.** The counts by model are in `NUMBERS.md` only; the supplement has no table for them yet.
+- **Numbers:** block "Hosted simulate, two recounts" of `NUMBERS.md` (pull request 196, to be merged first).
+- **The page count, measured the same evening:** 22.2 columns against 16.0; two routes are in section 0b of `icaps_review_consolidated_2026-12-13.md` and wait for Omer.
+
