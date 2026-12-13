@@ -126,8 +126,8 @@ only the real project files, so the Overleaf file tree stays clean.
 
 ## What the bridge syncs
 
-`main.tex`, `main_with_notes.tex`, `refs.bib`, `aaai2027.sty`, `aaai2027.bst`, `figures/*.pdf`
-(the `FILES` array in `sync_overleaf.sh`). Repo-only docs and `authorkit27/` are intentionally
+`main.tex`, `main_with_notes.tex`, `main_8page.tex`, `supplement.tex`, `refs.bib`, `aaai2027.sty`,
+`aaai2027.bst`, `figures/*.pdf` (the `FILES` array in `sync_overleaf.sh`). Repo-only docs and `authorkit27/` are intentionally
 excluded. `paper/` compiles standalone (`cd paper && latexmk -pdf main`).
 `make_overleaf_zip.sh` is only for *creating* a fresh Overleaf project; ongoing sync is
 the bridge.
