@@ -3353,6 +3353,15 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **Length:** the reference list of the 8-page text starts about 0.5 column after the end of page 8.
 - **A grading trap found while preparing the archive:** the stored field `success` is not the paper's grade. It differs from Table 1 in 38 of 50 cells and from the delivered counts of IPC 2026 in the tool arms. The paper's grade per trial is in the frozen grade files (`results/hosted-logs/token_consumption_*/frozen_grades_*.json`) and, for IPC 2026 and PlanBench, in the frozen analyses. Any export of trials must take `right` from there.
 
+## 2026-12-13 — The 8-page text is the paper; the long text is legacy (Omer, night)
+
+- **Omer's decision:** the edited 8-page text is the paper from now on, and the long text is kept as legacy. He had not merged the 8-page file earlier because `main.tex` (the long text) was not cleaned up.
+- **Done (pull request 202, merged on his approval):** `paper/main.tex` is the 8-page text without comments or note macros; `paper/main_with_notes.tex` is the same text with them; the long text is `paper/main_long.tex` and `paper/main_long_with_notes.tex`. The new `main.pdf` has the same text as the 8-page PDF built before the change. `CLAUDE.md`, the paper README, the Overleaf instructions and `MOVES.md` describe the layout. The compact-table generator, the supplement's copy markers and four tests read the long text's tables from `main_long.tex`.
+- **Overleaf** now syncs `main.tex`, `main_with_notes.tex`, `supplement.tex` and the legacy pair; a pull after the sync showed no difference from `main`.
+- **Length:** handed to a separate session on Omer's request ("Fit the paper into 8 pages"). It proposes cuts and applies only what he chooses.
+- **The last gap of the supplement** (one column of the IPC 2026 table without the set whose files hold a solution): Omer wants it filled. It needs the delivered grade per instance, which the archive build exports; it is filled after that build.
+- **Worktrees:** Omer approved their removal. The temporary ones of this session are removed as they finish; `.claude/worktrees/agent-adfef001447ad6337` goes when the archive build no longer reads it.
+
 ## 2026-12-13 — The 8-page text brought within 8 pages (Omer chose the cuts)
 
 - **Measured:** the content ended 52 column lines past page 8 (about 0.9 of a column; the earlier figure of 0.5 was too low).
