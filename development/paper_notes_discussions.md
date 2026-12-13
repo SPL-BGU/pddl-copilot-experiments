@@ -3183,3 +3183,13 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Layout:** RQ2 was printed in a stretched first column on Overleaf. Cause: after the `\clearpage` of `\outlineflush`, LaTeX kept a reduced height for the first column. The macro now resets it.
 - **Later the same day (2026-12-13), on Omer's word:** the two sections are removed from `paper/main.tex`. Their bullets are kept, and still printed, in `paper/main_with_notes.tex`, between `% BEGIN NOTES-ONLY` and `% END NOTES-ONLY` comment lines, which `tests/test_paper_copies.py` drops before it compares the two files. Table `tab:ipc26` stays in both files at the same place, so the table numbers do not change.
 
+## 2026-12-13 — RQ3 approved; how numbers are laid out in the prose (Omer)
+
+- **RQ3** was drafted directly on Omer's request (no separate plan step), revised through his comments, and approved. Five paragraphs: the question and the measure; verdicts, plans and sequences of states; how the lost sequences ended; what the answers hold; long plans on IPC 2026.
+- **His comments on the draft:** "lose x%" read like an overall score, so each share now states its base first; lists of numbers "in respective order" and two ranges in one sentence had to be read twice.
+- **x ± delta across models is not used** (advised against: it reads as an error bar and pools models; Omer chose a pointer to the table).
+- **An independent reader swept the abstract to RQ2** and ranked what cost it effort: respective-order lists, count pairs with different denominators, stacked ranges, unit switches. Its rewrites, with adjustments, were laid as suggestions and accepted by Omer for RQ1, RQ2 and RQ3.
+- **Numbers that left the prose and stay in the tables:** the Qwen models' 38.1 to 94.8% without tools over the three checking tasks; the with-tools ranges on plan simulation; the figures of Gemini and Sonnet among the three differences that are not established; the per-model counts of RQ3 paragraphs 3 to 5.
+- **Condition set by Omer:** the lists stay only if a reviewer's reading finds them not "too structured" for ICAPS and he agrees after seeing the PDF.
+- **Noted by the reader, not checked yet:** GPT's error counts on problem checking add to 67 while 88.7% implies 68 wrong answers.
+
