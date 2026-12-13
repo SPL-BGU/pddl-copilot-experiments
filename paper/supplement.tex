@@ -259,7 +259,36 @@ Table~\ref{tab:models} gives the identifiers and the dates, and Table~\ref{tab:d
 
 \textbf{Planners.} The planners are called through Unified Planning 1.3.0 \citep{micheli2025up}. The classical planner is Fast Downward \citep{helmert2006fastdownward}, through the package up-fast-downward 0.5.2. Its default search is lazy greedy search with the context-enhanced additive heuristic. The model may choose one of two other searches in its call: A* with the LM-cut heuristic, or lazy greedy search with the FF heuristic. The numeric planner is ENHSP \citep{scala2016enhsp}, through the package up-enhsp 0.1.0, with its default engine, greedy best-first search with the additive heuristic. A planner call has a limit of 120 seconds.
 
-\textbf{Validator and simulator.} The validator and the state simulator are release 0.1.5 of a validation library built on Unified Planning. This release has one known fault. It rejects a plan that writes an object name with the capital letters of its declaration, which can happen in two domains, \emph{satellite} and \emph{pogo\_stick}. A later release accepts such a plan. We did not grade the answers again.
+\textbf{Validator and simulator.} The validator and the state simulator are release 0.1.5 of a validation library built on Unified Planning. This release has one known fault. It rejects a plan that writes an object name with the capital letters of its declaration, which can happen in two domains, \emph{satellite} and \emph{pogo\_stick}. A later release accepts such a plan. We did not grade the answers again. Table~\ref{tab:capital-bound} bounds what the fault can have changed in plan generation. No wrong plan of a frontier model writes a capital letter. For a Qwen model at most 6 of the 300 trials of an arm hold a wrong plan that does. The count is post hoc, and it does not cover the tool calls.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{No tools}} & \multicolumn{2}{c}{\textbf{Tools}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Model} & \textbf{wrong} & \textbf{capital} & \textbf{wrong} & \textbf{capital} \\
+\midrule
+%% BEGIN GENERATED: capital-bound
+GPT~6.2 Sol & $0$ & $0$ & $0$ & $0$ \\
+Gemini~3.1 Pro & $0$ & $0$ & $0$ & $0$ \\
+Claude Haiku~5.5 & $0$ & $0$ & $1$ & $0$ \\
+Claude Sonnet~5.5 & $0$ & $0$ & $0$ & $0$ \\
+\addlinespace
+Qwen3.6-35B & $5$ & $5$ & $5$ & $3$ \\
+Qwen3.5-35B & $4$ & $4$ & $9$ & $6$ \\
+Qwen3.5-122B & $2$ & $2$ & $0$ & $0$ \\
+Qwen3.5-397B & $0$ & $0$ & $0$ & $0$ \\
+Qwen3.6-27B & $1$ & $1$ & $0$ & $0$ \\
+Nemotron-3-Nano-30B & $30$ & $18$ & $24$ & $0$ \\
+%% END GENERATED: capital-bound
+\bottomrule
+\end{tabular}
+\caption{Plan generation in the two domains that declare names with capital letters, \emph{satellite} and \emph{pogo\_stick}: 30 of the 300 trials of an arm. \emph{Wrong}: trials whose answer holds no valid plan. \emph{Capital}: of those, trials whose plan writes a capital letter. This is an upper bound on the answers that the fault of the validator can have graded wrong, because such a plan can be wrong for another reason. Post hoc.}
+\label{tab:capital-bound}
+\end{table}
 
 \textbf{Memory.} In the IPC 2026 runs each process of the tool server had a memory limit of 8\,GB (Section~\ref{sup:stats}).
 
@@ -1416,7 +1445,7 @@ No exact sequence & $6$ & $3$ & $28$--$112$ \\
 \supports{RQ3}{At most 8 answers for a model have the first state right and a later state wrong (counts in the supplement).}
 
 % The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
-To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description is post hoc and is not a score. Its counts are over all answers, so they differ from those of Table~\ref{tab:lost-traces}, which counts only the lost sequences and gives each one reason. For each of the four models, 29 to 44 answers have every state right and are complete and over the cap, so they are wrong because of the cap only. When a state is wrong, it is usually the first one. The first state differs from the reference in 12 answers for Gemini and in 41 to 74 for each of the other three. In most of these answers the predicates of the first state are right and its numeric part is not. No such answer holds a wrong numeric value. The answer leaves numeric values out, or on the parking problems it adds the cost counter that the reference lacks. GPT has 41 such answers, of which 30 leave out every numeric value of the state and 11 add the counter. Haiku and Sonnet mostly leave out constants, values that no action changes. At most 8 answers for a model have the first state right and a later state wrong. The other wrong answers end early with every state so far right, or hold no sequence that can be read, which is the case for 67 answers of Haiku.
+To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description is post hoc and is not a score. Its counts are over all answers, so they differ from those of Table~\ref{tab:lost-traces}, which counts only the lost sequences and gives each one reason. For each of the four models, 28 to 44 answers are the exact sequence and over the cap, so they are wrong because of the cap only. When a state is wrong, it is usually the first one. The first state differs from the reference in 12 answers for Gemini and in 41 to 74 for each of the other three. In most of these answers the predicates of the first state are right and its numeric part is not. No such answer holds a wrong numeric value. The answer leaves numeric values out, or on the parking problems it adds the cost counter that the reference lacks. GPT has 41 such answers, of which 30 leave out every numeric value of the state and 11 add the counter. Haiku and Sonnet mostly leave out constants, values that no action changes. At most 8 answers for a model have the first state right and a later state wrong. The other wrong answers end early with every state so far right, or hold no sequence that can be read, which is the case for 67 answers of Haiku.
 
 Table~\ref{tab:rq3-ends} gives this reading for all ten models and both arms. It is post hoc and is not a score.
 
@@ -1455,7 +1484,7 @@ Nemotron-3-Nano-30B & no tools & $7$ & $0$ & $0$ & $3$ & $193$ & $34$ & $88$ & $
 %% END GENERATED: rq3-ends
 \bottomrule
 \end{tabular}
-\caption{Plan simulation: a reading of the states of all 300 answers of an arm (counts of answers). \emph{Right}: the exact sequence, the grade of the paper. The other columns split the answers that are not right. \emph{Every state right, over the cap}: the answer is complete, every state is right, and it is wrong because of the cap only. \emph{Ends early, right so far}: the answer stops before the end of the plan and every state it holds is right. \emph{First state differs}: the first state is not the reference's; \emph{numeric part only}: of those, the answers whose first state has the predicates of the reference. \emph{A later state wrong}: the first state is right and a later one is not. \emph{No sequence}: no sequence can be read. The columns other than \emph{numeric part only} sum to 300. This reading also reads an answer that was cut off.}
+\caption{Plan simulation: a reading of the states of all 300 answers of an arm (counts of answers). \emph{Right}: the exact sequence, the grade of the paper. The other columns split the answers that are not right. \emph{Every state right, over the cap}: the answer is over the cap and every state of the reference is in it. In three cells this count is larger than the count of exact sequences over the cap in Table~\ref{tab:rq3-waived-arms} (Haiku, 41 against 37 without tools and 29 against 28 with tools; Sonnet, 63 against 62 without tools). The answers in between are not the exact sequence, so the cap is not the only reason that they are wrong. \emph{Ends early, right so far}: the answer stops before the end of the plan and every state it holds is right. \emph{First state differs}: the first state is not the reference's; \emph{numeric part only}: of those, the answers whose first state has the predicates of the reference. \emph{A later state wrong}: the first state is right and a later one is not. \emph{No sequence}: no sequence can be read. The columns other than \emph{numeric part only} sum to 300. This reading also reads an answer that was cut off.}
 \label{tab:rq3-ends}
 \end{table*}
 

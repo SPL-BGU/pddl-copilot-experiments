@@ -1249,6 +1249,29 @@ def block_simulate_cap_problems() -> str:
     return "\n".join(out) + "\n"
 
 
+def block_capital_bound() -> str:
+    h, rows = md_table("#### Hosted runs: plan generation in the two domains with capital "
+                       "letters in their names (trials)")
+    need(h == ["model", "arm", "trials in the two domains", "wrong",
+               "wrong, and the plan writes a capital"], f"capital bound: columns {h}")
+    cells = {(BY_NAME[r[0]], r[1]): r for r in rows}
+    need(len(cells) == len(KEYS) * 2, "capital bound: 20 rows")
+    out = {}
+    for k in KEYS:
+        row = [TEX[k]]
+        for arm in ARMS:
+            r = cells[(k, arm)]
+            need(r[2] == "30" and int(r[4]) <= int(r[3]), f"capital bound: {k} {arm}")
+            row += [num(r[3]), num(r[4])]
+        out[k] = [" & ".join(row) + " \\\\"]
+    # the paragraph above the table states these two facts
+    need(all(cells[(k, a)][4] == "0" for k in FRONTIER for a in ARMS),
+         "capital bound: a frontier model has a wrong plan with a capital letter")
+    need(max(int(cells[(k, a)][4]) for k in OPEN if k != "nemotron" for a in ARMS) == 6,
+         "capital bound: the largest count of a Qwen model is not 6")
+    return model_rows(out, KEYS)
+
+
 # ----------------------------------------------------------------------------- main
 
 def blocks(src: Sources) -> dict:
@@ -1287,6 +1310,7 @@ def blocks(src: Sources) -> dict:
         "ipc26-planner-claude": block_ipc26_planner_claude,
         "simulate-cap-groups": block_simulate_cap_groups,
         "simulate-cap-problems": block_simulate_cap_problems,
+        "capital-bound": block_capital_bound,
     }
 
 
