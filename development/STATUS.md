@@ -40,9 +40,21 @@ his advisors. The paper is also Omer's thesis.
 - **Two files (Omer, 2026-12-13):** `paper/main.tex` carries no comments, TODO marks or
   note macros in the finished sections; `paper/main_with_notes.tex` is the same paper with
   all of them kept. A finished section goes into both. Both sync to Overleaf.
-- **Still bullets:** RQ3, Token Consumption, PlanBench, IPC 2026, Discussion, Scope of the
-  Claims, Conclusion (7 sections).
-- **Next:** RQ3, with a paragraph plan first.
+- **Structure (Omer, 2026-12-13): PlanBench and IPC 2026 get no section of their own.**
+  Each RQ section states what all three benchmarks say about its question, so nothing is
+  stated twice. The Setup introduces the benchmarks; tokens go to Token Consumption; the
+  caveats (set `2048`, `petri-net`, the memory cap, the window) go to Scope of the Claims;
+  the "reading" bullets go to the Discussion. The IPC 2026 table stays in the body and the
+  PlanBench table in the supplement. The two sections' bullets stay in `main.tex` until
+  their content is placed.
+- **Open suggestions in the working doc for this change (not in the tex):** Setup, a
+  paragraph that introduces PlanBench and one sentence on how it is analysed; RQ1, a
+  PlanBench paragraph and a reworded pointer; RQ2, two more calling figures and a reworded
+  pointer. Omer reviews them on their cards.
+- **Still bullets:** RQ3, Token Consumption, Discussion, Scope of the Claims, Conclusion
+  (5 sections).
+- **Next:** RQ3, with a paragraph plan first that includes the IPC 2026 material on plans
+  lost after a valid tool result.
 
 ## State on 2026-12-12, end of day: RQ1 is approved; RQ2 is next
 

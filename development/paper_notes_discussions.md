@@ -3173,3 +3173,10 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Not changed:** the planning block before the abstract and the sections still in bullets keep their comments in `main.tex`.
 - **Overleaf:** both files are synced, and Overleaf compiles `main.tex`.
 - **Check:** with comments ignored, the two sources differ only by the earlier abstract; `tests/test_paper_copies.py` keeps that true.
+
+## 2026-12-13 — No separate sections for PlanBench and IPC 2026 (Omer)
+
+- **Decided by Omer:** each RQ section states what all three benchmarks say about its question; PlanBench and IPC 2026 get no section of their own, so nothing is stated twice.
+- **Where the content goes:** benefit to RQ1, calling to RQ2, plans lost after a valid tool result to RQ3, tokens to Token Consumption, design to the Setup, caveats to Scope of the Claims, the "reading" bullets to the Discussion. The IPC 2026 table stays in the body and the PlanBench table in the supplement.
+- **Approved text is touched only through suggestions:** laid in the working doc for the Setup, RQ1 and RQ2; nothing is in `main.tex` until Omer accepts them.
+

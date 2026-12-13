@@ -29,7 +29,24 @@
   section and the old bullets' record stay. `tests/test_paper_copies.py` fails when the two
   drift apart. Both files sync to Overleaf. The planning block before the abstract and the
   sections still in bullets keep their comments in `main.tex` for now.
-- **Next: RQ3.** Give a paragraph plan first and wait for his approval.
+- **Structure decided by Omer on 2026-12-13: no separate sections for PlanBench and IPC
+  2026.** Their content is folded by question: benefit into RQ1, calling into RQ2, plans
+  lost after a valid tool result into RQ3, tokens into Token Consumption, design into the
+  Setup, caveats into Scope of the Claims, "reading" bullets into the Discussion. Detail
+  with no question to sit under (the output-cap recount, the audit of the 78 planner calls)
+  goes to the supplement on his word. Five sections are left to write: RQ3, Token
+  Consumption, Discussion, Scope of the Claims, Conclusion. The bullets of the two old
+  sections stay in `main.tex` until their content is placed; remove each section from the
+  tex only when Omer says so.
+- **Open suggestions for this change, laid 2026-12-13, waiting for Omer:** tab Experimental
+  Setup (a PlanBench paragraph after the IPC 2026 paragraph; one sentence in Grading and
+  Statistics), tab Results: RQ1 (the pointer sentence of the IPC 2026 paragraph reworded; a
+  PlanBench paragraph after it), tab Results: RQ2 (two calling figures in the PlanBench
+  bullet; the last sentence points to the tables). When he accepts them: bring them into
+  `main.tex` by PR, with "Paper so far" updated, and drop the `\\section` of a benchmark only
+  once all of its bullets have a home.
+- **Next: RQ3.** Give a paragraph plan first and wait for his approval. It includes the IPC
+  2026 bullets marked "Carrying (RQ3 on this benchmark)" and the post hoc ones on long plans.
 
 ## The RQ2 plan, approved by Omer on 2026-12-12 (about 490 words, five paragraphs)
 
