@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-13 (RQ1, RQ2 and RQ3 are approved and in the tex, with their bulleted lists turned into prose; Token Consumption is approved and in the tex; Discussion, Scope of the Claims and Conclusion are drafted in the doc). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-13 (RQ1, RQ2 and RQ3 are approved and in the tex, with their bulleted lists turned into prose; every section of `main.tex` is prose: Discussion is approved, Scope of the Claims and Conclusion are first drafts that Omer revises in the tex). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -83,10 +83,17 @@ his advisors. The paper is also Omer's thesis.
   2026-12-13 (Tables `tab:cap-frontier`, `tab:cap-open`, `tab:cap-planbench`; branch
   `paper/supplement-cap-table`). Still for the supplement: the time per trial, the median
   thinking tokens.
-- **First drafts of Discussion, Scope of the Claims and Conclusion are in the working doc**
-  (tab "Drafts: Token Consumption to Conclusion"), written under the rules of the finished
-  sections. They wait for Omer and are still bullets in the tex.
-- **Still bullets:** Discussion, Scope of the Claims, Conclusion
+- **The last three sections are in the tex (branch `paper/discussion-scope-conclusion`,
+  2026-12-13).** Discussion: five paragraphs, approved by Omer. Scope of the Claims (four
+  paragraphs) and Conclusion (two): first drafts, put in on his word ("sync all the
+  sections, I'll revise them afterwards"); they are not approved paragraph by paragraph.
+  No section of `main.tex` is bullets any more.
+- **Length:** in submission settings (no forced page break) `main.tex` is 14 pages, 12 of
+  them before the references, against a limit of 8.
+- **Still open for these sections:** Omer's revision of Scope of the Claims and Conclusion;
+  for the supplement, the spread over the prompt versions and the IPC 2026 counts without the
+  set that carries a solution; before submission, the checklist at the top of `main.tex`
+  (`\outlineflush` empty, the comment switch off).
   (4 sections). The PlanBench and IPC 2026 bullets for them are in `main_with_notes.tex`.
 - **Next:** Token Consumption.
 
