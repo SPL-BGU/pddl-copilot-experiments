@@ -2191,7 +2191,7 @@ Qwen3.5-35B & $19$ & $9$ & $11$ & -- & -- & -- & -- & -- & -- & $19$ / $57$ & $1
 
 \subsection{Qwen3.5-35B and the Memory Limit}
 
-\supports{Scope of the Claims}{A memory limit of 8\,GB on the tool server stopped 14 tool calls in the runs of the frontier models. [\ldots] The lower count of Qwen3.5-35B with the plain message in Table~2 rests on one other set (in the supplement).}
+\supports{Scope of the Claims}{A memory limit of 8\,GB on the tool server stopped 14 tool calls in the runs of the frontier models. [\ldots] The lower count of Qwen3.5-35B with the plain message in Table~2 rests on a single set of 20 instances (in the supplement).}
 
 Table~2 of the paper shows Qwen3.5-35B lower with the plain message. Twelve of its 19 plans without tools are on one set. On this set no planner call returned a valid plan to Qwen3.5-35B in either arm with tools, and the same holds for Sonnet, Haiku and the other two Qwen models. For GPT a planner call returned a valid plan in 4 of the 20 trials of the steered arm and in none with the plain message. On the other 240 instances no difference is shown for Qwen3.5-35B (Table~\ref{tab:ipc26-petri}). The split is post hoc.
 
