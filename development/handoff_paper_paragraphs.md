@@ -8,8 +8,9 @@
 - **Written and approved, in `paper/main.tex` and on Overleaf:** the abstract, the
   Introduction, Background and Related Work, Experimental Setup, **RQ1** (eight paragraphs,
   approved 2026-12-12) and **RQ2** (approved 2026-12-13; branch `paper/rq2-approved`).
-- **Still bullets, 7 sections:** RQ3 22, Token Consumption 14, PlanBench 20, IPC 2026 18,
-  Discussion 12, Scope of the Claims 19, Conclusion 9.
+- **Still bullets, 5 sections in `main.tex`:** RQ3 22, Token Consumption 14, Discussion 12,
+  Scope of the Claims 19, Conclusion 9. The bullets of PlanBench (20) and IPC 2026 (18) are
+  in `main_with_notes.tex` only (see "Structure" below).
 - **RQ2, how it ended (2026-12-13).** The first draft was revised after a review Omer
   received, laid as suggestions in the tab "Results: RQ2" (tab `0ab7dcd9-f704`, body
   `42030c5c-c78d`), and accepted by him card by card. He asked for the models to be told
@@ -35,20 +36,29 @@
   Setup, caveats into Scope of the Claims, "reading" bullets into the Discussion. Detail
   with no question to sit under (the output-cap recount, the audit of the 78 planner calls)
   goes to the supplement on his word. Five sections are left to write: RQ3, Token
-  Consumption, Discussion, Scope of the Claims, Conclusion. The bullets of the two old
-  sections stay in `main.tex` until their content is placed; remove each section from the
-  tex only when Omer says so.
+  Consumption, Discussion, Scope of the Claims, Conclusion.
+- **The two sections are out of `main.tex` (Omer, 2026-12-13; branch
+  `paper/drop-benchmark-sections`).** Their bullets are kept, and still printed, in
+  `main_with_notes.tex`, between the comment lines `% BEGIN NOTES-ONLY: <name>` and
+  `% END NOTES-ONLY: <name>`. `tests/test_paper_copies.py` drops what lies between such
+  markers before it compares the two files. Table `tab:ipc26` stays in both files, at the
+  same place, between Token Consumption and the Discussion. **When planning RQ3, Token
+  Consumption, Scope of the Claims and the Discussion, read the PlanBench and IPC 2026
+  bullets from `main_with_notes.tex`: they are no longer in `main.tex`.** The bullets of
+  those sections in `main.tex` still say "the section on IPC 2026" in a few places; that
+  wording goes when the sections are written.
 - **The suggestions for this change were accepted by Omer on 2026-12-13 and are in both tex
   files** (branch `paper/fold-benchmarks`): the PlanBench paragraph and the sentence on its
   analysis in the Setup, the PlanBench paragraph in RQ1, the two calling figures and the table
-  pointers in RQ2. Drop the `\\section` of a benchmark from the tex only once all of its
-  bullets have a home, and only on his word.
+  pointers in RQ2. The `\\section` of each benchmark was dropped from `main.tex` later that
+  day on his word (the item above); in `main_with_notes.tex` both stay.
 - **Layout trap (2026-12-13):** `\\outlineflush` is `\\clearpage` plus a reset of the column
   height. A bare `\\clearpage` before a subsection left the first column of the next page with
   about a third of its height, and the text was printed stretched. Look at the rendered page
   of a section after bringing it into the tex.
 - **Next: RQ3.** Give a paragraph plan first and wait for his approval. It includes the IPC
   2026 bullets marked "Carrying (RQ3 on this benchmark)" and the post hoc ones on long plans.
+  Read them in `main_with_notes.tex`.
 
 ## The RQ2 plan, approved by Omer on 2026-12-12 (about 490 words, five paragraphs)
 

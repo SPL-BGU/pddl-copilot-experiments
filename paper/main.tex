@@ -640,81 +640,9 @@ ranked against each other.}
 % rq1-verdicts, rq1-matched, rq1-solve, rq1-simulate, rq2-choice, rq3-lost) was removed on
 % 2026-12-12 on Omer's word: the paper does not discuss the cluster runs. As it stood:
 % git show 6c32c63:paper/main.tex. Its figures are in development/NUMBERS.md.
-\section{External Check on PlanBench}
-\label{sec:planbench}
-\begin{itemize}
-  \item (2026-12-12) The messages of a PlanBench trial are in the supplement. The user message is the benchmark's own prompt; the system message tells the model, in the tool arm, to translate the task into PDDL and get the answer from the tools.
-  \item What PlanBench shows for the current frontier models: they are right on 96.0--100.0\% of instances alone, so the benchmark gives the tools nothing to add \citep{valmeekam2023planbench}. This agrees with solve in Table~\ref{tab:frontier}.
-  \item What it shows for the six hosted open models: the benchmark leaves them room (7.2--61.7\% right alone on Blocksworld, 0.3--4.8\% on Mystery), and what the tools add follows the calling. Four of the six almost never call the planner and gain nothing; the two that call it gain (Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\%). The task is given in words; calling the planner means writing the PDDL first.
-  \item For discussion, the effort behind that score (post hoc): the long-thinking models reach it by thinking a lot, and with tools they reach it with little thinking (note on the output cap in Token Consumption). A count over stored answers; no model was run under a smaller cap.
-\end{itemize}
-
-\noindent\textbf{PlanBench with the four frontier models (read 2026-12-03).}
-\begin{itemize}
-  \item The four frontier models of the Results, through the same gateway at their single-task settings: plan generation, Blocksworld and Mystery Blocksworld, 600 instances per domain and arm, tools against matched no tools (the PlanBench table of the supplement).
-  \item No tools: 96.0--100.0\% of instances right in both domains for all four.
-  \item With tools: 99.0--100.0\%.
-  \item One difference holds after Holm: Haiku on Mystery, $+3.7$ $[+2.0, +5.3]$ (96.0 $\to$ 99.7\%). Haiku on Blocksworld $+0.8$ $[+0.1, +1.6]$, not after Holm. No difference shown in the other six cells.
-  \item The planner was called in 91.5--100\% of the tool-arm trials, except on Blocksworld for Gemini (47.0\%) and Sonnet (65.0\%).
-  \item The benchmark is at its ceiling for these models and leaves the tools no room to add.
-  \item The same answers recounted under a cap of 4{,}096 output tokens: note on the output cap in Token Consumption.
-\end{itemize}
-
-\noindent\textbf{PlanBench with the six hosted open models (read 2026-12-05).}
-\begin{itemize}
-  \item At their single-task settings (thinking off, the 16{,}384-token window), 600 instances per domain and arm.
-  \item No tools: Blocksworld 7.2\% (Nemotron-3-Nano-30B) and 25.8--61.7\% (the five Qwen models); Mystery 0.3--4.8\%.
-  \item Whether the planner is called differs by model. Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B and Nemotron-3-Nano-30B: 3, 2, 0 and 0 of 1{,}200 tool-arm trials. Qwen3.6-27B: 21.5\% of trials on Blocksworld and 7.3\% on Mystery. Qwen3.5-397B: 34.0\% and 56.2\%.
-  \item The two models that call gain. Qwen3.5-397B on Mystery: 3.7 $\to$ 43.2\% ($+39.5$ $[+35.4, +43.6]$, holding after Holm); on Blocksworld no difference shown ($+2.2$ $[-2.3, +6.7]$; 61.7\% alone). Qwen3.6-27B: $+5.5$ $[+1.5, +9.5]$ on Blocksworld and $+5.3$ $[+2.8, +7.8]$ on Mystery, both holding after Holm.
-  \item The four that do not call gain nothing; their two arms differ in the system message and the tool list, hardly in tool use. Blocksworld is lower with the tools offered ($-4.3$, $-5.2$, $-7.0$ for the three Qwen models and $-6.0$ for Nemotron, each holding after Holm); Mystery is higher for the two 35B models ($+1.5$, $+1.8$, holding after Holm; 16 and 18 of 600 right), with no difference shown for Qwen3.5-122B and Nemotron.
-  \item On solve, where the problem is given in PDDL, the same six models call the planner in 59.3--94.7\% of trials.
-  \item The output cap does not enter here (post hoc): recounted under a cap of 4{,}096 output tokens per response, no cell of the six models changes. Thinking is off and the answers are short (a median of 6--98 output tokens per trial in 23 of the 24 cells; 1{,}259 for Qwen3.5-397B on Mystery with tools, where it writes the PDDL into its tool calls).
-  \item Tokens per trial, tools over no tools (post hoc): 4.11--5.95 times for the four models that do not call the planner, at about one request per trial (the tool list is sent with the request); 6.03--26.56 times for the two that call (Qwen3.5-397B on Mystery: 3.3 requests per trial).
-  \item For RQ2: whether the model calls decides here too. The frontier models called the planner in 47.0--100\% of these trials.
-\end{itemize}
-% For the narrative: this is the "calls the planner" clause of sentence 2, on a public
-% benchmark: weak alone and calling, a gain; weak alone and not calling, none.
-% The earlier PlanBench study (Claude Haiku 4.5) and the published GPT-4 row were dropped
-% from the paper on 2026-12-05 (Omer). Its two tables are kept word for word in
-% paper/draft_prose_2026-12-01.tex and its figures in development/NUMBERS.md.
-% Figures of the table below: development/NUMBERS.md, block "PlanBench through the
-% gateway"; generator tools/reanalysis/planbench_hub_tex.py. The open models' cap recount
-% and token counts: block "Output cap and response time", added 2026-12-06; generator
-% tools/reanalysis/planbench_hub_open_cap_tokens.py.
-% tab:pb-frontier moved to paper/supplement_source.tex on 2026-12-12 (Omer: the body keeps about two pages of floats).
-
-\outlineflush
-\section{A Second Benchmark: the IPC 2026 Numeric Track}
-\label{sec:ipc26}
-% ADDED 2026-12-12 on Omer's word ("lets add these to the paper"). Bullets only; the title
-% and the place of this section are his (it could be a subsection of the Results, or sit
-% with PlanBench under one heading). Figures: development/NUMBERS.md, block "IPC 2026
-% numeric track" and its sub-block "Added 2026-12-12 -- post hoc description". The rows of
-% Table ipc26 were generated from the tables of that block by a script, not typed by hand.
-% The IPC 2026 citation is bonassi2026ipc (the competition's overview paper, arXiv:2612.01395), added 2026-12-12.
-% TODO(Omer): the analysis code and the rows are not on main; whether they are published is yours.
-\begin{itemize}
-  \item (2026-12-12) The messages of an IPC 2026 trial are in the supplement.
-  \item Why it is here: the frontier models solve nearly all of the main benchmark alone (98.0--99.7\%), which leaves the tools no room on plan generation. The numeric track of IPC 2026 is harder: 13 sets of 20 instances, 260 instances.
-  \item Six of the ten API models, each its own corpus: GPT, Sonnet and Haiku; Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B. Three arms on the same 260 instances (no tools; tools, plain wording; tools, steered wording), one trial per instance. The frontier and the open-weight models differ in window, cap and thinking, so the two groups are not compared.
-  \item The reference point changes. The planner alone (ENHSP, 120\,s) solves 99 of the 260, fewer than GPT, Sonnet and Haiku deliver without tools (238, 175, 126). A fixed pipeline is no upper bound on this benchmark.
-  \item Registered result, delivered valid plans of 260, no tools / plain / steered (Table~\ref{tab:ipc26}): GPT 238 / 238 / 242; Sonnet 175 / 159 / 167; Haiku 126 / 108 / 97; Qwen3.5-397B 14 / 20 / 25; Qwen3.5-122B 5 / 45 / 22; Qwen3.5-35B 19 / 9 / 11.
-  \item After Holm, over the two tests of a model: Qwen3.5-122B is higher with tools in both arms ($+15.38$ $[+10.75, +20.02]$ plain; $+6.54$ $[+3.18, +9.9]$ steered). Haiku is lower with tools in both ($-6.92$ $[-13.17, -0.67]$; $-11.15$ $[-17.89, -4.42]$). Qwen3.5-35B is lower with the plain wording ($-3.85$ $[-6.83, -0.87]$). The other seven comparisons do not separate. Steered against plain is not a registered test.
-  \item Two of these verdicts lean on one set each, to state beside them (post hoc; Scope of the Claims):
-  \begin{itemize}
-    \item Haiku without set \texttt{2048} (240 instances): $-4.17$ $[-10.58, +2.24]$, $p$ 0.253 (plain) and $-8.33$ $[-15.28, -1.39]$, $p$ 0.0265 (steered; 0.053 with Holm over the two).
-    \item Qwen3.5-35B: 12 / 3 / 0 on \texttt{petri-net}, where no planner call returns a valid plan for any model; 7 / 6 / 11 on the other 240 instances, no difference shown.
-  \end{itemize}
-  \item Calling (RQ2 on this benchmark). Trials of 260 in which a planner returned a valid plan, plain / steered: GPT 4 / 95; Sonnet 85 / 102; Haiku 79 / 93; Qwen3.5-397B 73 / 72; Qwen3.5-122B 81 / 77; Qwen3.5-35B 19 / 57. GPT called a planner in 17 trials with the plain wording and in all 260 with the steered wording, and its planner calls never carried the instance's own files (it rewrote the PDDL).
-  \item Carrying (RQ3 on this benchmark). Trials in which a planner returned a valid plan and the final answer held no valid plan, plain / steered: GPT 0 / 1; Sonnet 21 / 27; Haiku 37 / 45; Qwen3.5-397B 54 / 50; Qwen3.5-122B 38 / 56; Qwen3.5-35B 15 / 48.
-  \item (post hoc) On the 99 instances the planner solves, the Claude models deliver fewer plans with tools than without: Sonnet 85 alone against 75 and 73; Haiku 60 against 47 and 48, although a planner returned a valid plan in 77 to 99 of the 99. Qwen3.5-122B: 4 alone, 43 and 21 with tools; Qwen3.5-397B: 9 alone, 19 and 22.
-  \item (post hoc; the length bins were chosen after the rows were seen) Long plans are lost. When the planner's valid plan has more than 150 steps, Haiku delivers 7 of 35 (plain) and 6 of 38 (steered), against 22 and 23 alone on the same instances; Sonnet 25 of 37 and 29 of 43, against 32 and 39. At 1 to 50 steps Haiku gains: 19 of 22 and 24 of 25, against 13 and 16 alone. The same pattern as the traces of RQ3.
-  \item (post hoc) What the final answer held when a valid tool plan was lost. Claude models, mostly a plan shorter than the planner's: Sonnet 13 of 21 and 17 of 27; Haiku 23 of 37 and 30 of 45. Qwen models, mostly no plan: 52 of 54 and 50 of 50; 28 of 38 and 53 of 56; 12 of 15 and 47 of 48.
-  \item The open-weight models under the 16{,}384-token window: a tool arm ends with no room for the next request in 41 to 81 of 260 trials; the turn limit is reached in 60 to 73 trials for Qwen3.5-122B and Qwen3.5-35B (none for Qwen3.5-397B). Alone, 190 to 232 of their 260 answers end at the output cap, so their unaided counts are not a measure of what they can plan.
-  \item The tools take the PDDL as text inside the call. When the files nearly fill the window the call cannot be made: in an audit of 78 trials of Qwen3.5-35B and Qwen3.5-122B that called the numeric planner and got no plan on an instance the planner solves, 73 sent no complete call (the request was cut at the window and the arguments arrived empty; 66 of the 78 are on set \texttt{2048}), and in 5 the planner ran on PDDL the model had changed. No call on unchanged files failed.
-  \item (post hoc) Tokens: input per trial is 2.1 times the unaided input for GPT with the plain wording, 8.5 with the steered wording, 14.9 to 21.5 for the Claude models and 9.8 to 22.4 for the Qwen models; output 0.91 to 2.01 times. All tokens per delivered plan are higher with tools in 11 of the 12 tool arms (the exception: Qwen3.5-122B with the plain wording, whose unaided count is 5).
-  \item Reading. The result agrees with the claim: a tool helps only as far as the model calls it and carries its result into the answer. What is new here: the missing gain at the frontier is not only a ceiling effect (Sonnet and Haiku have room and gain nothing); the planner can be weaker than the model; long plans are lost on plan generation as long traces are on simulate; a tool that takes its input as text cannot be called when the input fills the window.
-\end{itemize}
+% The sections on PlanBench and IPC 2026 were removed from this file on 2026-12-13 (Omer):
+% their results are written inside the RQ sections. Their bullets are kept in
+% main_with_notes.tex, between NOTES-ONLY markers. The table below stays: RQ1 and RQ2 cite it.
 \begin{table*}[t]
 \centering
 \footnotesize
