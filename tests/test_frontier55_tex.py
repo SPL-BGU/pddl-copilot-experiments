@@ -167,7 +167,7 @@ def test_the_filed_output_gives_the_rows_pasted_from_out_tex():
     filed = FT.read_filed(FT.HERE / "out" / "frontier55.json")
     rows = (FT.HERE / "out" / "tex" / "frontier55_main.tex").read_text()
     assert rows == FT.rows(filed)
-    assert rows in (FT.HERE.parents[1] / "paper" / "main.tex").read_text()
+    assert rows in (FT.HERE.parents[1] / "paper" / "main_long.tex").read_text()
 
 
 if __name__ == "__main__":

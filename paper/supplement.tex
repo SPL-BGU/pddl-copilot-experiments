@@ -1,0 +1,2222 @@
+%% Supplementary material of the anonymous submission (ICAPS 2027, AAAI-27 author kit).
+%% It compiles on its own with the files of this folder: latexmk -pdf supplement.tex
+%%
+%% Tables. No number in this file is typed by hand.
+%%   * A block between "%% BEGIN GENERATED: <name>" and "%% END GENERATED: <name>" holds rows
+%%     written by tools/reanalysis/supplement_tables_tex.py (run it with --splice on this
+%%     file). Its sources are development/NUMBERS.md and the frozen outputs of the analyses.
+%%   * A block between "%% BEGIN COPIED: <label> from <path>" and "%% END COPIED: <label>"
+%%     holds a table copied by the same script from the named tex file.
+%% Text. A passage under the comment "the author's text of paper/main_long.tex" is a paragraph
+%% of the long text, word for word, unless the comment says that some words were changed
+%% to those of the 8-page paper. A closing sentence of the form "The supplement gives
+%% ..." was left out of three of them, and a table of this document is named instead.
+%% The preamble is the one of paper/main_long.tex without the note macros.
+
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS  (anonymous submission mode)
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+% No creation date in the PDF: it would show the time zone of the machine that built it.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+
+\setcounter{secnumdepth}{2}
+% Tables of this document are numbered S1, S2, ... so that "Table 1" and "Table 2" can
+% only mean the tables of the paper.
+\renewcommand{\thetable}{S\arabic{table}}
+
+% The sentence of the paper that a section supports.
+\newcommand{\supports}[2]{\noindent\emph{Supports (#1):} ``#2''\par\smallskip}
+% A promised item that has no source in the record yet.
+\newcommand{\gap}[1]{\textbf{[To be added: #1]}}
+
+\title{Supplementary Material:\\ When Do PDDL Tools Help LLMs on Planning Tasks?}
+\author{
+    Anonymous Submission
+}
+\affiliations{
+    %
+}
+
+\begin{document}
+\raggedbottom
+
+\maketitle
+
+\noindent This document holds the tables and paragraphs that the paper points to. Its sections follow the order of the paper, and each one starts with the sentence of the paper that it supports. ``The paper'' is the main text, and ``Table~1'' and ``Table~2'' are its two tables. The tables here are numbered S1, S2 and so on.
+
+The tables use the short names of the five tasks: \emph{solve} is plan generation, \emph{validate\_domain} is domain checking, \emph{validate\_problem} is problem checking, \emph{validate\_plan} is plan validation and \emph{simulate} is plan simulation. As in the paper, GPT, Gemini, Haiku and Sonnet stand for GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5. The models are not pooled, and the rows of a table are not ranked against each other or against the rows of another table. Every analysis that was added after the results were seen is marked post hoc.
+
+% =====================================================================
+\section{Tasks and Test Items}
+\label{sup:items}
+
+\supports{Tasks and Test Items}{The supplement lists the changes and reports VAL on the domain and problem files.}
+
+%% BEGIN COPIED: tab:tasks from paper/main_long.tex
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lp{0.62\columnwidth}@{}}
+\toprule
+\textbf{Task} & \textbf{The answer is right when} \\
+\midrule
+solve            & the validator accepts the plan (the goal is reached and every precondition holds) \\
+validate\_domain & the VALID or INVALID verdict matches the validator's \\
+validate\_problem & the verdict matches the validator's \\
+validate\_plan   & the verdict matches the validator's \\
+simulate         & the sequence of states equals the simulator's in full (in a standard form; no partial credit) \\
+\bottomrule
+\end{tabular}
+\caption{The five tasks and when an answer is right. Each task has one tool
+that fits it (in plan generation, the classical or the numeric planner, whichever fits
+the domain).}
+\label{tab:tasks}
+\end{table}
+%% END COPIED: tab:tasks
+
+Table~\ref{tab:tasks} states what counts as a right answer in each task.
+
+\subsection{The Changes That Make an Item Invalid}
+
+Each invalid item is a small change of a valid one. A domain has one invalid version, made from the valid domain (Table~\ref{tab:invalid-domains}). It has five invalid problems, made from its first problem (Table~\ref{tab:invalid-problems}). Each problem has five broken plans, made from its reference plan (Table~\ref{tab:broken-plans}). A change was kept only when the validator of the tool suite rejects the result. The counts in the three tables come from a comparison of each invalid file with the valid file it was made from.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}r>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+\textbf{Change} & \textbf{Domains} & \textbf{Which} \\
+\midrule
+%% BEGIN GENERATED: fixture-domains
+One closing parenthesis added at the end of the file & $10$ & gripper, miconic, parking, tpp, zenotravel, block-grouping, delivery, drone, gardening, zenotravel-numeric \\
+A closing parenthesis removed inside an action & $3$ & blocksworld, satellite, pogo\_stick \\
+A predicate that is not declared used in an action & $5$ & barman, rovers, counters, farmland, sailing \\
+The dash before the type of one parameter removed & $2$ & depots, depot \\
+%% END GENERATED: fixture-domains
+\bottomrule
+\end{tabular}
+\caption{The 20 invalid domains, one per domain, by the change that makes them invalid. The first two rows are the 13 domains with an unbalanced parenthesis.}
+\label{tab:invalid-domains}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.78\columnwidth}r@{}}
+\toprule
+\textbf{Change} & \textbf{Problems} \\
+\midrule
+%% BEGIN GENERATED: fixture-problems
+An object in the initial state that is not declared & $20$ \\
+A predicate in the goal that is not defined & $20$ \\
+One closing parenthesis added at the end of the file & $18$ \\
+The goal removed & $13$ \\
+The goal removed, and one closing parenthesis added at the end & $13$ \\
+The declaration of the objects removed & $7$ \\
+The initial state removed & $2$ \\
+Older files written by hand: objects that are not declared, a predicate used with arguments of the wrong type, or a parenthesis removed & $7$ \\
+%% END GENERATED: fixture-problems
+\bottomrule
+\end{tabular}
+\caption{The 100 invalid problems, five per domain, by the change that makes them invalid. Each is a change of the first problem of its domain.}
+\label{tab:invalid-problems}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.82\columnwidth}r@{}}
+\toprule
+\textbf{Change} & \textbf{Plans} \\
+\midrule
+%% BEGIN GENERATED: fixture-plans
+The last actions dropped & $110$ \\
+One earlier action removed & $290$ \\
+The first two arguments of one action swapped & $74$ \\
+One action repeated & $17$ \\
+Another change (older files written by hand) & $9$ \\
+%% END GENERATED: fixture-plans
+\bottomrule
+\end{tabular}
+\caption{The 500 broken plans, five per problem, by how they differ from the reference plan of the problem. \emph{The last actions dropped}: the broken plan is the start of the reference plan.}
+\label{tab:broken-plans}
+\end{table}
+
+\subsection{Repeated Items}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), word for word.
+Two tasks repeat an item. In plan validation each problem has five different broken plans, and its valid plan is shown five times, which keeps valid and broken plans equal in number. In domain checking, the same valid domain is shown with each of its five problems, so 300 of the 360 trials hold a valid domain and 60 hold an invalid one. A model that always answers ``valid'' is right in 83.3\% of them. Problem checking is balanced as well. Our intervals are computed over the 20 domains, so repeated items do not narrow them.
+
+The counts are these. Of the 500 files that hold a valid plan, 101 are distinct. The five valid plans of a problem are the same plan in 99 of the 100 problems, and one problem has two different plans. All 500 broken plans are different, and so are the 100 problems. An arm of domain checking has 360 trials: 300 show a valid domain and 60 show an invalid one.
+
+\subsection{VAL on the Domain and Problem Files}
+
+We ran VAL \citep{howey2004val} on the 40 domain files and the 200 problem files of the benchmark, without a plan. In this mode VAL parses a domain and a problem and checks their types. An invalid domain was checked with the first valid problem of its domain, and a problem with its valid domain. The build of VAL is the one that is distributed with PlanBench \citep{valmeekam2023planbench}.
+
+VAL gave a verdict on 238 of the 240 files, and its verdict agrees with our label on 184 of them (77.3\%). It accepts all 120 valid files. It rejects all 64 invalid files whose fault lies inside the definition. It accepts the other 54 invalid files. These are 10 domains and 18 problems whose only change is a closing parenthesis after the end of the definition, and 26 problems whose goal was removed, 13 of which also have the added parenthesis. VAL stops reading after the first complete definition, and it treats a missing goal as an empty goal. The two problems whose initial state was removed make VAL stop without a verdict, and they are not counted.
+
+Under the grammar of PDDL a file holds one definition and a problem has a goal, so our labels are right under a strict reading, and VAL is more lenient. In domain checking, 10 of the 20 invalid domains are therefore invalid only under the strict reading, and in problem checking 44 of the 100 invalid problems.
+
+\subsection{The Domains}
+
+\supports{Tasks and Test Items}{The five-task benchmark has 20 PDDL domains, ten classical and ten numeric, with five problems each.}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrc@{}}
+\toprule
+& & \textbf{Actions in the} & \\
+\textbf{Domain} & \textbf{Kind} & \textbf{reference plans} & \textbf{Source} \\
+\midrule
+%% BEGIN GENERATED: domains
+barman & classical & $14$ to $65$ & (a) \\
+blocksworld & classical & $2$ to $16$ & (a) \\
+depots & classical & $5$ to $22$ & (a) \\
+gripper & classical & $3$ to $14$ & (b) \\
+miconic & classical & $3$ to $10$ & (b) \\
+parking & classical & $3$ to $7$ & (b) \\
+rovers & classical & $12$ to $34$ & (a) \\
+satellite & classical & $6$ to $15$ & (a) \\
+tpp & classical & $13$ to $36$ & (b) \\
+zenotravel & classical & $4$ to $10$ & (b) \\
+\addlinespace
+block-grouping & numeric & $10$ to $36$ & (d) \\
+counters & numeric & $8$ to $56$ & (a) \\
+delivery & numeric & $14$ to $46$ & (c) \\
+depot & numeric & $5$ to $62$ & (a) \\
+drone & numeric & $5$ to $110$ & (c) \\
+farmland & numeric & $3$ to $19$ & (a) \\
+gardening & numeric & $5$ to $86$ & (d) \\
+pogo\_stick & numeric & $10$ to $23$ & (a) \\
+sailing & numeric & $4$ to $100$ & (a) \\
+zenotravel-numeric & numeric & $3$ to $14$ & (e) \\
+%% END GENERATED: domains
+\bottomrule
+\end{tabular}
+\caption{The 20 domains of the five-task benchmark. \emph{Actions in the reference plans}: the shortest and the longest of the five reference plans of the domain. \emph{Source}: (a) a domain of an International Planning Competition or of the numeric planning literature, with small problems made for this benchmark, as the text below describes; (b) a public collection of classical benchmark domains, \texttt{olam-compatible}; (c) a public copy of the numeric benchmark domains, \texttt{patty}, from its files of the numeric track of IPC 2023; (d) the same copy, from its other files; (e) as (c) for the first problem, with four smaller problems that we wrote.}
+\label{tab:domains}
+\end{table}
+
+Table~\ref{tab:domains} names the domains. The domain \emph{depots} is classical and the domain \emph{depot} is numeric.
+
+The ten domains of source (a) are public benchmark domains. Barman is a domain of IPC 2011, Blocksworld of IPC 2000, and Depots, Rovers, Satellite and the numeric Depot of IPC 2002. Counters, Farmland and Sailing are numeric benchmark domains from the literature, and versions of them are in the numeric track of IPC 2023 \citep{taitler2024ipc2023}. The domain \emph{pogo\_stick} is a crafting domain of the Polycraft environment. We compared each domain file with the public competition file, with comments, case and spacing ignored. The numeric Depot is identical to it. The others differ in small edits, such as a name written with an underscore, action costs removed, or the line of requirements. The problems of these ten domains are smaller than the competition's. They were made with problem generators or written for this benchmark, and none of them is one of the first twenty instances of the public set of its domain. All files are part of the supplementary material.
+
+% =====================================================================
+\section{Models, Tools and Runs}
+\label{sup:models}
+
+\supports{Models}{The supplement gives each model's identifier, the dates of the runs, the names and sources of the 20 domains, the versions of the planners and the hardware.}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Dates of the requests (UTC)}} \\
+\cmidrule(lr){3-5}
+\textbf{Model} & \textbf{Identifier} & \textbf{Five-task benchmark} & \textbf{PlanBench} & \textbf{IPC 2026} \\
+\midrule
+%% BEGIN GENERATED: models
+GPT~6.2 Sol & \texttt{gpt-6.2-sol} & 2026-12-02 & 2026-12-02 & 2026-12-06 to 2026-12-09 \\
+Gemini~3.1 Pro & \texttt{gemini-3.1-pro-preview} & 2026-12-02 & 2026-12-02 & -- \\
+Claude Haiku~5.5 & \texttt{claude-haiku-5-5} & 2026-12-02 & 2026-12-02 & 2026-12-06 to 2026-12-09 \\
+Claude Sonnet~5.5 & \texttt{claude-sonnet-5-5} & 2026-12-02 & 2026-12-02 & 2026-12-06 to 2026-12-09 \\
+\addlinespace
+Qwen3.6-35B & \texttt{qwen/qwen3.6-35b-a3b} & 2026-12-02 to 2026-12-04 & 2026-12-05 & -- \\
+Qwen3.5-35B & \texttt{qwen/qwen3.5-35b-a3b} & 2026-12-02 to 2026-12-05 & 2026-12-05 & 2026-12-10 to 2026-12-12 \\
+Qwen3.5-122B & \texttt{qwen/qwen3.5-122b-a10b} & 2026-12-02 to 2026-12-05 & 2026-12-05 & 2026-12-10 to 2026-12-12 \\
+Qwen3.5-397B & \texttt{qwen/qwen3-5-397b-a17b} & 2026-12-02 to 2026-12-04 & 2026-12-05 & 2026-12-10 to 2026-12-12 \\
+Qwen3.6-27B & \texttt{qwen/qwen3.6-27b} & 2026-12-02 to 2026-12-05 & 2026-12-05 & -- \\
+Nemotron-3-Nano-30B & \texttt{nvidia/nemotron-3-nano-30b-a3b} & 2026-12-02 to 2026-12-05 & 2026-12-05 & -- \\
+%% END GENERATED: models
+\bottomrule
+\end{tabular}
+\caption{The ten models, the identifier of each model as sent in the request, and the days on which the requests of each benchmark were sent. A dash: the model was not run on IPC 2026. The requests were sent through a unified API server that routes requests. The identifier is given without the prefix that the API server adds.}
+\label{tab:models}
+\end{table*}
+
+Table~\ref{tab:models} gives the identifiers and the dates. The frontier models received no setting for temperature or thinking, so each ran at its provider's default. The open-weight models ran with thinking off and at temperature~0. Their window of 16{,}384 tokens was kept by the client, which measured each request before it was sent. The host of the open-weight models does not state the build or the numeric precision of the weights.
+
+\textbf{Commits.} The commit of the tool suite and the commit of the harness are recorded with every run. We do not print the identifiers here or in the released material, to keep the submission anonymous. The released material gives the settings of every run.
+
+\textbf{Planners.} The planners are called through Unified Planning 1.3.0 \citep{micheli2025up}. The classical planner is Fast Downward \citep{helmert2006fastdownward}, through the package up-fast-downward 0.5.2. Its default search is lazy greedy search with the context-enhanced additive heuristic. The model may choose one of two other searches in its call: A* with the LM-cut heuristic, or lazy greedy search with the FF heuristic. The numeric planner is ENHSP \citep{scala2016enhsp}, through the package up-enhsp 0.1.0, with its default engine, greedy best-first search with the additive heuristic. A planner call has a limit of 120 seconds.
+
+\textbf{Validator and simulator.} The validator and the state simulator are release 0.1.5 of a validation library built on Unified Planning. This release has one known fault. It rejects a plan that writes an object name with the capital letters of its declaration, which can happen in two domains, \emph{satellite} and \emph{pogo\_stick}. A later release accepts such a plan. We did not grade the answers again.
+
+\textbf{Memory.} In the IPC 2026 runs each process of the tool server had a memory limit of 8\,GB (Section~\ref{sup:stats}).
+
+\textbf{Hardware.} The harness and the tool server ran on one laptop, a MacBook Pro with an Apple M4 Pro chip (14 cores) and 24\,GB of memory, under macOS 26. The planners, the validator and the simulator ran on this machine. The models ran at their providers and at the host, and the laptop sent the requests and received the answers.
+
+\subsection{The Three Versions of the Prompt}
+
+\supports{Models}{Every item is asked under three versions of the prompt, and each of these is one trial (the supplement gives the spread across the versions).}
+
+Every item is asked under three versions of the user message (Table~\ref{tab:user-messages}). Tables~\ref{tab:versions-frontier} and~\ref{tab:versions-open} give the right answers under each version. The spread is the highest share of right answers among the three versions minus the lowest, in percentage points.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+& & \textbf{Trials per} & \multicolumn{4}{c}{\textbf{Right, no tools}} & \multicolumn{4}{c}{\textbf{Right, tools}} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}
+\textbf{Model} & \textbf{Task} & \textbf{version} & \textbf{v1} & \textbf{v2} & \textbf{v3} & \textbf{spread} & \textbf{v1} & \textbf{v2} & \textbf{v3} & \textbf{spread} \\
+\midrule
+%% BEGIN GENERATED: versions-frontier
+GPT~6.2 Sol & \emph{solve} & $100$ & $100$ & $100$ & $99$ & $1.0$ & $99$ & $100$ & $99$ & $1.0$ \\
+ & \emph{validate\_domain} & $120$ & $92$ & $93$ & $90$ & $2.5$ & $117$ & $120$ & $120$ & $2.5$ \\
+ & \emph{validate\_problem} & $200$ & $178$ & $171$ & $183$ & $6.0$ & $200$ & $200$ & $199$ & $0.5$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $986$ & $982$ & $985$ & $0.4$ & $988$ & $983$ & $986$ & $0.5$ \\
+ & \emph{simulate} & $100$ & $74$ & $66$ & $71$ & $8.0$ & $72$ & $56$ & $70$ & $16.0$ \\
+\addlinespace
+Gemini~3.1 Pro & \emph{solve} & $100$ & $100$ & $99$ & $100$ & $1.0$ & $100$ & $100$ & $99$ & $1.0$ \\
+ & \emph{validate\_domain} & $120$ & $114$ & $111$ & $109$ & $4.2$ & $120$ & $120$ & $120$ & $0.0$ \\
+ & \emph{validate\_problem} & $200$ & $196$ & $196$ & $198$ & $1.0$ & $200$ & $200$ & $199$ & $0.5$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $995$ & $994$ & $997$ & $0.3$ & $994$ & $995$ & $993$ & $0.2$ \\
+ & \emph{simulate} & $100$ & $64$ & $67$ & $63$ & $4.0$ & $73$ & $70$ & $73$ & $3.0$ \\
+\addlinespace
+Claude Haiku~5.5 & \emph{solve} & $100$ & $98$ & $98$ & $98$ & $0.0$ & $94$ & $96$ & $94$ & $2.0$ \\
+ & \emph{validate\_domain} & $120$ & $112$ & $104$ & $106$ & $6.7$ & $120$ & $120$ & $120$ & $0.0$ \\
+ & \emph{validate\_problem} & $200$ & $189$ & $184$ & $187$ & $2.5$ & $198$ & $199$ & $198$ & $0.5$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $972$ & $970$ & $971$ & $0.2$ & $972$ & $976$ & $975$ & $0.4$ \\
+ & \emph{simulate} & $100$ & $55$ & $43$ & $46$ & $12.0$ & $54$ & $36$ & $54$ & $18.0$ \\
+\addlinespace
+Claude Sonnet~5.5 & \emph{solve} & $100$ & $99$ & $99$ & $100$ & $1.0$ & $98$ & $99$ & $98$ & $1.0$ \\
+ & \emph{validate\_domain} & $120$ & $120$ & $119$ & $120$ & $0.8$ & $120$ & $120$ & $120$ & $0.0$ \\
+ & \emph{validate\_problem} & $200$ & $197$ & $194$ & $197$ & $1.5$ & $199$ & $199$ & $199$ & $0.0$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $992$ & $994$ & $991$ & $0.3$ & $992$ & $992$ & $992$ & $0.0$ \\
+ & \emph{simulate} & $100$ & $59$ & $53$ & $58$ & $6.0$ & $53$ & $36$ & $59$ & $23.0$ \\
+%% END GENERATED: versions-frontier
+\bottomrule
+\end{tabular}
+\caption{The four frontier models: right answers under each of the three versions of the prompt (v1, v2, v3), in each arm. \emph{Spread}: the highest share of right answers among the three versions minus the lowest, in percentage points.}
+\label{tab:versions-frontier}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+& & \textbf{Trials per} & \multicolumn{4}{c}{\textbf{Right, no tools}} & \multicolumn{4}{c}{\textbf{Right, tools}} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}
+\textbf{Model} & \textbf{Task} & \textbf{version} & \textbf{v1} & \textbf{v2} & \textbf{v3} & \textbf{spread} & \textbf{v1} & \textbf{v2} & \textbf{v3} & \textbf{spread} \\
+\midrule
+%% BEGIN GENERATED: versions-open
+Qwen3.6-35B & \emph{solve} & $100$ & $71$ & $69$ & $65$ & $6.0$ & $76$ & $84$ & $67$ & $17.0$ \\
+ & \emph{validate\_domain} & $120$ & $96$ & $91$ & $92$ & $4.2$ & $118$ & $119$ & $119$ & $0.8$ \\
+ & \emph{validate\_problem} & $200$ & $144$ & $147$ & $146$ & $1.5$ & $186$ & $187$ & $196$ & $5.0$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $903$ & $888$ & $910$ & $2.2$ & $985$ & $980$ & $978$ & $0.7$ \\
+ & \emph{simulate} & $100$ & $32$ & $36$ & $36$ & $4.0$ & $29$ & $26$ & $18$ & $11.0$ \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $100$ & $69$ & $68$ & $72$ & $4.0$ & $76$ & $86$ & $61$ & $25.0$ \\
+ & \emph{validate\_domain} & $120$ & $90$ & $92$ & $90$ & $1.7$ & $114$ & $118$ & $115$ & $3.3$ \\
+ & \emph{validate\_problem} & $200$ & $149$ & $143$ & $149$ & $3.0$ & $191$ & $190$ & $191$ & $0.5$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $906$ & $899$ & $895$ & $1.1$ & $990$ & $985$ & $976$ & $1.4$ \\
+ & \emph{simulate} & $100$ & $33$ & $36$ & $38$ & $5.0$ & $29$ & $23$ & $20$ & $9.0$ \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $100$ & $74$ & $69$ & $72$ & $5.0$ & $90$ & $89$ & $86$ & $4.0$ \\
+ & \emph{validate\_domain} & $120$ & $49$ & $47$ & $41$ & $6.7$ & $119$ & $120$ & $120$ & $0.8$ \\
+ & \emph{validate\_problem} & $200$ & $131$ & $135$ & $132$ & $2.0$ & $193$ & $193$ & $192$ & $0.5$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $917$ & $923$ & $911$ & $1.2$ & $997$ & $996$ & $996$ & $0.1$ \\
+ & \emph{simulate} & $100$ & $31$ & $32$ & $34$ & $3.0$ & $31$ & $8$ & $38$ & $30.0$ \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $100$ & $87$ & $87$ & $85$ & $2.0$ & $94$ & $95$ & $91$ & $4.0$ \\
+ & \emph{validate\_domain} & $120$ & $65$ & $72$ & $69$ & $5.8$ & $120$ & $120$ & $120$ & $0.0$ \\
+ & \emph{validate\_problem} & $200$ & $146$ & $143$ & $137$ & $4.5$ & $195$ & $195$ & $194$ & $0.5$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $946$ & $938$ & $935$ & $1.1$ & $993$ & $987$ & $995$ & $0.8$ \\
+ & \emph{simulate} & $100$ & $36$ & $33$ & $36$ & $3.0$ & $41$ & $22$ & $43$ & $21.0$ \\
+\addlinespace
+Qwen3.6-27B & \emph{solve} & $100$ & $81$ & $80$ & $78$ & $3.0$ & $94$ & $93$ & $91$ & $3.0$ \\
+ & \emph{validate\_domain} & $120$ & $48$ & $48$ & $56$ & $6.7$ & $120$ & $120$ & $120$ & $0.0$ \\
+ & \emph{validate\_problem} & $200$ & $162$ & $161$ & $159$ & $1.5$ & $198$ & $198$ & $197$ & $0.5$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $951$ & $946$ & $948$ & $0.5$ & $988$ & $989$ & $992$ & $0.4$ \\
+ & \emph{simulate} & $100$ & $39$ & $42$ & $41$ & $3.0$ & $41$ & $41$ & $44$ & $3.0$ \\
+\addlinespace
+Nemotron-3-Nano-30B & \emph{solve} & $100$ & $0$ & $0$ & $1$ & $1.0$ & $20$ & $26$ & $22$ & $6.0$ \\
+ & \emph{validate\_domain} & $120$ & $66$ & $68$ & $62$ & $5.0$ & $93$ & $100$ & $92$ & $6.7$ \\
+ & \emph{validate\_problem} & $200$ & $133$ & $130$ & $127$ & $3.0$ & $130$ & $134$ & $60$ & $37.0$ \\
+ & \emph{validate\_plan} & $1{,}000$ & $531$ & $539$ & $523$ & $1.6$ & $388$ & $427$ & $417$ & $3.9$ \\
+ & \emph{simulate} & $100$ & $5$ & $0$ & $2$ & $5.0$ & $1$ & $0$ & $0$ & $1.0$ \\
+%% END GENERATED: versions-open
+\bottomrule
+\end{tabular}
+\caption{The six open-weight models: right answers under each of the three versions of the prompt, in each arm. Columns as in Table~\ref{tab:versions-frontier}.}
+\label{tab:versions-open}
+\end{table*}
+
+% =====================================================================
+\section{The Messages}
+\label{sup:messages}
+
+\supports{The Arms}{The supplement gives the messages of every task as sent.}
+
+Table~\ref{tab:prompts-full} gives the system message of each arm for every task and benchmark, with the first version of the user message. Table~\ref{tab:user-messages} gives the three versions of the user message of the five tasks. On IPC 2026 only the first version of plan generation is used. On PlanBench the user message is the benchmark's own prompt of the instance.
+
+%% BEGIN COPIED: tab:prompts-full from paper/supplement_source.tex
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.105\textwidth}
+                >{\raggedright\arraybackslash}p{0.285\textwidth}
+                >{\raggedright\arraybackslash}p{0.255\textwidth}
+                >{\raggedright\arraybackslash}p{0.285\textwidth}@{}}
+\toprule
+\textbf{Benchmark and task} & \textbf{System message, no tools} & \textbf{System message, tools offered} & \textbf{User message (both arms)} \\
+\midrule
+Plan generation & You are a PDDL planning assistant. PDDL planning tools are not available in this evaluation. Analyze the domain and problem and produce a plan using your own reasoning; end your response with the plan alone in a fenced code block, one parenthesised PDDL action per line. & You are a PDDL planning assistant. LLMs cannot reliably generate correct plans from training alone ([citation]). Use the available planner tool to produce the plan. & Solve this PDDL planning problem and return a plan. Each step must be a single parenthesised PDDL action, e.g. \texttt{(pick-up a)}. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} \\
+\addlinespace
+Domain checking & You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze the domain syntax using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID. & You are a PDDL validation assistant. LLMs cannot reliably check PDDL syntax from training alone. Use the available validation tool to check the domain. & Check if this PDDL domain definition has valid syntax. \emph{$\langle$domain$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+\addlinespace
+Problem checking & You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze the problem against its domain using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID. & You are a PDDL validation assistant. LLMs cannot reliably check PDDL syntax from training alone. Use the available validation tool to check the problem against its domain. & Check if this PDDL problem has valid syntax given the domain. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+\addlinespace
+Plan validation & You are a PDDL validation assistant. PDDL validation tools are not available in this evaluation. Analyze whether the plan solves the problem using your own reasoning; end your response with exactly one line: VERDICT: VALID or VERDICT: INVALID. & You are a PDDL validation assistant. LLMs cannot reliably check plan correctness from training alone. Use the available validation tool to check whether the plan solves the problem. & Validate whether this plan is correct for the given domain and problem. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+\addlinespace
+Plan simulation & You are a PDDL simulation assistant. PDDL simulation tools are not available in this evaluation. Trace the state transitions using your own reasoning; end your response with a fenced code block that holds a single JSON object of the form \{\textquotedbl{}trajectory\textquotedbl{}: [ ...steps... ]\}, where each step has the keys step, action and state (state.boolean and state.numeric). & You are a PDDL simulation assistant. LLMs cannot reliably trace state transitions through a plan from training alone. Use the available simulation tool to compute the trajectory. & Simulate this plan and return the trajectory. Step 0 is the initial state from the problem with \texttt{action} empty. Each later step records the action executed. \texttt{state.boolean} lists EVERY predicate that holds in that state, each as a parenthesised lowercase form, e.g. \texttt{(on a b)}; \texttt{state.numeric} is the fluents map. Example step: \{\textquotedbl{}step\textquotedbl{}: 0, \textquotedbl{}action\textquotedbl{}: \textquotedbl{}\textquotedbl{}, \textquotedbl{}state\textquotedbl{}: \{\textquotedbl{}boolean\textquotedbl{}: [\textquotedbl{}(on a b)\textquotedbl{}, \textquotedbl{}(clear c)\textquotedbl{}], \textquotedbl{}numeric\textquotedbl{}: \{\}\}\} Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} \\
+\addlinespace
+PlanBench, plan generation & You are a PDDL planning assistant working without planning tools. Your ONLY way to get information or solve problems is by reasoning it through yourself ONE STEP AT A TIME --- never guess or skip plan details. \emph{[format clause]} & You are a PDDL planning assistant with access to planning tools. Your ONLY way to get information or solve problems is by calling the provided tools ONE AT A TIME --- never guess or create plan details yourself. The task is given in natural language: translate the relevant parts into PDDL --- the domain, the problem, and the plan where one is given --- and get the answer from the tools. \emph{[format clause]} & The benchmark's own prompt of the instance: the domain in words, one solved example and the new problem. \\
+\addlinespace
+IPC 2026, plan generation & As plan generation above. & Plain arm: You are a PDDL planning assistant. Steered arm: as plan generation above. & As plan generation above, the first version only. \\
+\bottomrule
+\end{tabular}
+\caption{The messages of a trial, one example per task and benchmark, as sent. The
+system message depends on the arm. The user message is the same in both arms; the one
+shown is the first of three versions. $\langle$domain$\rangle$, $\langle$problem$\rangle$
+and $\langle$plan$\rangle$ stand for the PDDL text of the item, and line breaks are not
+shown. In the plan-generation message of the arm with tools, the identifier of a cited arXiv
+paper is shown as [citation]. The two PlanBench system messages end with the same clause
+on the answer format, shown as [format clause]: ``Your entire answer must be the plan and nothing else. The very first characters of your answer must be [PLAN] --- no introduction, explanation, or summary before it. Give one action per line, phrased exactly as the in-context example phrases its actions: keep every word the example's action lines use (including words such as 'object' and 'from'), and never abbreviate or shorten an action line. End with [PLAN END] and write nothing after it. Do not use markdown emphasis. Do not put PDDL in the answer.'' On IPC 2026 there are two arms with tools: the plain arm sends the role sentence alone, and
+the steered arm sends the plan-generation message of the arm with tools.}
+\label{tab:prompts-full}
+\end{table*}
+%% END COPIED: tab:prompts-full
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}c>{\raggedright\arraybackslash}p{0.78\textwidth}@{}}
+\toprule
+\textbf{Task} & \textbf{Version} & \textbf{User message (both arms)} \\
+\midrule
+%% BEGIN GENERATED: user-messages
+Plan generation & 1 & Solve this PDDL planning problem and return a plan. Each step must be a single parenthesised PDDL action, e.g. \texttt{(pick-up a)}. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} \\
+ & 2 & Find a valid plan for this PDDL problem. Output each action on its own line in parenthesised PDDL form, e.g. \texttt{(unstack a b)}. Domain definition: \emph{$\langle$domain$\rangle$} Problem definition: \emph{$\langle$problem$\rangle$} \\
+ & 3 & Generate a plan that solves the following planning problem. Each action in your plan must be a single parenthesised PDDL form, e.g. \texttt{(stack a b)}. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} \\
+\addlinespace
+Domain checking & 1 & Check if this PDDL domain definition has valid syntax. \emph{$\langle$domain$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+ & 2 & Validate the following PDDL domain for syntactic correctness. \emph{$\langle$domain$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+ & 3 & Is this PDDL domain syntactically correct? \emph{$\langle$domain$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+\addlinespace
+Problem checking & 1 & Check if this PDDL problem has valid syntax given the domain. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+ & 2 & Validate the syntax of this PDDL problem against its domain. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+ & 3 & Is this PDDL problem file syntactically correct for the given domain? Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+\addlinespace
+Plan validation & 1 & Validate whether this plan is correct for the given domain and problem. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+ & 2 & Check if the following plan solves the PDDL problem. Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+ & 3 & Is this plan valid for the given planning problem? Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} End your response with exactly one line: VERDICT: VALID or VERDICT: INVALID \\
+\addlinespace
+Plan simulation & 1 & Simulate this plan and return the trajectory. Step 0 is the initial state from the problem with \texttt{action} empty. Each later step records the action executed. \texttt{state.boolean} lists EVERY predicate that holds in that state, each as a parenthesised lowercase form, e.g. \texttt{(on a b)}; \texttt{state.numeric} is the fluents map. Example step: \{\textquotedbl{}step\textquotedbl{}: 0, \textquotedbl{}action\textquotedbl{}: \textquotedbl{}\textquotedbl{}, \textquotedbl{}state\textquotedbl{}: \{\textquotedbl{}boolean\textquotedbl{}: [\textquotedbl{}(on a b)\textquotedbl{}, \textquotedbl{}(clear c)\textquotedbl{}], \textquotedbl{}numeric\textquotedbl{}: \{\}\}\} Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} \\
+ & 2 & Step through this plan action by action. For each step emit \texttt{action} (the action just executed, or empty for step 0) and \texttt{state.boolean} listing every currently-true predicate in parenthesised PDDL form, e.g. \texttt{(on a b)}. Example step: \{\textquotedbl{}step\textquotedbl{}: 1, \textquotedbl{}action\textquotedbl{}: \textquotedbl{}(unstack a b)\textquotedbl{}, \textquotedbl{}state\textquotedbl{}: \{\textquotedbl{}boolean\textquotedbl{}: [\textquotedbl{}(holding a)\textquotedbl{}, \textquotedbl{}(clear b)\textquotedbl{}], \textquotedbl{}numeric\textquotedbl{}: \{\}\}\} Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} \\
+ & 3 & Show the state at each step of this plan. Step 0 = initial state with empty \texttt{action}. Each \texttt{state.boolean} entry lists every predicate that holds in that state, parenthesised and lowercase; \texttt{state.numeric} is the fluents map (empty for purely-symbolic domains). Example step: \{\textquotedbl{}step\textquotedbl{}: 0, \textquotedbl{}action\textquotedbl{}: \textquotedbl{}\textquotedbl{}, \textquotedbl{}state\textquotedbl{}: \{\textquotedbl{}boolean\textquotedbl{}: [\textquotedbl{}(ontable a)\textquotedbl{}, \textquotedbl{}(clear a)\textquotedbl{}], \textquotedbl{}numeric\textquotedbl{}: \{\}\}\} Domain: \emph{$\langle$domain$\rangle$} Problem: \emph{$\langle$problem$\rangle$} Plan: \emph{$\langle$plan$\rangle$} \\
+%% END GENERATED: user-messages
+\bottomrule
+\end{tabular}
+\caption{The three versions of the user message of each task, as sent in both arms. $\langle$domain$\rangle$, $\langle$problem$\rangle$ and $\langle$plan$\rangle$ stand for the PDDL text of the item, and line breaks are not shown. The second version of plan simulation does not name the numeric part of a state; its example shows it as an empty map.}
+\label{tab:user-messages}
+\end{table*}
+
+% =====================================================================
+\section{Grading and Statistics}
+\label{sup:stats}
+
+\subsection{The Interval and the Test}
+
+\supports{Grading and Statistics}{Beside a difference we give a 95\% interval from a bootstrap that resamples whole domains [\ldots] We test each difference with an exact sign-flip test over the 20 domains.}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), word for word.
+The analysis asks one question for each model and task: is the share of right answers different with tools than without them? Both arms answer the same trials, so we subtract the two shares and report the difference in percentage points. A difference measured on 20 domains is an estimate, and we judge it in two ways before we rely on it.
+
+The first is how precise it is. Our 20 domains are one possible selection, and another selection would give a somewhat different number. We estimate how different by reusing our own data. We form a new set of 20 domains by picking from ours with replacement, so that some domains appear twice and others are left out, and we compute the difference on that set. We repeat this many times and report the range that contains 95\% of the results. This is the interval shown beside each difference in the tables. A narrow interval means that the difference hardly depends on which domains are included. We pick whole domains because the trials of one domain share the same PDDL and are not independent of each other.
+
+The second is whether the difference could be due to chance. If the tools made no difference, it would not matter which of the two arms we call the arm with tools. We therefore swap the two arms, domain by domain, in every possible combination, and count the share of combinations in which the difference is at least as large as the one we observed. A small share means that chance is an unlikely explanation. Each model is tested on five tasks, and among five tests one passes by chance more easily than a single test would. We correct for this with Holm's method, and we call a difference established only when it holds after the correction.
+
+\textbf{The methods by name.} The interval is a percentile interval from 10{,}000 resamples of the 20 domains. The test is an exact sign-flip test over the 20 domains, which uses all $2^{20}$ ways of swapping the arms. Holm's correction is over the five tasks of a model. On IPC 2026 and on PlanBench the unit is the instance. The interval of a paired difference there is a Wald interval for the difference of two paired shares, the test is the exact test of McNemar, and Holm's correction is over the two comparisons of a model. The interval of a single share on PlanBench is a Wilson interval, because PlanBench has two domains and a resample of domains is not possible.
+
+\subsection{The Three Changes of the IPC 2026 Analysis Plan}
+
+\supports{Grading and Statistics}{For IPC 2026 the analysis plan was changed three times, and the supplement lists the changes.}
+
+The analysis plan of IPC 2026 was fixed in writing on 2026-12-06, before any answer was read. It was changed three times. No change touched what a model sees: the messages, the tools and the tool calls stayed the same.
+
+\textbf{First change, 2026-12-07: a limit on the time of a grade.} On long answers the validator of the tool suite did not finish. A grade now has a limit of 600 seconds. Past the limit, or when the validator gives no verdict, the plan is graded by VAL \citep{howey2004val} under the same limit. An answer that neither validator grades counts as wrong. One of the 13 sets has no second validator, because VAL does not read its domain. A trial that the API server does not answer in three tries counts as wrong and is not asked again. A try counts when the request ran into its time limit or failed at least 60 seconds after it was sent. Gemini, which the first plan listed, is not analysed on this benchmark. This change was written before any outcome was read. In the final runs VAL graded the delivered plan of 80 trials, 66 in the runs of the frontier models and 14 in the runs of the Qwen models, and no delivered plan was left without a grade.
+
+\textbf{Second change, 2026-12-08: a memory limit.} Each process of the tool server, and each process that grades, has a limit of 8\,GB. A tool call that passes the limit is stopped, and the model receives a tool error. The trial goes on and is graded as any other. This change was also written before any outcome was read. Section~\ref{sup:scope} gives the number of calls that were stopped.
+
+\textbf{Third change, 2026-12-10: three open-weight models.} Qwen3.5-35B, Qwen3.5-122B and Qwen3.5-397B were added, each at its settings of the five-task benchmark: thinking off, temperature~0, a window of 16{,}384 tokens and a cap of 8{,}192 tokens. This change was made after the result of the three frontier models was seen. The code that ran and analysed the three models was fixed before any of their answers existed. A trial whose next request has no room in the window ends without an answer and counts as wrong.
+
+\subsection{Plan Simulation Under Both Grades for the Parking Cost Counter}
+
+\supports{Grading and Statistics}{With the counter ignored, each difference between the arms stays the same or moves toward the arm without tools, by at most 4.3 percentage points, and no model is reliably better with tools (both grades in the supplement).}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
+The reference sequences of plan simulation have one known gap. The five parking problems set a cost counter to zero in the initial state, written \texttt{(= (total-cost) 0)}, and no action changes it. The simulator does not include this counter in the states that it returns, so the reference sequence does not contain it. A model that correctly writes \texttt{(= (total-cost) 0)} in every state therefore differs from the reference and is graded wrong. This can happen in 15 of the 300 trials of an arm. We found the gap after the grading rule was fixed, so the results that we report use the rule unchanged. As a check, we graded the answers again with the counter ignored. Each difference between the arms then stays the same or moves toward the arm without tools, by at most 4.3 percentage points. Under either grade, no model is reliably better with tools.
+
+Table~\ref{tab:totalcost-all} gives both grades on all 300 trials of an arm, and Table~\ref{tab:totalcost-trials} gives the 15 trials on the parking problems. The check is post hoc. With the counter ignored, the interval of the difference lies below zero for GPT and for Sonnet. We ran no test on this grade.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Grade of the paper}} & \multicolumn{3}{c}{\textbf{Cost counter ignored}} & \textbf{Change in the} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Model} & \textbf{no tools (\%)} & \textbf{tools (\%)} & \textbf{difference} & \textbf{no tools (\%)} & \textbf{tools (\%)} & \textbf{difference} & \textbf{difference} \\
+\midrule
+%% BEGIN GENERATED: totalcost-all
+GPT~6.2 Sol & $70.3$ {\scriptsize$[56.0,\,83.3]$} & $66.0$ {\scriptsize$[53.7,\,78.3]$} & $-4.3$ {\scriptsize$[-9.0,\,+0.7]$} & $75.3$ {\scriptsize$[63.0,\,87.0]$} & $69.7$ {\scriptsize$[57.7,\,81.7]$} & $-5.7$ {\scriptsize$[-9.7,\,-2.0]$} & $-1.3$ \\
+Gemini~3.1 Pro & $64.7$ {\scriptsize$[51.3,\,78.0]$} & $72.0$ {\scriptsize$[60.7,\,83.3]$} & $+7.3$ {\scriptsize$[-0.3,\,+18.0]$} & $69.0$ {\scriptsize$[56.0,\,81.7]$} & $72.0$ {\scriptsize$[60.7,\,83.3]$} & $+3.0$ {\scriptsize$[-1.7,\,+7.7]$} & $-4.3$ \\
+Claude Haiku~5.5 & $48.0$ {\scriptsize$[34.0,\,62.7]$} & $48.0$ {\scriptsize$[34.3,\,62.3]$} & $+0.0$ {\scriptsize$[-7.3,\,+9.3]$} & $52.0$ {\scriptsize$[37.0,\,67.0]$} & $48.0$ {\scriptsize$[34.3,\,62.3]$} & $-4.0$ {\scriptsize$[-9.0,\,+1.3]$} & $-4.0$ \\
+Claude Sonnet~5.5 & $56.7$ {\scriptsize$[42.3,\,70.3]$} & $49.3$ {\scriptsize$[36.7,\,62.7]$} & $-7.3$ {\scriptsize$[-15.0,\,+3.3]$} & $61.7$ {\scriptsize$[48.0,\,74.7]$} & $50.7$ {\scriptsize$[37.3,\,64.7]$} & $-11.0$ {\scriptsize$[-15.3,\,-6.7]$} & $-3.7$ \\
+\addlinespace
+Qwen3.6-35B & $34.7$ {\scriptsize$[20.7,\,49.7]$} & $24.3$ {\scriptsize$[14.0,\,35.7]$} & $-10.3$ {\scriptsize$[-17.0,\,-3.7]$} & $35.3$ {\scriptsize$[21.7,\,50.0]$} & $24.7$ {\scriptsize$[14.7,\,35.7]$} & $-10.7$ {\scriptsize$[-17.3,\,-4.0]$} & $-0.3$ \\
+Qwen3.5-35B & $35.7$ {\scriptsize$[21.3,\,50.7]$} & $24.0$ {\scriptsize$[15.3,\,33.3]$} & $-11.7$ {\scriptsize$[-20.7,\,-3.3]$} & $37.0$ {\scriptsize$[23.0,\,51.7]$} & $24.0$ {\scriptsize$[15.3,\,33.3]$} & $-13.0$ {\scriptsize$[-22.0,\,-4.7]$} & $-1.3$ \\
+Qwen3.5-122B & $32.3$ {\scriptsize$[18.3,\,47.7]$} & $25.7$ {\scriptsize$[17.0,\,34.3]$} & $-6.7$ {\scriptsize$[-20.0,\,+6.3]$} & $33.7$ {\scriptsize$[20.0,\,48.7]$} & $25.7$ {\scriptsize$[17.0,\,34.3]$} & $-8.0$ {\scriptsize$[-20.7,\,+4.0]$} & $-1.3$ \\
+Qwen3.5-397B & $35.0$ {\scriptsize$[21.3,\,50.0]$} & $35.3$ {\scriptsize$[24.0,\,47.3]$} & $+0.3$ {\scriptsize$[-10.0,\,+9.7]$} & $36.3$ {\scriptsize$[22.0,\,51.7]$} & $35.3$ {\scriptsize$[24.0,\,47.3]$} & $-1.0$ {\scriptsize$[-11.0,\,+8.7]$} & $-1.3$ \\
+Qwen3.6-27B & $40.7$ {\scriptsize$[25.0,\,57.0]$} & $42.0$ {\scriptsize$[28.0,\,56.0]$} & $+1.3$ {\scriptsize$[-12.0,\,+16.3]$} & $43.0$ {\scriptsize$[28.0,\,58.7]$} & $42.0$ {\scriptsize$[28.0,\,56.0]$} & $-1.0$ {\scriptsize$[-12.3,\,+10.3]$} & $-2.3$ \\
+Nemotron-3-Nano-30B & $2.3$ {\scriptsize$[0.7,\,4.3]$} & $0.3$ {\scriptsize$[0.0,\,1.0]$} & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$} & $2.3$ {\scriptsize$[0.7,\,4.3]$} & $0.3$ {\scriptsize$[0.0,\,1.0]$} & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$} & $+0.0$ \\
+%% END GENERATED: totalcost-all
+\bottomrule
+\end{tabular}}
+\caption{Plan simulation under both grades, all 300 trials of an arm. \emph{Grade of the paper}: the exact sequence of states. \emph{Cost counter ignored}: the same grade after the counter \texttt{total-cost} is dropped from the states of the answer; nothing else is relaxed. \emph{Difference}: tools minus no tools, paired on the trial, in percentage points. Brackets are 95\% intervals from the bootstrap over the 20 domains. No test was run on the second grade.}
+\label{tab:totalcost-all}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Right, grade of the paper}} & \multicolumn{2}{c}{\textbf{Answer writes the counter}} & \multicolumn{2}{c}{\textbf{Right, counter ignored}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Model} & \textbf{no tools} & \textbf{tools} & \textbf{no tools} & \textbf{tools} & \textbf{no tools} & \textbf{tools} \\
+\midrule
+%% BEGIN GENERATED: totalcost-trials
+GPT~6.2 Sol & $0$ & $4$ & $15$ & $11$ & $15$ & $15$ \\
+Gemini~3.1 Pro & $2$ & $15$ & $13$ & $0$ & $15$ & $15$ \\
+Claude Haiku~5.5 & $3$ & $13$ & $12$ & $0$ & $15$ & $13$ \\
+Claude Sonnet~5.5 & $0$ & $11$ & $15$ & $4$ & $15$ & $15$ \\
+\addlinespace
+Qwen3.6-35B & $1$ & $2$ & $9$ & $1$ & $3$ & $3$ \\
+Qwen3.5-35B & $1$ & $2$ & $12$ & $0$ & $5$ & $2$ \\
+Qwen3.5-122B & $0$ & $7$ & $11$ & $0$ & $4$ & $7$ \\
+Qwen3.5-397B & $7$ & $9$ & $6$ & $0$ & $11$ & $9$ \\
+Qwen3.6-27B & $0$ & $15$ & $14$ & $0$ & $7$ & $15$ \\
+Nemotron-3-Nano-30B & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+%% END GENERATED: totalcost-trials
+\bottomrule
+\end{tabular}
+\caption{The 15 trials of an arm on the five parking problems (counts of trials).}
+\label{tab:totalcost-trials}
+\end{table*}
+
+\clearpage
+% =====================================================================
+\section{RQ1: Do the Tools Help?}
+\label{sup:rq1}
+
+\subsection{The Ten Models on the Five Tasks}
+
+\supports{RQ1 and Table~1}{Table~1 reports the ten models, and the supplement gives the interval of every share and difference.}
+
+Tables~\ref{tab:frontier} and~\ref{tab:hosted-open} are the full form of Table~1 of the paper, with the interval of every share and difference. Tables~\ref{tab:rq1-counts-frontier} and~\ref{tab:rq1-counts-open} add the counts behind each difference and the two $p$-values of its test.
+
+%% BEGIN COPIED: tab:frontier from paper/main_long.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Right (\%)}} & \textbf{Paired difference} &
+\multicolumn{2}{c}{\textbf{Task's tool (\%)}} & \multicolumn{2}{c}{\textbf{Tool right,}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+\textbf{Model} & \textbf{Task} & \textbf{no tools} & \textbf{tools} &
+\textbf{tools $-$ no tools} & \textbf{called} & \textbf{alone} &
+\multicolumn{2}{c}{\textbf{answer wrong (\%)}} \\
+\midrule
+GPT & \emph{solve} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $99.3$ {\scriptsize$[98.3,\,100.0]$} & $-0.3$ {\scriptsize$[-1.7,\,+0.7]$} & $97.7$ {\scriptsize$[93.0,\,100.0]$} & $89.0$ & $2$ / $300$ & $0.7$ \\
+6.2 Sol & \emph{validate\_domain} & $76.4$ {\scriptsize$[59.7,\,91.1]$} & $99.2$ {\scriptsize$[97.5,\,100.0]$} & $+22.8$ {\scriptsize$[+7.8,\,+39.7]$}$^{\dagger}$ & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ & $3$ / $360$ & $0.8$ \\
+ & \emph{validate\_problem} & $88.7$ {\scriptsize$[80.7,\,95.7]$} & $99.8$ {\scriptsize$[99.5,\,100.0]$} & $+11.2$ {\scriptsize$[+4.2,\,+19.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.8$ & $0$ / $599$ & $0.0$ \\
+ & \emph{validate\_plan} & $98.4$ {\scriptsize$[96.2,\,99.8]$} & $98.6$ {\scriptsize$[96.1,\,100.0]$} & $+0.1$ {\scriptsize$[-0.3,\,+0.6]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $3$ / $2959$ & $0.1$ \\
+ & \emph{simulate} & $70.3$ {\scriptsize$[56.0,\,83.3]$} & $66.0$ {\scriptsize$[53.7,\,78.3]$} & $-4.3$ {\scriptsize$[-9.0,\,+0.7]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $100$ / $298$ & $33.6$ \\
+\addlinespace
+Gemini & \emph{solve} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $99.7$ {\scriptsize$[99.0,\,100.0]$} & $0.0$ {\scriptsize$[-1.0,\,+1.0]$} & $89.7$ {\scriptsize$[79.0,\,98.0]$} & $86.0$ & $1$ / $281$ & $0.4$ \\
+3.1 Pro & \emph{validate\_domain} & $92.8$ {\scriptsize$[84.7,\,99.4]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+7.2$ {\scriptsize$[+0.6,\,+15.3]$}$^{\dagger}$ & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $0$ / $360$ & $0.0$ \\
+ & \emph{validate\_problem} & $98.3$ {\scriptsize$[95.7,\,100.0]$} & $99.8$ {\scriptsize$[99.5,\,100.0]$} & $+1.5$ {\scriptsize$[+0.0,\,+4.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ & $1$ / $600$ & $0.2$ \\
+ & \emph{validate\_plan} & $99.5$ {\scriptsize$[99.0,\,99.9]$} & $99.4$ {\scriptsize$[98.6,\,99.9]$} & $-0.1$ {\scriptsize$[-0.5,\,+0.1]$} & $85.0$ {\scriptsize$[81.3,\,88.5]$} & $85.0$ & $0$ / $2533$ & $0.0$ \\
+ & \emph{simulate} & $64.7$ {\scriptsize$[51.3,\,78.0]$} & $72.0$ {\scriptsize$[60.7,\,83.3]$} & $+7.3$ {\scriptsize$[-0.3,\,+18.0]$} & $98.7$ {\scriptsize$[97.3,\,99.7]$} & $98.3$ & $79$ / $292$ & $27.1$ \\
+\addlinespace
+Claude & \emph{solve} & $98.0$ {\scriptsize$[96.3,\,99.3]$} & $94.7$ {\scriptsize$[88.0,\,98.7]$} & $-3.3$ {\scriptsize$[-9.3,\,+1.0]$} & $77.0$ {\scriptsize$[65.0,\,87.0]$} & $71.3$ & $14$ / $241$ & $5.8$ \\
+Haiku~5.5 & \emph{validate\_domain} & $89.4$ {\scriptsize$[79.4,\,96.9]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+10.6$ {\scriptsize$[+3.1,\,+20.6]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $0$ / $360$ & $0.0$ \\
+ & \emph{validate\_problem} & $93.3$ {\scriptsize$[90.7,\,95.8]$} & $99.2$ {\scriptsize$[98.2,\,100.0]$} & $+5.8$ {\scriptsize$[+3.5,\,+8.5]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $69.0$ & $0$ / $595$ & $0.0$ \\
+ & \emph{validate\_plan} & $97.1$ {\scriptsize$[95.1,\,98.9]$} & $97.4$ {\scriptsize$[95.6,\,99.1]$} & $+0.3$ {\scriptsize$[-0.8,\,+1.3]$} & $99.9$ {\scriptsize$[99.7,\,100.0]$} & $95.6$ & $20$ / $2939$ & $0.7$ \\
+ & \emph{simulate} & $48.0$ {\scriptsize$[34.0,\,62.7]$} & $48.0$ {\scriptsize$[34.3,\,62.3]$} & $0.0$ {\scriptsize$[-7.3,\,+9.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $98.7$ & $143$ / $287$ & $49.8$ \\
+\addlinespace
+Claude & \emph{solve} & $99.3$ {\scriptsize$[98.3,\,100.0]$} & $98.3$ {\scriptsize$[95.3,\,100.0]$} & $-1.0$ {\scriptsize$[-4.3,\,+1.3]$} & $95.3$ {\scriptsize$[92.7,\,97.7]$} & $83.3$ & $5$ / $287$ & $1.7$ \\
+Sonnet~5.5 & \emph{validate\_domain} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+0.3$ {\scriptsize$[+0.0,\,+0.8]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ & $0$ / $360$ & $0.0$ \\
+ & \emph{validate\_problem} & $98.0$ {\scriptsize$[96.8,\,99.0]$} & $99.5$ {\scriptsize$[98.5,\,100.0]$} & $+1.5$ {\scriptsize$[+0.2,\,+2.8]$}$^{\dagger}$ & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $0$ / $597$ & $0.0$ \\
+ & \emph{validate\_plan} & $99.2$ {\scriptsize$[98.2,\,100.0]$} & $99.2$ {\scriptsize$[98.2,\,99.9]$} & $0.0$ {\scriptsize$[-1.1,\,+0.9]$} & $99.2$ {\scriptsize$[98.6,\,99.8]$} & $98.2$ & $14$ / $2967$ & $0.5$ \\
+ & \emph{simulate} & $56.7$ {\scriptsize$[42.3,\,70.3]$} & $49.3$ {\scriptsize$[36.7,\,62.7]$} & $-7.3$ {\scriptsize$[-15.0,\,+3.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $148$ / $296$ & $50.0$ \\
+\bottomrule
+\end{tabular}
+\caption{GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5 on the five
+tasks. The final answer is graded. Each model answered the same $4{,}560$ trials in two
+arms, without tools and with the seven tools offered, under the three versions of the
+prompt: $300$ in plan generation, $360$ in domain checking, $600$ in problem checking,
+$3{,}000$ in plan validation and $300$ in plan simulation. \emph{Right}: the share of an
+arm's trials whose final answer is right. \emph{Paired difference}: tools minus no tools in
+percentage points, paired on the trial. \emph{Task's tool, called}: the share of the trials
+with tools that called the task's tool, alone or with others. \emph{Alone}: the share that
+called the task's tool and no other. In plan generation the task's tool is the planner that
+fits the domain. A call to the other planner can also return a valid plan, so there the
+trials with a right tool result can outnumber the trials that called the task's tool.
+\emph{Tool right, answer wrong}: of the trials with tools in which a tool call returned the
+right result, those whose final answer is wrong, and that share in percent. Brackets are
+95\% intervals from a bootstrap that resamples whole domains. $\dagger$: the interval
+excludes zero, and the $p$-value of the exact sign-flip test over the domains, after Holm's
+correction over the five tasks of a model, is $0.05$ or more. These models ran under
+settings that differ from those of the open-weight models. They were reached through the API server, as live
+requests in both arms. The temperature and the thinking setting are each provider's
+default, and the models run at their providers. The cap applies to the visible answer, and
+an answer over the cap is graded wrong.}
+\label{tab:frontier}
+\end{table*}
+%% END COPIED: tab:frontier
+
+%% BEGIN COPIED: tab:hosted-open from paper/main_long.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Right (\%)}} & \textbf{Paired difference} &
+\multicolumn{2}{c}{\textbf{Task's tool (\%)}} & \multicolumn{2}{c}{\textbf{Tool right,}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+\textbf{Model} & \textbf{Task} & \textbf{no tools} & \textbf{tools} &
+\textbf{tools $-$ no tools} & \textbf{called} & \textbf{alone} &
+\multicolumn{2}{c}{\textbf{answer wrong (\%)}} \\
+\midrule
+Qwen3.6-35B & \emph{solve} & $68.3$ {\scriptsize$[56.0,\,79.7]$} & $75.7$ {\scriptsize$[69.0,\,82.3]$} & $+7.3$ {\scriptsize$[-0.7,\,+15.7]$} & $77.3$ {\scriptsize$[69.3,\,85.0]$} & $24.0$ & $32$ / $227$ & $14.1$ \\
+ & \emph{validate\_domain} & $77.5$ {\scriptsize$[69.2,\,85.3]$} & $98.9$ {\scriptsize$[97.5,\,100.0]$} & $+21.4$ {\scriptsize$[+13.3,\,+30.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $2$ / $358$ & $0.6$ \\
+ & \emph{validate\_problem} & $72.8$ {\scriptsize$[68.0,\,77.0]$} & $94.8$ {\scriptsize$[92.5,\,96.8]$} & $+22.0$ {\scriptsize$[+18.5,\,+25.7]$} & $95.0$ {\scriptsize$[93.0,\,96.8]$} & $91.5$ & $13$ / $556$ & $2.3$ \\
+ & \emph{validate\_plan} & $90.0$ {\scriptsize$[87.0,\,93.0]$} & $98.1$ {\scriptsize$[97.1,\,99.0]$} & $+8.1$ {\scriptsize$[+5.2,\,+11.1]$} & $88.3$ {\scriptsize$[80.6,\,94.1]$} & $87.7$ & $4$ / $2610$ & $0.2$ \\
+ & \emph{simulate} & $34.7$ {\scriptsize$[20.7,\,49.7]$} & $24.3$ {\scriptsize$[14.0,\,35.7]$} & $-10.3$ {\scriptsize$[-17.0,\,-3.7]$} & $91.3$ {\scriptsize$[87.7,\,94.7]$} & $86.0$ & $199$ / $259$ & $76.8$ \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $69.7$ {\scriptsize$[57.0,\,81.0]$} & $74.3$ {\scriptsize$[65.0,\,83.0]$} & $+4.7$ {\scriptsize$[-3.7,\,+12.7]$} & $72.0$ {\scriptsize$[62.0,\,82.0]$} & $27.0$ & $21$ / $214$ & $9.8$ \\
+ & \emph{validate\_domain} & $75.6$ {\scriptsize$[66.1,\,84.2]$} & $96.4$ {\scriptsize$[91.9,\,99.4]$} & $+20.8$ {\scriptsize$[+11.1,\,+31.1]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $6$ / $353$ & $1.7$ \\
+ & \emph{validate\_problem} & $73.5$ {\scriptsize$[69.3,\,77.2]$} & $95.3$ {\scriptsize$[93.3,\,97.2]$} & $+21.8$ {\scriptsize$[+18.8,\,+25.2]$} & $96.5$ {\scriptsize$[95.2,\,97.8]$} & $93.2$ & $15$ / $568$ & $2.6$ \\
+ & \emph{validate\_plan} & $90.0$ {\scriptsize$[86.6,\,93.1]$} & $98.4$ {\scriptsize$[97.1,\,99.3]$} & $+8.4$ {\scriptsize$[+5.4,\,+11.8]$} & $87.9$ {\scriptsize$[80.0,\,93.6]$} & $87.2$ & $2$ / $2605$ & $0.1$ \\
+ & \emph{simulate} & $35.7$ {\scriptsize$[21.3,\,50.7]$} & $24.0$ {\scriptsize$[15.3,\,33.3]$} & $-11.7$ {\scriptsize$[-20.7,\,-3.3]$} & $91.7$ {\scriptsize$[88.0,\,95.0]$} & $85.0$ & $198$ / $257$ & $77.0$ \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $71.7$ {\scriptsize$[59.0,\,83.0]$} & $88.3$ {\scriptsize$[81.0,\,94.7]$} & $+16.7$ {\scriptsize$[+8.3,\,+26.3]$} & $93.7$ {\scriptsize$[82.7,\,100.0]$} & $12.0$ & $35$ / $300$ & $11.7$ \\
+ & \emph{validate\_domain} & $38.1$ {\scriptsize$[24.7,\,52.5]$} & $99.7$ {\scriptsize$[99.2,\,100.0]$} & $+61.7$ {\scriptsize$[+47.2,\,+74.7]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $1$ / $360$ & $0.3$ \\
+ & \emph{validate\_problem} & $66.3$ {\scriptsize$[59.8,\,72.7]$} & $96.3$ {\scriptsize$[94.3,\,98.2]$} & $+30.0$ {\scriptsize$[+22.5,\,+37.5]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ & $1$ / $579$ & $0.2$ \\
+ & \emph{validate\_plan} & $91.7$ {\scriptsize$[88.3,\,94.7]$} & $99.6$ {\scriptsize$[99.1,\,100.0]$} & $+7.9$ {\scriptsize$[+4.9,\,+11.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $0$ / $2989$ & $0.0$ \\
+ & \emph{simulate} & $32.3$ {\scriptsize$[18.3,\,47.7]$} & $25.7$ {\scriptsize$[17.0,\,34.3]$} & $-6.7$ {\scriptsize$[-20.0,\,+6.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.3$ & $213$ / $290$ & $73.4$ \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $86.3$ {\scriptsize$[78.0,\,93.3]$} & $93.3$ {\scriptsize$[87.7,\,98.0]$} & $+7.0$ {\scriptsize$[-1.0,\,+15.7]$} & $94.7$ {\scriptsize$[84.3,\,100.0]$} & $17.3$ & $20$ / $300$ & $6.7$ \\
+ & \emph{validate\_domain} & $57.2$ {\scriptsize$[42.5,\,71.7]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+42.8$ {\scriptsize$[+28.3,\,+57.5]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $0$ / $360$ & $0.0$ \\
+ & \emph{validate\_problem} & $71.0$ {\scriptsize$[66.5,\,75.2]$} & $97.3$ {\scriptsize$[95.8,\,98.7]$} & $+26.3$ {\scriptsize$[+21.7,\,+31.2]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $97.3$ & $9$ / $593$ & $1.5$ \\
+ & \emph{validate\_plan} & $94.0$ {\scriptsize$[90.9,\,96.6]$} & $99.2$ {\scriptsize$[98.1,\,99.9]$} & $+5.2$ {\scriptsize$[+2.8,\,+7.9]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $98.9$ & $4$ / $2979$ & $0.1$ \\
+ & \emph{simulate} & $35.0$ {\scriptsize$[21.3,\,50.0]$} & $35.3$ {\scriptsize$[24.0,\,47.3]$} & $+0.3$ {\scriptsize$[-10.0,\,+9.7]$} & $99.3$ {\scriptsize$[98.0,\,100.0]$} & $99.3$ & $188$ / $294$ & $63.9$ \\
+\addlinespace
+Qwen3.6-27B & \emph{solve} & $79.7$ {\scriptsize$[69.7,\,88.7]$} & $92.7$ {\scriptsize$[86.7,\,97.7]$} & $+13.0$ {\scriptsize$[+4.7,\,+23.0]$} & $93.7$ {\scriptsize$[82.3,\,100.0]$} & $27.0$ & $22$ / $300$ & $7.3$ \\
+ & \emph{validate\_domain} & $42.2$ {\scriptsize$[29.2,\,56.4]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $+57.8$ {\scriptsize$[+43.6,\,+70.8]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $0$ / $360$ & $0.0$ \\
+ & \emph{validate\_problem} & $80.3$ {\scriptsize$[76.7,\,83.5]$} & $98.8$ {\scriptsize$[97.3,\,100.0]$} & $+18.5$ {\scriptsize$[+14.7,\,+22.7]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $0$ / $593$ & $0.0$ \\
+ & \emph{validate\_plan} & $94.8$ {\scriptsize$[92.0,\,97.4]$} & $99.0$ {\scriptsize$[97.6,\,100.0]$} & $+4.1$ {\scriptsize$[+1.6,\,+7.0]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $1$ / $2970$ & $0.0$ \\
+ & \emph{simulate} & $40.7$ {\scriptsize$[25.0,\,57.0]$} & $42.0$ {\scriptsize$[28.0,\,56.0]$} & $+1.3$ {\scriptsize$[-12.0,\,+16.3]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $99.7$ & $167$ / $293$ & $57.0$ \\
+\addlinespace
+Nemotron-3- & \emph{solve} & $0.3$ {\scriptsize$[0.0,\,1.0]$} & $22.7$ {\scriptsize$[12.3,\,34.3]$} & $+22.3$ {\scriptsize$[+12.0,\,+34.0]$} & $59.3$ {\scriptsize$[45.0,\,73.3]$} & $8.3$ & $70$ / $138$ & $50.7$ \\
+Nano-30B & \emph{validate\_domain} & $54.4$ {\scriptsize$[40.0,\,68.9]$} & $79.2$ {\scriptsize$[66.9,\,89.2]$} & $+24.7$ {\scriptsize$[+7.5,\,+40.6]$} & $100.0$ {\scriptsize$[100.0,\,100.0]$} & $100.0$ & $7$ / $292$ & $2.4$ \\
+ & \emph{validate\_problem} & $65.0$ {\scriptsize$[58.7,\,71.0]$} & $54.0$ {\scriptsize$[44.7,\,62.8]$} & $-11.0$ {\scriptsize$[-21.2,\,-1.2]$}$^{\dagger}$ & $94.5$ {\scriptsize$[90.7,\,97.5]$} & $54.5$ & $128$ / $450$ & $28.4$ \\
+ & \emph{validate\_plan} & $53.1$ {\scriptsize$[50.8,\,55.8]$} & $41.1$ {\scriptsize$[25.7,\,57.1]$} & $-12.0$ {\scriptsize$[-26.7,\,+3.0]$} & $100.0$ {\scriptsize$[99.9,\,100.0]$} & $58.5$ & $688$ / $1920$ & $35.8$ \\
+ & \emph{simulate} & $2.3$ {\scriptsize$[0.7,\,4.3]$} & $0.3$ {\scriptsize$[0.0,\,1.0]$} & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$}$^{\dagger}$ & $91.7$ {\scriptsize$[84.3,\,97.7]$} & $30.3$ & $79$ / $80$ & $98.8$ \\
+\bottomrule
+\end{tabular}
+\caption{Open-weight models served by a host, on the five tasks. The final answer is
+graded. Each model answered the same $4{,}560$ trials in two arms as in
+Table~\ref{tab:frontier}, without tools and with the seven tools offered, under the three
+versions of the prompt. \emph{Right}, \emph{Paired difference} and \emph{Tool right, answer
+wrong} are as in Table~\ref{tab:frontier}. \emph{Task's tool, called}: the share of the
+trials with tools that called the task's tool, alone or with others; \emph{alone}: the
+share that called it and no other; both as in Table~\ref{tab:frontier}. Brackets are 95\%
+intervals from a bootstrap that resamples whole domains. $\dagger$ is as in
+Table~\ref{tab:frontier}. The models were reached through the same API server, at these
+settings: thinking off, temperature 0, a $16{,}384$-token window, and a cap of $8{,}192$
+tokens in plan generation and $6{,}144$ in the other tasks. The host does not state the
+build or the precision of the weights.}
+\label{tab:hosted-open}
+\end{table*}
+%% END COPIED: tab:hosted-open
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{\textbf{Right answers}} & \multicolumn{2}{c}{\textbf{Right in one arm only}} & & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Model} & \textbf{Task} & \textbf{Trials} & \textbf{no tools} & \textbf{tools} & \textbf{tools} & \textbf{no tools} & \textbf{$p$} & \textbf{$p$ (Holm)} \\
+\midrule
+%% BEGIN GENERATED: rq1-counts-frontier
+GPT~6.2 Sol & \emph{solve} & $300$ & $299$ & $298$ & $1$ & $2$ & $1$ & $1$ \\
+ & \emph{validate\_domain} & $360$ & $275$ & $357$ & $85$ & $3$ & $0.0234$ & $0.0938$ \\
+ & \emph{validate\_problem} & $600$ & $532$ & $599$ & $67$ & $0$ & $0.00781$ & $0.0391$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2953$ & $2957$ & $24$ & $20$ & $0.664$ & $1$ \\
+ & \emph{simulate} & $300$ & $211$ & $198$ & $5$ & $18$ & $0.135$ & $0.404$ \\
+\addlinespace
+Gemini~3.1 Pro & \emph{solve} & $300$ & $299$ & $299$ & $1$ & $1$ & $1$ & $1$ \\
+ & \emph{validate\_domain} & $360$ & $334$ & $360$ & $26$ & $0$ & $0.125$ & $0.625$ \\
+ & \emph{validate\_problem} & $600$ & $590$ & $599$ & $10$ & $1$ & $0.25$ & $0.75$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2986$ & $2982$ & $12$ & $16$ & $0.625$ & $1$ \\
+ & \emph{simulate} & $300$ & $194$ & $216$ & $29$ & $7$ & $0.139$ & $0.625$ \\
+\addlinespace
+Claude Haiku~5.5 & \emph{solve} & $300$ & $294$ & $284$ & $4$ & $14$ & $0.383$ & $1$ \\
+ & \emph{validate\_domain} & $360$ & $322$ & $360$ & $38$ & $0$ & $0.00195$ & $0.00781$ \\
+ & \emph{validate\_problem} & $600$ & $560$ & $595$ & $38$ & $3$ & $6.1\times10^{-5}$ & $0.000305$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2913$ & $2923$ & $49$ & $39$ & $0.606$ & $1$ \\
+ & \emph{simulate} & $300$ & $144$ & $144$ & $23$ & $23$ & $1$ & $1$ \\
+\addlinespace
+Claude Sonnet~5.5 & \emph{solve} & $300$ & $298$ & $295$ & $2$ & $5$ & $0.875$ & $1$ \\
+ & \emph{validate\_domain} & $360$ & $359$ & $360$ & $1$ & $0$ & $1$ & $1$ \\
+ & \emph{validate\_problem} & $600$ & $588$ & $597$ & $11$ & $2$ & $0.0742$ & $0.371$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2977$ & $2976$ & $20$ & $21$ & $1$ & $1$ \\
+ & \emph{simulate} & $300$ & $170$ & $148$ & $15$ & $37$ & $0.165$ & $0.661$ \\
+%% END GENERATED: rq1-counts-frontier
+\bottomrule
+\end{tabular}
+\caption{The four frontier models: the counts behind Table~\ref{tab:frontier}. \emph{Right answers}: trials of an arm whose final answer is right. \emph{Right in one arm only}: trials that are right with tools and wrong without, and the reverse. \emph{$p$}: the exact sign-flip test over the 20 domains. \emph{$p$ (Holm)}: the same after Holm's correction over the five tasks of a model.}
+\label{tab:rq1-counts-frontier}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{\textbf{Right answers}} & \multicolumn{2}{c}{\textbf{Right in one arm only}} & & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Model} & \textbf{Task} & \textbf{Trials} & \textbf{no tools} & \textbf{tools} & \textbf{tools} & \textbf{no tools} & \textbf{$p$} & \textbf{$p$ (Holm)} \\
+\midrule
+%% BEGIN GENERATED: rq1-counts-open
+Qwen3.6-35B & \emph{solve} & $300$ & $205$ & $227$ & $49$ & $27$ & $0.13$ & $0.13$ \\
+ & \emph{validate\_domain} & $360$ & $279$ & $356$ & $80$ & $3$ & $9.2\times10^{-5}$ & $0.00027$ \\
+ & \emph{validate\_problem} & $600$ & $437$ & $569$ & $139$ & $7$ & $1.9\times10^{-6}$ & $9.5\times10^{-6}$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2701$ & $2943$ & $267$ & $25$ & $1.9\times10^{-5}$ & $7.6\times10^{-5}$ \\
+ & \emph{simulate} & $300$ & $104$ & $73$ & $14$ & $45$ & $0.013$ & $0.027$ \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $300$ & $209$ & $223$ & $47$ & $33$ & $0.33$ & $0.33$ \\
+ & \emph{validate\_domain} & $360$ & $272$ & $347$ & $81$ & $6$ & $0.00075$ & $0.0022$ \\
+ & \emph{validate\_problem} & $600$ & $441$ & $572$ & $136$ & $5$ & $1.9\times10^{-6}$ & $9.5\times10^{-6}$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2700$ & $2951$ & $270$ & $19$ & $3.8\times10^{-6}$ & $1.5\times10^{-5}$ \\
+ & \emph{simulate} & $300$ & $107$ & $72$ & $15$ & $50$ & $0.023$ & $0.045$ \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $300$ & $215$ & $265$ & $55$ & $5$ & $0.00098$ & $0.002$ \\
+ & \emph{validate\_domain} & $360$ & $137$ & $359$ & $223$ & $1$ & $7.6\times10^{-6}$ & $2.3\times10^{-5}$ \\
+ & \emph{validate\_problem} & $600$ & $398$ & $578$ & $183$ & $3$ & $1.9\times10^{-6}$ & $9.5\times10^{-6}$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2751$ & $2989$ & $244$ & $6$ & $3.8\times10^{-6}$ & $1.5\times10^{-5}$ \\
+ & \emph{simulate} & $300$ & $97$ & $77$ & $32$ & $52$ & $0.38$ & $0.38$ \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $300$ & $259$ & $280$ & $35$ & $14$ & $0.15$ & $0.29$ \\
+ & \emph{validate\_domain} & $360$ & $206$ & $360$ & $154$ & $0$ & $3.1\times10^{-5}$ & $0.00012$ \\
+ & \emph{validate\_problem} & $600$ & $426$ & $584$ & $161$ & $3$ & $1.9\times10^{-6}$ & $9.5\times10^{-6}$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2819$ & $2975$ & $176$ & $20$ & $0.00024$ & $0.00073$ \\
+ & \emph{simulate} & $300$ & $105$ & $106$ & $34$ & $33$ & $1$ & $1$ \\
+\addlinespace
+Qwen3.6-27B & \emph{solve} & $300$ & $239$ & $278$ & $49$ & $10$ & $0.0049$ & $0.015$ \\
+ & \emph{validate\_domain} & $360$ & $152$ & $360$ & $208$ & $0$ & $1.9\times10^{-6}$ & $9.5\times10^{-6}$ \\
+ & \emph{validate\_problem} & $600$ & $482$ & $593$ & $112$ & $1$ & $1.9\times10^{-6}$ & $9.5\times10^{-6}$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2845$ & $2969$ & $139$ & $15$ & $0.005$ & $0.015$ \\
+ & \emph{simulate} & $300$ & $122$ & $126$ & $35$ & $31$ & $0.9$ & $0.9$ \\
+\addlinespace
+Nemotron-3-Nano-30B & \emph{solve} & $300$ & $1$ & $68$ & $68$ & $1$ & $0.00012$ & $0.00061$ \\
+ & \emph{validate\_domain} & $360$ & $196$ & $285$ & $122$ & $33$ & $0.011$ & $0.045$ \\
+ & \emph{validate\_problem} & $600$ & $390$ & $324$ & $89$ & $155$ & $0.053$ & $0.16$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $1593$ & $1232$ & $516$ & $877$ & $0.14$ & $0.16$ \\
+ & \emph{simulate} & $300$ & $7$ & $1$ & $0$ & $6$ & $0.062$ & $0.16$ \\
+%% END GENERATED: rq1-counts-open
+\bottomrule
+\end{tabular}
+\caption{The six open-weight models: the counts behind Table~\ref{tab:hosted-open}. Columns as in Table~\ref{tab:rq1-counts-frontier}.}
+\label{tab:rq1-counts-open}
+\end{table*}
+
+\subsection{Wrong Verdicts by Direction}
+
+\supports{RQ1}{The five Qwen models also err mostly by rejecting valid domains, and on problem checking mostly by accepting invalid problems (counts for all nine models in the supplement).}
+
+Table~\ref{tab:verdict-errors} gives the wrong verdicts of all ten models by direction, in both arms.
+
+%% BEGIN COPIED: tab:verdict-errors from paper/supplement_source.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Domain checking}} & \multicolumn{3}{c}{\textbf{Problem checking}} &
+\multicolumn{3}{c}{\textbf{Plan validation}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+& & \textbf{valid} & \textbf{invalid} & \textbf{no} & \textbf{valid} & \textbf{invalid} & \textbf{no} &
+\textbf{valid} & \textbf{invalid} & \textbf{no} \\
+\textbf{Model} & \textbf{Arm} & \textbf{rejected} & \textbf{accepted} & \textbf{verdict} &
+\textbf{rejected} & \textbf{accepted} & \textbf{verdict} & \textbf{rejected} & \textbf{accepted} &
+\textbf{verdict} \\
+\midrule
+GPT~6.2 Sol & no tools & $81$ & $4$ & $0$ & $64$ & $3$ & $1$ & $34$ & $12$ & $1$ \\
+ & tools & $0$ & $0$ & $3$ & $0$ & $1$ & $0$ & $39$ & $4$ & $0$ \\
+Gemini~3.1 Pro & no tools & $26$ & $0$ & $0$ & $7$ & $3$ & $0$ & $10$ & $4$ & $0$ \\
+ & tools & $0$ & $0$ & $0$ & $0$ & $0$ & $1$ & $12$ & $6$ & $0$ \\
+Claude Haiku~5.5 & no tools & $31$ & $7$ & $0$ & $16$ & $24$ & $0$ & $50$ & $37$ & $0$ \\
+ & tools & $0$ & $0$ & $0$ & $0$ & $5$ & $0$ & $49$ & $9$ & $0$ \\
+Claude Sonnet~5.5 & no tools & $1$ & $0$ & $0$ & $0$ & $12$ & $0$ & $3$ & $17$ & $3$ \\
+ & tools & $0$ & $0$ & $0$ & $0$ & $3$ & $0$ & $9$ & $2$ & $0$ \\
+\addlinespace
+Qwen3.6-35B & no tools & $62$ & $18$ & $1$ & $32$ & $131$ & $0$ & $136$ & $120$ & $43$ \\
+ & tools & $2$ & $0$ & $2$ & $6$ & $13$ & $12$ & $36$ & $15$ & $6$ \\
+Qwen3.5-35B & no tools & $66$ & $20$ & $2$ & $32$ & $126$ & $1$ & $127$ & $123$ & $50$ \\
+ & tools & $6$ & $3$ & $4$ & $2$ & $14$ & $12$ & $28$ & $16$ & $5$ \\
+Qwen3.5-122B & no tools & $171$ & $2$ & $50$ & $82$ & $110$ & $10$ & $115$ & $79$ & $55$ \\
+ & tools & $0$ & $0$ & $1$ & $0$ & $21$ & $1$ & $4$ & $7$ & $0$ \\
+Qwen3.5-397B & no tools & $134$ & $14$ & $6$ & $60$ & $108$ & $6$ & $83$ & $48$ & $50$ \\
+ & tools & $0$ & $0$ & $0$ & $1$ & $6$ & $9$ & $20$ & $0$ & $5$ \\
+Qwen3.6-27B & no tools & $199$ & $8$ & $1$ & $21$ & $97$ & $0$ & $54$ & $42$ & $59$ \\
+ & tools & $0$ & $0$ & $0$ & $0$ & $7$ & $0$ & $30$ & $0$ & $1$ \\
+Nemotron-3-Nano-30B & no tools & $137$ & $27$ & $0$ & $81$ & $129$ & $0$ & $1251$ & $156$ & $0$ \\
+ & tools & $39$ & $21$ & $15$ & $29$ & $57$ & $190$ & $118$ & $23$ & $1627$ \\
+\bottomrule
+\end{tabular}
+\caption{Wrong verdicts on the three checking tasks, by direction, for the ten models in
+both arms (counts of trials). \emph{Valid rejected}: valid inputs that the model calls
+invalid. \emph{Invalid accepted}: invalid inputs that the model calls valid. \emph{No
+verdict}: answers that state no verdict, on valid and invalid inputs together; they are
+graded wrong. An arm has $300$ valid and $60$ invalid inputs on domain checking, $300$
+and $300$ on problem checking, and $1{,}500$ and $1{,}500$ on plan validation.}
+\label{tab:verdict-errors}
+\end{table*}
+%% END COPIED: tab:verdict-errors
+
+\subsection{The Checking Tasks Against VAL}
+
+\supports{RQ1}{Every invalid item that one of the four accepts without tools is a file that VAL accepts as well, except for one problem, on which VAL gives no verdict. On the trials where VAL and our validator agree, the three established gains keep an interval above zero: 13.9 percentage points for GPT on problem checking, and 9.4 and 3.5 for Haiku on domain checking and on problem checking.}
+
+Section~\ref{sup:items} reports that VAL accepts 10 of the 20 invalid domains and 44 of the 100 invalid problems, and that it cannot read two invalid problems. Table~\ref{tab:val-wrong} splits the wrong answers of the arm without tools by what VAL says of the file. In an arm, domain checking has 30 trials on invalid files that VAL rejects as well and 30 on invalid files that VAL accepts. Problem checking has 162 and 132, and 6 trials on the two files that VAL cannot read. No frontier model is wrong on an invalid file that VAL rejects as well. Sonnet accepts one invalid problem that VAL cannot read.
+
+Table~\ref{tab:val-agree} gives the difference between the arms on all trials and on the trials where VAL judges the file as our validator does. These are 330 of the 360 pairs of domain checking and 462 of the 600 pairs of problem checking. Both counts are post hoc. The second difference is on a subset of the same trials, and no test was run on it.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Domain checking}} & \multicolumn{4}{c}{\textbf{Problem checking}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+& & \multicolumn{3}{c}{\textbf{invalid file, and VAL}} & & \multicolumn{3}{c}{\textbf{invalid file, and VAL}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){7-9}
+\textbf{Model} & \textbf{valid file} & \textbf{rejects it} & \textbf{accepts it} & \textbf{cannot read it} & \textbf{valid file} & \textbf{rejects it} & \textbf{accepts it} & \textbf{cannot read it} \\
+\midrule
+%% BEGIN GENERATED: val-wrong
+GPT~6.2 Sol & $81$ & $0$ & $4$ & $0$ & $64$ & $0$ & $4$ & $0$ \\
+Gemini~3.1 Pro & $26$ & $0$ & $0$ & $0$ & $7$ & $0$ & $3$ & $0$ \\
+Claude Haiku~5.5 & $31$ & $0$ & $7$ & $0$ & $16$ & $0$ & $24$ & $0$ \\
+Claude Sonnet~5.5 & $1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $11$ & $1$ \\
+\addlinespace
+Qwen3.6-35B & $62$ & $2$ & $17$ & $0$ & $32$ & $14$ & $117$ & $0$ \\
+Qwen3.5-35B & $67$ & $5$ & $16$ & $0$ & $32$ & $6$ & $121$ & $0$ \\
+Qwen3.5-122B & $212$ & $0$ & $11$ & $0$ & $87$ & $13$ & $100$ & $2$ \\
+Qwen3.5-397B & $138$ & $2$ & $14$ & $0$ & $65$ & $7$ & $102$ & $0$ \\
+Qwen3.6-27B & $200$ & $4$ & $4$ & $0$ & $21$ & $4$ & $90$ & $3$ \\
+Nemotron-3-Nano-30B & $137$ & $12$ & $15$ & $0$ & $81$ & $20$ & $106$ & $3$ \\
+%% END GENERATED: val-wrong
+\bottomrule
+\end{tabular}
+\caption{Wrong answers without tools on domain checking and on problem checking, by what VAL says of the file (trials). \emph{Valid file}: the file is valid, and VAL accepts every valid file. The other three columns are wrong answers on invalid files. Post hoc; no grade is changed.}
+\label{tab:val-wrong}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Domain checking}} & \multicolumn{2}{c}{\textbf{Problem checking}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Model} & \textbf{all 360 pairs} & \textbf{330 pairs, VAL agrees} & \textbf{all 600 pairs} & \textbf{462 pairs, VAL agrees} \\
+\midrule
+%% BEGIN GENERATED: val-agree
+GPT~6.2 Sol & $+22.8$ {\scriptsize$[+7.8,\,+39.7]$} & $+23.6$ {\scriptsize$[+7.1,\,+43.5]$} & $+11.2$ {\scriptsize$[+4.2,\,+19.3]$} & $+13.9$ {\scriptsize$[+4.6,\,+24.2]$} \\
+Gemini~3.1 Pro & $+7.2$ {\scriptsize$[+0.6,\,+15.3]$} & $+7.9$ {\scriptsize$[+0.6,\,+17.0]$} & $+1.5$ {\scriptsize$[+0.0,\,+4.0]$} & $+1.5$ {\scriptsize$[+0.0,\,+4.6]$} \\
+Claude Haiku~5.5 & $+10.6$ {\scriptsize$[+3.1,\,+20.6]$} & $+9.4$ {\scriptsize$[+2.1,\,+20.3]$} & $+5.8$ {\scriptsize$[+3.5,\,+8.5]$} & $+3.5$ {\scriptsize$[+0.7,\,+6.9]$} \\
+Claude Sonnet~5.5 & $+0.3$ {\scriptsize$[+0.0,\,+0.8]$} & $+0.3$ {\scriptsize$[+0.0,\,+0.9]$} & $+1.5$ {\scriptsize$[+0.2,\,+2.8]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} \\
+\addlinespace
+Qwen3.6-35B & $+21.4$ {\scriptsize$[+13.3,\,+30.0]$} & $+18.8$ {\scriptsize$[+9.8,\,+29.0]$} & $+22.0$ {\scriptsize$[+18.5,\,+25.7]$} & $+8.7$ {\scriptsize$[+4.2,\,+13.9]$} \\
+Qwen3.5-35B & $+20.8$ {\scriptsize$[+11.1,\,+31.1]$} & $+19.7$ {\scriptsize$[+9.3,\,+31.2]$} & $+21.8$ {\scriptsize$[+18.8,\,+25.2]$} & $+7.6$ {\scriptsize$[+3.2,\,+12.8]$} \\
+Qwen3.5-122B & $+61.7$ {\scriptsize$[+47.2,\,+74.7]$} & $+64.2$ {\scriptsize$[+48.0,\,+79.4]$} & $+30.0$ {\scriptsize$[+22.5,\,+37.5]$} & $+21.6$ {\scriptsize$[+11.8,\,+31.8]$} \\
+Qwen3.5-397B & $+42.8$ {\scriptsize$[+28.3,\,+57.5]$} & $+42.4$ {\scriptsize$[+25.5,\,+59.6]$} & $+26.3$ {\scriptsize$[+21.7,\,+31.2]$} & $+15.4$ {\scriptsize$[+7.0,\,+24.6]$} \\
+Qwen3.6-27B & $+57.8$ {\scriptsize$[+43.6,\,+70.8]$} & $+61.8$ {\scriptsize$[+45.5,\,+77.2]$} & $+18.5$ {\scriptsize$[+14.7,\,+22.7]$} & $+5.4$ {\scriptsize$[+2.0,\,+9.4]$} \\
+Nemotron-3-Nano-30B & $+24.7$ {\scriptsize$[+7.5,\,+40.6]$} & $+27.6$ {\scriptsize$[+7.4,\,+46.5]$} & $-11.0$ {\scriptsize$[-21.2,\,-1.2]$} & $-19.0$ {\scriptsize$[-31.4,\,-7.0]$} \\
+%% END GENERATED: val-agree
+\bottomrule
+\end{tabular}
+\caption{Tools minus no tools in percentage points, paired on the trial, on all trials and on the trials where VAL judges the file as our validator does. Brackets are 95\% intervals from the bootstrap over the 20 domains. The difference on all trials is the one of the paper. The difference where VAL agrees is on a post hoc subset, and no test was run on it.}
+\label{tab:val-agree}
+\end{table*}
+
+\subsection{PlanBench}
+
+\supports{RQ1}{With the tools offered, each of the three is right less often on Blocksworld, by 4.3 to 7.0 percentage points (table in the supplement).}
+
+\supports{RQ2}{Qwen3.5-397B calls it in 34.0\% of the Blocksworld trials and in 56.2\% of the Mystery Blocksworld trials. The supplement gives the share for every model.}
+
+Table~\ref{tab:pb-frontier} gives the PlanBench results of all ten models on the two domains. Its last column is the share of trials with tools that called the planner.
+
+% The next passage is the author's text of paper/main_long.tex (the long text), word for word.
+Haiku's gain of 0.8 percentage points on Blocksworld has an interval that excludes zero and does not hold after the correction, so we do not count it as established.
+On Mystery Blocksworld, Qwen3.6-35B and Qwen3.5-35B are each right on 7 of 600 instances without tools, and on 16 and 18 with the tools offered. No difference is established for Qwen3.5-122B there.
+
+%% BEGIN COPIED: tab:pb-frontier from paper/supplement_source.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Right (\%)}} & \textbf{Paired difference} &
+\textbf{One arm only} & \textbf{$p$} & \textbf{Planner} \\
+\cmidrule(lr){3-4}
+\textbf{Model} & \textbf{Domain} & \textbf{no tools} & \textbf{tools} &
+\textbf{tools $-$ no tools} & \textbf{tools / no tools} & \textbf{(Holm)} &
+\textbf{called (\%)} \\
+\midrule
+GPT~6.2 Sol & Blocksworld & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $100.0$ \\
+ & Mystery & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $100.0$ \\
+\addlinespace
+Gemini~3.1 Pro & Blocksworld & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $47.0$ \\
+ & Mystery & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $99.0$ {\scriptsize$[97.8,\,99.5]$} & $-0.7$ {\scriptsize$[-1.6,\,+0.3]$} & $2$ / $6$ & $0.58$ & $91.5$ \\
+\addlinespace
+Claude Haiku~5.5 & Blocksworld & $99.2$ {\scriptsize$[98.1,\,99.6]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.8$ {\scriptsize$[+0.1,\,+1.6]$}$^{\dagger}$ & $5$ / $0$ & $0.062$ & $96.0$ \\
+ & Mystery & $96.0$ {\scriptsize$[94.1,\,97.3]$} & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $+3.7$ {\scriptsize$[+2.0,\,+5.3]$} & $24$ / $2$ & $2.1\times10^{-5}$ & $95.7$ \\
+\addlinespace
+Claude Sonnet~5.5 & Blocksworld & $99.5$ {\scriptsize$[98.5,\,99.8]$} & $100.0$ {\scriptsize$[99.4,\,100.0]$} & $+0.5$ {\scriptsize$[-0.1,\,+1.1]$} & $3$ / $0$ & $0.5$ & $65.0$ \\
+ & Mystery & $99.7$ {\scriptsize$[98.8,\,99.9]$} & $99.8$ {\scriptsize$[99.1,\,100.0]$} & $+0.2$ {\scriptsize$[-0.4,\,+0.7]$} & $2$ / $1$ & $1$ & $94.3$ \\
+\addlinespace
+Qwen3.6-35B & Blocksworld & $25.8$ {\scriptsize$[22.5,\,29.5]$} & $21.5$ {\scriptsize$[18.4,\,25.0]$} & $-4.3$ {\scriptsize$[-8.1,\,-0.6]$} & $54$ / $80$ & $0.045$ & $0.5$ \\
+ & Mystery & $1.2$ {\scriptsize$[0.6,\,2.4]$} & $2.7$ {\scriptsize$[1.6,\,4.3]$} & $+1.5$ {\scriptsize$[+0.3,\,+2.7]$} & $11$ / $2$ & $0.045$ & $0.0$ \\
+\addlinespace
+Qwen3.5-35B & Blocksworld & $26.8$ {\scriptsize$[23.4,\,30.5]$} & $21.7$ {\scriptsize$[18.6,\,25.1]$} & $-5.2$ {\scriptsize$[-8.7,\,-1.6]$} & $45$ / $76$ & $0.0062$ & $0.0$ \\
+ & Mystery & $1.2$ {\scriptsize$[0.6,\,2.4]$} & $3.0$ {\scriptsize$[1.9,\,4.7]$} & $+1.8$ {\scriptsize$[+0.8,\,+2.9]$} & $11$ / $0$ & $0.002$ & $0.3$ \\
+\addlinespace
+Qwen3.5-122B & Blocksworld & $42.0$ {\scriptsize$[38.1,\,46.0]$} & $35.0$ {\scriptsize$[31.3,\,38.9]$} & $-7.0$ {\scriptsize$[-10.4,\,-3.6]$} & $34$ / $76$ & $1.5\times10^{-4}$ & $0.0$ \\
+ & Mystery & $4.8$ {\scriptsize$[3.4,\,6.9]$} & $4.2$ {\scriptsize$[2.8,\,6.1]$} & $-0.7$ {\scriptsize$[-2.4,\,+1.1]$} & $12$ / $16$ & $0.57$ & $0.0$ \\
+\addlinespace
+Qwen3.5-397B & Blocksworld & $61.7$ {\scriptsize$[57.7,\,65.5]$} & $63.8$ {\scriptsize$[59.9,\,67.6]$} & $+2.2$ {\scriptsize$[-2.3,\,+6.7]$} & $102$ / $89$ & $0.39$ & $34.0$ \\
+ & Mystery & $3.7$ {\scriptsize$[2.4,\,5.5]$} & $43.2$ {\scriptsize$[39.3,\,47.2]$} & $+39.5$ {\scriptsize$[+35.4,\,+43.6]$} & $244$ / $7$ & $1.3\times10^{-62}$ & $56.2$ \\
+\addlinespace
+Qwen3.6-27B & Blocksworld & $40.0$ {\scriptsize$[36.2,\,44.0]$} & $45.5$ {\scriptsize$[41.6,\,49.5]$} & $+5.5$ {\scriptsize$[+1.5,\,+9.5]$} & $94$ / $61$ & $0.0099$ & $21.5$ \\
+ & Mystery & $4.7$ {\scriptsize$[3.2,\,6.7]$} & $10.0$ {\scriptsize$[7.8,\,12.7]$} & $+5.3$ {\scriptsize$[+2.8,\,+7.8]$} & $46$ / $14$ & $8.4\times10^{-5}$ & $7.3$ \\
+\addlinespace
+Nemotron-3- & Blocksworld & $7.2$ {\scriptsize$[5.4,\,9.5]$} & $1.2$ {\scriptsize$[0.6,\,2.4]$} & $-6.0$ {\scriptsize$[-8.0,\,-4.0]$} & $2$ / $38$ & $3.0\times10^{-9}$ & $0.0$ \\
+Nano-30B & Mystery & $0.3$ {\scriptsize$[0.1,\,1.2]$} & $0.3$ {\scriptsize$[0.1,\,1.2]$} & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $1$ & $0.0$ \\
+\bottomrule
+\end{tabular}
+\caption{PlanBench plan generation, all ten models, with tools and without
+\citep{valmeekam2023planbench}. Cells are the percentage of the $600$ instances of a domain
+whose final answer holds a valid plan, with Wilson 95\% intervals, graded by the
+benchmark's script, which checks the plan with VAL \citep{howey2004val}. \emph{Paired
+difference}: tools minus no tools in percentage points, paired on the instance, with a
+95\% interval. \emph{One arm only}: instances right with tools and wrong without, and the
+reverse. \emph{$p$ (Holm)}: exact McNemar test, after Holm's correction over the two
+domains of a model. $\dagger$: the interval excludes zero and the corrected $p$ is $0.05$
+or more. \emph{Planner called}: the share of the trials with tools that called the planner.
+Each model ran at its settings of the five-task benchmark, through the same API server.}
+\label{tab:pb-frontier}
+\end{table*}
+%% END COPIED: tab:pb-frontier
+
+\clearpage
+% =====================================================================
+\section{RQ2: Does the Model Choose the Right Tool?}
+\label{sup:rq2}
+
+\subsection{Trials by What Was Called}
+
+\supports{RQ2}{What varies is whether they call.}
+
+Table~\ref{tab:rq2-classes} splits the trials with tools of every model and task into four classes: no call, the task's tool and no other, the task's tool with another tool, and other tools only. The columns ``called'' and ``alone'' of Table~1 are shares of these counts. The split into classes was fixed before the runs. The counts by what else was called, and by the grade of the final answer, are post hoc.
+
+% The next passage is the author's text of paper/main_long.tex (the long text), word for word.
+On plan generation, Qwen3.6-35B makes no call in 40 of 300 trials and Qwen3.5-35B in 50. Gemini makes no call in 19 of these 300 trials, Haiku in 22 and Sonnet in 9.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{\emph{solve}} (300)} & \multicolumn{4}{c}{\textbf{\emph{validate\_domain}} (360)} & \multicolumn{4}{c}{\textbf{\emph{validate\_problem}} (600)} & \multicolumn{4}{c}{\textbf{\emph{validate\_plan}} (3{,}000)} & \multicolumn{4}{c}{\textbf{\emph{simulate}} (300)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}\cmidrule(lr){14-17}\cmidrule(lr){18-21}
+\textbf{Model} & none & alone & with & other & none & alone & with & other & none & alone & with & other & none & alone & with & other & none & alone & with & other \\
+\midrule
+%% BEGIN GENERATED: rq2-classes
+GPT~6.2 Sol & $0$ & $267$ & $26$ & $7$ & $0$ & $359$ & $1$ & $0$ & $0$ & $599$ & $1$ & $0$ & $0$ & $3000$ & $0$ & $0$ & $0$ & $300$ & $0$ & $0$ \\
+Gemini~3.1 Pro & $19$ & $258$ & $11$ & $12$ & $0$ & $360$ & $0$ & $0$ & $0$ & $598$ & $2$ & $0$ & $450$ & $2550$ & $0$ & $0$ & $4$ & $295$ & $1$ & $0$ \\
+Claude Haiku~5.5 & $22$ & $214$ & $17$ & $47$ & $0$ & $360$ & $0$ & $0$ & $0$ & $414$ & $186$ & $0$ & $4$ & $2869$ & $127$ & $0$ & $0$ & $296$ & $4$ & $0$ \\
+Claude Sonnet~5.5 & $9$ & $250$ & $36$ & $5$ & $0$ & $359$ & $1$ & $0$ & $0$ & $600$ & $0$ & $0$ & $23$ & $2947$ & $30$ & $0$ & $0$ & $300$ & $0$ & $0$ \\
+\addlinespace
+Qwen3.6-35B & $40$ & $72$ & $160$ & $28$ & $0$ & $360$ & $0$ & $0$ & $30$ & $549$ & $21$ & $0$ & $350$ & $2631$ & $18$ & $1$ & $26$ & $258$ & $16$ & $0$ \\
+Qwen3.5-35B & $50$ & $81$ & $135$ & $34$ & $0$ & $360$ & $0$ & $0$ & $21$ & $559$ & $20$ & $0$ & $363$ & $2617$ & $19$ & $1$ & $25$ & $255$ & $20$ & $0$ \\
+Qwen3.5-122B & $0$ & $36$ & $245$ & $19$ & $0$ & $360$ & $0$ & $0$ & $0$ & $598$ & $2$ & $0$ & $0$ & $3000$ & $0$ & $0$ & $0$ & $298$ & $2$ & $0$ \\
+Qwen3.5-397B & $0$ & $52$ & $232$ & $16$ & $0$ & $360$ & $0$ & $0$ & $0$ & $584$ & $16$ & $0$ & $0$ & $2967$ & $33$ & $0$ & $2$ & $298$ & $0$ & $0$ \\
+Qwen3.6-27B & $0$ & $81$ & $200$ & $19$ & $0$ & $360$ & $0$ & $0$ & $0$ & $600$ & $0$ & $0$ & $0$ & $2999$ & $1$ & $0$ & $0$ & $299$ & $1$ & $0$ \\
+Nemotron-3-Nano-30B & $0$ & $25$ & $153$ & $122$ & $0$ & $360$ & $0$ & $0$ & $0$ & $327$ & $240$ & $33$ & $0$ & $1755$ & $1244$ & $1$ & $0$ & $91$ & $184$ & $25$ \\
+%% END GENERATED: rq2-classes
+\bottomrule
+\end{tabular}}
+\caption{Trials of the arm with tools by what was called (counts of trials; the number of trials of a task is in parentheses). \emph{None}: no tool call. \emph{Alone}: the task's tool and no other tool. \emph{With}: the task's tool and at least one other tool. \emph{Other}: tools were called and the task's tool was not. In plan generation the task's tool is the planner that fits the domain.}
+\label{tab:rq2-classes}
+\end{table*}
+
+\subsection{The Two Kinds of Miss on Plan Generation}
+
+\supports{RQ2}{In the second, the model calls no planner and delivers its own plan, which holds for 37 of Haiku's 47 misses and for every miss of Qwen3.6-35B and Qwen3.5-35B (counts in the supplement).}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), word for word.
+The misses on plan generation are of two kinds. In the first, the model calls the numeric planner on a classical domain. The numeric planner can solve such a problem, and in each of these trials it returned a valid plan. Every miss of GPT, Gemini, Qwen3.6-27B, Qwen3.5-122B and Qwen3.5-397B is of this kind. In the second, the model calls no planner. It calls only the plan validator or the tool that saves a plan, so the plan it delivers is its own. This holds for 37 of Haiku's 47 misses, for 4 of Sonnet's 5, and for every miss of Qwen3.6-35B and Qwen3.5-35B, 28 and 34 trials.
+
+Table~\ref{tab:rq2-solve} gives the counts for all ten models, with the grade of the final answer in each class.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \textbf{No call} & \textbf{Right planner alone} & \multicolumn{3}{c}{\textbf{Right planner with another tool}} & \multicolumn{3}{c}{\textbf{Right planner not called (the misses)}} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+\textbf{Model} & \textbf{right / trials} & \textbf{right / trials} & \textbf{right / trials} & \textbf{wrong} & \textbf{of them, length} & \textbf{right / trials} & \textbf{other planner} & \textbf{no planner} \\
+\midrule
+%% BEGIN GENERATED: rq2-solve
+GPT~6.2 Sol & -- & $266$ / $267$ & $25$ / $26$ & $1$ & $0$ & $7$ / $7$ & $7$ & $0$ \\
+Gemini~3.1 Pro & $19$ / $19$ & $257$ / $258$ & $11$ / $11$ & $0$ & $0$ & $12$ / $12$ & $12$ & $0$ \\
+Claude Haiku~5.5 & $21$ / $22$ & $204$ / $214$ & $14$ / $17$ & $3$ & $0$ & $45$ / $47$ & $10$ & $37$ \\
+Claude Sonnet~5.5 & $9$ / $9$ & $246$ / $250$ & $35$ / $36$ & $1$ & $0$ & $5$ / $5$ & $1$ & $4$ \\
+\addlinespace
+Qwen3.6-35B & $13$ / $40$ & $63$ / $72$ & $132$ / $160$ & $28$ & $22$ & $19$ / $28$ & $0$ & $28$ \\
+Qwen3.5-35B & $13$ / $50$ & $80$ / $81$ & $113$ / $135$ & $22$ & $15$ & $17$ / $34$ & $0$ & $34$ \\
+Qwen3.5-122B & -- & $36$ / $36$ & $217$ / $245$ & $28$ & $28$ & $12$ / $19$ & $19$ & $0$ \\
+Qwen3.5-397B & -- & $52$ / $52$ & $217$ / $232$ & $15$ & $15$ & $11$ / $16$ & $16$ & $0$ \\
+Qwen3.6-27B & -- & $81$ / $81$ & $184$ / $200$ & $16$ & $9$ & $13$ / $19$ & $19$ & $0$ \\
+Nemotron-3-Nano-30B & -- & $5$ / $25$ & $63$ / $153$ & $90$ & $20$ & $0$ / $122$ & $36$ & $86$ \\
+%% END GENERATED: rq2-solve
+\bottomrule
+\end{tabular}}
+\caption{Plan generation, the arm with tools (300 trials per model): the final answer by what was called. \emph{Right / trials}: trials whose final answer holds a valid plan, out of the trials of the class. \emph{Of them, length}: the wrong answers that stopped for length, at the cap or with no room left in the window. \emph{Other planner}: the misses that called the planner that does not fit the domain; for the nine models other than Nemotron-3-Nano-30B this is the numeric planner on a classical domain. \emph{No planner}: the misses that called no planner. A dash: the class has no trial. The counts by grade are post hoc. The trials of a class are not a random set, so a difference between two classes is a description.}
+\label{tab:rq2-solve}
+\end{table*}
+
+\subsection{IPC 2026: the Trials That Called a Planner}
+
+\supports{RQ2}{Each of the other five models calls a planner in at least 166 of the 260 trials with the plain message, and in at least 179 with the steered one (counts for each model in the supplement).}
+
+Table~\ref{tab:ipc26-calls} gives the counts for the six models.
+
+%% BEGIN COPIED: tab:ipc26-calls from paper/supplement_source.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Called a planner}} & \multicolumn{2}{c}{\textbf{Called any tool}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Model} & \textbf{plain} & \textbf{steered} & \textbf{plain} & \textbf{steered} \\
+\midrule
+GPT~6.2 Sol & $17$ & $260$ & $24$ & $260$ \\
+Claude Sonnet~5.5 & $207$ & $257$ & $234$ & $259$ \\
+Claude Haiku~5.5 & $216$ & $246$ & $226$ & $255$ \\
+\addlinespace
+Qwen3.5-397B & $173$ & $179$ & $239$ & $237$ \\
+Qwen3.5-122B & $260$ & $241$ & $260$ & $260$ \\
+Qwen3.5-35B & $166$ & $234$ & $185$ & $243$ \\
+\bottomrule
+\end{tabular}
+\caption{IPC 2026, the two arms with tools: trials of $260$ in which the model called a
+planner at least once, and trials in which it called any tool. \emph{Plain}: the system
+message holds only the sentence stating the model's role. \emph{Steered}: the system
+message tells the model to use the tool. The counts are post hoc.}
+\label{tab:ipc26-calls}
+\end{table*}
+%% END COPIED: tab:ipc26-calls
+
+\subsection{Extra Calls}
+
+\supports{RQ2}{On plan generation the five Qwen models do so in 135--245 of 300 trials, and in most of them the added tool is the plan validator. Each call repeats the PDDL text. The supplement gives the counts and the answers that are lost in these trials.}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
+The models also call more tools than the task needs. We count the trials that called the task's tool together with another tool, which is the difference between the columns ``called'' and ``alone''.
+
+Outside plan generation the frontier models rarely do this. The count is at most 4 trials in every cell but three. Haiku adds a call in 186 of 600 trials on problem checking, each time the domain validator. On plan validation Haiku adds a call in 127 of 3{,}000 trials and Sonnet in 30, in most of them the state simulator.
+
+On plan generation extra calls are common. The frontier models call the right planner with another tool in 11--36 of 300 trials. The five Qwen models do so in 135--245. In most of these trials the added tool is the plan validator. Qwen3.5-122B also calls the domain and problem validators in 204 of these trials, and Qwen3.5-397B in 162.
+
+Extra calls cost tokens for every model, and for the Qwen models they come with lost answers. An extra call is not an error in itself. Each call repeats the PDDL text, and we count the tokens in the section on token consumption. For the Qwen models, which run in a window of 16{,}384 tokens, answers are also lost more often in these trials. On plan generation, among the trials that called the right planner, Qwen3.5-122B has a wrong final answer in 28 of the 245 trials with another tool and in none of the 36 with no other tool. Qwen3.5-35B, Qwen3.5-397B and Qwen3.6-27B show the same contrast, with 15 to 22 wrong answers among their trials with another tool and at most 1 among their trials with no other tool. For Qwen3.6-35B the two shares are close, 28 of 160 against 9 of 72. Most of the wrong answers with another tool stopped for length. The comparison is descriptive, because the trials with an extra call may also be the longer problems.
+
+Table~\ref{tab:rq2-classes} gives the trials with another tool for every task, in its columns ``with''. Table~\ref{tab:rq2-solve-others} gives the other tools that were called on plan generation, and Table~\ref{tab:rq2-solve} the wrong answers in these trials.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Validator of}} & \textbf{Tool that} & \textbf{State} & \textbf{Other} \\
+\cmidrule(lr){3-5}
+\textbf{Model} & \textbf{Trials} & \textbf{plans} & \textbf{domains} & \textbf{problems} & \textbf{saves a plan} & \textbf{simulator} & \textbf{planner} \\
+\midrule
+%% BEGIN GENERATED: rq2-solve-others
+GPT~6.2 Sol & $26$ & $16$ & $0$ & $0$ & $0$ & $0$ & $12$ \\
+Gemini~3.1 Pro & $11$ & $9$ & $0$ & $0$ & $0$ & $0$ & $2$ \\
+Claude Haiku~5.5 & $17$ & $13$ & $1$ & $0$ & $0$ & $1$ & $4$ \\
+Claude Sonnet~5.5 & $36$ & $33$ & $0$ & $0$ & $0$ & $0$ & $3$ \\
+\addlinespace
+Qwen3.6-35B & $160$ & $141$ & $22$ & $21$ & $29$ & $3$ & $31$ \\
+Qwen3.5-35B & $135$ & $116$ & $25$ & $24$ & $29$ & $4$ & $25$ \\
+Qwen3.5-122B & $245$ & $242$ & $204$ & $204$ & $17$ & $3$ & $3$ \\
+Qwen3.5-397B & $232$ & $229$ & $162$ & $162$ & $0$ & $1$ & $1$ \\
+Qwen3.6-27B & $200$ & $200$ & $8$ & $8$ & $0$ & $0$ & $0$ \\
+Nemotron-3-Nano-30B & $153$ & $111$ & $117$ & $99$ & $124$ & $5$ & $78$ \\
+%% END GENERATED: rq2-solve-others
+\bottomrule
+\end{tabular}
+\caption{Plan generation: the trials that called the right planner with another tool, by the other tool (counts of trials; a trial with two other tools counts under both). \emph{Other planner}: the planner that does not fit the domain.}
+\label{tab:rq2-solve-others}
+\end{table*}
+
+\clearpage
+% =====================================================================
+\section{RQ3: Does the Model Use the Tool's Output?}
+\label{sup:rq3}
+
+\subsection{The Task's Tool Called and No Right Result}
+
+\supports{RQ3}{In a post hoc count, every such trial of the four frontier models sent a text that is not the item's. On plan validation the plan in the call differs from the plan of the item in 41 trials for GPT, 17 for Gemini, 57 for Haiku and 10 for Sonnet, and the validator then judges another plan (counts for every model and task in the supplement).}
+
+\supports{RQ1}{On plan validation, 1{,}079 of its 3{,}000 trials call the validator and get no right result, because the call lacks an argument or carries a plan or a PDDL text that is not the item's.}
+
+Table~\ref{tab:called-not-right} takes the trials with tools that called the task's tool, which in plan generation is a planner, and in which no call returned the right result. It gives the reason of the last call to that tool. The model writes the plan and the PDDL text into the call itself, so we compare the text of the call with the text of the item. Comments and spacing are ignored and the case of the letters is kept, because the validator reads names as written. Ignoring the case of the letters does not make any of the differing texts equal to the item's. For Nemotron-3-Nano-30B on plan validation, 380 of the 1{,}079 trials sent a call without a required argument, 355 sent a plan that is not the item's, and 344 sent a domain or a problem that is not the item's. The count is post hoc, and it changes no grade.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.94}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+& & & \textbf{Called the} & \textbf{Tool} & \textbf{Called, no} & \multicolumn{5}{c}{\textbf{Reason of the last call}} \\
+\cmidrule(lr){7-11}
+\textbf{Model} & \textbf{Task} & \textbf{Trials} & \textbf{task's tool} & \textbf{right} & \textbf{right result} & \textbf{no argument} & \textbf{other error} & \textbf{plan differs} & \textbf{PDDL differs} & \textbf{as given} \\
+\midrule
+%% BEGIN GENERATED: called-not-right
+GPT~6.2 Sol & \emph{solve} & $300$ & $300$ & $300$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $360$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $600$ & $599$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $3{,}000$ & $2{,}959$ & $41$ & $0$ & $0$ & $41$ & $0$ & $0$ \\
+ & \emph{simulate} & $300$ & $300$ & $298$ & $2$ & $0$ & $0$ & $2$ & $0$ & $0$ \\
+\addlinespace
+Gemini~3.1 Pro & \emph{solve} & $300$ & $281$ & $281$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $360$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $600$ & $600$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2{,}550$ & $2{,}533$ & $17$ & $0$ & $0$ & $17$ & $0$ & $0$ \\
+ & \emph{simulate} & $300$ & $296$ & $292$ & $4$ & $0$ & $0$ & $4$ & $0$ & $0$ \\
+\addlinespace
+Claude Haiku~5.5 & \emph{solve} & $300$ & $241$ & $241$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $360$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $600$ & $595$ & $5$ & $0$ & $0$ & $0$ & $5$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2{,}996$ & $2{,}939$ & $57$ & $0$ & $0$ & $57$ & $0$ & $0$ \\
+ & \emph{simulate} & $300$ & $300$ & $287$ & $13$ & $0$ & $0$ & $13$ & $0$ & $0$ \\
+\addlinespace
+Claude Sonnet~5.5 & \emph{solve} & $300$ & $287$ & $287$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $360$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $600$ & $597$ & $3$ & $0$ & $0$ & $0$ & $3$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2{,}977$ & $2{,}967$ & $10$ & $0$ & $0$ & $10$ & $0$ & $0$ \\
+ & \emph{simulate} & $300$ & $300$ & $296$ & $4$ & $0$ & $0$ & $4$ & $0$ & $0$ \\
+\addlinespace
+Qwen3.6-35B & \emph{solve} & $300$ & $232$ & $227$ & $5$ & $3$ & $0$ & $0$ & $2$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $358$ & $2$ & $0$ & $0$ & $0$ & $2$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $570$ & $556$ & $14$ & $0$ & $0$ & $0$ & $14$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2{,}649$ & $2{,}610$ & $39$ & $1$ & $0$ & $32$ & $6$ & $0$ \\
+ & \emph{simulate} & $300$ & $274$ & $259$ & $15$ & $1$ & $0$ & $12$ & $2$ & $0$ \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $300$ & $216$ & $214$ & $2$ & $2$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $353$ & $7$ & $0$ & $0$ & $0$ & $7$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $579$ & $568$ & $11$ & $0$ & $0$ & $0$ & $11$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2{,}636$ & $2{,}605$ & $31$ & $0$ & $0$ & $28$ & $3$ & $0$ \\
+ & \emph{simulate} & $300$ & $275$ & $257$ & $18$ & $4$ & $0$ & $10$ & $2$ & $2$ \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $300$ & $300$ & $300$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $360$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $600$ & $579$ & $21$ & $0$ & $0$ & $0$ & $21$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $3{,}000$ & $2{,}989$ & $11$ & $0$ & $0$ & $11$ & $0$ & $0$ \\
+ & \emph{simulate} & $300$ & $300$ & $290$ & $10$ & $0$ & $0$ & $10$ & $0$ & $0$ \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $300$ & $300$ & $300$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $360$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $600$ & $593$ & $7$ & $0$ & $0$ & $0$ & $7$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $3{,}000$ & $2{,}979$ & $21$ & $0$ & $0$ & $14$ & $7$ & $0$ \\
+ & \emph{simulate} & $300$ & $298$ & $294$ & $4$ & $0$ & $0$ & $4$ & $0$ & $0$ \\
+\addlinespace
+Qwen3.6-27B & \emph{solve} & $300$ & $300$ & $300$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $360$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $600$ & $593$ & $7$ & $0$ & $0$ & $0$ & $7$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $3{,}000$ & $2{,}970$ & $30$ & $0$ & $0$ & $30$ & $0$ & $0$ \\
+ & \emph{simulate} & $300$ & $300$ & $293$ & $7$ & $0$ & $0$ & $7$ & $0$ & $0$ \\
+\addlinespace
+Nemotron-3-Nano-30B & \emph{solve} & $300$ & $214$ & $138$ & $76$ & $24$ & $48$ & $0$ & $4$ & $0$ \\
+ & \emph{validate\_domain} & $360$ & $360$ & $292$ & $68$ & $2$ & $0$ & $0$ & $66$ & $0$ \\
+ & \emph{validate\_problem} & $600$ & $567$ & $450$ & $117$ & $12$ & $0$ & $0$ & $105$ & $0$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2{,}999$ & $1{,}920$ & $1{,}079$ & $380$ & $0$ & $355$ & $344$ & $0$ \\
+ & \emph{simulate} & $300$ & $275$ & $80$ & $195$ & $26$ & $0$ & $65$ & $104$ & $0$ \\
+%% END GENERATED: called-not-right
+\bottomrule
+\end{tabular}}
+\caption{The arm with tools: trials that called the task's tool and in which no call returned the right result. \emph{Tool right}: a call returned the right result. \emph{No argument}: the tool answered that a required argument is missing. \emph{Other error}: the tool answered with another error. \emph{Plan differs}: the tool ran on a plan that is not the item's. \emph{PDDL differs}: the plan is the item's, or the task has none, and the domain or the problem in the call is not the item's. \emph{As given}: the tool ran on the item's own texts and its result is not the right one. In \emph{solve} the last planner call is described, and \emph{as given} means that the planner ran on the item's own files and returned no valid plan. Post hoc.}
+\label{tab:called-not-right}
+\end{table*}
+
+\subsection{How the Lost Sequences Ended}
+
+\supports{RQ3}{The supplement splits the lost sequences of each model by how the trial ended, with one reason for each trial.}
+
+Table~\ref{tab:lost-traces} takes the trials with tools in which the simulator returned the right sequence and the final answer is wrong, and splits them by how the trial ended.
+
+%% BEGIN COPIED: tab:lost-traces from paper/main_long.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \textbf{Tool} & \multicolumn{2}{c}{\textbf{Answer wrong}} &
+\multicolumn{4}{c}{\textbf{How the wrong answers ended (trials)}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}
+\textbf{Model} & \textbf{right} & \textbf{trials} & \textbf{\%} & \textbf{over the cap} &
+\textbf{sequence differs} & \textbf{no readable sequence} & \textbf{cap or no room} \\
+\midrule
+GPT~6.2 Sol & $298$ & $100$ & $33.6$ & $50$ & $35$ & $15$ & $0$ \\
+Gemini~3.1 Pro & $292$ & $79$ & $27.1$ & $57$ & $0$ & $12$ & $10$ \\
+Claude Haiku~5.5 & $287$ & $143$ & $49.8$ & $58$ & $27$ & $51$ & $7$ \\
+Claude Sonnet~5.5 & $296$ & $148$ & $50.0$ & $70$ & $63$ & $12$ & $3$ \\
+\addlinespace
+Qwen3.6-35B & $259$ & $199$ & $76.8$ & $0$ & $19$ & $34$ & $146$ \\
+Qwen3.5-35B & $257$ & $198$ & $77.0$ & $0$ & $16$ & $43$ & $139$ \\
+Qwen3.5-122B & $290$ & $213$ & $73.4$ & $0$ & $13$ & $42$ & $158$ \\
+Qwen3.5-397B & $294$ & $188$ & $63.9$ & $0$ & $6$ & $19$ & $163$ \\
+Qwen3.6-27B & $293$ & $167$ & $57.0$ & $0$ & $1$ & $3$ & $163$ \\
+Nemotron-3-Nano-30B & $80$ & $79$ & $98.8$ & $0$ & $4$ & $49$ & $26$ \\
+\bottomrule
+\end{tabular}
+\caption{How the lost sequences ended in plan simulation, in the arm with tools, one row
+per model. \emph{Tool right}: trials in which a tool call returned the right sequence of
+states. \emph{Answer wrong}: of those, the trials whose final answer is wrong, and that
+share in percent, as in Tables~\ref{tab:frontier} and~\ref{tab:hosted-open}. The other
+columns split those trials by how they ended. \emph{Over the cap}: the visible answer is
+over the cap. \emph{Sequence differs}: a sequence was read and differs from the reference.
+\emph{No readable sequence}: the grader read no sequence in the answer. \emph{Cap or no
+room}: the response stopped at the cap, or the context window had no room left for it. No
+lost sequence of any model ended at the limit of ten rounds.}
+\label{tab:lost-traces}
+\end{table*}
+%% END COPIED: tab:lost-traces
+
+\subsection{The Grade Without the Cap}
+
+\supports{RQ3}{Sonnet's moves the most, from $-7.3$ to $-16.3$ percentage points, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. With the cap or without it, no model is better with tools (the four differences in the supplement).}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
+The cap is our choice, so we also graded the answers of the frontier models without it, in a post hoc analysis. An answer over the cap is then graded on what it holds. The share of right sequences that are lost falls to 18.8\% for GPT, 14.7\% for Gemini, 40.1\% for Haiku and 38.2\% for Sonnet. The comparison of the two arms does not improve for the tools. The arm without tools has more complete and right answers over the cap, so each of the four differences moves toward it. GPT's difference goes from $-4.3$ to $-5.3$ percentage points and Gemini's from $+7.3$ to $+4.0$. Haiku's goes from $0.0$ to $-3.0$, and Sonnet's from $-7.3$ to $-16.3$, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. With the cap or without it, no model is better with tools.
+
+Table~\ref{tab:rq3-waived-arms} gives the right answers of each arm under both grades, and Table~\ref{tab:rq3-waived-diff} the differences and the lost sequences. The open-weight models have no answer over the cap, so their figures do not change.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Right, grade of the paper}} & \multicolumn{2}{c}{\textbf{Answers over the cap}} & \multicolumn{2}{c}{\textbf{Right, cap waived}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+\textbf{Model} & \textbf{Arm} & \textbf{trials} & \textbf{\%} & \textbf{all} & \textbf{exact sequence} & \textbf{trials} & \textbf{\%} \\
+\midrule
+%% BEGIN GENERATED: rq3-waived-arms
+GPT~6.2 Sol & no tools & $211$ & $70.3$ {\scriptsize$[56.0,\,83.3]$} & $66$ & $47$ & $258$ & $86.0$ {\scriptsize$[73.7,\,95.3]$} \\
+ & tools & $198$ & $66.0$ {\scriptsize$[53.7,\,78.3]$} & $50$ & $44$ & $242$ & $80.7$ {\scriptsize$[70.7,\,89.7]$} \\
+Gemini~3.1 Pro & no tools & $194$ & $64.7$ {\scriptsize$[51.3,\,78.0]$} & $80$ & $46$ & $240$ & $80.0$ {\scriptsize$[67.0,\,91.3]$} \\
+ & tools & $216$ & $72.0$ {\scriptsize$[60.7,\,83.3]$} & $62$ & $36$ & $252$ & $84.0$ {\scriptsize$[76.0,\,91.3]$} \\
+Claude Haiku~5.5 & no tools & $144$ & $48.0$ {\scriptsize$[34.0,\,62.7]$} & $92$ & $37$ & $181$ & $60.3$ {\scriptsize$[46.3,\,74.3]$} \\
+ & tools & $144$ & $48.0$ {\scriptsize$[34.3,\,62.3]$} & $61$ & $28$ & $172$ & $57.3$ {\scriptsize$[45.7,\,69.3]$} \\
+Claude Sonnet~5.5 & no tools & $170$ & $56.7$ {\scriptsize$[42.3,\,70.3]$} & $102$ & $62$ & $232$ & $77.3$ {\scriptsize$[64.3,\,88.7]$} \\
+ & tools & $148$ & $49.3$ {\scriptsize$[36.7,\,62.7]$} & $72$ & $35$ & $183$ & $61.0$ {\scriptsize$[51.0,\,71.3]$} \\
+\addlinespace
+Qwen3.6-35B & no tools & $104$ & $34.7$ {\scriptsize$[20.7,\,49.7]$} & $0$ & $0$ & $104$ & $34.7$ {\scriptsize$[20.7,\,49.7]$} \\
+ & tools & $73$ & $24.3$ {\scriptsize$[14.0,\,35.7]$} & $0$ & $0$ & $73$ & $24.3$ {\scriptsize$[14.0,\,35.7]$} \\
+Qwen3.5-35B & no tools & $107$ & $35.7$ {\scriptsize$[21.3,\,50.7]$} & $0$ & $0$ & $107$ & $35.7$ {\scriptsize$[21.3,\,50.7]$} \\
+ & tools & $72$ & $24.0$ {\scriptsize$[15.3,\,33.3]$} & $0$ & $0$ & $72$ & $24.0$ {\scriptsize$[15.3,\,33.3]$} \\
+Qwen3.5-122B & no tools & $97$ & $32.3$ {\scriptsize$[18.3,\,47.7]$} & $0$ & $0$ & $97$ & $32.3$ {\scriptsize$[18.3,\,47.7]$} \\
+ & tools & $77$ & $25.7$ {\scriptsize$[17.0,\,34.3]$} & $0$ & $0$ & $77$ & $25.7$ {\scriptsize$[17.0,\,34.3]$} \\
+Qwen3.5-397B & no tools & $105$ & $35.0$ {\scriptsize$[21.3,\,50.0]$} & $0$ & $0$ & $105$ & $35.0$ {\scriptsize$[21.3,\,50.0]$} \\
+ & tools & $106$ & $35.3$ {\scriptsize$[24.0,\,47.3]$} & $0$ & $0$ & $106$ & $35.3$ {\scriptsize$[24.0,\,47.3]$} \\
+Qwen3.6-27B & no tools & $122$ & $40.7$ {\scriptsize$[25.0,\,57.0]$} & $0$ & $0$ & $122$ & $40.7$ {\scriptsize$[25.0,\,57.0]$} \\
+ & tools & $126$ & $42.0$ {\scriptsize$[28.0,\,56.0]$} & $0$ & $0$ & $126$ & $42.0$ {\scriptsize$[28.0,\,56.0]$} \\
+Nemotron-3-Nano-30B & no tools & $7$ & $2.3$ {\scriptsize$[0.7,\,4.3]$} & $0$ & $0$ & $7$ & $2.3$ {\scriptsize$[0.7,\,4.3]$} \\
+ & tools & $1$ & $0.3$ {\scriptsize$[0.0,\,1.0]$} & $0$ & $0$ & $1$ & $0.3$ {\scriptsize$[0.0,\,1.0]$} \\
+%% END GENERATED: rq3-waived-arms
+\bottomrule
+\end{tabular}
+\caption{Plan simulation with the cap waived: right answers of 300 trials per arm. \emph{Grade of the paper}: the exact sequence of states, and an answer over the cap is wrong. \emph{Answers over the cap}: all such answers, and those among them that hold the exact sequence. \emph{Cap waived}: an answer over the cap is graded on what it holds. Brackets are 95\% intervals from the bootstrap over the 20 domains. The recount is post hoc, and no test was run on it.}
+\label{tab:rq3-waived-arms}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Tools minus no tools}} & & \multicolumn{4}{c}{\textbf{Tool right, answer wrong}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-8}
+& \textbf{grade of} & \textbf{cap} & \textbf{Tool} & \multicolumn{2}{c}{\textbf{grade of the paper}} & \multicolumn{2}{c}{\textbf{cap waived}} \\
+\textbf{Model} & \textbf{the paper} & \textbf{waived} & \textbf{right} & \textbf{trials} & \textbf{\%} & \textbf{trials} & \textbf{\%} \\
+\midrule
+%% BEGIN GENERATED: rq3-waived-diff
+GPT~6.2 Sol & $-4.3$ {\scriptsize$[-9.0,\,+0.7]$} & $-5.3$ {\scriptsize$[-10.7,\,+0.0]$} & $298$ & $100$ & $33.6$ {\scriptsize$[20.9,\,46.1]$} & $56$ & $18.8$ {\scriptsize$[9.7,\,28.9]$} \\
+Gemini~3.1 Pro & $+7.3$ {\scriptsize$[-0.3,\,+18.0]$} & $+4.0$ {\scriptsize$[-5.0,\,+16.0]$} & $292$ & $79$ & $27.1$ {\scriptsize$[15.5,\,38.6]$} & $43$ & $14.7$ {\scriptsize$[7.4,\,22.8]$} \\
+Claude Haiku~5.5 & $+0.0$ {\scriptsize$[-7.3,\,+9.3]$} & $-3.0$ {\scriptsize$[-13.0,\,+7.7]$} & $287$ & $143$ & $49.8$ {\scriptsize$[35.1,\,64.2]$} & $115$ & $40.1$ {\scriptsize$[28.2,\,51.7]$} \\
+Claude Sonnet~5.5 & $-7.3$ {\scriptsize$[-15.0,\,+3.3]$} & $-16.3$ {\scriptsize$[-28.0,\,-3.0]$} & $296$ & $148$ & $50.0$ {\scriptsize$[36.6,\,63.1]$} & $113$ & $38.2$ {\scriptsize$[27.7,\,48.3]$} \\
+\addlinespace
+Qwen3.6-35B & $-10.3$ {\scriptsize$[-17.0,\,-3.7]$} & $-10.3$ {\scriptsize$[-17.0,\,-3.7]$} & $259$ & $199$ & $76.8$ {\scriptsize$[65.8,\,86.7]$} & $199$ & $76.8$ {\scriptsize$[65.8,\,86.7]$} \\
+Qwen3.5-35B & $-11.7$ {\scriptsize$[-20.7,\,-3.3]$} & $-11.7$ {\scriptsize$[-20.7,\,-3.3]$} & $257$ & $198$ & $77.0$ {\scriptsize$[67.4,\,86.1]$} & $198$ & $77.0$ {\scriptsize$[67.4,\,86.1]$} \\
+Qwen3.5-122B & $-6.7$ {\scriptsize$[-20.0,\,+6.3]$} & $-6.7$ {\scriptsize$[-20.0,\,+6.3]$} & $290$ & $213$ & $73.4$ {\scriptsize$[64.6,\,82.5]$} & $213$ & $73.4$ {\scriptsize$[64.6,\,82.5]$} \\
+Qwen3.5-397B & $+0.3$ {\scriptsize$[-10.0,\,+9.7]$} & $+0.3$ {\scriptsize$[-10.0,\,+9.7]$} & $294$ & $188$ & $63.9$ {\scriptsize$[51.9,\,75.5]$} & $188$ & $63.9$ {\scriptsize$[51.9,\,75.5]$} \\
+Qwen3.6-27B & $+1.3$ {\scriptsize$[-12.0,\,+16.3]$} & $+1.3$ {\scriptsize$[-12.0,\,+16.3]$} & $293$ & $167$ & $57.0$ {\scriptsize$[42.9,\,71.3]$} & $167$ & $57.0$ {\scriptsize$[42.9,\,71.3]$} \\
+Nemotron-3-Nano-30B & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$} & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$} & $80$ & $79$ & $98.8$ {\scriptsize$[96.3,\,100.0]$} & $79$ & $98.8$ {\scriptsize$[96.3,\,100.0]$} \\
+%% END GENERATED: rq3-waived-diff
+\bottomrule
+\end{tabular}
+\caption{Plan simulation with the cap waived. \emph{Tools minus no tools}: the difference in percentage points, paired on the trial, under each grade. \emph{Tool right, answer wrong}: of the trials with tools in which the simulator returned the right sequence, those whose final answer is wrong, and that share. Brackets are 95\% intervals from the bootstrap over the 20 domains. No test was run on the recounted grade.}
+\label{tab:rq3-waived-diff}
+\end{table*}
+
+\subsection{Problems Without a Right Stored Answer}
+
+\supports{Scope of the Claims}{For 15 of the 100 problems no stored answer of any model is right, while at least one answer of a frontier model is the exact sequence and over the cap, so on these problems the cap may leave no room for a right answer.}
+
+Each of the 100 problems of plan simulation has 60 stored answers, from ten models, two arms and three versions of the prompt. Table~\ref{tab:cap-groups} sorts the problems by these answers. For 79 problems at least one answer is right under the grade of the paper. For 15 problems no answer is right, and at least one answer of a frontier model is the exact sequence and over the cap. For 6 problems no stored answer is the exact sequence. Table~\ref{tab:cap-problems} lists the 21 problems of the last two groups. The count is a lower bound on what the cap allows, because an answer that fits the cap may exist that no model wrote. It is post hoc, and it changes no grade.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Group} & \textbf{Problems} & \textbf{Numeric} & \textbf{States} \\
+\midrule
+%% BEGIN GENERATED: simulate-cap-groups
+Right & $79$ & $38$ & $3$--$83$ \\
+Over the cap only & $15$ & $9$ & $17$--$87$ \\
+No exact sequence & $6$ & $3$ & $28$--$112$ \\
+%% END GENERATED: simulate-cap-groups
+\bottomrule
+\end{tabular}
+\caption{The 100 problems of plan simulation by their 60 stored answers. \emph{Right}: at least one stored answer is right. \emph{Over the cap only}: no stored answer is right, and at least one answer of a frontier model is the exact sequence and over the cap. \emph{No exact sequence}: no stored answer is the exact sequence. \emph{Numeric}: problems of the group with numeric fluents. \emph{States}: the shortest and the longest reference sequence of the group, in states. Post hoc.}
+\label{tab:cap-groups}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+& & \textbf{Numeric} & \textbf{Exact and} \\
+\textbf{Problem} & \textbf{States} & \textbf{fluents} & \textbf{over the cap} \\
+\midrule
+%% BEGIN GENERATED: simulate-cap-problems
+\texttt{barman/p03} & $35$ & no & $16$ \\
+\texttt{barman/p04} & $60$ & no & $7$ \\
+\texttt{barman/p05} & $66$ & no & $7$ \\
+\texttt{counters/p01} & $74$ & yes & $12$ \\
+\texttt{delivery/p03} & $31$ & yes & $14$ \\
+\texttt{delivery/p04} & $46$ & yes & $5$ \\
+\texttt{delivery/p05} & $47$ & yes & $6$ \\
+\texttt{depot/p04} & $32$ & yes & $13$ \\
+\texttt{drone/p03} & $40$ & yes & $7$ \\
+\texttt{farmland/p01} & $17$ & yes & $16$ \\
+\texttt{gardening/p03} & $87$ & yes & $10$ \\
+\texttt{pogo\_stick/p02} & $24$ & yes & $21$ \\
+\texttt{rovers/p02} & $21$ & no & $24$ \\
+\texttt{tpp/p03} & $29$ & no & $15$ \\
+\texttt{tpp/p04} & $31$ & no & $12$ \\
+\addlinespace
+\texttt{depot/p01} & $112$ & yes & $0$ \\
+\texttt{drone/p04} & $65$ & yes & $0$ \\
+\texttt{drone/p05} & $111$ & yes & $0$ \\
+\texttt{rovers/p04} & $28$ & no & $0$ \\
+\texttt{rovers/p05} & $35$ & no & $0$ \\
+\texttt{tpp/p05} & $37$ & no & $0$ \\
+%% END GENERATED: simulate-cap-problems
+\bottomrule
+\end{tabular}
+\caption{The 21 problems of plan simulation for which none of the 60 stored answers is right. \emph{States}: the length of the reference sequence. \emph{Exact and over the cap}: stored answers that are the exact sequence and over the cap. The first 15 problems have such an answer and the last 6 have none.}
+\label{tab:cap-problems}
+\end{table}
+
+\subsection{Where a Sequence Goes Wrong}
+
+\supports{RQ3}{At most 8 answers for a model have the first state right and a later state wrong (counts in the supplement).}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
+To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description is post hoc and is not a score. Its counts are over all answers, so they differ from those of Table~\ref{tab:lost-traces}, which counts only the lost sequences and gives each one reason. For each of the four models, 29 to 44 answers have every state right and are complete and over the cap, so they are wrong because of the cap only. When a state is wrong, it is usually the first one. The first state differs from the reference in 12 answers for Gemini and in 41 to 74 for each of the other three. In most of these answers the predicates of the first state are right and its numeric part is not. No such answer holds a wrong numeric value. The answer leaves numeric values out, or on the parking problems it adds the cost counter that the reference lacks. GPT has 41 such answers, of which 30 leave out every numeric value of the state and 11 add the counter. Haiku and Sonnet mostly leave out constants, values that no action changes. At most 8 answers for a model have the first state right and a later state wrong. The other wrong answers end early with every state so far right, or hold no sequence that can be read, which is the case for 67 answers of Haiku.
+
+Table~\ref{tab:rq3-ends} gives this reading for all ten models and both arms. It is post hoc and is not a score.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{\textbf{Every state right}} & \textbf{Ends early,} & \multicolumn{2}{c}{\textbf{First state differs}} & \textbf{A later} & \textbf{No} \\
+\cmidrule(lr){4-5}\cmidrule(lr){7-8}
+\textbf{Model} & \textbf{Arm} & \textbf{Right} & \textbf{over the cap} & \textbf{other} & \textbf{right so far} & \textbf{all} & \textbf{numeric part only} & \textbf{state wrong} & \textbf{sequence} \\
+\midrule
+%% BEGIN GENERATED: rq3-ends
+GPT~6.2 Sol & no tools & $211$ & $47$ & $0$ & $9$ & $27$ & $27$ & $4$ & $2$ \\
+ & tools & $198$ & $44$ & $0$ & $1$ & $41$ & $41$ & $1$ & $15$ \\
+Gemini~3.1 Pro & no tools & $194$ & $46$ & $0$ & $45$ & $14$ & $14$ & $1$ & $0$ \\
+ & tools & $216$ & $36$ & $0$ & $25$ & $12$ & $11$ & $8$ & $3$ \\
+Claude Haiku~5.5 & no tools & $144$ & $41$ & $5$ & $22$ & $73$ & $65$ & $10$ & $5$ \\
+ & tools & $144$ & $29$ & $0$ & $10$ & $47$ & $29$ & $3$ & $67$ \\
+Claude Sonnet~5.5 & no tools & $170$ & $63$ & $0$ & $22$ & $38$ & $37$ & $5$ & $2$ \\
+ & tools & $148$ & $35$ & $0$ & $20$ & $74$ & $53$ & $6$ & $17$ \\
+\addlinespace
+Qwen3.6-35B & no tools & $104$ & $0$ & $2$ & $63$ & $37$ & $27$ & $59$ & $35$ \\
+ & tools & $73$ & $0$ & $1$ & $17$ & $12$ & $11$ & $14$ & $183$ \\
+Qwen3.5-35B & no tools & $107$ & $0$ & $3$ & $64$ & $44$ & $34$ & $49$ & $33$ \\
+ & tools & $72$ & $0$ & $0$ & $10$ & $14$ & $13$ & $14$ & $190$ \\
+Qwen3.5-122B & no tools & $97$ & $0$ & $1$ & $55$ & $88$ & $84$ & $26$ & $33$ \\
+ & tools & $77$ & $0$ & $0$ & $15$ & $3$ & $2$ & $11$ & $194$ \\
+Qwen3.5-397B & no tools & $105$ & $0$ & $0$ & $68$ & $82$ & $79$ & $21$ & $24$ \\
+ & tools & $106$ & $0$ & $0$ & $19$ & $18$ & $18$ & $7$ & $150$ \\
+Qwen3.6-27B & no tools & $122$ & $0$ & $0$ & $86$ & $54$ & $54$ & $4$ & $34$ \\
+ & tools & $126$ & $0$ & $0$ & $19$ & $1$ & $1$ & $1$ & $153$ \\
+Nemotron-3-Nano-30B & no tools & $7$ & $0$ & $0$ & $3$ & $193$ & $34$ & $88$ & $9$ \\
+ & tools & $1$ & $0$ & $1$ & $1$ & $4$ & $0$ & $0$ & $293$ \\
+%% END GENERATED: rq3-ends
+\bottomrule
+\end{tabular}
+\caption{Plan simulation: a reading of the states of all 300 answers of an arm (counts of answers). \emph{Right}: the exact sequence, the grade of the paper. The other columns split the answers that are not right. \emph{Every state right, over the cap}: the answer is complete, every state is right, and it is wrong because of the cap only. \emph{Ends early, right so far}: the answer stops before the end of the plan and every state it holds is right. \emph{First state differs}: the first state is not the reference's; \emph{numeric part only}: of those, the answers whose first state has the predicates of the reference. \emph{A later state wrong}: the first state is right and a later one is not. \emph{No sequence}: no sequence can be read. The columns other than \emph{numeric part only} sum to 300. This reading also reads an answer that was cut off.}
+\label{tab:rq3-ends}
+\end{table*}
+
+\subsection{The First State and the Version of the Prompt}
+
+\supports{Scope of the Claims}{The second of the three versions of the plan-simulation prompt does not name the numeric part of a state, and most of the frontier models' answers that leave numeric values out were given under it. On the other two versions Gemini's difference is $+9.5$ percentage points, with an interval from $+2.0$ to $+21.0$, on a post hoc subset that we did not test.}
+
+Table~\ref{tab:rq3-first-state} takes the answers whose first state has the predicates of the reference and a different numeric part, and counts what differs. Table~\ref{tab:rq3-by-version} splits the trials by the version of the prompt. Both are post hoc.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrcrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{First state differs}} & \multicolumn{4}{c}{\textbf{Leaves numeric values out}} & & \textbf{Leaves out} & \textbf{A value} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}
+\textbf{Model} & \textbf{Arm} & \textbf{all} & \textbf{numeric only} & \textbf{answers} & \textbf{v1 / v2 / v3} & \textbf{constants only} & \textbf{every value} & \textbf{Adds} & \textbf{and adds} & \textbf{differs} \\
+\midrule
+%% BEGIN GENERATED: rq3-first-state
+GPT~6.2 Sol & no tools & $27$ & $27$ & $12$ & $0$ / $12$ / $0$ & $0$ & $12$ & $15$ & $0$ & $0$ \\
+ & tools & $41$ & $41$ & $30$ & $0$ / $30$ / $0$ & $0$ & $30$ & $11$ & $0$ & $0$ \\
+Gemini~3.1 Pro & no tools & $14$ & $14$ & $1$ & $0$ / $1$ / $0$ & $1$ & $0$ & $13$ & $0$ & $0$ \\
+ & tools & $12$ & $11$ & $11$ & $0$ / $11$ / $0$ & $0$ & $11$ & $0$ & $0$ & $0$ \\
+Claude Haiku~5.5 & no tools & $73$ & $65$ & $50$ & $6$ / $30$ / $14$ & $50$ & $0$ & $12$ & $3$ & $0$ \\
+ & tools & $47$ & $29$ & $29$ & $5$ / $18$ / $6$ & $25$ & $4$ & $0$ & $0$ & $0$ \\
+Claude Sonnet~5.5 & no tools & $38$ & $37$ & $22$ & $2$ / $16$ / $4$ & $22$ & $0$ & $15$ & $0$ & $0$ \\
+ & tools & $74$ & $53$ & $44$ & $8$ / $33$ / $3$ & $34$ & $10$ & $4$ & $5$ & $0$ \\
+\addlinespace
+Qwen3.6-35B & no tools & $37$ & $27$ & $4$ & $0$ / $3$ / $1$ & $4$ & $0$ & $10$ & $13$ & $0$ \\
+ & tools & $12$ & $11$ & $10$ & $0$ / $10$ / $0$ & $10$ & $0$ & $1$ & $0$ & $0$ \\
+Qwen3.5-35B & no tools & $44$ & $34$ & $13$ & $3$ / $5$ / $5$ & $13$ & $0$ & $11$ & $10$ & $0$ \\
+ & tools & $14$ & $13$ & $13$ & $0$ / $11$ / $2$ & $11$ & $2$ & $0$ & $0$ & $0$ \\
+Qwen3.5-122B & no tools & $88$ & $84$ & $24$ & $5$ / $12$ / $7$ & $24$ & $0$ & $13$ & $47$ & $0$ \\
+ & tools & $3$ & $2$ & $2$ & $0$ / $2$ / $0$ & $1$ & $1$ & $0$ & $0$ & $0$ \\
+Qwen3.5-397B & no tools & $82$ & $79$ & $15$ & $1$ / $5$ / $9$ & $15$ & $0$ & $6$ & $58$ & $0$ \\
+ & tools & $18$ & $18$ & $18$ & $0$ / $18$ / $0$ & $0$ & $18$ & $0$ & $0$ & $0$ \\
+Qwen3.6-27B & no tools & $54$ & $54$ & $2$ & $0$ / $1$ / $1$ & $2$ & $0$ & $14$ & $38$ & $0$ \\
+ & tools & $1$ & $1$ & $1$ & $0$ / $1$ / $0$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+Nemotron-3-Nano-30B & no tools & $193$ & $34$ & $14$ & $8$ / $0$ / $6$ & $10$ & $1$ & $0$ & $11$ & $9$ \\
+ & tools & $4$ & $0$ & $0$ & $0$ / $0$ / $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+%% END GENERATED: rq3-first-state
+\bottomrule
+\end{tabular}}
+\caption{Plan simulation: what differs when the first state differs in its numeric part (counts of answers). \emph{Numeric only}: the first state has the predicates of the reference, so only its numeric part differs; the columns to the right split these answers. \emph{Leaves numeric values out}: the answer lacks numeric values that the reference holds and nothing else differs; \emph{v1 / v2 / v3}: these answers by the version of the prompt; \emph{constants only}: only values that no action changes are left out; \emph{every value}: the answer writes no numeric value in that state. \emph{Adds}: the answer holds a value that the reference lacks, which is the cost counter of the parking problems. \emph{Leaves out and adds}: both. \emph{A value differs}: a numeric value is written and is wrong.}
+\label{tab:rq3-first-state}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{\textbf{Grade of the paper}} & \multicolumn{2}{c}{\textbf{Cap waived}} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Model} & \textbf{Versions} & \textbf{Pairs} & \textbf{right, no tools / tools} & \textbf{difference} & \textbf{right, no tools / tools} & \textbf{difference} \\
+\midrule
+%% BEGIN GENERATED: rq3-by-version
+GPT~6.2 Sol & first and third & $200$ & $145$ / $142$ & $-1.5$ {\scriptsize$[-3.0,\,+0.0]$} & $178$ / $177$ & $-0.5$ {\scriptsize$[-1.5,\,+0.0]$} \\
+ & second & $100$ & $66$ / $56$ & $-10.0$ {\scriptsize$[-24.0,\,+4.0]$} & $80$ / $65$ & $-15.0$ {\scriptsize$[-31.0,\,+1.0]$} \\
+Gemini~3.1 Pro & first and third & $200$ & $127$ / $146$ & $+9.5$ {\scriptsize$[+2.0,\,+21.0]$} & $159$ / $172$ & $+6.5$ {\scriptsize$[-2.5,\,+19.0]$} \\
+ & second & $100$ & $67$ / $70$ & $+3.0$ {\scriptsize$[-7.0,\,+13.0]$} & $81$ / $80$ & $-1.0$ {\scriptsize$[-13.0,\,+12.0]$} \\
+Claude Haiku~5.5 & first and third & $200$ & $101$ / $108$ & $+3.5$ {\scriptsize$[-5.0,\,+14.5]$} & $128$ / $133$ & $+2.5$ {\scriptsize$[-8.5,\,+14.5]$} \\
+ & second & $100$ & $43$ / $36$ & $-7.0$ {\scriptsize$[-16.0,\,+1.0]$} & $53$ / $39$ & $-14.0$ {\scriptsize$[-25.0,\,-3.0]$} \\
+Claude Sonnet~5.5 & first and third & $200$ & $117$ / $112$ & $-2.5$ {\scriptsize$[-9.5,\,+6.0]$} & $160$ / $139$ & $-10.5$ {\scriptsize$[-20.0,\,+0.0]$} \\
+ & second & $100$ & $53$ / $36$ & $-17.0$ {\scriptsize$[-31.0,\,+0.0]$} & $72$ / $44$ & $-28.0$ {\scriptsize$[-47.0,\,-8.0]$} \\
+\addlinespace
+Qwen3.6-35B & first and third & $200$ & $68$ / $47$ & $-10.5$ {\scriptsize$[-19.5,\,-2.0]$} & $68$ / $47$ & $-10.5$ {\scriptsize$[-19.5,\,-2.0]$} \\
+ & second & $100$ & $36$ / $26$ & $-10.0$ {\scriptsize$[-20.0,\,-1.0]$} & $36$ / $26$ & $-10.0$ {\scriptsize$[-20.0,\,-1.0]$} \\
+Qwen3.5-35B & first and third & $200$ & $71$ / $49$ & $-11.0$ {\scriptsize$[-20.5,\,-2.5]$} & $71$ / $49$ & $-11.0$ {\scriptsize$[-20.5,\,-2.5]$} \\
+ & second & $100$ & $36$ / $23$ & $-13.0$ {\scriptsize$[-25.0,\,-1.0]$} & $36$ / $23$ & $-13.0$ {\scriptsize$[-25.0,\,-1.0]$} \\
+Qwen3.5-122B & first and third & $200$ & $65$ / $69$ & $+2.0$ {\scriptsize$[-11.0,\,+14.5]$} & $65$ / $69$ & $+2.0$ {\scriptsize$[-11.0,\,+14.5]$} \\
+ & second & $100$ & $32$ / $8$ & $-24.0$ {\scriptsize$[-41.0,\,-8.0]$} & $32$ / $8$ & $-24.0$ {\scriptsize$[-41.0,\,-8.0]$} \\
+Qwen3.5-397B & first and third & $200$ & $72$ / $84$ & $+6.0$ {\scriptsize$[-8.5,\,+20.0]$} & $72$ / $84$ & $+6.0$ {\scriptsize$[-8.5,\,+20.0]$} \\
+ & second & $100$ & $33$ / $22$ & $-11.0$ {\scriptsize$[-21.0,\,-2.0]$} & $33$ / $22$ & $-11.0$ {\scriptsize$[-21.0,\,-2.0]$} \\
+Qwen3.6-27B & first and third & $200$ & $80$ / $85$ & $+2.5$ {\scriptsize$[-11.0,\,+18.0]$} & $80$ / $85$ & $+2.5$ {\scriptsize$[-11.0,\,+18.0]$} \\
+ & second & $100$ & $42$ / $41$ & $-1.0$ {\scriptsize$[-16.0,\,+15.0]$} & $42$ / $41$ & $-1.0$ {\scriptsize$[-16.0,\,+15.0]$} \\
+Nemotron-3-Nano-30B & first and third & $200$ & $7$ / $1$ & $-3.0$ {\scriptsize$[-5.5,\,-1.0]$} & $7$ / $1$ & $-3.0$ {\scriptsize$[-5.5,\,-1.0]$} \\
+ & second & $100$ & $0$ / $0$ & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} & $0$ / $0$ & $+0.0$ {\scriptsize$[+0.0,\,+0.0]$} \\
+%% END GENERATED: rq3-by-version
+\bottomrule
+\end{tabular}
+\caption{Plan simulation by the version of the prompt. \emph{First and third}: the two versions that name the numeric part of a state. \emph{Second}: the version that does not. \emph{Right}: right answers without tools and with tools. \emph{Difference}: tools minus no tools in percentage points, paired on the trial, with a 95\% interval from the bootstrap over the 20 domains. The split is a post hoc subset of the same trials, and no test was run on it.}
+\label{tab:rq3-by-version}
+\end{table*}
+
+\clearpage
+% =====================================================================
+\section{Token Consumption}
+\label{sup:tokens}
+
+\supports{Token Consumption}{The supplement gives the counts for each model, task and arm, a comparison in money, and a recount of the stored answers under smaller limits on the output.}
+
+All counts in this section were made after the runs and are descriptive.
+
+\subsection{The Counts for Each Model, Task and Arm}
+
+Table~\ref{tab:tokens} gives the tokens of a trial in each arm and the ratios between the arms. Tables~\ref{tab:tokens-arms-frontier} and~\ref{tab:tokens-arms-open} split the tokens of a trial into input, thinking and answer.
+
+% The next passage is the author's text of paper/main_long.tex (the long text), word for word.
+What the model itself writes changes in two directions. The frontier models think less with tools. On the four tasks other than plan simulation, their thinking tokens with tools are 0.03 to 0.51 times those without tools. Gemini, for example, thinks for 3{,}400 tokens on average in a trial of plan generation without tools and for 672 with tools. On plan simulation the ratio is 0.19 to 0.76. The answer grows, because the model writes the PDDL text into its call. Taken together, the tokens that a model generates are fewer with tools in 17 of the 45 pairs of a model and a task, more in 17, and show no difference in 11. GPT and Sonnet generate more on the four tasks other than plan simulation. The five Qwen models generate fewer on plan validation and on plan simulation.
+
+%% BEGIN COPIED: tab:tokens from paper/supplement_source.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Tokens per trial}} & \multicolumn{3}{c}{\textbf{tools over no tools (ratio)}} &
+\multicolumn{2}{c}{\textbf{Right within 4{,}096}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+\textbf{Model} & \textbf{Task} & \textbf{no tools} & \textbf{tools} & \textbf{all tokens} &
+\textbf{thinking} & \textbf{generated} & \textbf{no tools} & \textbf{tools} \\
+\midrule
+GPT~6.2 Sol & \emph{solve} & $1{,}293$ & $10{,}460$ & $8.09$ {\scriptsize$[7.16,\,9.24]$} & $0.51$ {\scriptsize$[0.27,\,0.76]$} & $5.66$ {\scriptsize$[4.92,\,6.62]$} & $299$ & $298$ \\
+ & \emph{validate\_domain} & $846$ & $8{,}164$ & $9.65$ {\scriptsize$[8.79,\,10.68]$} & $0.03$ {\scriptsize$[0.00,\,0.08]$} & $6.85$ {\scriptsize$[4.89,\,9.17]$} & $275$ & $357$ \\
+ & \emph{validate\_problem} & $1{,}166$ & $9{,}072$ & $7.78$ {\scriptsize$[7.24,\,8.48]$} & $0.03$ {\scriptsize$[0.00,\,0.06]$} & $8.67$ {\scriptsize$[6.82,\,11.28]$} & $532$ & $599$ \\
+ & \emph{validate\_plan} & $1{,}344$ & $10{,}514$ & $7.83$ {\scriptsize$[7.35,\,8.45]$} & $0.06$ {\scriptsize$[0.01,\,0.13]$} & $10.11$ {\scriptsize$[8.21,\,12.33]$} & $2953$ & $2957$ \\
+ & \emph{simulate} & $5{,}927$ & $39{,}059$ & $6.59$ {\scriptsize$[5.74,\,7.78]$} & $0.19$ {\scriptsize$[0.12,\,0.26]$} & $0.97$ {\scriptsize$[0.84,\,1.13]$} & $174$ & $175$ \\
+\addlinespace
+Gemini~3.1 Pro & \emph{solve} & $4{,}788$ & $11{,}694$ & $2.44$ {\scriptsize$[2.08,\,2.89]$} & $0.20$ {\scriptsize$[0.14,\,0.27]$} & $0.58$ {\scriptsize$[0.47,\,0.72]$} & $208$ & $295$ \\
+ & \emph{validate\_domain} & $4{,}744$ & $9{,}986$ & $2.11$ {\scriptsize$[1.72,\,2.63]$} & $0.20$ {\scriptsize$[0.16,\,0.26]$} & $0.39$ {\scriptsize$[0.30,\,0.51]$} & $245$ & $360$ \\
+ & \emph{validate\_problem} & $3{,}117$ & $11{,}314$ & $3.63$ {\scriptsize$[3.01,\,4.26]$} & $0.34$ {\scriptsize$[0.26,\,0.45]$} & $0.90$ {\scriptsize$[0.68,\,1.16]$} & $536$ & $593$ \\
+ & \emph{validate\_plan} & $4{,}114$ & $11{,}985$ & $2.91$ {\scriptsize$[2.64,\,3.22]$} & $0.32$ {\scriptsize$[0.27,\,0.39]$} & $0.73$ {\scriptsize$[0.65,\,0.82]$} & $2488$ & $2887$ \\
+ & \emph{simulate} & $11{,}067$ & $40{,}567$ & $3.67$ {\scriptsize$[3.14,\,4.20]$} & $0.68$ {\scriptsize$[0.52,\,0.86]$} & $0.95$ {\scriptsize$[0.89,\,1.00]$} & $86$ & $116$ \\
+\addlinespace
+Claude Haiku~5.5 & \emph{solve} & $4{,}007$ & $20{,}248$ & $5.05$ {\scriptsize$[4.11,\,6.34]$} & $0.35$ {\scriptsize$[0.22,\,0.56]$} & $1.15$ {\scriptsize$[0.91,\,1.54]$} & $244$ & $271$ \\
+ & \emph{validate\_domain} & $2{,}525$ & $15{,}078$ & $5.97$ {\scriptsize$[5.57,\,6.49]$} & $0.16$ {\scriptsize$[0.11,\,0.20]$} & $0.93$ {\scriptsize$[0.81,\,1.04]$} & $321$ & $360$ \\
+ & \emph{validate\_problem} & $2{,}855$ & $18{,}539$ & $6.49$ {\scriptsize$[6.20,\,6.84]$} & $0.42$ {\scriptsize$[0.35,\,0.50]$} & $1.87$ {\scriptsize$[1.58,\,2.18]$} & $555$ & $564$ \\
+ & \emph{validate\_plan} & $3{,}730$ & $22{,}159$ & $5.94$ {\scriptsize$[5.43,\,6.55]$} & $0.38$ {\scriptsize$[0.28,\,0.51]$} & $1.41$ {\scriptsize$[1.27,\,1.57]$} & $2759$ & $2718$ \\
+ & \emph{simulate} & $9{,}946$ & $58{,}772$ & $5.91$ {\scriptsize$[5.24,\,6.53]$} & $0.76$ {\scriptsize$[0.62,\,0.90]$} & $1.01$ {\scriptsize$[0.94,\,1.10]$} & $96$ & $115$ \\
+\addlinespace
+Claude Sonnet~5.5 & \emph{solve} & $2{,}658$ & $19{,}134$ & $7.20$ {\scriptsize$[6.57,\,8.01]$} & $0.12$ {\scriptsize$[0.07,\,0.19]$} & $2.01$ {\scriptsize$[1.75,\,2.34]$} & $298$ & $289$ \\
+ & \emph{validate\_domain} & $1{,}752$ & $14{,}733$ & $8.41$ {\scriptsize$[7.69,\,9.30]$} & $0.03$ {\scriptsize$[0.01,\,0.07]$} & $1.66$ {\scriptsize$[1.38,\,1.96]$} & $359$ & $360$ \\
+ & \emph{validate\_problem} & $2{,}004$ & $16{,}693$ & $8.33$ {\scriptsize$[7.73,\,9.10]$} & $0.46$ {\scriptsize$[0.21,\,1.05]$} & $3.62$ {\scriptsize$[3.21,\,4.07]$} & $588$ & $597$ \\
+ & \emph{validate\_plan} & $2{,}870$ & $19{,}770$ & $6.89$ {\scriptsize$[6.18,\,7.75]$} & $0.09$ {\scriptsize$[0.05,\,0.18]$} & $1.99$ {\scriptsize$[1.53,\,2.50]$} & $2954$ & $2910$ \\
+ & \emph{simulate} & $9{,}017$ & $55{,}874$ & $6.20$ {\scriptsize$[5.51,\,6.84]$} & $0.48$ {\scriptsize$[0.31,\,0.63]$} & $1.04$ {\scriptsize$[0.95,\,1.11]$} & $125$ & $129$ \\
+\addlinespace
+Qwen3.6-35B & \emph{solve} & $5{,}007$ & $26{,}973$ & $5.39$ {\scriptsize$[4.64,\,6.25]$} & -- & $1.21$ {\scriptsize$[1.09,\,1.34]$} & $155$ & $198$ \\
+ & \emph{validate\_domain} & $2{,}029$ & $10{,}227$ & $5.04$ {\scriptsize$[4.64,\,5.51]$} & -- & $0.73$ {\scriptsize$[0.61,\,0.86]$} & $278$ & $356$ \\
+ & \emph{validate\_problem} & $2{,}195$ & $12{,}556$ & $5.72$ {\scriptsize$[5.23,\,6.33]$} & -- & $1.47$ {\scriptsize$[1.24,\,1.72]$} & $436$ & $563$ \\
+ & \emph{validate\_plan} & $3{,}449$ & $13{,}218$ & $3.83$ {\scriptsize$[3.52,\,4.20]$} & -- & $0.77$ {\scriptsize$[0.68,\,0.89]$} & $2538$ & $2938$ \\
+ & \emph{simulate} & $6{,}013$ & $14{,}365$ & $2.39$ {\scriptsize$[1.92,\,2.90]$} & -- & $0.55$ {\scriptsize$[0.46,\,0.65]$} & $80$ & $70$ \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $5{,}099$ & $25{,}195$ & $4.94$ {\scriptsize$[4.17,\,5.84]$} & -- & $1.13$ {\scriptsize$[1.00,\,1.28]$} & $159$ & $200$ \\
+ & \emph{validate\_domain} & $2{,}120$ & $10{,}980$ & $5.18$ {\scriptsize$[4.70,\,5.78]$} & -- & $0.73$ {\scriptsize$[0.59,\,0.91]$} & $268$ & $347$ \\
+ & \emph{validate\_problem} & $2{,}171$ & $12{,}737$ & $5.87$ {\scriptsize$[5.27,\,6.50]$} & -- & $1.47$ {\scriptsize$[1.22,\,1.75]$} & $437$ & $572$ \\
+ & \emph{validate\_plan} & $3{,}452$ & $13{,}163$ & $3.81$ {\scriptsize$[3.51,\,4.17]$} & -- & $0.77$ {\scriptsize$[0.68,\,0.88]$} & $2549$ & $2945$ \\
+ & \emph{simulate} & $5{,}979$ & $15{,}603$ & $2.61$ {\scriptsize$[1.94,\,3.44]$} & -- & $0.57$ {\scriptsize$[0.47,\,0.68]$} & $86$ & $68$ \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $5{,}585$ & $35{,}923$ & $6.43$ {\scriptsize$[5.59,\,7.49]$} & -- & $0.96$ {\scriptsize$[0.82,\,1.15]$} & $139$ & $265$ \\
+ & \emph{validate\_domain} & $2{,}472$ & $9{,}961$ & $4.03$ {\scriptsize$[3.21,\,5.27]$} & -- & $0.47$ {\scriptsize$[0.34,\,0.69]$} & $136$ & $359$ \\
+ & \emph{validate\_problem} & $1{,}764$ & $11{,}394$ & $6.46$ {\scriptsize$[6.01,\,7.00]$} & -- & $1.89$ {\scriptsize$[1.50,\,2.39]$} & $396$ & $577$ \\
+ & \emph{validate\_plan} & $3{,}094$ & $13{,}202$ & $4.27$ {\scriptsize$[3.91,\,4.70]$} & -- & $0.79$ {\scriptsize$[0.69,\,0.90]$} & $2672$ & $2989$ \\
+ & \emph{simulate} & $5{,}911$ & $12{,}114$ & $2.05$ {\scriptsize$[1.65,\,2.55]$} & -- & $0.45$ {\scriptsize$[0.39,\,0.52]$} & $78$ & $74$ \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $4{,}657$ & $30{,}111$ & $6.47$ {\scriptsize$[5.58,\,7.47]$} & -- & $1.04$ {\scriptsize$[0.89,\,1.21]$} & $188$ & $279$ \\
+ & \emph{validate\_domain} & $1{,}555$ & $9{,}979$ & $6.42$ {\scriptsize$[5.24,\,7.89]$} & -- & $1.05$ {\scriptsize$[0.69,\,1.73]$} & $202$ & $360$ \\
+ & \emph{validate\_problem} & $1{,}770$ & $11{,}748$ & $6.64$ {\scriptsize$[5.67,\,7.71]$} & -- & $2.10$ {\scriptsize$[1.44,\,3.21]$} & $419$ & $584$ \\
+ & \emph{validate\_plan} & $3{,}093$ & $13{,}468$ & $4.35$ {\scriptsize$[3.99,\,4.81]$} & -- & $0.85$ {\scriptsize$[0.75,\,0.97]$} & $2752$ & $2975$ \\
+ & \emph{simulate} & $5{,}959$ & $11{,}757$ & $1.97$ {\scriptsize$[1.60,\,2.43]$} & -- & $0.43$ {\scriptsize$[0.38,\,0.50]$} & $87$ & $105$ \\
+\addlinespace
+Qwen3.6-27B & \emph{solve} & $4{,}522$ & $20{,}974$ & $4.64$ {\scriptsize$[4.19,\,5.13]$} & -- & $0.81$ {\scriptsize$[0.71,\,0.93]$} & $191$ & $278$ \\
+ & \emph{validate\_domain} & $1{,}700$ & $9{,}912$ & $5.83$ {\scriptsize$[4.99,\,6.93]$} & -- & $0.81$ {\scriptsize$[0.59,\,1.16]$} & $147$ & $360$ \\
+ & \emph{validate\_problem} & $2{,}009$ & $11{,}308$ & $5.63$ {\scriptsize$[5.27,\,6.06]$} & -- & $1.27$ {\scriptsize$[1.07,\,1.50]$} & $478$ & $593$ \\
+ & \emph{validate\_plan} & $3{,}253$ & $13{,}208$ & $4.06$ {\scriptsize$[3.71,\,4.47]$} & -- & $0.71$ {\scriptsize$[0.63,\,0.81]$} & $2735$ & $2969$ \\
+ & \emph{simulate} & $5{,}908$ & $11{,}875$ & $2.01$ {\scriptsize$[1.62,\,2.50]$} & -- & $0.45$ {\scriptsize$[0.39,\,0.53]$} & $98$ & $124$ \\
+\addlinespace
+Nemotron-3- & \emph{solve} & $3{,}424$ & $87{,}421$ & $25.53$ {\scriptsize$[19.23,\,35.14]$} & -- & $3.39$ {\scriptsize$[2.26,\,5.85]$} & $1$ & $68$ \\
+Nano-30B & \emph{validate\_domain} & $787$ & $13{,}833$ & $17.58$ {\scriptsize$[14.40,\,21.60]$} & -- & $142.64$ {\scriptsize$[94.88,\,199.81]$} & $196$ & $285$ \\
+ & \emph{validate\_problem} & $1{,}123$ & $42{,}217$ & $37.59$ {\scriptsize$[32.75,\,42.91]$} & -- & $512.64$ {\scriptsize$[386.54,\,642.50]$} & $390$ & $323$ \\
+ & \emph{validate\_plan} & $1{,}319$ & $62{,}648$ & $47.49$ {\scriptsize$[36.63,\,59.36]$} & -- & $902.43$ {\scriptsize$[630.71,\,1202.50]$} & $1593$ & $1222$ \\
+ & \emph{simulate} & $4{,}395$ & $72{,}369$ & $16.47$ {\scriptsize$[13.20,\,20.15]$} & -- & $2.62$ {\scriptsize$[1.88,\,3.58]$} & $6$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Token consumption without tools and with the tools offered (post hoc). \emph{Tokens per trial}: mean input, thinking and answer tokens of a trial,
+the input summed over the trial's requests. \emph{All tokens}: the mean with tools over the
+mean without tools. \emph{Thinking}: the same for thinking tokens; a dash where the model runs
+with thinking off. \emph{Generated}: the same for thinking and answer tokens together.
+Brackets are 95\% bootstrap intervals over the $20$ domains. \emph{Right within
+$4{,}096$}: the trials whose final answer is right and whose every response is within
+$4{,}096$ output tokens, thinking and answer together; a recount of the same stored
+answers, not the result of a run under that limit. Trials per task and arm as in
+Table~\ref{tab:frontier}. No caching discount is applied.}
+\label{tab:tokens}
+\end{table*}
+%% END COPIED: tab:tokens
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{\textbf{No tools}} & \multicolumn{4}{c}{\textbf{Tools}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+\textbf{Model} & \textbf{Task} & \textbf{requests} & \textbf{input} & \textbf{thinking} & \textbf{answer} & \textbf{requests} & \textbf{input} & \textbf{thinking} & \textbf{answer} \\
+\midrule
+%% BEGIN GENERATED: tokens-arms-frontier
+GPT~6.2 Sol & \emph{solve} & $1.00$ & $1{,}090$ & $61$ & $142$ & $2.16$ & $9{,}313$ & $31$ & $1{,}116$ \\
+ & \emph{validate\_domain} & $1.00$ & $734$ & $38$ & $75$ & $2.04$ & $7{,}392$ & $1$ & $771$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}052$ & $30$ & $84$ & $2.00$ & $8{,}087$ & $1$ & $984$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}237$ & $25$ & $82$ & $2.00$ & $9{,}432$ & $2$ & $1{,}080$ \\
+ & \emph{simulate} & $1.00$ & $1{,}343$ & $107$ & $4{,}477$ & $2.00$ & $34{,}626$ & $21$ & $4{,}413$ \\
+\addlinespace
+Gemini~3.1 Pro & \emph{solve} & $1.00$ & $1{,}209$ & $3{,}400$ & $179$ & $1.97$ & $9{,}612$ & $672$ & $1{,}410$ \\
+ & \emph{validate\_domain} & $1.00$ & $800$ & $3{,}736$ & $207$ & $2.00$ & $8{,}466$ & $748$ & $772$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}165$ & $1{,}803$ & $149$ & $2.02$ & $9{,}562$ & $617$ & $1{,}136$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}386$ & $2{,}323$ & $405$ & $1.85$ & $10{,}000$ & $751$ & $1{,}233$ \\
+ & \emph{simulate} & $1.00$ & $1{,}498$ & $5{,}048$ & $4{,}520$ & $2.00$ & $31{,}487$ & $3{,}445$ & $5{,}634$ \\
+\addlinespace
+Claude Haiku~5.5 & \emph{solve} & $1.00$ & $1{,}628$ & $1{,}884$ & $495$ & $2.04$ & $17{,}503$ & $653$ & $2{,}092$ \\
+ & \emph{validate\_domain} & $1.00$ & $1{,}109$ & $982$ & $433$ & $2.00$ & $13{,}768$ & $154$ & $1{,}156$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}587$ & $824$ & $444$ & $2.05$ & $16{,}164$ & $347$ & $2{,}028$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}900$ & $1{,}194$ & $636$ & $2.00$ & $19{,}583$ & $449$ & $2{,}128$ \\
+ & \emph{simulate} & $1.00$ & $2{,}047$ & $3{,}135$ & $4{,}765$ & $2.04$ & $50{,}765$ & $2{,}368$ & $5{,}638$ \\
+\addlinespace
+Claude Sonnet~5.5 & \emph{solve} & $1.00$ & $1{,}628$ & $473$ & $557$ & $2.10$ & $17{,}067$ & $55$ & $2{,}011$ \\
+ & \emph{validate\_domain} & $1.00$ & $1{,}109$ & $194$ & $449$ & $2.00$ & $13{,}667$ & $6$ & $1{,}060$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}587$ & $55$ & $362$ & $2.02$ & $15{,}182$ & $25$ & $1{,}486$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}900$ & $497$ & $472$ & $2.00$ & $17{,}843$ & $46$ & $1{,}881$ \\
+ & \emph{simulate} & $1.00$ & $2{,}047$ & $1{,}170$ & $5{,}800$ & $2.01$ & $48{,}640$ & $563$ & $6{,}670$ \\
+%% END GENERATED: tokens-arms-frontier
+\bottomrule
+\end{tabular}
+\caption{The four frontier models: means per trial in each arm. \emph{Requests}: requests of a trial. \emph{Input}: input tokens, summed over the requests of the trial. \emph{Thinking}: thinking tokens. \emph{Answer}: output tokens that are not thinking, which are the text and the tool calls. Trials per task and arm as in Table~\ref{tab:frontier}.}
+\label{tab:tokens-arms-frontier}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{\textbf{No tools}} & \multicolumn{4}{c}{\textbf{Tools}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+\textbf{Model} & \textbf{Task} & \textbf{requests} & \textbf{input} & \textbf{thinking} & \textbf{answer} & \textbf{requests} & \textbf{input} & \textbf{thinking} & \textbf{answer} \\
+\midrule
+%% BEGIN GENERATED: tokens-arms-open
+Qwen3.6-35B & \emph{solve} & $1.00$ & $1{,}182$ & -- & $3{,}825$ & $2.93$ & $22{,}362$ & -- & $4{,}611$ \\
+ & \emph{validate\_domain} & $1.00$ & $794$ & -- & $1{,}234$ & $2.02$ & $9{,}328$ & -- & $899$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}148$ & -- & $1{,}047$ & $2.06$ & $11{,}021$ & -- & $1{,}535$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}354$ & -- & $2{,}095$ & $1.93$ & $11{,}595$ & -- & $1{,}623$ \\
+ & \emph{simulate} & $1.00$ & $1{,}457$ & -- & $4{,}556$ & $1.69$ & $11{,}848$ & -- & $2{,}516$ \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $1.00$ & $1{,}182$ & -- & $3{,}917$ & $2.78$ & $20{,}764$ & -- & $4{,}431$ \\
+ & \emph{validate\_domain} & $1.00$ & $794$ & -- & $1{,}326$ & $2.09$ & $10{,}008$ & -- & $972$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}148$ & -- & $1{,}024$ & $2.08$ & $11{,}236$ & -- & $1{,}501$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}354$ & -- & $2{,}098$ & $1.93$ & $11{,}546$ & -- & $1{,}618$ \\
+ & \emph{simulate} & $1.00$ & $1{,}457$ & -- & $4{,}522$ & $1.78$ & $13{,}038$ & -- & $2{,}565$ \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $1.00$ & $1{,}182$ & -- & $4{,}403$ & $4.52$ & $31{,}680$ & -- & $4{,}243$ \\
+ & \emph{validate\_domain} & $1.00$ & $794$ & -- & $1{,}677$ & $2.00$ & $9{,}169$ & -- & $792$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}148$ & -- & $617$ & $2.00$ & $10{,}230$ & -- & $1{,}164$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}354$ & -- & $1{,}741$ & $2.01$ & $11{,}834$ & -- & $1{,}368$ \\
+ & \emph{simulate} & $1.00$ & $1{,}457$ & -- & $4{,}454$ & $1.55$ & $10{,}102$ & -- & $2{,}012$ \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $1.00$ & $1{,}182$ & -- & $3{,}475$ & $3.95$ & $26{,}500$ & -- & $3{,}612$ \\
+ & \emph{validate\_domain} & $1.00$ & $794$ & -- & $760$ & $2.00$ & $9{,}181$ & -- & $799$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}148$ & -- & $623$ & $2.03$ & $10{,}438$ & -- & $1{,}310$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}354$ & -- & $1{,}739$ & $2.03$ & $11{,}981$ & -- & $1{,}487$ \\
+ & \emph{simulate} & $1.00$ & $1{,}457$ & -- & $4{,}502$ & $1.50$ & $9{,}800$ & -- & $1{,}957$ \\
+\addlinespace
+Qwen3.6-27B & \emph{solve} & $1.00$ & $1{,}182$ & -- & $3{,}340$ & $2.85$ & $18{,}253$ & -- & $2{,}721$ \\
+ & \emph{validate\_domain} & $1.00$ & $794$ & -- & $906$ & $2.00$ & $9{,}180$ & -- & $732$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}148$ & -- & $862$ & $2.00$ & $10{,}212$ & -- & $1{,}096$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}354$ & -- & $1{,}899$ & $2.01$ & $11{,}852$ & -- & $1{,}356$ \\
+ & \emph{simulate} & $1.00$ & $1{,}457$ & -- & $4{,}451$ & $1.50$ & $9{,}863$ & -- & $2{,}012$ \\
+\addlinespace
+Nemotron-3-Nano-30B & \emph{solve} & $1.00$ & $1{,}144$ & -- & $2{,}279$ & $8.68$ & $79{,}688$ & -- & $7{,}732$ \\
+ & \emph{validate\_domain} & $1.00$ & $780$ & -- & $7$ & $2.34$ & $12{,}835$ & -- & $998$ \\
+ & \emph{validate\_problem} & $1.00$ & $1{,}116$ & -- & $7$ & $4.75$ & $38{,}629$ & -- & $3{,}588$ \\
+ & \emph{validate\_plan} & $1.00$ & $1{,}312$ & -- & $7$ & $6.33$ & $56{,}331$ & -- & $6{,}317$ \\
+ & \emph{simulate} & $1.00$ & $1{,}413$ & -- & $2{,}982$ & $7.34$ & $64{,}543$ & -- & $7{,}826$ \\
+%% END GENERATED: tokens-arms-open
+\bottomrule
+\end{tabular}
+\caption{The six open-weight models: means per trial in each arm. Columns as in Table~\ref{tab:tokens-arms-frontier}. A dash: the model runs with thinking off.}
+\label{tab:tokens-arms-open}
+\end{table*}
+
+\subsection{The Comparison in Money}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), word for word.
+Whether a trial with tools also costs more money depends on the price of an output token against an input token. As an example we price an output token at five times an input token. At this ratio a trial with tools costs more in 38 of the 45 pairs, by up to 8.7 times. In six pairs no difference is shown. In one pair it costs less: for Qwen3.5-397B on plan simulation the cost with tools is 0.82 times the cost without tools, with an interval from 0.69 to 0.97. The tools therefore do not make a trial cheaper.
+
+Table~\ref{tab:tokens-priced} gives this ratio for every model and task, per trial and per right answer.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Per trial}} & \multicolumn{2}{c}{\textbf{Per right answer}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Model} & \textbf{Task} & \textbf{input} & \textbf{priced 5:1} & \textbf{all tokens} & \textbf{priced 5:1} \\
+\midrule
+%% BEGIN GENERATED: tokens-priced
+GPT~6.2 Sol & \emph{solve} & $8.55$ {\scriptsize$[7.44,\,9.95]$} & $7.15$ {\scriptsize$[6.44,\,8.02]$} & $8.12$ {\scriptsize$[7.19,\,9.29]$} & $7.18$ {\scriptsize$[6.47,\,8.03]$} \\
+ & \emph{validate\_domain} & $10.07$ {\scriptsize$[8.88,\,11.60]$} & $8.68$ {\scriptsize$[7.74,\,9.45]$} & $7.43$ {\scriptsize$[5.65,\,9.26]$} & $6.68$ {\scriptsize$[5.01,\,8.41]$} \\
+ & \emph{validate\_problem} & $7.68$ {\scriptsize$[7.04,\,8.52]$} & $8.03$ {\scriptsize$[7.41,\,8.71]$} & $6.91$ {\scriptsize$[5.98,\,7.92]$} & $7.13$ {\scriptsize$[6.03,\,8.30]$} \\
+ & \emph{validate\_plan} & $7.63$ {\scriptsize$[7.02,\,8.42]$} & $8.38$ {\scriptsize$[8.08,\,8.72]$} & $7.81$ {\scriptsize$[7.33,\,8.44]$} & $8.37$ {\scriptsize$[8.08,\,8.71]$} \\
+ & \emph{simulate} & $25.78$ {\scriptsize$[19.81,\,31.80]$} & $2.34$ {\scriptsize$[2.07,\,2.72]$} & $7.02$ {\scriptsize$[6.10,\,8.28]$} & $2.49$ {\scriptsize$[2.18,\,2.87]$} \\
+\addlinespace
+Gemini~3.1 Pro & \emph{solve} & $7.95$ {\scriptsize$[7.25,\,8.83]$} & $1.05$ {\scriptsize$[0.87,\,1.28]$} & $2.44$ {\scriptsize$[2.06,\,2.90]$} & $1.05$ {\scriptsize$[0.86,\,1.28]$} \\
+ & \emph{validate\_domain} & $10.58$ {\scriptsize$[9.40,\,12.12]$} & $0.78$ {\scriptsize$[0.62,\,1.01]$} & $1.95$ {\scriptsize$[1.47,\,2.59]$} & $0.73$ {\scriptsize$[0.53,\,1.00]$} \\
+ & \emph{validate\_problem} & $8.21$ {\scriptsize$[7.55,\,9.06]$} & $1.68$ {\scriptsize$[1.30,\,2.10]$} & $3.58$ {\scriptsize$[2.89,\,4.24]$} & $1.65$ {\scriptsize$[1.26,\,2.09]$} \\
+ & \emph{validate\_plan} & $7.21$ {\scriptsize$[6.59,\,8.00]$} & $1.33$ {\scriptsize$[1.19,\,1.49]$} & $2.92$ {\scriptsize$[2.64,\,3.22]$} & $1.33$ {\scriptsize$[1.19,\,1.49]$} \\
+ & \emph{simulate} & $21.02$ {\scriptsize$[15.97,\,26.00]$} & $1.56$ {\scriptsize$[1.43,\,1.68]$} & $3.29$ {\scriptsize$[2.60,\,4.00]$} & $1.40$ {\scriptsize$[1.14,\,1.63]$} \\
+\addlinespace
+Claude Haiku~5.5 & \emph{solve} & $10.75$ {\scriptsize$[9.27,\,12.72]$} & $2.31$ {\scriptsize$[1.82,\,3.06]$} & $5.23$ {\scriptsize$[4.18,\,6.77]$} & $2.39$ {\scriptsize$[1.85,\,3.22]$} \\
+ & \emph{validate\_domain} & $12.42$ {\scriptsize$[10.80,\,14.54]$} & $2.48$ {\scriptsize$[2.33,\,2.64]$} & $5.34$ {\scriptsize$[4.57,\,6.11]$} & $2.22$ {\scriptsize$[1.90,\,2.49]$} \\
+ & \emph{validate\_problem} & $10.19$ {\scriptsize$[9.24,\,11.38]$} & $3.54$ {\scriptsize$[3.24,\,3.80]$} & $6.11$ {\scriptsize$[5.77,\,6.51]$} & $3.33$ {\scriptsize$[3.04,\,3.60]$} \\
+ & \emph{validate\_plan} & $10.31$ {\scriptsize$[9.24,\,11.55]$} & $2.94$ {\scriptsize$[2.69,\,3.24]$} & $5.92$ {\scriptsize$[5.44,\,6.51]$} & $2.93$ {\scriptsize$[2.69,\,3.22]$} \\
+ & \emph{simulate} & $24.80$ {\scriptsize$[20.05,\,29.28]$} & $2.19$ {\scriptsize$[1.99,\,2.39]$} & $5.91$ {\scriptsize$[4.66,\,7.11]$} & $2.19$ {\scriptsize$[1.75,\,2.60]$} \\
+\addlinespace
+Claude Sonnet~5.5 & \emph{solve} & $10.48$ {\scriptsize$[9.44,\,11.76]$} & $4.04$ {\scriptsize$[3.63,\,4.62]$} & $7.27$ {\scriptsize$[6.56,\,8.18]$} & $4.08$ {\scriptsize$[3.64,\,4.71]$} \\
+ & \emph{validate\_domain} & $12.33$ {\scriptsize$[10.72,\,14.43]$} & $4.39$ {\scriptsize$[4.02,\,4.78]$} & $8.39$ {\scriptsize$[7.67,\,9.29]$} & $4.38$ {\scriptsize$[4.00,\,4.77]$} \\
+ & \emph{validate\_problem} & $9.57$ {\scriptsize$[8.65,\,10.76]$} & $6.19$ {\scriptsize$[5.91,\,6.50]$} & $8.21$ {\scriptsize$[7.61,\,8.98]$} & $6.10$ {\scriptsize$[5.82,\,6.41]$} \\
+ & \emph{validate\_plan} & $9.39$ {\scriptsize$[8.53,\,10.47]$} & $4.07$ {\scriptsize$[3.38,\,4.79]$} & $6.89$ {\scriptsize$[6.18,\,7.74]$} & $4.07$ {\scriptsize$[3.38,\,4.79]$} \\
+ & \emph{simulate} & $23.76$ {\scriptsize$[19.31,\,27.71]$} & $2.30$ {\scriptsize$[2.08,\,2.51]$} & $7.12$ {\scriptsize$[5.74,\,8.35]$} & $2.64$ {\scriptsize$[2.16,\,3.08]$} \\
+\addlinespace
+Qwen3.6-35B & \emph{solve} & $18.92$ {\scriptsize$[16.32,\,21.57]$} & $2.24$ {\scriptsize$[1.97,\,2.56]$} & $4.86$ {\scriptsize$[3.75,\,6.10]$} & $2.02$ {\scriptsize$[1.60,\,2.49]$} \\
+ & \emph{validate\_domain} & $11.74$ {\scriptsize$[10.29,\,13.58]$} & $1.98$ {\scriptsize$[1.77,\,2.21]$} & $3.95$ {\scriptsize$[3.40,\,4.50]$} & $1.56$ {\scriptsize$[1.29,\,1.83]$} \\
+ & \emph{validate\_problem} & $9.60$ {\scriptsize$[8.64,\,10.89]$} & $2.93$ {\scriptsize$[2.61,\,3.30]$} & $4.39$ {\scriptsize$[3.93,\,4.93]$} & $2.25$ {\scriptsize$[1.99,\,2.55]$} \\
+ & \emph{validate\_plan} & $8.57$ {\scriptsize$[7.93,\,9.36]$} & $1.67$ {\scriptsize$[1.49,\,1.86]$} & $3.52$ {\scriptsize$[3.15,\,3.93]$} & $1.53$ {\scriptsize$[1.34,\,1.74]$} \\
+ & \emph{simulate} & $8.13$ {\scriptsize$[6.40,\,10.08]$} & $1.01$ {\scriptsize$[0.83,\,1.21]$} & $3.40$ {\scriptsize$[2.53,\,4.45]$} & $1.44$ {\scriptsize$[1.09,\,1.86]$} \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $17.57$ {\scriptsize$[15.01,\,20.53]$} & $2.07$ {\scriptsize$[1.79,\,2.40]$} & $4.63$ {\scriptsize$[3.62,\,5.80]$} & $1.94$ {\scriptsize$[1.54,\,2.41]$} \\
+ & \emph{validate\_domain} & $12.60$ {\scriptsize$[11.12,\,14.44]$} & $2.00$ {\scriptsize$[1.74,\,2.33]$} & $4.06$ {\scriptsize$[3.33,\,4.81]$} & $1.57$ {\scriptsize$[1.22,\,1.97]$} \\
+ & \emph{validate\_problem} & $9.79$ {\scriptsize$[8.92,\,10.86]$} & $2.99$ {\scriptsize$[2.60,\,3.44]$} & $4.52$ {\scriptsize$[3.94,\,5.12]$} & $2.31$ {\scriptsize$[1.95,\,2.70]$} \\
+ & \emph{validate\_plan} & $8.53$ {\scriptsize$[7.86,\,9.35]$} & $1.66$ {\scriptsize$[1.49,\,1.84]$} & $3.49$ {\scriptsize$[3.12,\,3.89]$} & $1.52$ {\scriptsize$[1.34,\,1.71]$} \\
+ & \emph{simulate} & $8.95$ {\scriptsize$[6.43,\,12.21]$} & $1.07$ {\scriptsize$[0.84,\,1.36]$} & $3.88$ {\scriptsize$[2.57,\,5.70]$} & $1.60$ {\scriptsize$[1.10,\,2.26]$} \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $26.80$ {\scriptsize$[23.36,\,30.77]$} & $2.28$ {\scriptsize$[1.96,\,2.70]$} & $5.22$ {\scriptsize$[4.06,\,6.57]$} & $1.85$ {\scriptsize$[1.44,\,2.35]$} \\
+ & \emph{validate\_domain} & $11.54$ {\scriptsize$[10.13,\,13.34]$} & $1.43$ {\scriptsize$[1.07,\,2.03]$} & $1.54$ {\scriptsize$[0.88,\,2.50]$} & $0.55$ {\scriptsize$[0.30,\,0.95]$} \\
+ & \emph{validate\_problem} & $8.91$ {\scriptsize$[8.10,\,9.95]$} & $3.79$ {\scriptsize$[3.30,\,4.36]$} & $4.45$ {\scriptsize$[3.80,\,5.24]$} & $2.61$ {\scriptsize$[2.15,\,3.14]$} \\
+ & \emph{validate\_plan} & $8.74$ {\scriptsize$[8.00,\,9.71]$} & $1.86$ {\scriptsize$[1.67,\,2.09]$} & $3.93$ {\scriptsize$[3.53,\,4.38]$} & $1.71$ {\scriptsize$[1.52,\,1.93]$} \\
+ & \emph{simulate} & $6.93$ {\scriptsize$[5.36,\,8.90]$} & $0.85$ {\scriptsize$[0.71,\,1.02]$} & $2.58$ {\scriptsize$[1.49,\,3.94]$} & $1.07$ {\scriptsize$[0.63,\,1.59]$} \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $22.42$ {\scriptsize$[19.64,\,25.57]$} & $2.40$ {\scriptsize$[2.06,\,2.80]$} & $5.98$ {\scriptsize$[4.76,\,7.23]$} & $2.22$ {\scriptsize$[1.75,\,2.72]$} \\
+ & \emph{validate\_domain} & $11.56$ {\scriptsize$[10.15,\,13.35]$} & $2.87$ {\scriptsize$[2.06,\,4.16]$} & $3.67$ {\scriptsize$[2.42,\,5.34]$} & $1.64$ {\scriptsize$[0.95,\,2.83]$} \\
+ & \emph{validate\_problem} & $9.09$ {\scriptsize$[8.28,\,10.15]$} & $3.99$ {\scriptsize$[3.00,\,5.30]$} & $4.84$ {\scriptsize$[4.04,\,5.83]$} & $2.91$ {\scriptsize$[2.17,\,3.95]$} \\
+ & \emph{validate\_plan} & $8.85$ {\scriptsize$[8.06,\,9.89]$} & $1.93$ {\scriptsize$[1.74,\,2.16]$} & $4.13$ {\scriptsize$[3.73,\,4.61]$} & $1.83$ {\scriptsize$[1.63,\,2.07]$} \\
+ & \emph{simulate} & $6.73$ {\scriptsize$[5.22,\,8.61]$} & $0.82$ {\scriptsize$[0.69,\,0.97]$} & $1.95$ {\scriptsize$[1.35,\,2.67]$} & $0.81$ {\scriptsize$[0.58,\,1.07]$} \\
+\addlinespace
+Qwen3.6-27B & \emph{solve} & $15.44$ {\scriptsize$[13.68,\,17.77]$} & $1.78$ {\scriptsize$[1.59,\,2.00]$} & $3.99$ {\scriptsize$[3.23,\,4.77]$} & $1.53$ {\scriptsize$[1.24,\,1.85]$} \\
+ & \emph{validate\_domain} & $11.56$ {\scriptsize$[10.14,\,13.35]$} & $2.41$ {\scriptsize$[1.92,\,3.19]$} & $2.46$ {\scriptsize$[1.71,\,3.41]$} & $1.02$ {\scriptsize$[0.69,\,1.47]$} \\
+ & \emph{validate\_problem} & $8.90$ {\scriptsize$[8.09,\,9.94]$} & $2.88$ {\scriptsize$[2.60,\,3.15]$} & $4.57$ {\scriptsize$[4.14,\,5.07]$} & $2.34$ {\scriptsize$[2.05,\,2.62]$} \\
+ & \emph{validate\_plan} & $8.76$ {\scriptsize$[8.04,\,9.69]$} & $1.72$ {\scriptsize$[1.55,\,1.91]$} & $3.89$ {\scriptsize$[3.48,\,4.34]$} & $1.65$ {\scriptsize$[1.45,\,1.86]$} \\
+ & \emph{simulate} & $6.77$ {\scriptsize$[5.25,\,8.67]$} & $0.84$ {\scriptsize$[0.70,\,1.01]$} & $1.95$ {\scriptsize$[1.27,\,2.74]$} & $0.81$ {\scriptsize$[0.54,\,1.11]$} \\
+\addlinespace
+Nemotron-3-Nano-30B & \emph{solve} & $69.64$ {\scriptsize$[62.81,\,77.84]$} & $9.44$ {\scriptsize$[6.49,\,15.20]$} & $0.38$ {\scriptsize$[0.23,\,1.52]$} & $0.14$ {\scriptsize$[0.08,\,0.61]$} \\
+ & \emph{validate\_domain} & $16.46$ {\scriptsize$[13.50,\,20.26]$} & $21.88$ {\scriptsize$[17.72,\,26.94]$} & $12.09$ {\scriptsize$[8.87,\,16.01]$} & $15.05$ {\scriptsize$[11.07,\,19.77]$} \\
+ & \emph{validate\_problem} & $34.61$ {\scriptsize$[30.18,\,39.54]$} & $49.14$ {\scriptsize$[42.63,\,55.93]$} & $45.25$ {\scriptsize$[33.98,\,61.87]$} & $59.15$ {\scriptsize$[44.07,\,80.92]$} \\
+ & \emph{validate\_plan} & $42.93$ {\scriptsize$[32.87,\,53.87]$} & $65.26$ {\scriptsize$[50.18,\,81.59]$} & $61.41$ {\scriptsize$[35.18,\,116.56]$} & $84.39$ {\scriptsize$[48.22,\,159.60]$} \\
+ & \emph{simulate} & $45.66$ {\scriptsize$[37.17,\,54.76]$} & $6.35$ {\scriptsize$[5.05,\,7.90]$} & $115.26$ {\scriptsize$[39.02,\,199.95]$} & $44.46$ {\scriptsize$[15.62,\,76.57]$} \\
+%% END GENERATED: tokens-priced
+\bottomrule
+\end{tabular}
+\caption{Tools over no tools, as ratios. \emph{Input}: the input tokens of a trial with tools over those of a trial without tools. \emph{Priced 5:1}: the same ratio for the cost of a trial when an output token is priced at five times an input token, thinking tokens counted as output. \emph{Per right answer}: the tokens, or the cost, of all trials of an arm divided by its right answers, tools over no tools. Brackets are 95\% intervals from the bootstrap over the 20 domains. No discount for cached input is applied.}
+\label{tab:tokens-priced}
+\end{table*}
+
+\subsection{The Recount Under Smaller Limits on the Output}
+
+\supports{Scope of the Claims}{The frontier models were allowed long thinking, and some of their results without tools depend on it, as a recount of the stored answers under smaller limits shows (in the supplement).}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), word for word.
+These comparisons depend on how much output a model is allowed, so we recount the stored answers under smaller limits. An answer counts under a limit when it is right and every response of its trial is within the limit, thinking and answer together. No model was run under a smaller limit, and a model with less room might have answered differently, so the recount describes the stored answers and is no result of a run. Without tools, the models that think or write at length lose right answers as the limit shrinks. On plan generation Gemini has 299 valid plans of 300 as run and 208 when recounted under a limit of 4{,}096 tokens, while GPT keeps all of its 299. With tools the right answers hold under that limit, and Gemini keeps 295 of its 299. Under smaller limits they are lost as well, because the model writes the PDDL into its call and the call needs room. From a limit of 4{,}096 tokens up to the limits of the runs, no comparison of tools against no tools reverses. PlanBench shows the same dependence. Recounted under 4{,}096 tokens, Gemini is right on 300 of the 600 Mystery Blocksworld instances without tools, against 598 as run, and on 585 with tools. On plan simulation the frontier models lose right answers in both arms alike, because the sequence of states is still written in the answer.
+
+The frontier models were allowed long thinking, and some of their results without tools depend on it, as the recount in the section on token consumption shows. That recount is made on stored answers. Under a limit of 1{,}024 tokens a call that carries the PDDL often does not fit, and the arm without tools is then ahead in 14 of the 50 pairs of a model and a task, against 4 as run.
+
+Tables~\ref{tab:cap-frontier} and~\ref{tab:cap-open} give the recount on the five tasks and Table~\ref{tab:cap-planbench} on PlanBench.
+
+%% BEGIN COPIED: tab:cap-frontier from paper/supplement_source.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{6}{c}{\textbf{Recounted under a limit of (output tokens per response)}} & \\
+\cmidrule(lr){4-9}
+\textbf{Model} & \textbf{Task} & \textbf{Trials} & \textbf{1{,}024} & \textbf{2{,}048} & \textbf{4{,}096} &
+\textbf{6{,}144} & \textbf{8{,}192} & \textbf{16{,}384} & \textbf{As run} \\
+\midrule
+GPT~6.2 Sol & \emph{solve} & $300$ & $298$ / $220$ & $299$ / $296$ & $299$ / $298$ & $299$ / $298$ & $299$ / $298$ & $299$ / $298$ & $299$ / $298$ \\
+ & \emph{validate\_domain} & $360$ & $275$ / $309$ & $275$ / $357$ & $275$ / $357$ & $275$ / $357$ & $275$ / $357$ & $275$ / $357$ & $275$ / $357$ \\
+ & \emph{validate\_problem} & $600$ & $532$ / $378$ & $532$ / $594$ & $532$ / $599$ & $532$ / $599$ & $532$ / $599$ & $532$ / $599$ & $532$ / $599$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2953$ / $1780$ & $2953$ / $2807$ & $2953$ / $2957$ & $2953$ / $2957$ & $2953$ / $2957$ & $2953$ / $2957$ & $2953$ / $2957$ \\
+ & \emph{simulate} & $300$ & $62$ / $62$ & $121$ / $122$ & $174$ / $175$ & $206$ / $198$ & $211$ / $198$ & $211$ / $198$ & $211$ / $198$ \\
+\addlinespace
+Gemini~3.1 Pro & \emph{solve} & $300$ & $32$ / $65$ & $111$ / $235$ & $208$ / $295$ & $254$ / $298$ & $276$ / $299$ & $299$ / $299$ & $299$ / $299$ \\
+ & \emph{validate\_domain} & $360$ & $37$ / $104$ & $135$ / $303$ & $245$ / $360$ & $282$ / $360$ & $297$ / $360$ & $330$ / $360$ & $334$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $261$ / $69$ & $455$ / $475$ & $536$ / $593$ & $555$ / $599$ & $568$ / $599$ & $586$ / $599$ & $590$ / $599$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $549$ / $413$ & $1474$ / $1964$ & $2488$ / $2887$ & $2796$ / $2962$ & $2895$ / $2976$ & $2977$ / $2982$ & $2986$ / $2982$ \\
+ & \emph{simulate} & $300$ & $1$ / $9$ & $18$ / $52$ & $86$ / $116$ & $121$ / $164$ & $156$ / $192$ & $193$ / $214$ & $194$ / $216$ \\
+\addlinespace
+Claude Haiku~5.5 & \emph{solve} & $300$ & $102$ / $52$ & $191$ / $199$ & $244$ / $271$ & $269$ / $282$ & $279$ / $284$ & $294$ / $284$ & $294$ / $284$ \\
+ & \emph{validate\_domain} & $360$ & $73$ / $211$ & $297$ / $339$ & $321$ / $360$ & $322$ / $360$ & $322$ / $360$ & $322$ / $360$ & $322$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $233$ / $98$ & $523$ / $402$ & $555$ / $564$ & $560$ / $594$ & $560$ / $595$ & $560$ / $595$ & $560$ / $595$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $704$ / $166$ & $2113$ / $1534$ & $2759$ / $2718$ & $2875$ / $2914$ & $2906$ / $2921$ & $2913$ / $2923$ & $2913$ / $2923$ \\
+ & \emph{simulate} & $300$ & $7$ / $16$ & $51$ / $61$ & $96$ / $115$ & $124$ / $133$ & $141$ / $141$ & $144$ / $144$ & $144$ / $144$ \\
+\addlinespace
+Claude Sonnet~5.5 & \emph{solve} & $300$ & $192$ / $100$ & $253$ / $249$ & $298$ / $289$ & $298$ / $295$ & $298$ / $295$ & $298$ / $295$ & $298$ / $295$ \\
+ & \emph{validate\_domain} & $360$ & $335$ / $260$ & $359$ / $342$ & $359$ / $360$ & $359$ / $360$ & $359$ / $360$ & $359$ / $360$ & $359$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $578$ / $215$ & $585$ / $535$ & $588$ / $597$ & $588$ / $597$ & $588$ / $597$ & $588$ / $597$ & $588$ / $597$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2053$ / $645$ & $2761$ / $2216$ & $2954$ / $2910$ & $2958$ / $2976$ & $2960$ / $2976$ & $2975$ / $2976$ & $2977$ / $2976$ \\
+ & \emph{simulate} & $300$ & $19$ / $38$ & $68$ / $88$ & $125$ / $129$ & $163$ / $146$ & $169$ / $148$ & $170$ / $148$ & $170$ / $148$ \\
+\bottomrule
+\end{tabular}}
+\caption{Right answers of the four frontier models on the five tasks, recounted under smaller
+limits on the output. Each cell gives the arm without tools and the arm with tools,
+\emph{no tools / tools}. An answer counts under a limit when it is right and every response
+of its trial is within the limit, thinking and answer together. \emph{As run}: the count of
+the run. The recount was made after the runs on the stored answers. No model was run under
+a smaller limit, and a model with less room might have answered differently, so no column
+is the result of a run. The runs of these models
+capped the visible answer at $8{,}192$ tokens in plan generation and $6{,}144$ in the other
+tasks, with up to $16{,}384$ thinking tokens beside it.}
+\label{tab:cap-frontier}
+\end{table*}
+%% END COPIED: tab:cap-frontier
+
+%% BEGIN COPIED: tab:cap-open from paper/supplement_source.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{6}{c}{\textbf{Recounted under a limit of (output tokens per response)}} & \\
+\cmidrule(lr){4-9}
+\textbf{Model} & \textbf{Task} & \textbf{Trials} & \textbf{1{,}024} & \textbf{2{,}048} & \textbf{4{,}096} &
+\textbf{6{,}144} & \textbf{8{,}192} & \textbf{16{,}384} & \textbf{As run} \\
+\midrule
+Qwen3.6-35B & \emph{solve} & $300$ & $23$ / $33$ & $80$ / $117$ & $155$ / $198$ & $194$ / $213$ & $205$ / $227$ & $205$ / $227$ & $205$ / $227$ \\
+ & \emph{validate\_domain} & $360$ & $156$ / $294$ & $270$ / $350$ & $278$ / $356$ & $279$ / $356$ & $279$ / $356$ & $279$ / $356$ & $279$ / $356$ \\
+ & \emph{validate\_problem} & $600$ & $316$ / $251$ & $411$ / $533$ & $436$ / $563$ & $437$ / $569$ & $437$ / $569$ & $437$ / $569$ & $437$ / $569$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $493$ / $883$ & $1734$ / $2501$ & $2538$ / $2938$ & $2701$ / $2943$ & $2701$ / $2943$ & $2701$ / $2943$ & $2701$ / $2943$ \\
+ & \emph{simulate} & $300$ & $4$ / $32$ & $38$ / $55$ & $80$ / $70$ & $104$ / $73$ & $104$ / $73$ & $104$ / $73$ & $104$ / $73$ \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $300$ & $21$ / $31$ & $78$ / $128$ & $159$ / $200$ & $185$ / $215$ & $209$ / $223$ & $209$ / $223$ & $209$ / $223$ \\
+ & \emph{validate\_domain} & $360$ & $142$ / $287$ & $250$ / $346$ & $268$ / $347$ & $272$ / $347$ & $272$ / $347$ & $272$ / $347$ & $272$ / $347$ \\
+ & \emph{validate\_problem} & $600$ & $324$ / $252$ & $411$ / $543$ & $437$ / $572$ & $441$ / $572$ & $441$ / $572$ & $441$ / $572$ & $441$ / $572$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $494$ / $889$ & $1713$ / $2514$ & $2549$ / $2945$ & $2700$ / $2951$ & $2700$ / $2951$ & $2700$ / $2951$ & $2700$ / $2951$ \\
+ & \emph{simulate} & $300$ & $9$ / $24$ & $41$ / $50$ & $86$ / $68$ & $107$ / $72$ & $107$ / $72$ & $107$ / $72$ & $107$ / $72$ \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $300$ & $34$ / $103$ & $82$ / $250$ & $139$ / $265$ & $164$ / $265$ & $215$ / $265$ & $215$ / $265$ & $215$ / $265$ \\
+ & \emph{validate\_domain} & $360$ & $121$ / $305$ & $129$ / $359$ & $136$ / $359$ & $137$ / $359$ & $137$ / $359$ & $137$ / $359$ & $137$ / $359$ \\
+ & \emph{validate\_problem} & $600$ & $375$ / $273$ & $393$ / $562$ & $396$ / $577$ & $398$ / $578$ & $398$ / $578$ & $398$ / $578$ & $398$ / $578$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $790$ / $1140$ & $2048$ / $2635$ & $2672$ / $2989$ & $2751$ / $2989$ & $2751$ / $2989$ & $2751$ / $2989$ & $2751$ / $2989$ \\
+ & \emph{simulate} & $300$ & $9$ / $30$ & $35$ / $63$ & $78$ / $74$ & $97$ / $77$ & $97$ / $77$ & $97$ / $77$ & $97$ / $77$ \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $300$ & $29$ / $117$ & $107$ / $258$ & $188$ / $279$ & $228$ / $280$ & $259$ / $280$ & $259$ / $280$ & $259$ / $280$ \\
+ & \emph{validate\_domain} & $360$ & $194$ / $305$ & $198$ / $359$ & $202$ / $360$ & $206$ / $360$ & $206$ / $360$ & $206$ / $360$ & $206$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $399$ / $285$ & $408$ / $568$ & $419$ / $584$ & $426$ / $584$ & $426$ / $584$ & $426$ / $584$ & $426$ / $584$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $741$ / $1083$ & $2156$ / $2638$ & $2752$ / $2975$ & $2819$ / $2975$ & $2819$ / $2975$ & $2819$ / $2975$ & $2819$ / $2975$ \\
+ & \emph{simulate} & $300$ & $7$ / $48$ & $32$ / $93$ & $87$ / $105$ & $105$ / $106$ & $105$ / $106$ & $105$ / $106$ & $105$ / $106$ \\
+\addlinespace
+Qwen3.6-27B & \emph{solve} & $300$ & $31$ / $109$ & $102$ / $244$ & $191$ / $278$ & $220$ / $278$ & $239$ / $278$ & $239$ / $278$ & $239$ / $278$ \\
+ & \emph{validate\_domain} & $360$ & $116$ / $306$ & $130$ / $360$ & $147$ / $360$ & $152$ / $360$ & $152$ / $360$ & $152$ / $360$ & $152$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $378$ / $279$ & $458$ / $578$ & $478$ / $593$ & $482$ / $593$ & $482$ / $593$ & $482$ / $593$ & $482$ / $593$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $624$ / $1113$ & $1949$ / $2630$ & $2735$ / $2969$ & $2845$ / $2969$ & $2845$ / $2969$ & $2845$ / $2969$ & $2845$ / $2969$ \\
+ & \emph{simulate} & $300$ & $8$ / $46$ & $38$ / $107$ & $98$ / $124$ & $122$ / $126$ & $122$ / $126$ & $122$ / $126$ & $122$ / $126$ \\
+\addlinespace
+Nemotron-3-Nano-30B & \emph{solve} & $300$ & $1$ / $44$ & $1$ / $68$ & $1$ / $68$ & $1$ / $68$ & $1$ / $68$ & $1$ / $68$ & $1$ / $68$ \\
+ & \emph{validate\_domain} & $360$ & $196$ / $245$ & $196$ / $285$ & $196$ / $285$ & $196$ / $285$ & $196$ / $285$ & $196$ / $285$ & $196$ / $285$ \\
+ & \emph{validate\_problem} & $600$ & $390$ / $204$ & $390$ / $315$ & $390$ / $323$ & $390$ / $324$ & $390$ / $324$ & $390$ / $324$ & $390$ / $324$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $1593$ / $577$ & $1593$ / $1147$ & $1593$ / $1222$ & $1593$ / $1232$ & $1593$ / $1232$ & $1593$ / $1232$ & $1593$ / $1232$ \\
+ & \emph{simulate} & $300$ & $4$ / $1$ & $5$ / $1$ & $6$ / $1$ & $7$ / $1$ & $7$ / $1$ & $7$ / $1$ & $7$ / $1$ \\
+\bottomrule
+\end{tabular}}
+\caption{Right answers of the six open-weight models on the five tasks, recounted under smaller
+limits on the output. Each cell gives the arm without tools and the arm with tools,
+\emph{no tools / tools}. An answer counts under a limit when it is right and every response
+of its trial is within the limit, thinking and answer together. \emph{As run}: the count of
+the run. The recount was made after the runs on the stored answers. No model was run under
+a smaller limit, and a model with less room might have answered differently, so no column
+is the result of a run. These models ran with thinking
+off and a cap of $8{,}192$ tokens in plan generation and $6{,}144$ in the other tasks, so
+their columns at or above those values equal the run.}
+\label{tab:cap-open}
+\end{table*}
+%% END COPIED: tab:cap-open
+
+%% BEGIN COPIED: tab:cap-planbench from paper/supplement_source.tex
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & \multicolumn{6}{c}{\textbf{Recounted under a limit of (output tokens per response)}} & \\
+\cmidrule(lr){3-8}
+\textbf{Model} & \textbf{Domain} & \textbf{1{,}024} & \textbf{2{,}048} & \textbf{4{,}096} &
+\textbf{6{,}144} & \textbf{8{,}192} & \textbf{16{,}384} & \textbf{As run} \\
+\midrule
+GPT~6.2 Sol & Blocksworld & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ \\
+ & Mystery Blocksworld & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ \\
+Gemini~3.1 Pro & Blocksworld & $361$ / $126$ & $569$ / $545$ & $600$ / $598$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ \\
+ & Mystery Blocksworld & $10$ / $10$ & $105$ / $490$ & $300$ / $585$ & $422$ / $589$ & $486$ / $590$ & $581$ / $593$ & $598$ / $594$ \\
+Claude Haiku~5.5 & Blocksworld & $548$ / $133$ & $595$ / $594$ & $595$ / $600$ & $595$ / $600$ & $595$ / $600$ & $595$ / $600$ & $595$ / $600$ \\
+ & Mystery Blocksworld & $71$ / $61$ & $231$ / $566$ & $453$ / $594$ & $509$ / $598$ & $539$ / $598$ & $569$ / $598$ & $576$ / $598$ \\
+Claude Sonnet~5.5 & Blocksworld & $597$ / $599$ & $597$ / $600$ & $597$ / $600$ & $597$ / $600$ & $597$ / $600$ & $597$ / $600$ & $597$ / $600$ \\
+ & Mystery Blocksworld & $342$ / $593$ & $558$ / $599$ & $597$ / $599$ & $597$ / $599$ & $598$ / $599$ & $598$ / $599$ & $598$ / $599$ \\
+\addlinespace
+Qwen3.6-35B & Blocksworld & $155$ / $128$ & $155$ / $128$ & $155$ / $129$ & $155$ / $129$ & $155$ / $129$ & $155$ / $129$ & $155$ / $129$ \\
+ & Mystery Blocksworld & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ \\
+Qwen3.5-35B & Blocksworld & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ \\
+ & Mystery Blocksworld & $7$ / $16$ & $7$ / $17$ & $7$ / $18$ & $7$ / $18$ & $7$ / $18$ & $7$ / $18$ & $7$ / $18$ \\
+Qwen3.5-122B & Blocksworld & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ \\
+ & Mystery Blocksworld & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ \\
+Qwen3.5-397B & Blocksworld & $370$ / $376$ & $370$ / $383$ & $370$ / $383$ & $370$ / $383$ & $370$ / $383$ & $370$ / $383$ & $370$ / $383$ \\
+ & Mystery Blocksworld & $22$ / $248$ & $22$ / $256$ & $22$ / $259$ & $22$ / $259$ & $22$ / $259$ & $22$ / $259$ & $22$ / $259$ \\
+Qwen3.6-27B & Blocksworld & $240$ / $269$ & $240$ / $270$ & $240$ / $273$ & $240$ / $273$ & $240$ / $273$ & $240$ / $273$ & $240$ / $273$ \\
+ & Mystery Blocksworld & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ \\
+Nemotron-3-Nano-30B & Blocksworld & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ \\
+ & Mystery Blocksworld & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ \\
+\bottomrule
+\end{tabular}
+\caption{PlanBench plan generation, right answers of $600$ instances per domain, recounted
+under smaller limits on the output. Each cell gives the arm without tools and the arm with
+tools, \emph{no tools / tools}. The recount is the one of Table~\ref{tab:cap-frontier}: it
+was made after the runs on the stored answers, and no column is the result of a run.}
+\label{tab:cap-planbench}
+\end{table*}
+%% END COPIED: tab:cap-planbench
+
+\subsection{IPC 2026 and PlanBench}
+
+\supports{Token Consumption}{On IPC 2026 the input of a trial with tools is 2.1 to 22.4 times the input of a trial without tools.}
+
+% The next passage is the author's text of paper/main_long.tex (the long text), word for word.
+The other two benchmarks show the same direction. On IPC 2026 the input of a trial with tools is 2.1 to 22.4 times the input of a trial without tools, and the tokens spent for each delivered plan are higher with tools in 11 of the 12 arms with tools. On PlanBench, the models that almost never call the planner still use more than four times the tokens when the tools are offered, because the list of tools is sent with every request.
+
+Table~\ref{tab:ipc26-tokens} gives the counts on IPC 2026 and Table~\ref{tab:planbench-tokens-open} those of the open-weight models on PlanBench.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Tokens per trial, mean (median)}} & \multicolumn{2}{c}{\textbf{Times no tools}} & \multicolumn{2}{c}{\textbf{All tokens}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+\textbf{Model} & \textbf{Arm} & \textbf{input} & \textbf{output} & \textbf{input} & \textbf{output} & \textbf{per trial} & \textbf{per delivered plan} \\
+\midrule
+%% BEGIN GENERATED: ipc26-tokens
+GPT~6.2 Sol & no tools & $2{,}970$ {\scriptsize$(2{,}420)$} & $2{,}743$ {\scriptsize$(1{,}792)$} & -- & -- & $5{,}713$ & $6{,}242$ \\
+ & plain & $6{,}100$ {\scriptsize$(5{,}391)$} & $2{,}507$ {\scriptsize$(1{,}673)$} & $2.1$ & $0.91$ & $8{,}607$ & $9{,}403$ \\
+ & steered & $25{,}214$ {\scriptsize$(20{,}501)$} & $5{,}208$ {\scriptsize$(4{,}200)$} & $8.5$ & $1.90$ & $30{,}422$ & $32{,}684$ \\
+\addlinespace
+Claude Sonnet~5.5 & no tools & $4{,}378$ {\scriptsize$(3{,}596)$} & $10{,}182$ {\scriptsize$(6{,}616)$} & -- & -- & $14{,}560$ & $21{,}633$ \\
+ & plain & $65{,}168$ {\scriptsize$(42{,}522)$} & $14{,}518$ {\scriptsize$(10{,}800)$} & $14.9$ & $1.43$ & $79{,}687$ & $130{,}305$ \\
+ & steered & $76{,}694$ {\scriptsize$(45{,}748)$} & $15{,}190$ {\scriptsize$(10{,}686)$} & $17.5$ & $1.49$ & $91{,}884$ & $143{,}052$ \\
+\addlinespace
+Claude Haiku~5.5 & no tools & $4{,}378$ {\scriptsize$(3{,}596)$} & $20{,}043$ {\scriptsize$(13{,}140)$} & -- & -- & $24{,}421$ & $50{,}393$ \\
+ & plain & $73{,}103$ {\scriptsize$(30{,}076)$} & $22{,}205$ {\scriptsize$(16{,}750)$} & $16.7$ & $1.11$ & $95{,}307$ & $229{,}443$ \\
+ & steered & $94{,}001$ {\scriptsize$(36{,}482)$} & $22{,}049$ {\scriptsize$(15{,}918)$} & $21.5$ & $1.10$ & $116{,}050$ & $311{,}062$ \\
+\addlinespace
+Qwen3.5-397B & no tools & $3{,}296$ {\scriptsize$(2{,}662)$} & $7{,}693$ {\scriptsize$(8{,}192)$} & -- & -- & $10{,}990$ & $204{,}096$ \\
+ & plain & $32{,}245$ {\scriptsize$(33{,}224)$} & $8{,}118$ {\scriptsize$(8{,}227)$} & $9.8$ & $1.06$ & $40{,}363$ & $524{,}714$ \\
+ & steered & $33{,}826$ {\scriptsize$(34{,}420)$} & $8{,}101$ {\scriptsize$(8{,}068)$} & $10.3$ & $1.05$ & $41{,}926$ & $436{,}034$ \\
+\addlinespace
+Qwen3.5-122B & no tools & $3{,}296$ {\scriptsize$(2{,}662)$} & $7{,}920$ {\scriptsize$(8{,}192)$} & -- & -- & $11{,}216$ & $583{,}248$ \\
+ & plain & $59{,}247$ {\scriptsize$(38{,}400)$} & $11{,}508$ {\scriptsize$(9{,}600)$} & $18.0$ & $1.45$ & $70{,}754$ & $408{,}803$ \\
+ & steered & $73{,}829$ {\scriptsize$(54{,}712)$} & $12{,}398$ {\scriptsize$(10{,}143)$} & $22.4$ & $1.57$ & $86{,}227$ & $1{,}019{,}051$ \\
+\addlinespace
+Qwen3.5-35B & no tools & $3{,}296$ {\scriptsize$(2{,}662)$} & $7{,}603$ {\scriptsize$(8{,}192)$} & -- & -- & $10{,}899$ & $149{,}148$ \\
+ & plain & $56{,}386$ {\scriptsize$(33{,}274)$} & $13{,}363$ {\scriptsize$(9{,}271)$} & $17.1$ & $1.76$ & $69{,}749$ & $2{,}014{,}960$ \\
+ & steered & $68{,}400$ {\scriptsize$(50{,}614)$} & $15{,}280$ {\scriptsize$(10{,}042)$} & $20.8$ & $2.01$ & $83{,}681$ & $1{,}977{,}912$ \\
+%% END GENERATED: ipc26-tokens
+\bottomrule
+\end{tabular}
+\caption{IPC 2026: tokens of a trial, 260 trials per arm. \emph{Input}: summed over the requests of a trial. \emph{Output}: the output tokens of a trial. \emph{Times no tools}: the mean of the arm over the mean of the arm without tools. \emph{Per delivered plan}: all tokens of the arm divided by its delivered valid plans. The counts are post hoc.}
+\label{tab:ipc26-tokens}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Output tokens, median}} & \textbf{Requests,} & \multicolumn{2}{c}{\textbf{All tokens per trial}} & \textbf{Tools over} \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+\textbf{Model} & \textbf{Domain} & \textbf{no tools} & \textbf{tools} & \textbf{tools} & \textbf{no tools} & \textbf{tools} & \textbf{no tools} \\
+\midrule
+%% BEGIN GENERATED: planbench-tokens-open
+Qwen3.6-35B & Blocksworld & $77$ & $77$ & $1.03$ & $855$ & $4{,}627$ & $5.41$ \\
+ & Mystery Blocksworld & $51$ & $50$ & $1.00$ & $1{,}035$ & $4{,}259$ & $4.11$ \\
+\addlinespace
+Qwen3.5-35B & Blocksworld & $77$ & $75$ & $1.01$ & $869$ & $4{,}420$ & $5.09$ \\
+ & Mystery Blocksworld & $51$ & $50$ & $1.00$ & $994$ & $4{,}287$ & $4.31$ \\
+\addlinespace
+Qwen3.5-122B & Blocksworld & $81$ & $79$ & $1.00$ & $845$ & $4{,}275$ & $5.06$ \\
+ & Mystery Blocksworld & $53$ & $59$ & $1.00$ & $779$ & $4{,}186$ & $5.38$ \\
+\addlinespace
+Qwen3.5-397B & Blocksworld & $81$ & $98$ & $2.01$ & $852$ & $10{,}694$ & $12.54$ \\
+ & Mystery Blocksworld & $47$ & $1259$ & $3.28$ & $732$ & $19{,}442$ & $26.56$ \\
+\addlinespace
+Qwen3.6-27B & Blocksworld & $69$ & $81$ & $1.71$ & $881$ & $9{,}114$ & $10.35$ \\
+ & Mystery Blocksworld & $53$ & $59$ & $1.15$ & $874$ & $5{,}276$ & $6.03$ \\
+\addlinespace
+Nemotron-3-Nano-30B & Blocksworld & $70$ & $6$ & $1.00$ & $823$ & $4{,}419$ & $5.37$ \\
+ & Mystery Blocksworld & $52$ & $6$ & $1.00$ & $728$ & $4{,}335$ & $5.95$ \\
+%% END GENERATED: planbench-tokens-open
+\bottomrule
+\end{tabular}
+\caption{PlanBench, the six open-weight models: tokens of a trial, 600 trials per domain and arm. \emph{Output tokens, median}: the output tokens of a trial, summed over its requests. \emph{Requests, tools}: mean requests of a trial with tools; a trial without tools has one. \emph{All tokens per trial}: mean input and output tokens, the input summed over the requests. \emph{Tools over no tools}: the ratio of the two means.}
+\label{tab:planbench-tokens-open}
+\end{table*}
+
+\clearpage
+% =====================================================================
+\section{Scope of the Claims: IPC 2026}
+\label{sup:scope}
+
+\subsection{The Planner Alone and the Planner in the Trials}
+
+\supports{Scope of the Claims}{The count of 99 instances comes from one run of the planner by itself, in one configuration and with a limit of 120 seconds. In the trials the same planner, given the same files, solved three more instances within that limit, and a longer limit or another configuration may solve more.}
+
+Table~\ref{tab:ipc26-planner-inputs} takes the trials of an arm with tools in which a planner returned a valid plan, which are the counts of Table~2 of the paper. It splits them by whether the planner alone solved the instance in its one run, and by what the last planner call that returned a plan was given: the instance's own domain and problem, or PDDL that the model changed. The texts are compared with comments and spacing ignored.
+
+On three instances that the run of the planner alone did not solve, a planner call with the instance's own files returned a valid plan: \texttt{coins/pfile08} in 8 trials, after 51.3 to 59.1 seconds, \texttt{expedition/pfile3} in 11 trials, after 81.3 to 94.8 seconds, and \texttt{line-exchange-snp/4\_5\_25\_50} in 3 trials, after 111.3 to 116.9 seconds. Sonnet's steered arm has all three, and they are the difference between its 102 valid planner plans and the 99 instances that the planner solves alone. Table~\ref{tab:ipc26-planner-claude} lists the trials of Sonnet and Haiku on instances that the planner alone does not solve.
+
+GPT differs from the other five models. With the steered message, 83 of its 95 valid planner plans come from PDDL that it changed, and 22 of them are on instances that the planner alone does not solve. For each of the other five models at most 7 valid planner plans of an arm come from changed PDDL. The counts are post hoc, and nothing is graded by them.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+& & \textbf{Valid} & \multicolumn{2}{c}{\textbf{Planner alone solves the instance}} & \multicolumn{2}{c}{\textbf{Planner alone reaches its limit}} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Model} & \textbf{Arm} & \textbf{planner plans} & \textbf{own files} & \textbf{changed PDDL} & \textbf{own files} & \textbf{changed PDDL} \\
+\midrule
+%% BEGIN GENERATED: ipc26-planner-inputs
+GPT~6.2 Sol & plain & $4$ & $1$ & $2$ & $1$ & $0$ \\
+ & steered & $95$ & $12$ & $61$ & $0$ & $22$ \\
+\addlinespace
+Claude Sonnet~5.5 & plain & $85$ & $76$ & $6$ & $2$ & $1$ \\
+ & steered & $102$ & $97$ & $2$ & $3$ & $0$ \\
+\addlinespace
+Claude Haiku~5.5 & plain & $79$ & $77$ & $0$ & $1$ & $1$ \\
+ & steered & $93$ & $91$ & $0$ & $2$ & $0$ \\
+\addlinespace
+Qwen3.5-397B & plain & $73$ & $68$ & $2$ & $3$ & $0$ \\
+ & steered & $72$ & $69$ & $1$ & $2$ & $0$ \\
+\addlinespace
+Qwen3.5-122B & plain & $81$ & $77$ & $1$ & $3$ & $0$ \\
+ & steered & $77$ & $73$ & $2$ & $2$ & $0$ \\
+\addlinespace
+Qwen3.5-35B & plain & $19$ & $18$ & $0$ & $1$ & $0$ \\
+ & steered & $57$ & $54$ & $1$ & $2$ & $0$ \\
+%% END GENERATED: ipc26-planner-inputs
+\bottomrule
+\end{tabular}
+\caption{IPC 2026: the trials of an arm with tools in which a planner returned a valid plan, by whether the planner alone solves the instance within 120 seconds (99 of the 260 instances) and by what the planner was given in the trial. \emph{Own files}: the instance's own domain and problem. \emph{Changed PDDL}: a domain or a problem that the model changed. Post hoc.}
+\label{tab:ipc26-planner-inputs}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{Model} & \textbf{Arm} & \textbf{Instance} & \textbf{Given} & \textbf{Seconds} \\
+\midrule
+%% BEGIN GENERATED: ipc26-planner-claude
+Claude Sonnet~5.5 & plain & \texttt{coins/pfile08} & own files & $56.4$ \\
+ & plain & \texttt{coins/pfile20} & changed PDDL & $0.5$ \\
+ & plain & \texttt{expedition/pfile3} & own files & $84.1$ \\
+ & steered & \texttt{coins/pfile08} & own files & $54.6$ \\
+ & steered & \texttt{expedition/pfile3} & own files & $84.4$ \\
+ & steered & \texttt{line-exchange-snp/4\_5\_25\_50} & own files & $113.9$ \\
+\addlinespace
+Claude Haiku~5.5 & plain & \texttt{coins/pfile08} & changed PDDL & $37.6$ \\
+ & plain & \texttt{expedition/pfile3} & own files & $84.5$ \\
+ & steered & \texttt{coins/pfile08} & own files & $54.6$ \\
+ & steered & \texttt{expedition/pfile3} & own files & $82.6$ \\
+%% END GENERATED: ipc26-planner-claude
+\bottomrule
+\end{tabular}
+\caption{IPC 2026: the trials of Sonnet and Haiku in which a planner returned a valid plan on an instance that the planner alone does not solve. \emph{Given}: what the planner was given. \emph{Seconds}: the time of that planner call.}
+\label{tab:ipc26-planner-claude}
+\end{table*}
+
+\subsection{Without the Set Whose Files Hold a Solution}
+
+\supports{RQ1}{Without the one set whose problem files hold a solution in a comment, this drop is no longer established.}
+
+Each of the 20 problem files of one set begins with a comment that gives a sequence of moves that solves the problem. No other set has such a line. Table~\ref{tab:ipc26-without} gives the counts of Table~2 of the paper on the other 240 instances. For Haiku the two $p$-values are 0.253 and 0.0265, and Holm's correction over the two gives 0.053, so the drop is no longer established. The three Qwen models deliver no plan on this set in any arm, so their counts of delivered plans are those of Table~2. These counts are post hoc.
+
+\gap{the trials in which a valid planner plan was not delivered, without this set (the last column of Table~2); the record holds this count for all 260 instances only}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Delivered valid plans, of 240}} & \multicolumn{3}{c}{\textbf{Plain minus no tools}} & \multicolumn{3}{c}{\textbf{Steered minus no tools}} & \textbf{Planner plan} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Model} & no tools & plain & steered & points & one arm only & $p$ & points & one arm only & $p$ & \textbf{valid} \\
+\midrule
+%% BEGIN GENERATED: ipc26-without-2048
+GPT~6.2 Sol & $218$ & $221$ & $225$ & $+1.25$ {\scriptsize$[-2.11,\,+4.61]$} & $10$ / $7$ & $0.629$ & $+2.92$ {\scriptsize$[-0.22,\,+6.06]$} & $11$ / $4$ & $0.118$ & $4$ / $92$ \\
+Claude Sonnet~5.5 & $158$ & $145$ & $153$ & $-5.42$ {\scriptsize$[-12.07,\,+1.23]$} & $27$ / $40$ & $0.142$ & $-2.08$ {\scriptsize$[-8.76,\,+4.60]$} & $31$ / $36$ & $0.625$ & $65$ / $82$ \\
+Claude Haiku~5.5 & $116$ & $106$ & $96$ & $-4.17$ {\scriptsize$[-10.58,\,+2.24]$} & $26$ / $36$ & $0.253$ & $-8.33$ {\scriptsize$[-15.28,\,-1.39]$} & $27$ / $47$ & $0.0265$ & $59$ / $73$ \\
+\addlinespace
+Qwen3.5-397B & $14$ & $20$ & $25$ & -- & -- & -- & -- & -- & -- & $73$ / $72$ \\
+Qwen3.5-122B & $5$ & $45$ & $22$ & -- & -- & -- & -- & -- & -- & $81$ / $77$ \\
+Qwen3.5-35B & $19$ & $9$ & $11$ & -- & -- & -- & -- & -- & -- & $19$ / $57$ \\
+%% END GENERATED: ipc26-without-2048
+\bottomrule
+\end{tabular}}
+\caption{IPC 2026 without the set whose problem files hold a solution in a comment: the 240 instances of the other twelve sets. \emph{Delivered}: instances whose final answer holds a plan that the validator accepts. \emph{Points}: the arm with tools minus the arm without tools in percentage points, paired on the instance, with a Wald 95\% interval. \emph{One arm only}: instances delivered by the arm with tools only, and by the arm without tools only. \emph{$p$}: exact McNemar test, not corrected. \emph{Planner plan valid}: trials in which a planner returned a valid plan, plain / steered. A dash: not computed for this model without the set. The model delivers no plan on the set in any arm, so the instances that it delivers in one arm only are those of all 260 instances. Post hoc.}
+\label{tab:ipc26-without}
+\end{table*}
+
+\subsection{Qwen3.5-35B and the Memory Limit}
+
+\supports{Scope of the Claims}{A memory limit of 8\,GB on the tool server stopped 14 tool calls in the runs of the frontier models. [\ldots] The lower count of Qwen3.5-35B with the plain message in Table~2 rests on one other set (in the supplement).}
+
+Table~2 of the paper shows Qwen3.5-35B lower with the plain message. Twelve of its 19 plans without tools are on one set. On this set no planner call returned a valid plan to Qwen3.5-35B in either arm with tools, and the same holds for Sonnet, Haiku and the other two Qwen models. For GPT a planner call returned a valid plan in 4 of the 20 trials of the steered arm and in none with the plain message. On the other 240 instances no difference is shown for Qwen3.5-35B (Table~\ref{tab:ipc26-petri}). The split is post hoc.
+
+The memory limit of 8\,GB on the tool server stopped 14 tool calls in the runs of the frontier models, 13 of them on that set. Twelve of the 14 were calls to the plan validator and two were calls to the classical planner. No call was stopped in the runs of the Qwen models.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Delivered valid plans}} & \multicolumn{2}{c}{\textbf{Plain minus no tools}} & \multicolumn{2}{c}{\textbf{Steered minus no tools}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Instances} & \textbf{Count} & no tools & plain & steered & points & $p$ & points & $p$ \\
+\midrule
+%% BEGIN GENERATED: ipc26-petri
+The one set & $20$ & $12$ & $3$ & $0$ & -- & -- & -- & -- \\
+The other twelve sets & $240$ & $7$ & $6$ & $11$ & $-0.42$ {\scriptsize$[-2.24,\,+1.41]$} & $1$ & $+1.67$ {\scriptsize$[-1.38,\,+4.72]$} & $0.424$ \\
+%% END GENERATED: ipc26-petri
+\bottomrule
+\end{tabular}
+\caption{Qwen3.5-35B on IPC 2026, split by one set. \emph{Points}: the arm with tools minus the arm without tools in percentage points, paired on the instance, with a Wald 95\% interval. \emph{$p$}: exact McNemar test, not corrected. Post hoc.}
+\label{tab:ipc26-petri}
+\end{table*}
+
+\bibliography{refs}
+
+\end{document}

@@ -1,5 +1,6 @@
 # LaTeX build artifacts from the working files (kit PDFs under authorkit27/ are kept).
 /main.pdf
+/supplement.pdf
 *.aux
 *.bbl
 *.blg
@@ -13,3 +14,6 @@
 *.log
 # Bootstrap zip for the initial Overleaf upload (regenerate as needed; not synced)
 *.zip
+main_long.pdf
+main_with_notes.pdf
+main_long_with_notes.pdf

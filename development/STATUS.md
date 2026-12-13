@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-13, evening (three reviews combined; two recounts and three simulate changes on `main`; an 8-page text, the approved text fixes, four counts and the supplement in four open pull requests). "State on 2026-12-13, evening" is the current state, and `handoff_reviews_and_submission.md` is where a new session starts; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-13, night (pull requests 198 to 201 merged: the 8-page text, the long text with the approved fixes, the four counts and the supplement are on `main`; a fourth peer review and a readability review were applied to the 8-page text). "State on 2026-12-13, night" is the current state; the sections below it are older.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -20,6 +20,16 @@ his advisors. The paper is also Omer's thesis.
   into `main.tex` when he says it is done (`handoff_paper_paragraphs.md`).
 - **The paper asks three questions.** RQ1: do the tools help? RQ2: does the model pick
   the right tool? RQ3: does it use what the tool returns?
+
+## State on 2026-12-13, night: everything is merged; the length and the archive are left
+
+- **The 8-page text is the paper (Omer, 2026-12-13).** `paper/main.tex` is the submission, clean; `paper/main_with_notes.tex` is the same text with comments. The long text is legacy: `paper/main_long.tex` and `paper/main_long_with_notes.tex` (`MOVES.md`, last section; in older entries `main.tex` means the long text and `main_8page.tex` the 8-page text). `paper/supplement.tex` is the supplementary document (40 pages). Pull requests 198 to 202 are merged, and Overleaf holds the same five files as `main`.
+- **Two more reviews of the 8-page text** (`reference/icaps_review_fourth_2026-12-13.md`, score -1; `reference/readability_review_2026-12-13.md`). Omer approved the readability changes, the repeated sentences' removal, the peer review's wording fixes and both tables at 9 point without resizing. All are in, as drafts for him to revise. The supplement uses the paper's words and quotes its sentences as they now stand.
+- **Length: the paper is about 0.5 column over 8 pages.** A separate session ("Fit the paper into 8 pages", branch `paper-fit-8-pages`) proposes cuts to Omer and applies what he chooses. The fourth review names candidates (the IPC paragraph of Scope, the second and third paragraphs of the Discussion, the first paragraph of the Conclusion).
+- **The results archive** is being built by `tools/release/build_supplement_archive.py` (branch `release/supplement-archive`, not merged): benchmark files, prompts, tool descriptions, a reduced record per trial with the paper's grade, with identifying strings masked. Check `paper_notes_discussions.md` for its state.
+- **One marked gap left in the supplement:** one column of the IPC 2026 table without the set whose files hold a solution.
+- **Open for Omer:** the two changes of content in the abstract that the fourth review proposes (not applied, his decision "good"); the "room to gain" wording for Sonnet; the legacy long text did not receive the readability changes and still writes a creation date into its PDF.
+- **Housekeeping not done** (a clean-up of worktrees and merged branches was not run): the worktree `.claude/worktrees/agent-adfef001447ad6337` and the remote branches `paper/eight-pages`, `paper/supplement`, `paper/review-fixes`, `analysis/review-counts` can be removed.
 
 ## State on 2026-12-13, evening: reviewed, an 8-page text built, four pull requests open
 
