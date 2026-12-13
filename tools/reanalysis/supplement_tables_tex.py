@@ -1058,6 +1058,183 @@ DOMAIN_SOURCE = {
 }
 
 
+# ----------------------------------------------------------------------------- the four counts
+
+def block_called_not_right() -> str:
+    h, rows = md_table("#### Hosted runs: the task's tool called and no right result "
+                       "(tool arm, trials)")
+    names = ["trials", "called the task's tool", "tool right", "called, no right result",
+             "no argument", "other error", "plan differs", "PDDL differs", "as given"]
+    c = [col(h, n) for n in names]
+    case = col(h, "of the differing, case only")
+    cells = {(BY_NAME[r[0]], r[1]): r for r in rows}
+    need(len(cells) == len(KEYS) * len(TASKS), "called, no right result: 50 rows")
+    out = {}
+    for k in KEYS:
+        rows_k = []
+        for i, t in enumerate(TASKS):
+            r = cells[(k, t)]
+            v = [int(r[j]) for j in c]
+            need(v[0] == TRIALS[t], f"called, no right result: trials of {k} {t}")
+            need(v[1] - v[2] == v[3], f"called, no right result: {k} {t} called - right")
+            need(sum(v[4:]) == v[3], f"called, no right result: {k} {t} reasons")
+            # the caption says that no differing text is the item's with case ignored
+            need(r[case] == "0", f"called, no right result: {k} {t} case only")
+            rows_k.append(" & ".join([name_cell(k, i == 0), task_tex(t)]
+                                     + [thousands(x) for x in v]) + " \\\\")
+        out[k] = rows_k
+    # the paragraph above the table states Nemotron's reasons on plan validation
+    r = cells[("nemotron", "validate_plan")]
+    need([int(r[j]) for j in c[3:]] == [1079, 380, 0, 355, 344, 0],
+         "called, no right result: Nemotron on plan validation is not as the text states")
+    return grouped(out, KEYS)
+
+
+VAL_TASKS = ["validate_domain", "validate_problem"]
+
+
+def block_val_wrong() -> str:
+    h, rows = md_table("#### Hosted runs: wrong answers without tools on domain and problem "
+                       "checking, by what VAL says of the file (trials)")
+    names = ["wrong on valid files", "wrong on invalid files that VAL rejects too",
+             "wrong on invalid files that VAL accepts", "wrong on invalid files VAL cannot read"]
+    c = [col(h, n) for n in names]
+    cells = {(BY_NAME[r[0]], r[1]): r for r in rows}
+    need(len(cells) == len(KEYS) * 2, "wrong answers by VAL: 20 rows")
+    out = {}
+    for k in KEYS:
+        cellsk = []
+        for t in VAL_TASKS:
+            cellsk += [num(cells[(k, t)][j]) for j in c]
+        out[k] = [" & ".join([TEX[k]] + cellsk) + " \\\\"]
+    # the text says: no frontier answer is wrong on an invalid file that VAL rejects too
+    for k in FRONTIER:
+        for t in VAL_TASKS:
+            need(cells[(k, t)][c[1]] == "0", f"wrong answers by VAL: {k} {t} on rejected files")
+    return model_rows(out, KEYS)
+
+
+def block_val_agree() -> str:
+    h, rows = md_table("#### Hosted runs: tools minus no tools on all trials and on the "
+                       "trials where VAL agrees with the answer key (points)")
+    need(h == ["model", "task", "pairs", "difference, all trials (registered)",
+               "pairs where VAL agrees", "difference where VAL agrees"],
+         f"where VAL agrees: columns {h}")
+    cells = {(BY_NAME[r[0]], r[1]): r for r in rows}
+    need(len(cells) == len(KEYS) * 2, "where VAL agrees: 20 rows")
+    pairs = {"validate_domain": ("360", "330"), "validate_problem": ("600", "462")}
+    out = {}
+    for k in KEYS:
+        cellsk = []
+        for t in VAL_TASKS:
+            r = cells[(k, t)]
+            need((r[2], r[4]) == pairs[t], f"where VAL agrees: pairs of {k} {t}")
+            cellsk += [ci(r[3]), ci(r[5])]
+        out[k] = [" & ".join([TEX[k]] + cellsk) + " \\\\"]
+    return model_rows(out, KEYS)
+
+
+IPC_INSTANCES_LINE = (
+    "Instances that the planner alone does not solve and on which a planner call with the "
+    "instance's own files returned a valid plan, over the six models and both arms: 3 "
+    "(`coins/pfile08` in 8 trials, 51.3 to 59.1 s; `expedition/pfile3` in 11 trials, 81.3 "
+    "to 94.8 s; `line-exchange-snp/4_5_25_50` in 3 trials, 111.3 to 116.9 s).")
+
+
+def block_ipc26_planner_inputs() -> str:
+    h, rows = md_table("#### IPC 2026: valid planner plans by what the planner was given "
+                       "(trials)")
+    need(h == ["model", "arm", "valid planner plans",
+               "planner solves the instance alone: own files / changed PDDL",
+               "planner alone reaches its limit: own files / changed PDDL"],
+         f"planner inputs: columns {h}")
+    # the paragraph above the table states these three instances, word for word
+    need(numbers_lines().count(IPC_INSTANCES_LINE) == 1,
+         "planner inputs: the line on the three instances changed in NUMBERS.md")
+    cells = {(BY_NAME[r[0]], r[1]): r for r in rows}
+    need(len(cells) == len(IPC) * 2, "planner inputs: 12 rows")
+    out = {}
+    counts = {}
+    for k in IPC:
+        rows_k = []
+        for i, arm in enumerate(("plain", "steered")):
+            r = cells[(k, arm)]
+            a, b = (int(x) for x in r[3].split(" / "))
+            c_, d = (int(x) for x in r[4].split(" / "))
+            need(a + b + c_ + d == int(r[2]), f"planner inputs: {k} {arm} sums")
+            counts[(k, arm)] = (int(r[2]), b + d, d, a, c_)
+            rows_k.append(" & ".join([name_cell(k, i == 0), arm]
+                                     + [num(x) for x in (r[2], a, b, c_, d)]) + " \\\\")
+        out[k] = rows_k
+    # the text above the table states these counts
+    need(counts[("gpt", "steered")][:3] == (95, 83, 22),
+         "planner inputs: GPT with the steered message is not as the text states")
+    need(max(v[1] for (k, _), v in counts.items() if k != "gpt") == 7,
+         "planner inputs: the most plans from changed PDDL, without GPT, is not 7")
+    need(counts[("sonnet", "steered")] == (102, 2, 0, 97, 3),
+         "planner inputs: Sonnet with the steered message is not as the text states")
+    return grouped(out, IPC)
+
+
+def block_ipc26_planner_claude() -> str:
+    h, rows = md_table("#### IPC 2026: the Claude trials with a valid planner plan on an "
+                       "instance the planner alone does not solve")
+    need(h == ["model", "arm", "instance", "planner was given", "planner time (s)"],
+         f"planner inputs, Claude: columns {h}")
+    need(len(rows) == 10, "planner inputs, Claude: 10 rows")
+    out, last = [], None
+    for r in rows:
+        k = BY_NAME[r[0]]
+        need(k in ("sonnet", "haiku"), f"planner inputs, Claude: model {r[0]}")
+        need(r[3] in ("own files", "changed PDDL"), f"planner inputs, Claude: {r[3]!r}")
+        if last is not None and k != last:
+            out.append("\\addlinespace")
+        out.append(" & ".join([TEX[k] if k != last else "", r[1],
+                               "\\texttt{" + _tex_name(r[2]) + "}", r[3], num(r[4])])
+                   + " \\\\")
+        last = k
+    return "\n".join(out) + "\n"
+
+
+def block_simulate_cap_groups() -> str:
+    h, rows = md_table("#### Hosted simulate: problems by whether a stored answer reaches "
+                       "the exact trace within the cap")
+    need(h == ["group", "problems (of 100)", "of them numeric",
+               "states in the trace, smallest to largest"], f"cap groups: columns {h}")
+    shown = {"within the cap": "Right", "only over": "Over the cap only",
+             "neither": "No exact sequence"}
+    need([r[0] for r in rows] == list(shown), f"cap groups: rows {[r[0] for r in rows]}")
+    need(sum(int(r[1]) for r in rows) == 100, "cap groups: 100 problems")
+    out = []
+    for r in rows:
+        m = re.match(r"^(\d+) to (\d+)$", r[3])
+        need(m is not None, f"cap groups: {r[3]!r}")
+        out.append(" & ".join([shown[r[0]], num(r[1]), num(r[2]), f"${m[1]}$--${m[2]}$"])
+                   + " \\\\")
+    return "\n".join(out) + "\n"
+
+
+def block_simulate_cap_problems() -> str:
+    h, rows = md_table("#### Hosted simulate: the problems with no right answer in any "
+                       "stored trial")
+    need(h == ["problem", "states in the trace", "numeric fluents", "answers",
+               "exact trace over the cap"], f"cap problems: columns {h}")
+    need(len(rows) == 21, "cap problems: 21 rows")
+    over = [r for r in rows if int(r[4]) > 0]
+    none = [r for r in rows if int(r[4]) == 0]
+    need(len(over) == 15 and len(none) == 6 and rows == over + none,
+         "cap problems: 15 with an exact sequence over the cap, then 6 without")
+    out = []
+    for group in (over, none):
+        if out:
+            out.append("\\addlinespace")
+        for r in group:
+            need(r[3] == "60" and r[2] in ("yes", "no"), f"cap problems: row {r}")
+            out.append(" & ".join(["\\texttt{" + _tex_name(r[0]) + "}", num(r[1]), r[2],
+                                   num(r[4])]) + " \\\\")
+    return "\n".join(out) + "\n"
+
+
 # ----------------------------------------------------------------------------- main
 
 def blocks(src: Sources) -> dict:
@@ -1089,6 +1266,13 @@ def blocks(src: Sources) -> dict:
         "tokens-priced": block_tokens_priced,
         "ipc26-tokens": block_ipc26_tokens,
         "planbench-tokens-open": block_planbench_tokens_open,
+        "called-not-right": block_called_not_right,
+        "val-wrong": block_val_wrong,
+        "val-agree": block_val_agree,
+        "ipc26-planner-inputs": block_ipc26_planner_inputs,
+        "ipc26-planner-claude": block_ipc26_planner_claude,
+        "simulate-cap-groups": block_simulate_cap_groups,
+        "simulate-cap-problems": block_simulate_cap_problems,
     }
 
 
