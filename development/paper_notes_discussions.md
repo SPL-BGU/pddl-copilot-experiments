@@ -3257,3 +3257,39 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Found on the way:** the second of the three versions of the simulate prompt does not name the numeric part, and the omissions cluster there (all of GPT's and Gemini's). On the two versions that name it, Gemini's interval is above zero (+9.5 [+2.0, +21.0], a subset with no test). So "the tools help no model on plan simulation" holds as the registered statement and not under every reading.
 - **Still Omer's to decide:** the wording of the corrected sentences, whether the prompt versions get a sentence in Scope of the Claims, and D1 to D6 of the consolidated review.
 
+## 2026-12-13 — The simulate sentences after the recounts are approved and drafted (Omer)
+
+- **Omer approved three changes** ("These are approved"): correct the two sentences on values "converted wrongly" (RQ3, Discussion); a sentence in Scope of the Claims on the version of the prompt; the figures without the rule on length beside the registered ones in RQ3. The wording is his; the text in the tex is a draft for him to revise.
+- **In `paper/main.tex` and `paper/main_with_notes.tex`** (pull request 197, branch `paper/simulate-recount-sentences`): RQ3 gains a paragraph on the grade without the rule on length (lost shares 18.8, 14.7, 40.1 and 38.2%; the four differences; no test) and its paragraph on the states now says that no answer holds a wrong numeric value and that values are left out; the Discussion sentence follows; Scope of the Claims gains two sentences (the second version of the prompt; Gemini +9.5 [+2.0, +21.0] on the other two, a subset that was not tested).
+- **One sentence goes beyond the three and is his to keep or strike:** "Answers without tools leave them out as well, so this loss does not come from the simulator's notation alone" (RQ3). It rests on the no-tools counts of the recount (GPT 12, Gemini 1, Haiku 50, Sonnet 22 answers that leave fluents out).
+- **No table pointer was added.** The counts by model are in `NUMBERS.md` only; the supplement has no table for them yet.
+- **Numbers:** block "Hosted simulate, two recounts" of `NUMBERS.md` (pull request 196, to be merged first).
+- **The page count, measured the same evening:** 22.2 columns against 16.0; two routes are in section 0b of `icaps_review_consolidated_2026-12-13.md` and wait for Omer.
+
+- **Later the same evening, Omer: "I accept the suggestions."** The sentence on answers without tools stays in RQ3, Scope of the Claims keeps both sentences, and no table pointer is added. Pull request 197 stands as drafted.
+
+## 2026-12-13 — The 8-page text is built, Route B (Omer)
+
+- **Omer: "yes, build it with route B."** Result: `paper/main_8page.tex`, a new file cut from `paper/main.tex` (pull request 198, branch `paper/eight-pages`, built on top of pull request 197). The long text in `main.tex` and `main_with_notes.tex` is not touched.
+- **Length:** 10 pages, 8 of content and 2 of references; the reference list starts at the top of page 9. No slack: one more line of text moves content onto page 9. Preview: `results/paper-preview/main_8page_2026-12-13.pdf`.
+- **Measured before the cut:** 22.2 columns (text 17.19, tables and figure 5.02) against a limit of 16.0; with the simulate sentences 22.4.
+- **The compact table (`tab:rates`)** replaces Tables `tab:frontier` and `tab:hosted-open` in the body: one row per model, the five tasks as column groups; right without tools, with tools and the difference on top (bold = holds after Holm; dagger as before), called, alone and lost below. Rows by `tools/reanalysis/hosted_compact_table_tex.py` from the two full tables of `main.tex`; the bold rule was checked against the frozen outputs (24 of 50 contrasts hold after Holm, none of them with an interval that includes zero).
+- **Out of the body, into `paper/supplement_source.tex`** (45 marked blocks, word for word): the two full tables, Table `tab:lost-traces`, Table `tab:prompts`, Table `tab:tasks`, the paragraphs on extra calls, most of Token Consumption, the reading of the states of all 300 answers, the explanation of the interval and the test, the second paragraph of the Discussion, and single sentences named in the markers.
+- **Different from the plan put to Omer:** Table `tab:prompts` was to stay and did not fit; The Arms describes the two system messages in words. The moves that were costed at 4.95 columns gave less, because the task definitions and the model names had to move from the Introduction to the Setup.
+- **The shortened paragraphs are drafts for Omer to revise** (Introduction, Background, Grading and Statistics, the parking paragraph, RQ2, RQ3, Scope of the Claims).
+- **Open:** whether `main_8page.tex` joins the Overleaf sync list; the text fixes of the consolidated review that wait for a decision (planner settings, Nemotron on PlanBench, the VAL count) and the room they need; the supplement is still raw material.
+
+
+## 2026-12-13 — Pull requests 196 and 197 merged (Omer)
+
+- **Omer: "Merge 196 and 197."** Both are on `main`: the two simulate recounts with their block in `NUMBERS.md`, and the three approved simulate changes in `paper/main.tex` and `paper/main_with_notes.tex`. The merge of 197 starts the Overleaf sync.
+- **Omer on length, the same evening:** when an approved revision goes into the 8-page text, add it and do not cut something else to make it fit again; the status is looked at together before any further cut. Pull request 198 (the 8-page text) stays open.
+
+## 2026-12-13 — Omer's decisions on the 29 open items (the status doc)
+
+Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wrote "I checked my decisions". No note and no comment was left on any row. The rows are those of the doc; the same items are in `icaps_review_consolidated_2026-12-13.md`.
+
+- **Approve (24 rows):** 2 to 6 (the 8-page text as built: the table of prompts out, the shorter paragraph on the rule on length, the second paragraph of the Discussion out, the drafted paragraphs for him to revise in the tex, the compact table); 9 (planner settings and "in this configuration"); 10 (Nemotron's count on PlanBench in RQ2, which reopens for one clause his decision that Nemotron has no figure there); 12 (the user message states the format in both arms); 13 (VAL on domain and problem files in the body); 14 (Table ipc26, sub-columns for plain and steered); 15 (Haiku without the set with a solution, in the caption); 16 (one sentence in Scope on the 13 sets); 18 (domain names, planner versions and hardware in the supplement, with a pointer); 19 (related work, each entry checked first); 20 (the three fixes of the long text); 21 (polish); 22 to 25 (the four counts over stored answers); 26 (keep the mask of the arXiv identifier, in everything uploaded); 27 (build the supplement); 28 (anonymity pass); 29 (read the ICAPS 2027 call).
+- **Reject (2 rows):** 11 (no change of the abstract for Haiku's gain on domain checking); 17 (no sentence on why the open-weight models ran with thinking off and a 16,384-token window).
+- **Discuss (2 rows):** 1 (merging pull request 198) and 7 (putting `main_8page.tex` on Overleaf). Nothing is done on these until he says.
+- **Row 8 (length):** no decision asked. His rule stands: an approved fix is added and the new length is reported; nothing is cut to make it fit again.
