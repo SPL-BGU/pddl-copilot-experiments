@@ -1,6 +1,6 @@
 # STATUS — what is actually left
 
-*Last refreshed 2026-12-13 (RQ1, RQ2 and RQ3 are approved and in the tex; Token Consumption is next). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
+*Last refreshed 2026-12-13 (RQ1, RQ2 and RQ3 are approved and in the tex, with their bulleted lists turned into prose; Token Consumption is next). "State on 2026-12-13", "State on 2026-12-12", "State on 2026-12-10" and "State on 2026-12-06" are the current state; the step-by-step record is in `paper_notes_discussions.md`.*
 
 > **This is the single, stable entry point for project status, and it is edited in
 > place.** Do not write a new dated successor doc. Before quoting any figure, check
@@ -60,13 +60,17 @@ his advisors. The paper is also Omer's thesis.
   number stands beside its model's name; no list of numbers "in respective order" longer than
   two; one range per sentence; no with-tools range beside a without-tools range; the exact
   counts stay in the tables. Applied to RQ1, RQ2 and RQ3 through suggestions he accepted.
-- **Open, on Omer's condition for the lists:** whether the bulleted lists in RQ1 to RQ3 read
-  as too structured for ICAPS. A subagent read the PDF as an ICAPS reviewer on 2026-12-13:
-  acceptable with changes; RQ1 fine; RQ2 and the middle of RQ3 too list-heavy; a table for the
-  grids and sentences for the two-item lists (the list of recommendations is at the top of
-  `handoff_paper_paragraphs.md`).
-  The reading by the gateway's reviewer model could not run that day: the gateway answered
-  403 to every request. Omer decides after seeing the PDF.
+- **The lists in RQ1 to RQ3 are prose (Omer, 2026-12-13; branch `paper/lists-to-prose`).** A
+  second reviewer's reading, with nine comparable papers read for how they report results,
+  found the lists too structured: 19 bulleted lists in the three sections, while none of the
+  three ICAPS papers among the nine has a list in its Results. Omer accepted 15 suggestions
+  in the working doc and approved the compiled before-and-after pages. No bulleted list is
+  left in RQ1 to RQ3. RQ3 keeps "Verdicts", "Plans" and "Sequences of states" as run-in
+  headings, and RQ2 keeps "PlanBench" and "IPC 2026" the same way. What left the prose and
+  what was added is in `paper_notes_discussions.md`.
+- **Follows from it, not done:** the supplement has to carry the verdict-error counts of the
+  four frontier models beside those of the Qwen models, because RQ1 now says "the supplement
+  gives the counts for all nine models".
 - **Still bullets:** Token Consumption, Discussion, Scope of the Claims, Conclusion
   (4 sections). The PlanBench and IPC 2026 bullets for them are in `main_with_notes.tex`.
 - **Next:** Token Consumption.
