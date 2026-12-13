@@ -21,6 +21,7 @@ on:
     branches: [main]
     paths:
       - paper/main.tex
+      - paper/main_with_notes.tex
       - paper/refs.bib
       - paper/aaai2027.sty
       - paper/aaai2027.bst

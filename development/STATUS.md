@@ -37,6 +37,9 @@ his advisors. The paper is also Omer's thesis.
   right counts of every cell or halts.
 - **Caption of Table `tab:frontier`:** one clause added on why, on solve, the trials with a
   right tool result can outnumber the trials that called the task's tool.
+- **Two files (Omer, 2026-12-13):** `paper/main.tex` carries no comments, TODO marks or
+  note macros in the finished sections; `paper/main_with_notes.tex` is the same paper with
+  all of them kept. A finished section goes into both. Both sync to Overleaf.
 - **Still bullets:** RQ3, Token Consumption, PlanBench, IPC 2026, Discussion, Scope of the
   Claims, Conclusion (7 sections).
 - **Next:** RQ3, with a paragraph plan first.

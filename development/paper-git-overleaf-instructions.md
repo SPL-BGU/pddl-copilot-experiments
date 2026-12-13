@@ -74,7 +74,7 @@ Two known quirks of the bridge:
 ## Automated sync (GitHub Actions)
 
 `.github/workflows/overleaf-sync.yml` auto-pushes to Overleaf on every push to
-`main` that touches a synced file (`main.tex`, `refs.bib`, `aaai2027.sty`,
+`main` that touches a synced file (`main.tex`, `main_with_notes.tex`, `refs.bib`, `aaai2027.sty`,
 `aaai2027.bst`, `figures/**`). Since `main` only changes by PR, that means: **Overleaf
 updates when a PR that touches the paper is merged.** Code-only and doc-only merges do
 not match the path filter and trigger nothing. (Until 2026-09-18 the trigger was the
@@ -126,11 +126,20 @@ only the real project files, so the Overleaf file tree stays clean.
 
 ## What the bridge syncs
 
-`main.tex`, `refs.bib`, `aaai2027.sty`, `aaai2027.bst`, `figures/*.pdf` (the `FILES`
-array in `sync_overleaf.sh`). Repo-only docs and `authorkit27/` are intentionally
+`main.tex`, `main_with_notes.tex`, `refs.bib`, `aaai2027.sty`, `aaai2027.bst`, `figures/*.pdf`
+(the `FILES` array in `sync_overleaf.sh`). Repo-only docs and `authorkit27/` are intentionally
 excluded. `paper/` compiles standalone (`cd paper && latexmk -pdf main`).
 `make_overleaf_zip.sh` is only for *creating* a fresh Overleaf project; ongoing sync is
 the bridge.
+
+**Two copies of the paper since 2026-12-13 (Omer).** `main.tex` is the paper, and its
+finished sections carry no comments, no TODO marks and no note macros. `main_with_notes.tex`
+is the same paper with all of them kept: the working comments, the TODO marks and the notes
+of Omer and his colleagues. Both are on Overleaf; Overleaf compiles `main.tex`. When a section
+is finished, its clean text goes into `main.tex` and the same text, with the comments around
+it, goes into `main_with_notes.tex`. A colleague's new note on Overleaf may land in either
+file: after a `pull`, keep it in `main_with_notes.tex` and take it out of a finished section
+of `main.tex`.
 
 Two things to know about what does not sync:
 
