@@ -1333,7 +1333,7 @@ validate\_problem & the verdict matches the validator's \\
 validate\_plan   & the verdict matches the validator's \\
 simulate         & the sequence of states equals the simulator's in full (in a standard form; no partial credit) \\"""),
                   (r"""\caption{The five single-tool-use tasks and their strict success criteria. Each
-task has a single relevant, correct-by-construction tool per instance
+task has a single relevant tool per instance, and its output is the answer key
 (\emph{solve} selects the classical or numeric planner).}""",
                    r"""\caption{The five tasks and when an answer is right. Each task has one tool
 that fits it (in plan generation, the classical or the numeric planner, whichever fits
