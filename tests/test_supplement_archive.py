@@ -59,7 +59,7 @@ def test_local_paths_and_the_suite_name_are_masked():
     assert MASK("via pyvalidator. The `PyVAL` parser (pddl-pyvalidator 0.1.5)") == \
         "via [validation library]. The `[validation library]` parser ([validation library] 0.1.5)"
     # another user's path, and prose, are left as they are
-    assert MASK("/home/user/domain.pddl is a hub") == "/home/user/domain.pddl is a hub"
+    assert MASK("/home/user/domain.pddl is a node") == "/home/user/domain.pddl is a node"
     assert MASK("") == "" and MASK(None) is None
 
 
@@ -171,14 +171,13 @@ def test_the_scan_finds_what_the_masking_must_remove(tmp_path=None):
     assert sec.hosts == {HOST} and sec.urls == {URL} and sec.model_ids == {SERVER_ID}
     assert sec.host_domains() == {"example.test"}
     with gzip.open(root / "trials" / "a.jsonl.gz", "wt") as fh:
-        fh.write('{"answer": "saved to /Users/jdoe/p; a hub; mail x@y.org and ok@kept.org"}\n')
+        fh.write('{"answer": "saved to /Users/jdoe/p; mail x@y.org and ok@kept.org"}\n')
     (root / "README.md").write_text(f"see {HOST} at 2026-12-02T03:53")
     pats = B.scan_patterns(sec, {"jdoe"}, {"1234.56789"}, {"Smith"},
                            {"names": set(), "emails": set(), "tokens": set()}, {"ok@kept.org"})
     report, emails = B.scan(root, pats)
     hit = {r["name"]: (r["hits"], r["strict_hits"]) for r in report if r["hits"]}
     assert hit["/Users/"] == (1, 1) and hit["user name of the machine's owner #1"] == (1, 1)
-    assert hit["hub"] == (1, 0)
     assert hit["time of day (ISO timestamp)"] == (1, 1)
     assert hit["e-mail address not in the benchmark files"] == (1, 1)
     assert emails == {"x@y.org", "ok@kept.org"}

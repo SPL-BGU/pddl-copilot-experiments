@@ -1148,7 +1148,6 @@ def scan_patterns(secrets: Secrets, users: set, cites: set, surnames: set, autho
     add("req_", r"req_", strict=False)
     add("API key (sk-...)", r"\bsk-[A-Za-z0-9_-]{16,}", flags=0)
     add("sk-", r"sk-", strict=False, flags=0)
-    add("hub", r"\bhub\b", strict=False)
     add("gateway", r"gateway", scope="outside trials")
     add("time of day (ISO timestamp)", r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
     pats.append({"name": "e-mail address not in the benchmark files", "re": EMAIL,
