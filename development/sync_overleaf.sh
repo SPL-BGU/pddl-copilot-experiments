@@ -19,7 +19,9 @@ SRC="$ROOT/paper"
 CLONE="${OVERLEAF_CLONE:-$ROOT/../pddl-copilot-paper-overleaf}"
 
 # The files that constitute the Overleaf project (repo-only clutter is excluded).
-FILES=(main.tex refs.bib aaai2027.sty aaai2027.bst)
+# main_with_notes.tex is the paper with the working comments and the colleagues' notes;
+# main.tex is clean in the finished sections (since 2026-12-13).
+FILES=(main.tex main_with_notes.tex refs.bib aaai2027.sty aaai2027.bst)
 
 ensure_clone() {
   if [ ! -d "$CLONE/.git" ]; then

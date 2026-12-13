@@ -21,6 +21,14 @@
 - **How Omer wants changes to an existing draft (2026-12-13):** as suggestions in the doc
   first (`"suggest":true`), not written in. An in-page link works only inside its own tab,
   so each Results tab carries its own copies of the tables it cites.
+- **Two files since 2026-12-13 (Omer).** `paper/main.tex` is clean in the finished sections:
+  no comments, no TODO marks, no note macros (the title, the abstract, Introduction to RQ2).
+  `paper/main_with_notes.tex` is the same paper with all of them kept, and with the earlier
+  abstract that carries Roni's notes. When a section is finished, its clean text goes into
+  `main.tex` and the same text into `main_with_notes.tex`, where the header comment of the
+  section and the old bullets' record stay. `tests/test_paper_copies.py` fails when the two
+  drift apart. Both files sync to Overleaf. The planning block before the abstract and the
+  sections still in bullets keep their comments in `main.tex` for now.
 - **Next: RQ3.** Give a paragraph plan first and wait for his approval.
 
 ## The RQ2 plan, approved by Omer on 2026-12-12 (about 490 words, five paragraphs)
