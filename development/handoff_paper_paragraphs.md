@@ -50,8 +50,9 @@ approved text goes into both tex files on a short branch, by pull request, merge
 word for that pull request (on 2026-12-13 he waived the question for pull request 192 only). The
 drafts point to the supplement for: the token table, the recount under every limit, the
 spread over the prompt versions, and the IPC 2026 counts without the set that carries a
-solution. Of these the supplement source holds the token table; the recount under every
-limit and the IPC 2026 counts without that set are still to add. Check that the supplement source holds each before the section goes in.
+solution. Of these the supplement source holds the token table and, since
+2026-12-13, the recount under every limit (three tables, branch `paper/supplement-cap-table`);
+the spread over the prompt versions and the IPC 2026 counts without that set are still to add. Check that the supplement source holds each before the section goes in.
 
 **How Omer works with the doc (confirmed again on 2026-12-13).** Changes to a draft go in as
 suggestions (`"suggest":true`), one card per paragraph or list; he accepts on the card. A

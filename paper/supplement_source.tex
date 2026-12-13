@@ -2108,3 +2108,168 @@ message tells the model to use the tool. The counts were made after the results 
 seen. Each model is its own corpus: the rows are not ranked against each other.}
 \label{tab:ipc26-calls}
 \end{table}
+
+%% =====================================================================
+%% ADDED ON 2026-12-13 (Omer): the recount under every limit on the output, which the
+%% section on token consumption of paper/main.tex points to ("The supplement gives the
+%% recount for every limit"). Three tables. Rows by tools/reanalysis/hosted_cap_curve_tex.py
+%% (tools/reanalysis/out/tex/hosted_cap_curve_*.tex) from tables 1 and 4 of the block
+%% "Output-cap curve of the hosted runs" of development/NUMBERS.md, which
+%% tools/reanalysis/hosted_cap_curve.py generated. Post hoc. Never edit a number by hand.
+%% =====================================================================
+%% ---- tab:cap-frontier ----
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{6}{c}{\textbf{Recounted under a limit of (output tokens per response)}} & \\
+\cmidrule(lr){4-9}
+\textbf{Model} & \textbf{Task} & \textbf{Trials} & \textbf{1{,}024} & \textbf{2{,}048} & \textbf{4{,}096} &
+\textbf{6{,}144} & \textbf{8{,}192} & \textbf{16{,}384} & \textbf{As run} \\
+\midrule
+GPT~6.2 Sol & \emph{solve} & $300$ & $298$ / $220$ & $299$ / $296$ & $299$ / $298$ & $299$ / $298$ & $299$ / $298$ & $299$ / $298$ & $299$ / $298$ \\
+ & \emph{validate\_domain} & $360$ & $275$ / $309$ & $275$ / $357$ & $275$ / $357$ & $275$ / $357$ & $275$ / $357$ & $275$ / $357$ & $275$ / $357$ \\
+ & \emph{validate\_problem} & $600$ & $532$ / $378$ & $532$ / $594$ & $532$ / $599$ & $532$ / $599$ & $532$ / $599$ & $532$ / $599$ & $532$ / $599$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2953$ / $1780$ & $2953$ / $2807$ & $2953$ / $2957$ & $2953$ / $2957$ & $2953$ / $2957$ & $2953$ / $2957$ & $2953$ / $2957$ \\
+ & \emph{simulate} & $300$ & $62$ / $62$ & $121$ / $122$ & $174$ / $175$ & $206$ / $198$ & $211$ / $198$ & $211$ / $198$ & $211$ / $198$ \\
+\addlinespace
+Gemini~3.1 Pro & \emph{solve} & $300$ & $32$ / $65$ & $111$ / $235$ & $208$ / $295$ & $254$ / $298$ & $276$ / $299$ & $299$ / $299$ & $299$ / $299$ \\
+ & \emph{validate\_domain} & $360$ & $37$ / $104$ & $135$ / $303$ & $245$ / $360$ & $282$ / $360$ & $297$ / $360$ & $330$ / $360$ & $334$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $261$ / $69$ & $455$ / $475$ & $536$ / $593$ & $555$ / $599$ & $568$ / $599$ & $586$ / $599$ & $590$ / $599$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $549$ / $413$ & $1474$ / $1964$ & $2488$ / $2887$ & $2796$ / $2962$ & $2895$ / $2976$ & $2977$ / $2982$ & $2986$ / $2982$ \\
+ & \emph{simulate} & $300$ & $1$ / $9$ & $18$ / $52$ & $86$ / $116$ & $121$ / $164$ & $156$ / $192$ & $193$ / $214$ & $194$ / $216$ \\
+\addlinespace
+Claude Haiku~5.5 & \emph{solve} & $300$ & $102$ / $52$ & $191$ / $199$ & $244$ / $271$ & $269$ / $282$ & $279$ / $284$ & $294$ / $284$ & $294$ / $284$ \\
+ & \emph{validate\_domain} & $360$ & $73$ / $211$ & $297$ / $339$ & $321$ / $360$ & $322$ / $360$ & $322$ / $360$ & $322$ / $360$ & $322$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $233$ / $98$ & $523$ / $402$ & $555$ / $564$ & $560$ / $594$ & $560$ / $595$ & $560$ / $595$ & $560$ / $595$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $704$ / $166$ & $2113$ / $1534$ & $2759$ / $2718$ & $2875$ / $2914$ & $2906$ / $2921$ & $2913$ / $2923$ & $2913$ / $2923$ \\
+ & \emph{simulate} & $300$ & $7$ / $16$ & $51$ / $61$ & $96$ / $115$ & $124$ / $133$ & $141$ / $141$ & $144$ / $144$ & $144$ / $144$ \\
+\addlinespace
+Claude Sonnet~5.5 & \emph{solve} & $300$ & $192$ / $100$ & $253$ / $249$ & $298$ / $289$ & $298$ / $295$ & $298$ / $295$ & $298$ / $295$ & $298$ / $295$ \\
+ & \emph{validate\_domain} & $360$ & $335$ / $260$ & $359$ / $342$ & $359$ / $360$ & $359$ / $360$ & $359$ / $360$ & $359$ / $360$ & $359$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $578$ / $215$ & $585$ / $535$ & $588$ / $597$ & $588$ / $597$ & $588$ / $597$ & $588$ / $597$ & $588$ / $597$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $2053$ / $645$ & $2761$ / $2216$ & $2954$ / $2910$ & $2958$ / $2976$ & $2960$ / $2976$ & $2975$ / $2976$ & $2977$ / $2976$ \\
+ & \emph{simulate} & $300$ & $19$ / $38$ & $68$ / $88$ & $125$ / $129$ & $163$ / $146$ & $169$ / $148$ & $170$ / $148$ & $170$ / $148$ \\
+\bottomrule
+\end{tabular}}
+\caption{Right answers of the four frontier models on the five tasks, recounted under smaller
+limits on the output. Each cell gives the arm without tools and the arm with tools,
+\emph{no tools / tools}. An answer counts under a limit when it is right and every response
+of its trial is within the limit, thinking and answer together. \emph{As run}: the count of
+the run. The recount was made after the runs on the stored answers. No model was run under
+a smaller limit, and a model with less room might have answered differently, so no column
+is the result of a run. The runs of these models
+capped the visible answer at $8{,}192$ tokens on \emph{solve} and $6{,}144$ on the other
+tasks, with up to $16{,}384$ thinking tokens beside it. Each model is its own corpus: the rows are not ranked
+against each other.}
+\label{tab:cap-frontier}
+\end{table*}
+
+%% ---- tab:cap-open ----
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{6}{c}{\textbf{Recounted under a limit of (output tokens per response)}} & \\
+\cmidrule(lr){4-9}
+\textbf{Model} & \textbf{Task} & \textbf{Trials} & \textbf{1{,}024} & \textbf{2{,}048} & \textbf{4{,}096} &
+\textbf{6{,}144} & \textbf{8{,}192} & \textbf{16{,}384} & \textbf{As run} \\
+\midrule
+Qwen3.6-35B & \emph{solve} & $300$ & $23$ / $33$ & $80$ / $117$ & $155$ / $198$ & $194$ / $213$ & $205$ / $227$ & $205$ / $227$ & $205$ / $227$ \\
+ & \emph{validate\_domain} & $360$ & $156$ / $294$ & $270$ / $350$ & $278$ / $356$ & $279$ / $356$ & $279$ / $356$ & $279$ / $356$ & $279$ / $356$ \\
+ & \emph{validate\_problem} & $600$ & $316$ / $251$ & $411$ / $533$ & $436$ / $563$ & $437$ / $569$ & $437$ / $569$ & $437$ / $569$ & $437$ / $569$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $493$ / $883$ & $1734$ / $2501$ & $2538$ / $2938$ & $2701$ / $2943$ & $2701$ / $2943$ & $2701$ / $2943$ & $2701$ / $2943$ \\
+ & \emph{simulate} & $300$ & $4$ / $32$ & $38$ / $55$ & $80$ / $70$ & $104$ / $73$ & $104$ / $73$ & $104$ / $73$ & $104$ / $73$ \\
+\addlinespace
+Qwen3.5-35B & \emph{solve} & $300$ & $21$ / $31$ & $78$ / $128$ & $159$ / $200$ & $185$ / $215$ & $209$ / $223$ & $209$ / $223$ & $209$ / $223$ \\
+ & \emph{validate\_domain} & $360$ & $142$ / $287$ & $250$ / $346$ & $268$ / $347$ & $272$ / $347$ & $272$ / $347$ & $272$ / $347$ & $272$ / $347$ \\
+ & \emph{validate\_problem} & $600$ & $324$ / $252$ & $411$ / $543$ & $437$ / $572$ & $441$ / $572$ & $441$ / $572$ & $441$ / $572$ & $441$ / $572$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $494$ / $889$ & $1713$ / $2514$ & $2549$ / $2945$ & $2700$ / $2951$ & $2700$ / $2951$ & $2700$ / $2951$ & $2700$ / $2951$ \\
+ & \emph{simulate} & $300$ & $9$ / $24$ & $41$ / $50$ & $86$ / $68$ & $107$ / $72$ & $107$ / $72$ & $107$ / $72$ & $107$ / $72$ \\
+\addlinespace
+Qwen3.5-122B & \emph{solve} & $300$ & $34$ / $103$ & $82$ / $250$ & $139$ / $265$ & $164$ / $265$ & $215$ / $265$ & $215$ / $265$ & $215$ / $265$ \\
+ & \emph{validate\_domain} & $360$ & $121$ / $305$ & $129$ / $359$ & $136$ / $359$ & $137$ / $359$ & $137$ / $359$ & $137$ / $359$ & $137$ / $359$ \\
+ & \emph{validate\_problem} & $600$ & $375$ / $273$ & $393$ / $562$ & $396$ / $577$ & $398$ / $578$ & $398$ / $578$ & $398$ / $578$ & $398$ / $578$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $790$ / $1140$ & $2048$ / $2635$ & $2672$ / $2989$ & $2751$ / $2989$ & $2751$ / $2989$ & $2751$ / $2989$ & $2751$ / $2989$ \\
+ & \emph{simulate} & $300$ & $9$ / $30$ & $35$ / $63$ & $78$ / $74$ & $97$ / $77$ & $97$ / $77$ & $97$ / $77$ & $97$ / $77$ \\
+\addlinespace
+Qwen3.5-397B & \emph{solve} & $300$ & $29$ / $117$ & $107$ / $258$ & $188$ / $279$ & $228$ / $280$ & $259$ / $280$ & $259$ / $280$ & $259$ / $280$ \\
+ & \emph{validate\_domain} & $360$ & $194$ / $305$ & $198$ / $359$ & $202$ / $360$ & $206$ / $360$ & $206$ / $360$ & $206$ / $360$ & $206$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $399$ / $285$ & $408$ / $568$ & $419$ / $584$ & $426$ / $584$ & $426$ / $584$ & $426$ / $584$ & $426$ / $584$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $741$ / $1083$ & $2156$ / $2638$ & $2752$ / $2975$ & $2819$ / $2975$ & $2819$ / $2975$ & $2819$ / $2975$ & $2819$ / $2975$ \\
+ & \emph{simulate} & $300$ & $7$ / $48$ & $32$ / $93$ & $87$ / $105$ & $105$ / $106$ & $105$ / $106$ & $105$ / $106$ & $105$ / $106$ \\
+\addlinespace
+Qwen3.6-27B & \emph{solve} & $300$ & $31$ / $109$ & $102$ / $244$ & $191$ / $278$ & $220$ / $278$ & $239$ / $278$ & $239$ / $278$ & $239$ / $278$ \\
+ & \emph{validate\_domain} & $360$ & $116$ / $306$ & $130$ / $360$ & $147$ / $360$ & $152$ / $360$ & $152$ / $360$ & $152$ / $360$ & $152$ / $360$ \\
+ & \emph{validate\_problem} & $600$ & $378$ / $279$ & $458$ / $578$ & $478$ / $593$ & $482$ / $593$ & $482$ / $593$ & $482$ / $593$ & $482$ / $593$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $624$ / $1113$ & $1949$ / $2630$ & $2735$ / $2969$ & $2845$ / $2969$ & $2845$ / $2969$ & $2845$ / $2969$ & $2845$ / $2969$ \\
+ & \emph{simulate} & $300$ & $8$ / $46$ & $38$ / $107$ & $98$ / $124$ & $122$ / $126$ & $122$ / $126$ & $122$ / $126$ & $122$ / $126$ \\
+\addlinespace
+Nemotron-3-Nano-30B & \emph{solve} & $300$ & $1$ / $44$ & $1$ / $68$ & $1$ / $68$ & $1$ / $68$ & $1$ / $68$ & $1$ / $68$ & $1$ / $68$ \\
+ & \emph{validate\_domain} & $360$ & $196$ / $245$ & $196$ / $285$ & $196$ / $285$ & $196$ / $285$ & $196$ / $285$ & $196$ / $285$ & $196$ / $285$ \\
+ & \emph{validate\_problem} & $600$ & $390$ / $204$ & $390$ / $315$ & $390$ / $323$ & $390$ / $324$ & $390$ / $324$ & $390$ / $324$ & $390$ / $324$ \\
+ & \emph{validate\_plan} & $3{,}000$ & $1593$ / $577$ & $1593$ / $1147$ & $1593$ / $1222$ & $1593$ / $1232$ & $1593$ / $1232$ & $1593$ / $1232$ & $1593$ / $1232$ \\
+ & \emph{simulate} & $300$ & $4$ / $1$ & $5$ / $1$ & $6$ / $1$ & $7$ / $1$ & $7$ / $1$ & $7$ / $1$ & $7$ / $1$ \\
+\bottomrule
+\end{tabular}}
+\caption{Right answers of the six open-weight models on the five tasks, recounted under smaller
+limits on the output. Each cell gives the arm without tools and the arm with tools,
+\emph{no tools / tools}. An answer counts under a limit when it is right and every response
+of its trial is within the limit, thinking and answer together. \emph{As run}: the count of
+the run. The recount was made after the runs on the stored answers. No model was run under
+a smaller limit, and a model with less room might have answered differently, so no column
+is the result of a run. These models ran with thinking
+off and a limit of $8{,}192$ tokens on \emph{solve} and $6{,}144$ on the other tasks, so
+their columns at or above those values equal the run. Each model is its own corpus: the rows are not ranked
+against each other.}
+\label{tab:cap-open}
+\end{table*}
+
+%% ---- tab:cap-planbench ----
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & \multicolumn{6}{c}{\textbf{Recounted under a limit of (output tokens per response)}} & \\
+\cmidrule(lr){3-8}
+\textbf{Model} & \textbf{Domain} & \textbf{1{,}024} & \textbf{2{,}048} & \textbf{4{,}096} &
+\textbf{6{,}144} & \textbf{8{,}192} & \textbf{16{,}384} & \textbf{As run} \\
+\midrule
+GPT~6.2 Sol & Blocksworld & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ \\
+ & Mystery Blocksworld & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ \\
+Gemini~3.1 Pro & Blocksworld & $361$ / $126$ & $569$ / $545$ & $600$ / $598$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ & $600$ / $600$ \\
+ & Mystery Blocksworld & $10$ / $10$ & $105$ / $490$ & $300$ / $585$ & $422$ / $589$ & $486$ / $590$ & $581$ / $593$ & $598$ / $594$ \\
+Claude Haiku~5.5 & Blocksworld & $548$ / $133$ & $595$ / $594$ & $595$ / $600$ & $595$ / $600$ & $595$ / $600$ & $595$ / $600$ & $595$ / $600$ \\
+ & Mystery Blocksworld & $71$ / $61$ & $231$ / $566$ & $453$ / $594$ & $509$ / $598$ & $539$ / $598$ & $569$ / $598$ & $576$ / $598$ \\
+Claude Sonnet~5.5 & Blocksworld & $597$ / $599$ & $597$ / $600$ & $597$ / $600$ & $597$ / $600$ & $597$ / $600$ & $597$ / $600$ & $597$ / $600$ \\
+ & Mystery Blocksworld & $342$ / $593$ & $558$ / $599$ & $597$ / $599$ & $597$ / $599$ & $598$ / $599$ & $598$ / $599$ & $598$ / $599$ \\
+\addlinespace
+Qwen3.6-35B & Blocksworld & $155$ / $128$ & $155$ / $128$ & $155$ / $129$ & $155$ / $129$ & $155$ / $129$ & $155$ / $129$ & $155$ / $129$ \\
+ & Mystery Blocksworld & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ & $7$ / $16$ \\
+Qwen3.5-35B & Blocksworld & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ & $161$ / $130$ \\
+ & Mystery Blocksworld & $7$ / $16$ & $7$ / $17$ & $7$ / $18$ & $7$ / $18$ & $7$ / $18$ & $7$ / $18$ & $7$ / $18$ \\
+Qwen3.5-122B & Blocksworld & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ & $252$ / $210$ \\
+ & Mystery Blocksworld & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ & $29$ / $25$ \\
+Qwen3.5-397B & Blocksworld & $370$ / $376$ & $370$ / $383$ & $370$ / $383$ & $370$ / $383$ & $370$ / $383$ & $370$ / $383$ & $370$ / $383$ \\
+ & Mystery Blocksworld & $22$ / $248$ & $22$ / $256$ & $22$ / $259$ & $22$ / $259$ & $22$ / $259$ & $22$ / $259$ & $22$ / $259$ \\
+Qwen3.6-27B & Blocksworld & $240$ / $269$ & $240$ / $270$ & $240$ / $273$ & $240$ / $273$ & $240$ / $273$ & $240$ / $273$ & $240$ / $273$ \\
+ & Mystery Blocksworld & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ & $28$ / $60$ \\
+Nemotron-3-Nano-30B & Blocksworld & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ & $43$ / $7$ \\
+ & Mystery Blocksworld & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ & $2$ / $2$ \\
+\bottomrule
+\end{tabular}
+\caption{PlanBench plan generation, right answers of $600$ instances per domain, recounted
+under smaller limits on the output. Each cell gives the arm without tools and the arm with
+tools, \emph{no tools / tools}. The recount is the one of Table~\ref{tab:cap-frontier}: it
+was made after the runs on the stored answers, and no column is the result of a run. Each
+model is its own corpus: the rows are not ranked against each other.}
+\label{tab:cap-planbench}
+\end{table*}
