@@ -3266,3 +3266,4 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Numbers:** block "Hosted simulate, two recounts" of `NUMBERS.md` (pull request 196, to be merged first).
 - **The page count, measured the same evening:** 22.2 columns against 16.0; two routes are in section 0b of `icaps_review_consolidated_2026-12-13.md` and wait for Omer.
 
+- **Later the same evening, Omer: "I accept the suggestions."** The sentence on answers without tools stays in RQ3, Scope of the Claims keeps both sentences, and no table pointer is added. Pull request 197 stands as drafted.
