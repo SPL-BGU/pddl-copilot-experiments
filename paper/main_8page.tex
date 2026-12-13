@@ -1,0 +1,348 @@
+%% AAAI-27 anonymous submission: single-tool-use evaluation paper.
+%% main_8page.tex: the 8-page submission, cut from main.tex on 2026-12-13.
+%% The long text stays in main.tex. What left the body is in supplement_source.tex.
+%% The rows of Table rates come from tools/reanalysis/hosted_compact_table_tex.py.
+%% Full formatting rules: authorkit27/AnonymousSubmission2027.pdf
+%% Preamble below is the AAAI-27 kit preamble verbatim. DO NOT CHANGE the marked lines.
+
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS  (anonymous submission mode)
+% Fonts are loaded automatically by aaai2027.sty (newtxtext, helvet, courier).
+% DO NOT add \usepackage{times}, {helvet}, {courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+
+% Recommended for algorithms (remove if unused before final submission).
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+% Recommended for listings, e.g. PDDL snippets (remove if unused before final submission).
+\usepackage{newfloat}
+\usepackage{listings}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+\lstset{%
+	basicstyle={\footnotesize\ttfamily},
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,
+	aboveskip=0pt,belowskip=0pt,
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+% Recommended for better-looking tables.
+\usepackage{booktabs}
+% array for ragged-right p{} columns in tables.
+\usepackage{array}
+
+% amsmath for \text in the P(call) x P(correct|call) decomposition notation.
+\usepackage{amsmath}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{0} % 0 = unnumbered sections (AAAI default). Set to 1/2 to number.
+
+% ============================ Title & Authors ============================
+% Title is NOT anonymized (only authors are). Title Case (Chicago) required.
+\title{When Do PDDL Tools Help LLMs on Planning Tasks?}
+
+% Anonymous submission: sole "author" is "Anonymous Submission"; affiliations empty.
+% De-anonymize (real authors/affiliations) only at camera-ready via CameraReady2027.tex.
+\author{
+    Anonymous Submission
+}
+\affiliations{
+    %
+}
+
+\newif\ifaddcomments
+%\addcommentstrue
+
+\newcommand{\commentout}[1]{ }
+
+\newcommand{\todo}[1]{\ifaddcomments{\textcolor{red}{[TODO: #1]}}\fi}
+\newcommand{\roni}[1]{\ifaddcomments{\textcolor{orange}{[Roni: #1]}}\fi}
+\newcommand{\yarin}[1]{\ifaddcomments{\textcolor{violet}{[Yarin: #1]}}\fi}
+\newcommand{\shahaf}[1]{\ifaddcomments{\textcolor{blue}{[Shahaf: #1]}}\fi}
+\newcommand{\omer}[1]
+{\ifaddcomments{\textcolor{teal}{[Omer: #1]}}\fi}
+
+% Censoring bounds (indeterminate trials counted both ways). Typographically
+% distinct from Wilson intervals [a, b] by design; see the Metrics subsection.
+\newcommand{\cbnd}[2]{\ensuremath{\langle #1,\,#2\rangle}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) are increasingly asked to solve planning problems, for which the planning community already has deterministic tools. We study whether an LLM that can call these tools delivers better answers. We compare ten LLMs, four frontier and six open-weight, with and without the tools on five tasks over 20 PDDL domains: domain checking, problem checking, plan validation, plan generation, and plan simulation, which asks for the sequence of states that a plan passes through. We find that a tool helps only when the model calls it and delivers its result in the final answer. The tools improve plan validation and both checking tasks for five of the six open-weight models, and problem checking for two of the four frontier models. On plan generation from PDDL they help three open-weight models and no frontier model, even on harder IPC 2026 instances that leave two frontier models room to improve. On PlanBench, four of the six open-weight models almost never call the planner. On plan simulation the tools help no model. For the frontier models the simulator returns the correct state sequence in 287--298 of 300 trials, yet 27--50\% of those trials end in a wrong answer. The model must convert the sequence into the required notation and write it out in full. A trial with tools also uses more tokens on every one of the five tasks.
+\end{abstract}
+
+\section{Introduction}
+
+The planning community has built reliable software for problems written in the Planning Domain Definition Language (PDDL). Planners generate plans \citep{helmert2006fastdownward, scala2016enhsp}, validators check a plan against a domain and a problem \citep{howey2004val}, and simulators compute the sequence of states that a plan passes through. These tools are deterministic. When the input is well-formed PDDL, a plan that a planner returns is valid, and the results of a validator and a simulator are correct. Large language models (LLMs) are now asked the same questions directly. Earlier studies found that LLMs are unreliable when they generate or check plans on their own \citep{valmeekam2023planbench, stechly2025selfverification, kokel2025acpbench}. Recent frontier models do much better, at a high cost in generated tokens \citep{valmeekam2025o1tmlr, correa2025frontier}. A natural response is to give the model these PDDL planning tools, so that it can hand them the parts of a planning task that it handles unreliably. In this paper we study how much that helps.
+
+Having a correct tool does not by itself make the answer that the user receives correct. People increasingly reach planners and validators through general-purpose assistants and agents, where no fixed pipeline decides what happens. The model decides whether to call a tool and what to do with its result. Most prior work that combines LLMs with planners fixes the call inside the flow. The model writes a formal description of the task, and a planner or a solver is always run on it \citep{liu2023llmp, guan2023world, hao2025llmfp}. In those systems the decision to call, and the step from the tool's result to the final answer, are not measured.
+
+Our main benchmark, with five tasks over 20 PDDL domains, has a clear reference point. A fixed pipeline that always calls the right tool on the given PDDL and returns its result in the format of the answer would answer every item correctly, because the planner solves all 100 of its planning problems within seconds, and the validator and the simulator define the answer key. The question of this paper is how much of that correctness is lost when the choices are left to the model.
+
+We ask three research questions. RQ1 (benefit): does giving a model the PDDL planning tools improve the answers it delivers? RQ2 (choice): when the tools are available, does the model call one, and is it the right one? RQ3 (use): when a tool returns a correct result, does the model deliver it in its final answer? Figure~\ref{fig:schematic} places the three questions on the path from a question to the final answer.
+
+Each model answers the same trials twice, once without tools and once with the PDDL planning tools offered: planners, validators and a state simulator. Ten models are reached through one API route. Four are frontier models: GPT~6.2 Sol, Gemini~3.1 Pro, Claude Haiku~5.5 and Claude Sonnet~5.5, which we call GPT, Gemini, Haiku and Sonnet from here on. Six are open-weight models served by a host: five Qwen models and Nemotron-3-Nano-30B. We also test plan generation on two public benchmarks. On PlanBench \citep{valmeekam2023planbench} the task is stated in natural language, and on the numeric track of the 2026 International Planning Competition (IPC 2026) \citep{bonassi2026ipc} the instances are harder. In every case we grade the final answer that the model delivers, in the same way with and without tools.
+
+We find the following. For RQ1, a correct tool helps only when the model calls it and delivers its result in the final answer, and both steps depend on the task. On domain checking, problem checking and plan validation, a model that calls the validator and then answers almost always gives the right verdict. On plan generation the frontier models return a valid plan in 98.0--99.7\% of trials without tools, and the tools add nothing, while two of the five Qwen models gain 13.0 and 16.7 percentage points. On the harder IPC 2026 instances, Sonnet and Haiku leave room for a gain, and still no gain is established for any of the three frontier models tested there. On plan simulation the tools do not help any model. For RQ2, a model that calls a tool almost always picks the right one, and what varies is whether it calls at all. For RQ3, whether the model delivers a correct tool result depends on how long the result is. A verdict is almost always delivered and a plan usually is. A state trace often is not. One model, Nemotron-3-Nano-30B, differs from the other nine throughout, and we report it separately. The tools also have a cost in tokens. For the frontier models, a trial with tools uses 2.1--9.7 times the tokens of a trial without them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/intro_schematic.pdf}
+\caption{The path from a question to the final answer when tools are offered, and the
+three research questions. The dashed path is the answer without tools.}
+\label{fig:schematic}
+\end{figure}
+
+\section{Background and Related Work}
+
+PDDL is the standard language for describing planning domains and problems \citep{mcdermott1998pddl}, and PDDL~2.1 adds numeric variables and time \citep{fox2003pddl21}. The tools that we give the models are established ones. The planners are Fast Downward for classical problems \citep{helmert2006fastdownward} and ENHSP for numeric ones \citep{scala2016enhsp}. Our validator and simulator are built on the Unified Planning library \citep{micheli2025up}.
+
+Without tools, LLMs have been unreliable as planners and as plan checkers. On PlanBench they solve few problems, and fewer still when the names in a domain are obscured \citep{valmeekam2023planbench}. They also fail to verify their own plans reliably \citep{stechly2025selfverification}, and ACPBench finds similar weaknesses in reasoning about actions and change \citep{kokel2025acpbench}. This led to the position that an LLM should be paired with external verifiers \citep{kambhampati2024llmmodulo}. Recent frontier models change the picture. The reasoning model o1 solves far more PlanBench problems than earlier models \citep{valmeekam2025o1tmlr}, and the newest models rival state-of-the-art planners on standard benchmark domains \citep{correa2025frontier}. The gain has a price in inference cost \citep{valmeekam2025o1tmlr, correa2025frontier}, and agent evaluations now report cost beside accuracy \citep{kapoor2026hal}.
+
+A second line of work uses the LLM as a formalizer. The model writes a formal description of the task, and a planner or a solver computes the plan \citep{liu2023llmp, guan2023world, huang2025limit, hao2025llmfp}. La~Malfa et al. build agents that go from a description to a PDDL plan \citep{lamalfa2026endtoend}. The closest study to ours is by G\"obel et al., who give an agent a step-wise PDDL simulator over MCP and no planner \citep{gobel2026agentic}. In the formalizer systems the planner or the solver is always run, as a fixed step of the flow. To our knowledge, none of these studies measures how often a model calls a planning tool when the call is left to it, or how often a correct tool result fails to reach the final answer. Planetarium shows that a generated PDDL file can pass a check and still describe the wrong problem \citep{zuo2025planetarium}, which is one reason why we grade the delivered answer.
+
+Work on tool use mostly assumes that the model calls the tool and studies how well it does so \citep{schick2023toolformer, bfcl2025, luo2025mcpuniverse}. A few benchmarks test whether a model should call a tool at all \citep{ross2025when2call, huang2024metatool}. In those the right choice is fixed in advance, and the call itself is scored. In our tasks a sound tool is always relevant and the model can still answer without it.
+
+This paper measures three steps separately, each on the answer that the model delivers. The literature on the last step, from a correct tool result to the final answer, is thin, and the closest work is T-Eval \citep{chen2024teval}. We state the answer format in words and put no constraint on the decoder, because format restrictions can lower a model's reasoning \citep{tam2024speak}.
+
+\section{Experimental Setup}
+
+\subsection{The Tools}
+
+In every trial with tools, the model is offered the same seven tools through the Model Context Protocol \citep{anthropic2024mcp}: a classical and a numeric planner, validators for domains, problems and plans, a state simulator, and a tool that saves a plan. The tools accept PDDL as text or as a file path. In our runs the model has the PDDL only as text, so each call has to repeat it. This adds to the tokens that a trial with tools generates, and it rules out a call when the files nearly fill the context window. The state simulator returns every predicate of each state, marked true or false, in its own notation, while the required answer lists only the true ones. The model therefore has to convert the simulator's output and cannot copy it.
+
+\subsection{Tasks and Test Items}
+
+The five-task benchmark has 20 PDDL domains, ten classical and ten numeric, with five problems each. In domain checking and in problem checking the model decides whether a PDDL domain or problem is well-formed, which means that it follows the PDDL syntax, has every required part, and uses only names that are declared. In plan validation it decides whether a plan is valid, in plan generation it returns a plan for a given problem, and in plan simulation it returns the sequence of states that a given plan passes through. A verdict is right when it matches the validator's, a plan when the validator accepts it, and a sequence of states when it equals the simulator's in full. Every item is asked under three versions of the prompt. Plan generation and plan simulation have one item per problem, which gives 300 trials per arm in each. Problem checking has one invalid problem for each valid one, which gives 600 trials. Plan validation has five valid and five broken plans per problem, which gives 3{,}000 trials. Domain checking shows the valid domain once per problem and adds one invalid domain per domain, which gives 360 trials. An arm has 4{,}560 trials in all. The reference plans have 2 to 110 actions with a median of 11.5, and the planner solves each of the 100 problems in under 23 seconds.
+
+The answer key is the output of the tools: a domain, a problem or a plan is valid when the suite's validator accepts it. With tools, domain checking, problem checking and plan validation therefore measure whether the model calls the validator and delivers its verdict. As an independent check we ran VAL \citep{howey2004val} on the 1{,}000 plans of the plan-validation items, and it agreed with our validator on every one. Each invalid item is a small change of a valid one, such as an unbalanced parenthesis, a missing goal, or an action dropped from a plan. The supplement lists the changes and reports VAL on the domain and problem files.
+
+In domain checking, the same valid domain is shown with each of its five problems, so 300 of the 360 trials hold a valid domain and 60 hold an invalid one. A model that always answers ``valid'' is right in 83.3\% of them. Our intervals are computed over the 20 domains, so repeated items do not narrow them.
+
+On plan generation, the five-task benchmark leaves the tools no room to help the frontier models, which return a valid plan in 98.0--99.7\% of its trials without tools. We therefore add a harder benchmark for this task. The numeric domains of the five-task benchmark come from earlier collections, among them the numeric track of IPC 2023, and their problems are small. The second benchmark is the numeric track of the most recent competition, IPC 2026 \citep{bonassi2026ipc}, which has 13 sets of 20 instances, 260 in all. The planner shows the difference. It solves 99 of the 260 IPC 2026 instances within a limit of 120 seconds. Six of the ten models are run on this benchmark: GPT, Sonnet, Haiku, Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B.
+
+The third benchmark is PlanBench \citep{valmeekam2023planbench}, a public benchmark in which the planning task is stated in natural language. We use its plan-generation task on two domains, Blocksworld and Mystery Blocksworld, with 600 instances each. Mystery Blocksworld is Blocksworld with its names obscured. All ten models answer both domains. With tools, the model must first write the task as PDDL, because the planner takes PDDL. An answer is right when the benchmark's own grading script, which checks the plan with VAL, accepts it.
+
+\subsection{Models}
+
+All ten models are reached through one API route, a unified API server that routes requests, and they answer the same trials. The five Qwen models are Qwen3.6-27B, Qwen3.6-35B, Qwen3.5-35B, Qwen3.5-122B and Qwen3.5-397B. The frontier models run with their provider's default temperature and thinking. The open-weight models are served by a host and run with thinking off, at temperature 0, in a 16{,}384-token window. Every answer has a length limit: 8{,}192 tokens in plan generation and 6{,}144 in the other tasks. A frontier model also writes thinking tokens, which the user does not see. These do not count toward the limit, and the model may use up to 16{,}384 of them. Only the answer shown to the user counts, and a frontier answer that is longer than the limit is graded wrong, whatever it contains. On IPC 2026, where plans are much longer, the limit for the frontier models is 49{,}152 tokens, and the open-weight models keep 8{,}192. With tools, a model may make up to ten rounds of tool calls, and a trial that reaches the limit has no answer. For the open-weight models a trial also ends without an answer when the window has no room for the next request. Each trial is sampled once. A request that failed in transit was sent again, and no answer was drawn twice. The supplement gives the spread across the three versions of the prompt. Because the two groups run under different settings, we do not compare models across them, and we do not pool or rank models.
+
+The planners are Fast Downward and ENHSP, called through Unified Planning 1.3.0 with a limit of 120 seconds per call. The validator and the state simulator are release 0.1.5 of a validation library built on Unified Planning. The supplement gives each model's identifier, the dates of the runs, and the commits of the tool suite and the harness. The benchmark files, the prompts, the tool descriptions and the result of every trial are provided as supplementary material.
+
+\subsection{The Arms}
+
+On the five-task benchmark and on PlanBench, each model answers every trial in two arms, without tools and with the tools offered. The user message is the same in both arms and the system message differs. The supplement gives the messages of every task as sent. Without tools, the system message says that no tools are available and states the answer format. With tools, it says that LLMs cannot reliably do the task from their training and tells the model to use the available tool. We call this the steered message. The model can still answer without a call. On PlanBench the tool arm's message says that the only way to solve the task is to call the tools. On IPC 2026 each of the six models run there has three arms on the same 260 instances, one trial per instance: no tools, tools with the steered message, and tools with a plain message that holds only the sentence stating the model's role. The plain arm exists on IPC 2026 only.
+
+\subsection{Grading and Statistics}
+
+We grade the final answer that the model delivers, and the rule is the same in every arm.
+
+The analysis asks one question for each model and task: is the share of right answers different with tools than without them? Both arms answer the same trials, so we subtract the two shares and report the difference in percentage points. Beside a difference we give a 95\% interval from a bootstrap that resamples whole domains, because the trials of one domain share the same PDDL and are not independent of each other. We test each difference with an exact sign-flip test over the 20 domains. Each model is tested on five tasks, so we correct with Holm's method, and we call a difference established only when it holds after the correction.
+
+On IPC 2026 each instance is tried once in each arm, so the comparison is made instance by instance. An instance counts as delivered when the final answer holds a plan that the validator accepts. We count the instances that only the arm with tools delivers and those that only the arm without tools delivers, and we test whether the two counts differ, with McNemar's exact test and a 95\% confidence interval for the difference. Each of the two tool arms is tested against the arm without tools, with the same correction over the two tests. PlanBench is analysed in the same way. There each model is compared with and without tools twice, once on each domain, and the correction is over these two comparisons.
+
+All of these analyses were fixed in writing before the answers were read. For IPC 2026 the plan was changed three times, and the supplement lists the changes.
+
+The reference traces of plan simulation have one known gap. On the five parking problems the simulator leaves a cost counter out of the states that it returns, so a model that correctly writes the counter in every state is graded wrong. This can happen in 15 of the 300 trials of an arm. We found the gap after the grading rule was fixed, so the results that we report use the rule unchanged. With the counter ignored, each difference between the arms stays the same or moves toward the arm without tools, by at most 4.3 percentage points, and no model is reliably better with tools. The supplement gives both grades.
+
+\section{Results}
+
+\subsection{RQ1: Do the Tools Help?}
+\label{sec:rq1}
+
+We compare each of the ten models with and without the PDDL planning tools on the five-task benchmark, on the same 4{,}560 trials in each arm. Table~\ref{tab:rates} reports the ten models, and the supplement gives the interval of every figure. We report the result in three parts: the checking tasks, plan generation and plan simulation.
+
+On domain checking, problem checking and plan validation, the tools help all five Qwen models. Their gain with tools is 20.8 to 61.7 percentage points on domain checking. It is 18.5 to 30.0 percentage points on problem checking. It is smallest on plan validation, 4.1 to 8.4 percentage points, where the five models are already right in 90.0--94.8\% of trials without tools. With tools, the five models are right in at least 94.8\% of trials on each of the three tasks.
+
+For the frontier models, the tools help on the checking tasks where the model errs without them. GPT gains 11.2 percentage points on problem checking, where it is right in 88.7\% of trials without tools. Haiku is right in 89.4\% of trials on domain checking without tools and gains 10.6 percentage points. On problem checking it is right in 93.3\% and gains 5.8. Three other differences have an interval that excludes zero and do not hold after Holm's correction, so we do not count them as established. The largest is GPT on domain checking, 22.8 percentage points with an interval from 7.8 to 39.7. The other two are Gemini on domain checking and Sonnet on problem checking. Table~\ref{tab:rates} marks the three with a dagger. On plan validation the four models are right in 97.1--99.5\% of trials without tools, and no difference is established for any of them. With tools, the four models are right in at least 97.4\% of trials on each of the three tasks.
+
+On domain checking, an answer of ``valid'' every time scores 83.3\%, so the direction of the errors matters. Without tools, GPT is below that line at 76.4\%, and so are the five Qwen models, at 38.1--77.5\%. With tools, all nine models are above it, at 96.4\% or more. The frontier models' errors on this task are mostly valid domains that they call invalid. Without tools, GPT rejects 81 valid domains and accepts 4 invalid ones. Gemini rejects 26 valid domains, Haiku 31 and Sonnet 1. On problem checking the direction depends on the model. GPT rejects 64 valid problems and accepts 3 invalid ones, while Haiku accepts 24 invalid problems and Sonnet 12. With tools, none of the four calls a valid domain or a valid problem invalid. The five Qwen models also err mostly by rejecting valid domains, and on problem checking mostly by accepting invalid problems. The supplement gives the counts for all nine models.
+
+On plan generation, the frontier models return a valid plan in 98.0--99.7\% of trials without tools. With tools their differences lie between $-3.3$ and $0.0$ percentage points, and no difference is established for any of the four. The five Qwen models return a valid plan in 68.3--86.3\% of trials without tools. Two of them gain with tools. Qwen3.5-122B gains 16.7 percentage points, with a 95\% interval from $+8.3$ to $+26.3$, and Qwen3.6-27B gains 13.0, with an interval from $+4.7$ to $+23.0$. For the other three the differences are $+4.7$ to $+7.3$, their intervals include zero, and no difference is established. The frontier models have almost no room to gain on these problems.
+
+The IPC 2026 instances are harder and leave that room. Without tools, GPT delivers a valid plan for 238 of the 260 instances, Sonnet for 175 and Haiku for 126. The planner by itself solves 99. With tools, no gain is established for any of the three, with either system message. For GPT and Sonnet no difference is established. Haiku delivers fewer plans with tools, 108 with the plain message and 97 with the steered one. Without the one set whose problem files hold a solution in a comment, this drop is no longer established. Of the three Qwen models run on these instances, Qwen3.5-122B gains. It delivers 5 plans without tools, 45 with the plain message and 22 with the steered one. Table~\ref{tab:ipc26} gives the full results.
+
+On PlanBench the frontier models are again at the ceiling. Without tools the four are right on at least 96.0\% of the instances in each domain, and with tools on at least 99.0\%. One gain is established, for Haiku on Mystery Blocksworld, from 96.0\% to 99.7\%. The five Qwen models have room. Without tools they are right on 25.8--61.7\% of the Blocksworld instances and on 1.2--4.8\% of the Mystery Blocksworld instances. What the tools add follows the calling.
+
+Qwen3.5-397B and Qwen3.6-27B call the planner in part of their trials, and they gain. Qwen3.5-397B rises from 3.7\% to 43.2\% on Mystery Blocksworld, and no difference is established for it on Blocksworld. Qwen3.6-27B gains 5.5 percentage points on Blocksworld and 5.3 on Mystery Blocksworld. Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B almost never call the planner, so their two arms differ in the system message and the list of tools and hardly in tool use. With the tools offered, each of the three is right less often on Blocksworld, by 4.3 to 7.0 percentage points. These drops come with the offer of the tools, because the planner was almost never called. The supplement gives the table.
+
+On plan simulation, no model has the tools ahead. Without tools, the frontier models return the exact sequence of states in 48.0--70.3\% of trials, and the five Qwen models in 32.3--40.7\%. For two models the arm without tools is ahead. Qwen3.6-35B is lower with tools by 10.3 percentage points and Qwen3.5-35B by 11.7. For the other seven models no difference is established. This finding is about the interface that we tested, in which the model converts the simulator's states into the notation of the answer and writes the whole sequence out. We count the causes of the lost sequences in RQ3.
+
+Nemotron-3-Nano-30B differs from the other nine models, and we report it here once. Its row is the last of Table~\ref{tab:rates}. Without tools it returns a valid plan in 1 of 300 trials and the exact sequence of states in 7 of 300. With tools it gains on domain checking and on plan generation, and it does not gain on the other three tasks. The reason is in how its trials end. It calls the right validator and then often keeps calling tools until the limit of ten rounds, so it delivers no answer.
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+% rows: tools/reanalysis/hosted_compact_table_tex.py, from the two full tables of main.tex
+\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{plan generation} & \multicolumn{3}{c}{domain checking} & \multicolumn{3}{c}{problem checking} & \multicolumn{3}{c}{plan validation} & \multicolumn{3}{c}{plan simulation} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}
+\textbf{Model} & none & tools & diff. & none & tools & diff. & none & tools & diff. & none & tools & diff. & none & tools & diff. \\
+\midrule
+GPT~6.2 Sol & $99.7$ & $99.3$ & $-0.3$ & $76.4$ & $99.2$ & $+22.8$$^{\dagger}$ & $88.7$ & $99.8$ & $\mathbf{+11.2}$ & $98.4$ & $98.6$ & $+0.1$ & $70.3$ & $66.0$ & $-4.3$ \\
+Gemini~3.1 Pro & $99.7$ & $99.7$ & $+0.0$ & $92.8$ & $100.0$ & $+7.2$$^{\dagger}$ & $98.3$ & $99.8$ & $+1.5$ & $99.5$ & $99.4$ & $-0.1$ & $64.7$ & $72.0$ & $+7.3$ \\
+Claude Haiku~5.5 & $98.0$ & $94.7$ & $-3.3$ & $89.4$ & $100.0$ & $\mathbf{+10.6}$ & $93.3$ & $99.2$ & $\mathbf{+5.8}$ & $97.1$ & $97.4$ & $+0.3$ & $48.0$ & $48.0$ & $+0.0$ \\
+Claude Sonnet~5.5 & $99.3$ & $98.3$ & $-1.0$ & $99.7$ & $100.0$ & $+0.3$ & $98.0$ & $99.5$ & $+1.5$$^{\dagger}$ & $99.2$ & $99.2$ & $-0.0$ & $56.7$ & $49.3$ & $-7.3$ \\
+\addlinespace
+Qwen3.6-35B & $68.3$ & $75.7$ & $+7.3$ & $77.5$ & $98.9$ & $\mathbf{+21.4}$ & $72.8$ & $94.8$ & $\mathbf{+22.0}$ & $90.0$ & $98.1$ & $\mathbf{+8.1}$ & $34.7$ & $24.3$ & $\mathbf{-10.3}$ \\
+Qwen3.5-35B & $69.7$ & $74.3$ & $+4.7$ & $75.6$ & $96.4$ & $\mathbf{+20.8}$ & $73.5$ & $95.3$ & $\mathbf{+21.8}$ & $90.0$ & $98.4$ & $\mathbf{+8.4}$ & $35.7$ & $24.0$ & $\mathbf{-11.7}$ \\
+Qwen3.5-122B & $71.7$ & $88.3$ & $\mathbf{+16.7}$ & $38.1$ & $99.7$ & $\mathbf{+61.7}$ & $66.3$ & $96.3$ & $\mathbf{+30.0}$ & $91.7$ & $99.6$ & $\mathbf{+7.9}$ & $32.3$ & $25.7$ & $-6.7$ \\
+Qwen3.5-397B & $86.3$ & $93.3$ & $+7.0$ & $57.2$ & $100.0$ & $\mathbf{+42.8}$ & $71.0$ & $97.3$ & $\mathbf{+26.3}$ & $94.0$ & $99.2$ & $\mathbf{+5.2}$ & $35.0$ & $35.3$ & $+0.3$ \\
+Qwen3.6-27B & $79.7$ & $92.7$ & $\mathbf{+13.0}$ & $42.2$ & $100.0$ & $\mathbf{+57.8}$ & $80.3$ & $98.8$ & $\mathbf{+18.5}$ & $94.8$ & $99.0$ & $\mathbf{+4.1}$ & $40.7$ & $42.0$ & $+1.3$ \\
+Nemotron-3-Nano-30B & $0.3$ & $22.7$ & $\mathbf{+22.3}$ & $54.4$ & $79.2$ & $\mathbf{+24.7}$ & $65.0$ & $54.0$ & $-11.0$$^{\dagger}$ & $53.1$ & $41.1$ & $-12.0$ & $2.3$ & $0.3$ & $-2.0$$^{\dagger}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+
+\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{plan generation} & \multicolumn{3}{c}{domain checking} & \multicolumn{3}{c}{problem checking} & \multicolumn{3}{c}{plan validation} & \multicolumn{3}{c}{plan simulation} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}
+\textbf{Model} & called & alone & lost & called & alone & lost & called & alone & lost & called & alone & lost & called & alone & lost \\
+\midrule
+GPT~6.2 Sol & $97.7$ & $89.0$ & $0.7$ & $100.0$ & $99.7$ & $0.8$ & $100.0$ & $99.8$ & $0.0$ & $100.0$ & $100.0$ & $0.1$ & $100.0$ & $100.0$ & $33.6$ \\
+Gemini~3.1 Pro & $89.7$ & $86.0$ & $0.4$ & $100.0$ & $100.0$ & $0.0$ & $100.0$ & $99.7$ & $0.2$ & $85.0$ & $85.0$ & $0.0$ & $98.7$ & $98.3$ & $27.1$ \\
+Claude Haiku~5.5 & $77.0$ & $71.3$ & $5.8$ & $100.0$ & $100.0$ & $0.0$ & $100.0$ & $69.0$ & $0.0$ & $99.9$ & $95.6$ & $0.7$ & $100.0$ & $98.7$ & $49.8$ \\
+Claude Sonnet~5.5 & $95.3$ & $83.3$ & $1.7$ & $100.0$ & $99.7$ & $0.0$ & $100.0$ & $100.0$ & $0.0$ & $99.2$ & $98.2$ & $0.5$ & $100.0$ & $100.0$ & $50.0$ \\
+\addlinespace
+Qwen3.6-35B & $77.3$ & $24.0$ & $14.1$ & $100.0$ & $100.0$ & $0.6$ & $95.0$ & $91.5$ & $2.3$ & $88.3$ & $87.7$ & $0.2$ & $91.3$ & $86.0$ & $76.8$ \\
+Qwen3.5-35B & $72.0$ & $27.0$ & $9.8$ & $100.0$ & $100.0$ & $1.7$ & $96.5$ & $93.2$ & $2.6$ & $87.9$ & $87.2$ & $0.1$ & $91.7$ & $85.0$ & $77.0$ \\
+Qwen3.5-122B & $93.7$ & $12.0$ & $11.7$ & $100.0$ & $100.0$ & $0.3$ & $100.0$ & $99.7$ & $0.2$ & $100.0$ & $100.0$ & $0.0$ & $100.0$ & $99.3$ & $73.4$ \\
+Qwen3.5-397B & $94.7$ & $17.3$ & $6.7$ & $100.0$ & $100.0$ & $0.0$ & $100.0$ & $97.3$ & $1.5$ & $100.0$ & $98.9$ & $0.1$ & $99.3$ & $99.3$ & $63.9$ \\
+Qwen3.6-27B & $93.7$ & $27.0$ & $7.3$ & $100.0$ & $100.0$ & $0.0$ & $100.0$ & $100.0$ & $0.0$ & $100.0$ & $100.0$ & $0.0$ & $100.0$ & $99.7$ & $57.0$ \\
+Nemotron-3-Nano-30B & $59.3$ & $8.3$ & $50.7$ & $100.0$ & $100.0$ & $2.4$ & $94.5$ & $54.5$ & $28.4$ & $100.0$ & $58.5$ & $35.8$ & $91.7$ & $30.3$ & $98.8$ \\
+\bottomrule
+\end{tabular}
+\caption{The ten models on the five tasks. Top: the share of trials whose final answer is right (\%), without tools and with the tools offered, and the difference in percentage points, paired on the trial. Bold: the difference holds after Holm's correction over the five tasks of a model. $\dagger$: its 95\% interval excludes zero and it does not hold after the correction. Bottom, the arm with tools: the share of trials that called the task's tool (\emph{called}), the share that called it and no other tool (\emph{alone}), and, of the trials in which a tool call returned the right result, the share whose final answer is wrong (\emph{lost}). The frontier and the open-weight models ran under different settings; the rows are not ranked. The supplement gives every interval and count.}
+\label{tab:rates}
+\end{table*}
+
+\subsection{RQ2: Does the Model Choose the Right Tool?}
+\label{sec:rq2}
+In every trial with tools the model is offered all seven tools, and each task has one tool that fits it. We ask two questions and keep them apart. The first is how often a model calls a tool at all. The second is which tool it calls when it does. The lower part of Table~\ref{tab:rates} gives the share of trials that called the task's tool in the column ``called'', and the share that called it and no other tool in the column ``alone''. Both are shares of all trials with tools, so a trial with no call lowers them just as a trial with the wrong tool does. We state the findings for nine models. The tenth, Nemotron-3-Nano-30B, is reported in its own passage under RQ1.
+
+When a model calls a tool, it almost always calls the right one. To see this we set aside the trials with no call and take, among the rest, the share that called the task's tool. On domain checking, problem checking, plan validation and plan simulation, the nine models called the task's tool in all such trials but two. On plan generation the model has to pick between two planners, classical and numeric, and we count only the planner that fits the domain as the task's tool. There the share is 97.7\% for GPT, 95.7\% for Gemini, 83.1\% for Haiku and 98.3\% for Sonnet. For the five Qwen models it is 86.4--94.7\%.
+
+The misses on plan generation are of two kinds. In the first, the model calls the numeric planner on a classical domain, and in each of these trials it returned a valid plan. In the second, the model calls no planner and delivers its own plan, which holds for 37 of Haiku's 47 misses and for every miss of Qwen3.6-35B and Qwen3.5-35B. The supplement gives the counts.
+
+What varies is whether they call. The system message of the arm with tools tells the model to use the tool, and the model can still answer without a call. GPT, Qwen3.5-122B and Qwen3.6-27B call a tool in every trial of every task, and Qwen3.5-397B in all but 2 trials. Most of the trials with no call are on plan validation and on plan generation. On plan validation, Gemini makes no call in 450 of its 3{,}000 trials, Qwen3.6-35B in 350 and Qwen3.5-35B in 363.
+
+In a trial with no call the answer is the model's own, and what this costs depends on how good the model is without tools. Gemini, Haiku and Sonnet lose almost nothing. Gemini's verdict is right in 449 of its 450 such trials on plan validation. On plan generation Gemini's plan is valid in all 19 such trials, Haiku's in 21 of 22 and Sonnet's in all 9. Qwen3.6-35B and Qwen3.5-35B also lose little on plan validation, where their verdicts are right in 337 of 350 and in 347 of 363 trials with no call. On plan generation they lose more. Qwen3.6-35B delivers a valid plan in 13 of its 40 trials with no call, against 195 of the 232 trials that called the right planner. For Qwen3.5-35B the counts are 13 of 50 against 193 of 216.
+
+On the other two benchmarks calling varies more.
+
+\textbf{PlanBench.} The task is stated in natural language. On its Blocksworld domain Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, and both return a valid plan in 100.0\% of trials with tools. GPT and Haiku on both domains, and Gemini and Sonnet on Mystery Blocksworld, call the planner in at least 91.5\% of trials. Three Qwen models almost never call the planner. Over the two domains, Qwen3.6-35B calls it in 3 of 1{,}200 trials, Qwen3.5-35B in 2 and Qwen3.5-122B in none. Qwen3.6-27B calls it in 21.5\% of the Blocksworld trials and in 7.3\% of the Mystery Blocksworld trials. Qwen3.5-397B calls it in 34.0\% of the Blocksworld trials and in 56.2\% of the Mystery Blocksworld trials.
+
+\textbf{IPC 2026.} One arm with tools has a system message that does not ask for the tool. With it GPT calls a planner in 17 of 260 trials, and with the message that asks for the tool it calls in all 260. Each of the other five models calls in at least 166 of the 260 trials when the message does not ask for the tool, and in at least 179 when it does. The supplement gives the counts for each model.
+
+The shares on the five-task benchmark above were measured with a message that asks for the call, so they show how often a model follows that request. The supplement gives the share of trials that called the planner for every model on PlanBench.
+
+The models also call more tools than the task needs. The difference between the columns ``called'' and ``alone'' is the share of trials that called the task's tool together with another tool. On plan generation the five Qwen models do so in 135--245 of 300 trials, and in most of them the added tool is the plan validator. Each call repeats the PDDL text. The supplement gives the counts and the answers that are lost in these trials.
+
+\subsection{RQ3: Does the Model Use the Tool's Output?}
+\label{sec:rq3}
+A right tool result is not yet a right answer. The model still has to carry the result into its final answer. For each task we take the trials in which a tool call returned the right result, and we count those whose final answer is wrong. Table~\ref{tab:rates} gives the share of such trials in the column ``lost''. The loss grows with the size of what has to be carried. It is small for a verdict, larger for a plan and largest for a sequence of states. We state the findings for nine models. Nemotron-3-Nano-30B loses more at every size, for the reason given in its passage under RQ1.
+
+\textbf{Verdicts.} On domain checking, problem checking and plan validation the answer is one verdict. When the tool returns the right verdict, the final answer is wrong in 0.0--0.8\% of the trials for the frontier models and in 0.0--2.6\% for the five Qwen models. Among the frontier models the largest counts are those of Haiku and Sonnet on plan validation, 20 and 14 trials, and in 19 and 13 of them the answer is over the cap on the answer.
+
+\textbf{Plans.} When the tool returns a valid plan, the final answer holds no valid plan in 0.4--5.8\% of the trials for the frontier models. Haiku has the most such trials, 14 of 241, and in 11 of them the plan it delivers is not valid. For the five Qwen models the share is 6.7--14.1\%, and for each model more than half of these trials end with no room left in the window.
+
+\textbf{Sequences of states.} When the simulator returns the right sequence, the final answer is wrong in 27.1\% of the trials for Gemini, 33.6\% for GPT, 49.8\% for Haiku and 50.0\% for Sonnet. For the five Qwen models the share is 57.0--77.0\%.
+
+The supplement splits the lost sequences of each model by how the trial ended, with one reason for each trial. For each of the four frontier models the largest group is an answer that is complete and longer than the cap on the answer, 50 to 70 trials. The other groups differ by model. Sonnet has 63 trials with a sequence that differs from the reference and Gemini has none, and Haiku has 51 trials with no sequence that the grader can read. None of the lost sequences of the five Qwen models is complete and longer than the cap. In most of their trials the answer was cut off, or the window of 16{,}384 tokens had no room left to write it.
+
+The frontier models run without that window and still lose 27.1--50.0\% of the right sequences, so the window is one cause among several. The cap on the answer applies in the arm without tools as well, where more answers are longer than it. Sonnet has 102 such answers without tools and 72 with tools, and the other three models show the same direction. No lost sequence of any model ended at the limit of ten rounds.
+
+The rule on length is ours, so we also graded the answers of the frontier models without it, in an analysis made after the results were seen. An answer over the cap is then graded on what it holds. The share of right sequences that are lost falls to 18.8\% for GPT, 14.7\% for Gemini, 40.1\% for Haiku and 38.2\% for Sonnet. The comparison of the two arms does not improve for the tools. The arm without tools has more complete and right answers over the cap, so each of the four differences moves toward it. Sonnet's moves the most, from $-7.3$ to $-16.3$ percentage points, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. Under it, as under the rule, no model is better with tools. The supplement gives the four differences.
+
+To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description was made after the results were seen, and it is no score. For each of the four models, 29 to 44 answers have every state right and are complete and longer than the cap, so they are wrong by the rule on length only. When a state is wrong, it is usually the first one. In most of these answers the predicates of the first state are right and its numeric part is not. No such answer holds a wrong numeric value. The answer leaves numeric values out, or on the parking problems it adds the cost counter that the reference lacks. At most 8 answers for a model have the first state right and a later state wrong. The supplement gives the counts.
+
+A sequence is therefore lost when it is written out. The causes are its length and the numeric values that the answer leaves out of a state. Answers without tools leave them out as well, so this loss does not come from the simulator's notation alone. A sequence is rarely lost in the middle. This is a statement about the interface that we tested, in which the model converts the simulator's states itself.
+
+On IPC 2026 the plans are much longer, and plans are lost there as the sequences of states are lost on the five-task benchmark. Table~\ref{tab:ipc26} gives, for each arm with tools, the trials in which a planner returned a valid plan and those among them whose final answer holds no valid plan. Each pair of counts below is for the plain message and the steered message.
+
+GPT loses almost none of these plans, 0 of 4 with the plain message and 1 of 95 with the steered one. Sonnet and Haiku lose more, and in most of these trials the answer holds a plan shorter than the planner's. The loss comes with long plans. When the planner's plan has at most 50 steps, Haiku delivers more with tools, 19 of 22 instances and 24 of 25, against 13 and 16 without tools. When it has more than 150 steps, Haiku delivers 7 of 35 instances with the plain message and 6 of 38 with the steered one, and without tools it delivers 22 and 23 of the same instances. For Sonnet the loss on these long plans is smaller, 25 of 37 instances and 29 of 43, against 32 and 39 without tools. Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B lose many more plans, and in most of these trials the answer holds no plan. Their window is the limit here. A trial with tools ends with no room for the next request in 41 to 81 of the 260 trials of an arm.
+
+The counts by plan length and by what the answer holds were made after the results were seen, and the limits of 50 and 150 steps were chosen then. They explain a result of RQ1. On the 99 instances that the planner solves, a planner returned a valid plan to Sonnet and Haiku in 77 to 99 instances. Sonnet still delivers 75 and 73 plans with tools against 85 without, and Haiku 47 and 48 against 60.
+
+\subsection{Token Consumption}
+\label{sec:tokens}
+The tools also have a cost, and we count it in tokens. For each trial we add up the input tokens of all its requests, the thinking tokens and the answer tokens, as the provider reports them. The counts were made after the runs and are descriptive.
+
+A trial with tools uses more tokens than a trial without tools, for every model on every task. For the nine models it uses 1.97 to 9.65 times as many. The increase is in the input. Each request sends the whole conversation again, with the list of tools and the results of the earlier calls, and a trial that calls a tool has at least two requests. The input of a trial with tools is 6.7 to 26.8 times the input of a trial without tools.
+
+The frontier models think less with tools. On the four tasks other than plan simulation, their thinking tokens with tools are 0.03 to 0.51 times those without tools. On IPC 2026 the input of a trial with tools is 2.1 to 22.4 times the input of a trial without tools. The supplement gives the counts for each model, task and arm, a comparison in money, and a recount of the stored answers under smaller limits on the output.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Delivered valid plans, of 260 (\%)}} & \multicolumn{2}{c}{\textbf{Plain minus no tools}} & \multicolumn{2}{c}{\textbf{Steered minus no tools}} & \textbf{Planner plan} & \textbf{Not} \\
+\textbf{Model} & no tools & plain & steered & points & $p$ (Holm) & points & $p$ (Holm) & \textbf{valid} & \textbf{delivered} \\
+\midrule
+GPT~6.2 Sol & $238$ {\scriptsize$(91.5)$} & $238$ {\scriptsize$(91.5)$} & $242$ {\scriptsize$(93.1)$} & $+0.0$ {\scriptsize$[-3.37,\,+3.37]$} & $1$ & $+1.54$ {\scriptsize$[-1.65,\,+4.73]$} & $0.961$ & $4$ / $95$ & $0$ / $1$ \\
+Claude Sonnet~5.5 & $175$ {\scriptsize$(67.3)$} & $159$ {\scriptsize$(61.2)$} & $167$ {\scriptsize$(64.2)$} & $-6.15$ {\scriptsize$[-12.6,\,+0.29]$} & $0.161$ & $-3.08$ {\scriptsize$[-9.46,\,+3.31]$} & $0.41$ & $85$ / $102$ & $21$ / $27$ \\
+Claude Haiku~5.5 & $126$ {\scriptsize$(48.5)$} & $108$ {\scriptsize$(41.5)$} & $97$ {\scriptsize$(37.3)$} & $-6.92$ {\scriptsize$[-13.17,\,-0.67]$} & $0.0414$ & $-11.15$ {\scriptsize$[-17.89,\,-4.42]$} & $0.00386$ & $79$ / $93$ & $37$ / $45$ \\
+\addlinespace
+Qwen3.5-397B & $14$ {\scriptsize$(5.4)$} & $20$ {\scriptsize$(7.7)$} & $25$ {\scriptsize$(9.6)$} & $+2.31$ {\scriptsize$[-1.67,\,+6.29]$} & $0.345$ & $+4.23$ {\scriptsize$[+0.35,\,+8.11]$}$^{\dagger}$ & $0.104$ & $73$ / $72$ & $54$ / $50$ \\
+Qwen3.5-122B & $5$ {\scriptsize$(1.9)$} & $45$ {\scriptsize$(17.3)$} & $22$ {\scriptsize$(8.5)$} & $+15.38$ {\scriptsize$[+10.75,\,+20.02]$} & $2.25\times10^{-10}$ & $+6.54$ {\scriptsize$[+3.18,\,+9.9]$} & $2.21\times10^{-4}$ & $81$ / $77$ & $38$ / $56$ \\
+Qwen3.5-35B & $19$ {\scriptsize$(7.3)$} & $9$ {\scriptsize$(3.5)$} & $11$ {\scriptsize$(4.2)$} & $-3.85$ {\scriptsize$[-6.83,\,-0.87]$} & $0.0425$ & $-3.08$ {\scriptsize$[-6.9,\,+0.75]$} & $0.169$ & $19$ / $57$ & $15$ / $48$ \\
+\bottomrule
+\end{tabular}}
+\caption{Plan generation on the numeric track of IPC 2026 ($260$ instances), six of the ten
+API models, no tools against two tool arms (plain and steered wording). \emph{Delivered}:
+instances whose final answer holds a plan the validator accepts. \emph{Differences}: the
+tool arm minus no tools, paired on the instance, in points, with a Wald 95\% interval;
+\emph{$p$ (Holm)}: exact McNemar test, Holm-adjusted over the two tool arms of a model.
+$\dagger$: the interval excludes zero and the adjusted $p$ is $0.05$ or more.
+\emph{Planner plan valid}: trials in which a planner returned a valid plan, plain / steered.
+\emph{Not delivered}: of those, trials whose final answer holds no valid plan. The planner
+alone solves $99$ of the $260$ instances. One trial per instance. The rows are not ranked.}
+\label{tab:ipc26}
+\end{table*}
+
+\section{Discussion}
+The three answers fit one picture. A model that is given the tools falls short of the fixed pipeline in two places: it may not call the tool, and it may not deliver the tool's result. The gap between the model and the pipeline is what this paper measures. On IPC 2026 the reference point is different. There the planner solves 99 of the 260 instances, fewer than each of the three frontier models delivers without tools, so the planner is a limit as well.
+
+A ceiling does not fully explain the missing gain of the frontier models on plan generation. On IPC 2026 Sonnet delivers 175 valid plans of 260 without tools and Haiku 126, so both have room to gain, and neither delivers more with tools. A planner returned a valid plan to them in 79 to 102 trials of an arm, and in 21 to 45 of those trials the plan did not reach the answer.
+
+What decides whether a tool's result reaches the answer is its length. A verdict almost always reaches it, a plan usually does, and a sequence of states often does not. The order also holds inside plan generation. On IPC 2026, when the planner's plan has more than 150 steps, Haiku delivers a valid plan for 7 of the 35 such instances with the plain message, against 22 without tools. For the frontier models a skipped call costs almost nothing, because their own answer is usually right, and still a right sequence of states is lost in 27.1--50.0\% of the trials. The lost sequences fail where the model writes them out. The answer is longer than the cap, or it leaves numeric values out of the first state, and a later state is rarely the first to go wrong. The result on plan simulation is therefore a result about the interface that we tested.
+
+For the design of tools, the correctness of a tool is necessary and it is not enough. The form and the size of the tool's output decide whether its result reaches the user. Two properties of our tools made delivery harder: the simulator returns the states in a notation that the model has to convert, and every tool takes the PDDL as text, so each call repeats it. The tools also change how much a model thinks: with tools the frontier models think far less, as the section on token consumption shows.
+
+\section{Scope of the Claims}
+The problems of the five-task benchmark are small and solvable. The planner solves each of them within seconds, and the frontier models solve nearly all of them without tools. The benchmark therefore says nothing about what the tools add on problems that a model cannot solve, and IPC 2026 covers this for plan generation only. The domains are public and appear under their own names, so the models may have seen them, and we did not run a version with renamed domains for these models. The checking items are narrow. Each domain has one invalid version, in most cases with an unbalanced parenthesis, and the five valid plans of a problem are the same plan. The answer key is the output of our own tools. For the plans it agrees with VAL on all 1{,}000 items. On domain and problem files VAL is more lenient than our validator, so ``invalid'' in those two tasks follows the stricter reading.
+
+The two groups of models ran under different settings, which the Setup gives, so we do not compare the groups. The host of the open-weight models does not state the build or the numeric precision of the weights that it serves. Each trial was sampled once, so we do not measure how much a result changes from run to run. The frontier models were allowed long thinking, and some of their results without tools depend on it, as a recount of the stored answers under smaller limits shows. The supplement gives it.
+
+We tested one suite of tools and one way of offering it. In the arm with tools the system message tells the model to use the tool, so the shares of trials with a call show how often a model follows that request. An arm whose message does not ask for the tool was run on IPC 2026 only. The result on plan simulation holds for the notation in which our simulator returns the states, for the cap on the answer and for the window of the open-weight models. We did not test an interface that does the conversion. The second of the three versions of the plan-simulation prompt does not name the numeric part of a state, and most of the frontier models' answers that leave numeric values out were given under it. On the other two versions Gemini's difference is $+9.5$ percentage points, with an interval from $+2.0$ to $+21.0$, on a subset that we chose after the results were seen and did not test.
+
+Several limits apply to IPC 2026. Each instance was tried once in each arm. One of the 13 sets has problem files that begin with a comment giving a solution, and Haiku's lower count with tools rests in part on this set, as RQ1 notes. The supplement gives all counts without it. The three Qwen models were added after the result of the frontier models was seen. The code that ran and analysed them was fixed before any of their answers existed, and we looked twice at finished arms of these models before the final run. Their window of 16{,}384 tokens and their cap on the answer limit what they can send and deliver. Without tools, 190 to 232 of their 260 answers end at the cap, so their counts without tools do not measure what they can plan. The lower count of Qwen3.5-35B with the plain message in Table~\ref{tab:ipc26} rests on one other set, and a memory limit of 8\,GB on the tool server stopped 14 tool calls. The supplement gives both.
+
+\section{Conclusion}
+We asked whether an LLM that can call sound PDDL planning tools delivers better answers than the same LLM without them. A correct tool helps only when the model calls it and delivers its result in the final answer. On the checking tasks, a model that calls the validator and then answers gives the right verdict. On plan generation, the tools add where the model is weak without them and calls the planner. They add nothing for the frontier models, on the small problems of the five-task benchmark and on the harder instances of IPC 2026, where Sonnet and Haiku have room to gain. On plan simulation the tools help no model, because the sequence of states that the simulator returns is long and often does not reach the answer. A trial with tools also uses more tokens on every task.
+
+Two directions follow. The first is to test larger problems, on which a planner can fail and the comparison with the model changes, as it begins to on IPC 2026. The second is to shape the output of a tool for the model. The next experiment is one in which the interface converts the simulator's output into the notation of the answer and returns the sequence itself, so that the model does not rewrite it. We did not run it.
+
+\bibliography{refs}
+
+\end{document}
