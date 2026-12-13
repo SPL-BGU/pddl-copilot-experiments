@@ -3279,3 +3279,8 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **The shortened paragraphs are drafts for Omer to revise** (Introduction, Background, Grading and Statistics, the parking paragraph, RQ2, RQ3, Scope of the Claims).
 - **Open:** whether `main_8page.tex` joins the Overleaf sync list; the text fixes of the consolidated review that wait for a decision (planner settings, Nemotron on PlanBench, the VAL count) and the room they need; the supplement is still raw material.
 
+
+## 2026-12-13 — Pull requests 196 and 197 merged (Omer)
+
+- **Omer: "Merge 196 and 197."** Both are on `main`: the two simulate recounts with their block in `NUMBERS.md`, and the three approved simulate changes in `paper/main.tex` and `paper/main_with_notes.tex`. The merge of 197 starts the Overleaf sync.
+- **Omer on length, the same evening:** when an approved revision goes into the 8-page text, add it and do not cut something else to make it fit again; the status is looked at together before any further cut. Pull request 198 (the 8-page text) stays open.
