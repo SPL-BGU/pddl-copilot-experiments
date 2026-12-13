@@ -15,42 +15,25 @@ Experimental Setup, RQ1, RQ2, RQ3 (pull request 190, merged 2026-12-13; Overleaf
 Conclusion. The PlanBench and IPC 2026 sections are gone from `main.tex`; their bullets are
 in `main_with_notes.tex` between NOTES-ONLY markers and feed the four sections left.
 
-**Job 1: the lists in RQ1 to RQ3 (open decision of Omer).** He approved the bulleted layout
-on the condition that a reviewer's reading finds it not "too structured", and after seeing
-the PDF. A subagent read the PDF as an ICAPS reviewer on 2026-12-13. Verdict: acceptable with
-changes; RQ1 fine; RQ2 (about 65% lists, 8 lists) and the middle of RQ3 read like a lab
-report; it would mark clarity down, not change its vote. The gateway's reviewer model could
-not be asked that day (403 on every request, the model list included); Omer may refresh the
-access and ask again (skill `paper-review`, with a `--focus` that says the lists are
-finished text). Its recommendation per list, to lay as suggestions in the doc if Omer agrees:
+**Job 1: the lists in RQ1 to RQ3. Done on 2026-12-13.** Omer accepted 15 suggestions in the
+working doc that turn every bulleted list of RQ1 to RQ3 into prose, approved the compiled
+before-and-after pages, and the text is in both tex files (branch `paper/lists-to-prose`).
+The reasons, what left the prose and what was added are in `paper_notes_discussions.md`
+(entry "The lists in RQ1 to RQ3 become prose"). For the sections still to write, the same
+form holds: a lead sentence, the pattern with one anchor number, the exceptions by name, a
+pointer to the table, run-in bold headings where parts are parallel, and no bulleted list.
 
-| List (first words) | Recommendation |
-|---|---|
-| RQ1 "GPT rejects 81 valid domains" | a 4 by 4 table (frontier model by valid/invalid domains and problems), in the supplement if space is short; one sentence with the GPT case stays |
-| RQ1 "Qwen3.5-397B and Qwen3.6-27B call the planner" (PlanBench) | two short paragraphs, no nesting; "lower by 4.3 to 7.0 percentage points" and the supplement table for the rest |
-| RQ2 "Domain checking, problem checking..." / "Plan generation." | sentences (two items are no list) |
-| RQ2 "The numeric planner on a classical domain." / "No planner." | sentences with "first" and "second" |
-| RQ2 "GPT, Qwen3.5-122B and Qwen3.6-27B call a tool" and "Gemini, Haiku and Sonnet lose almost nothing" | one table: nine models; plan generation, no call of 300 and valid plans among those; plan-validation counts stay as single-model sentences |
-| RQ2 "Haiku adds a call in 186 of 600" | two sentences; the Gemini note belongs in the caption of Table `tab:frontier` |
-| RQ2 "The frontier models call the right planner with another tool" | one sentence plus the table |
-| RQ2 "Qwen3.6-35B: wrong in 28 of 160" | table (five Qwen models; with another tool and with no other tool, wrong and trials); can be two more columns of the table above |
-| RQ2 "PlanBench." / "IPC 2026." | two paragraphs with run-in bold headings |
-| RQ3 "Verdicts." / "Plans." / "Sequences of states." | keep as three paragraphs with run-in headings, no bullets |
-| RQ3 "GPT, Gemini, Haiku and Sonnet lose 27.1-50.0%" | two or three sentences; it repeats Table `tab:lost-traces` |
-| RQ3 "Every state right, and the answer complete" | keep as the one list (kinds of outcome) |
-| RQ3 "GPT loses almost none: 0 of 4" (IPC 2026) | sentences plus a supplement table (model by plan-length bin) |
+**Left from that change.** (a) The supplement has to carry the verdict-error counts of the
+four frontier models beside those of the Qwen models: RQ1 now says "the supplement gives the
+counts for all nine models". (b) In the tab "Results: RQ3" the three parts Verdicts, Plans
+and Sequences of states are still shown as a bulleted list (the doc takes no suggestion that
+only removes bullets; a comment there says so); the tex has them as three paragraphs.
+(c) On the RQ2 page the second column is stretched between paragraphs; see the notes log.
+(d) Raised with Omer, no answer yet: moving the PlanBench and IPC 2026 calling results
+higher in RQ2, and giving the plain-message calling counts of all six models on IPC 2026.
 
-Other points of form from the same reading: no nested lists; one style of bold label; drop
-"are as follows" and "the list below gives"; state a denominator once per paragraph; the
-text says "plan generation" and "sequence of states" while the tables say `solve`, "trace"
-and "oracle"; the Nemotron pointer is repeated in RQ2 and RQ3; the RQ2 opening explains two
-table columns that the caption already explains. It estimates that the lists cost three
-quarters of a column to one column against prose, and that the finished part with Tables 3
-to 6 already fills about nine pages.
-
-**Small gaps found on 2026-12-13, not fixed yet.** (1) The RQ2 list on whether models call
-covers eight of nine models: Qwen3.5-397B makes no call in 2 trials, both on plan simulation
-(`NUMBERS.md`, "Tool choice and use of the tool's result"). (2) GPT's error counts on problem
+**Small gaps found on 2026-12-13, not fixed yet.** (1) Closed on 2026-12-13: RQ2 now says that Qwen3.5-397B
+calls a tool in all but 2 trials. (2) GPT's error counts on problem
 checking in RQ1 add to 67 while 88.7% implies 68 wrong answers; check the verdict-errors
 table of `NUMBERS.md` for a trial with no verdict before a reviewer asks. (3) Table
 `tab:lost-traces` says "over the cap" and "cap or no room"; the RQ3 text now says "complete

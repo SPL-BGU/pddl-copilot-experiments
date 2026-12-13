@@ -307,30 +307,15 @@ On domain checking, problem checking and plan validation, the tools help all fiv
 
 For the frontier models, the tools help on the checking tasks where the model errs without them. GPT gains 11.2 percentage points on problem checking, where it is right in 88.7\% of trials without tools. Haiku is right in 89.4\% of trials on domain checking without tools and gains 10.6 percentage points. On problem checking it is right in 93.3\% and gains 5.8. Three other differences have an interval that excludes zero and do not hold after Holm's correction, so we do not count them as established. The largest is GPT on domain checking, 22.8 percentage points with an interval from 7.8 to 39.7. The other two are Gemini on domain checking and Sonnet on problem checking. Table~\ref{tab:frontier} marks the three with a dagger. On plan validation the four models are right in 97.1--99.5\% of trials without tools, and no difference is established for any of them. With tools, the four models are right in at least 97.4\% of trials on each of the three tasks.
 
-On domain checking, an answer of ``valid'' every time scores 83.3\%, so the direction of the errors matters. Without tools, GPT is below that line at 76.4\%, and so are the five Qwen models, at 38.1--77.5\%. With tools, all nine models are above it, at 96.4\% or more. The frontier models' errors on this task are mostly valid domains that they call invalid. Each arm has 300 valid and 60 invalid domains, and 300 valid and 300 invalid problems. The counts without tools are as follows.
-\begin{itemize}
-  \item \textbf{GPT} rejects 81 valid domains and accepts 4 invalid ones. It rejects 64 valid problems and accepts 3 invalid ones.
-  \item \textbf{Gemini} rejects 26 valid domains and accepts no invalid one. It rejects 7 valid problems and accepts 3 invalid ones.
-  \item \textbf{Haiku} rejects 31 valid domains and accepts 7 invalid ones. It rejects 16 valid problems and accepts 24 invalid ones.
-  \item \textbf{Sonnet} rejects 1 valid domain and accepts no invalid one. It rejects no valid problem and accepts 12 invalid ones.
-\end{itemize}
-With tools, none of the four calls a valid domain or a valid problem invalid. The five Qwen models also err mostly by rejecting valid domains, and on problem checking mostly by accepting invalid problems. Their counts are in the supplement.
+On domain checking, an answer of ``valid'' every time scores 83.3\%, so the direction of the errors matters. Without tools, GPT is below that line at 76.4\%, and so are the five Qwen models, at 38.1--77.5\%. With tools, all nine models are above it, at 96.4\% or more. The frontier models' errors on this task are mostly valid domains that they call invalid. Each arm has 300 valid and 60 invalid domains, and 300 valid and 300 invalid problems. Without tools, GPT rejects 81 valid domains and accepts 4 invalid ones. Gemini rejects 26 valid domains, Haiku 31 and Sonnet 1. On problem checking the direction depends on the model. GPT rejects 64 valid problems and accepts 3 invalid ones, while Haiku accepts 24 invalid problems and Sonnet 12. With tools, none of the four calls a valid domain or a valid problem invalid. The five Qwen models also err mostly by rejecting valid domains, and on problem checking mostly by accepting invalid problems. The supplement gives the counts for all nine models.
 
 On plan generation, the frontier models return a valid plan in 98.0--99.7\% of trials without tools. With tools their differences lie between $-3.3$ and $0.0$ percentage points, and no difference is established for any of the four. The five Qwen models return a valid plan in 68.3--86.3\% of trials without tools. Two of them gain with tools. Qwen3.5-122B gains 16.7 percentage points, with a 95\% interval from $+8.3$ to $+26.3$, and Qwen3.6-27B gains 13.0, with an interval from $+4.7$ to $+23.0$. For the other three the differences are $+4.7$ to $+7.3$, their intervals include zero, and no difference is established. The frontier models have almost no room to gain on these problems.
 
 The IPC 2026 instances are harder and leave that room. Without tools, GPT delivers a valid plan for 238 of the 260 instances, Sonnet for 175 and Haiku for 126. The planner by itself solves 99. With tools, no gain is established for any of the three, with either system message. For GPT and Sonnet no difference is established. Haiku delivers fewer plans with tools, 108 with the plain message and 97 with the steered one. Without the one set whose problem files hold a solution in a comment, this drop is no longer established. Of the three Qwen models run on these instances, Qwen3.5-122B gains. It delivers 5 plans without tools, 45 with the plain message and 22 with the steered one. Table~\ref{tab:ipc26} gives the full results.
 
 On PlanBench the frontier models are again at the ceiling. Without tools the four are right on at least 96.0\% of the instances in each domain, and with tools on at least 99.0\%. One gain is established, for Haiku on Mystery Blocksworld, from 96.0\% to 99.7\%. Haiku's gain of 0.8 percentage points on Blocksworld has an interval that excludes zero and does not hold after the correction, so we do not count it as established. The five Qwen models have room. Without tools they are right on 25.8--61.7\% of the Blocksworld instances and on 1.2--4.8\% of the Mystery Blocksworld instances. What the tools add follows the calling.
-\begin{itemize}
-  \item \textbf{Qwen3.5-397B and Qwen3.6-27B} call the planner in part of their trials, and they gain. Qwen3.5-397B rises from 3.7\% to 43.2\% on Mystery Blocksworld, and no difference is established for it on Blocksworld. Qwen3.6-27B gains 5.5 percentage points on Blocksworld and 5.3 on Mystery Blocksworld.
-  \item \textbf{Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B} almost never call the planner, so their two arms differ in the system message and the list of tools and hardly in tool use. The differences below are therefore no effect of a planner. With the tools offered, each of the three is right less often on Blocksworld.
-  \begin{itemize}
-    \item \textbf{Qwen3.6-35B} is lower by 4.3 percentage points. On Mystery Blocksworld it is right on 7 of 600 instances without tools and on 16 with the tools offered.
-    \item \textbf{Qwen3.5-35B} is lower by 5.2 percentage points. On Mystery Blocksworld it is right on 7 of 600 instances without tools and on 18 with the tools offered.
-    \item \textbf{Qwen3.5-122B} is lower by 7.0 percentage points. On Mystery Blocksworld no difference is established for it.
-  \end{itemize}
-\end{itemize}
-The supplement gives the table.
+
+Qwen3.5-397B and Qwen3.6-27B call the planner in part of their trials, and they gain. Qwen3.5-397B rises from 3.7\% to 43.2\% on Mystery Blocksworld, and no difference is established for it on Blocksworld. Qwen3.6-27B gains 5.5 percentage points on Blocksworld and 5.3 on Mystery Blocksworld. Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B almost never call the planner, so their two arms differ in the system message and the list of tools and hardly in tool use. With the tools offered, each of the three is right less often on Blocksworld, by 4.3 to 7.0 percentage points. These drops come with the offer of the tools, because the planner was almost never called. On Mystery Blocksworld, Qwen3.6-35B and Qwen3.5-35B are each right on 7 of 600 instances without tools, and on 16 and 18 with the tools offered. No difference is established for Qwen3.5-122B there. The supplement gives the table.
 
 On plan simulation, no model has the tools ahead. Without tools, the frontier models return the exact sequence of states in 48.0--70.3\% of trials, and the five Qwen models in 32.3--40.7\%. For two models the arm without tools is ahead. Qwen3.6-35B is lower with tools by 10.3 percentage points and Qwen3.5-35B by 11.7. For the other seven models no difference is established. This finding is about the interface that we tested. The simulator returns each state in its own notation. The model has to convert the states into the notation of the answer and write the whole sequence out, within the cap on the answer and the context window. We count the causes of the lost sequences in RQ3.
 
@@ -469,68 +454,28 @@ models.}
 \label{sec:rq2}
 In every trial with tools the model is offered all seven tools, and each task has one tool that fits it. We ask two questions and keep them apart. The first is how often a model calls a tool at all. The second is which tool it calls when it does. Table~\ref{tab:frontier} and Table~\ref{tab:hosted-open} give, under the heading ``Right tool'', the share of trials that called the task's tool in the column ``called'', and the share that called it and no other tool in the column ``alone''. Both are shares of all trials with tools, so a trial with no call lowers them just as a trial with the wrong tool does. Below we count the two cases separately. We state the findings for nine models. The tenth, Nemotron-3-Nano-30B, has its rows in Table~\ref{tab:hosted-open} and is reported in its own passage under RQ1.
 
-When a model calls a tool, it almost always calls the right one. To see this we set aside the trials with no call and take, among the rest, the share that called the task's tool.
-\begin{itemize}
-  \item \textbf{Domain checking, problem checking, plan validation and plan simulation.} The nine models called the task's tool in every such trial but two. On plan validation, Qwen3.6-35B and Qwen3.5-35B each have one trial that called only another tool.
-  \item \textbf{Plan generation.} The model has to pick between two planners, classical and numeric, and we count only the planner that fits the domain as the task's tool. There the share is 97.7\% for GPT, 95.7\% for Gemini, 83.1\% for Haiku and 98.3\% for Sonnet. For the five Qwen models it is 86.4--94.7\%.
-\end{itemize}
-The misses on plan generation are of two kinds.
-\begin{itemize}
-  \item \textbf{The numeric planner on a classical domain.} The numeric planner can solve such a problem, and in each of these trials it returned a valid plan. This is why, on plan generation, the tables count more trials with a right tool result than trials that called the task's tool. Every miss of GPT, Gemini, Qwen3.6-27B, Qwen3.5-122B and Qwen3.5-397B is of this kind.
-  \item \textbf{No planner.} The model called only the plan validator or the tool that saves a plan, so the plan it delivered is its own. This holds for 37 of Haiku's 47 misses, for 4 of Sonnet's 5, and for every miss of Qwen3.6-35B and Qwen3.5-35B, 28 and 34 trials.
-\end{itemize}
+When a model calls a tool, it almost always calls the right one. To see this we set aside the trials with no call and take, among the rest, the share that called the task's tool. On domain checking, problem checking, plan validation and plan simulation, the nine models called the task's tool in all such trials but two. On plan generation the model has to pick between two planners, classical and numeric, and we count only the planner that fits the domain as the task's tool. There the share is 97.7\% for GPT, 95.7\% for Gemini, 83.1\% for Haiku and 98.3\% for Sonnet. For the five Qwen models it is 86.4--94.7\%.
 
-What varies is whether they call. The system message of the arm with tools tells the model to use the tool, and the model can still answer without a call.
-\begin{itemize}
-  \item \textbf{GPT, Qwen3.5-122B and Qwen3.6-27B} call a tool in every trial of every task.
-  \item \textbf{Qwen3.6-35B and Qwen3.5-35B} often do not. On plan validation, Qwen3.6-35B makes no call in 350 of 3{,}000 trials and Qwen3.5-35B in 363. On plan generation they make no call in 40 and 50 of 300 trials.
-  \item \textbf{Gemini} makes no call in 450 of its 3{,}000 trials on plan validation, and in 19 of 300 on plan generation.
-  \item \textbf{Haiku and Sonnet} make no call in 22 and 9 of 300 trials on plan generation.
-\end{itemize}
-In a trial with no call the answer is the model's own, and what this costs depends on how good the model is without tools.
-\begin{itemize}
-  \item \textbf{Gemini, Haiku and Sonnet} lose almost nothing. Gemini's verdict is right in 449 of its 450 such trials on plan validation. On plan generation Gemini's plan is valid in all 19 such trials, Haiku's in 21 of 22 and Sonnet's in all 9.
-  \item \textbf{Qwen3.6-35B and Qwen3.5-35B} lose little on plan validation and more on plan generation.
-  \begin{itemize}
-    \item \textbf{Qwen3.6-35B} gives the right verdict in 337 of its 350 trials with no call on plan validation. On plan generation it delivers a valid plan in 13 of its 40 trials with no call, and in 195 of the 232 trials that called the right planner.
-    \item \textbf{Qwen3.5-35B} gives the right verdict in 347 of its 363 trials with no call on plan validation. On plan generation it delivers a valid plan in 13 of its 50 trials with no call, and in 193 of the 216 trials that called the right planner.
-  \end{itemize}
-\end{itemize}
+The misses on plan generation are of two kinds. In the first, the model calls the numeric planner on a classical domain. The numeric planner can solve such a problem, and in each of these trials it returned a valid plan. Every miss of GPT, Gemini, Qwen3.6-27B, Qwen3.5-122B and Qwen3.5-397B is of this kind. In the second, the model calls no planner. It calls only the plan validator or the tool that saves a plan, so the plan it delivers is its own. This holds for 37 of Haiku's 47 misses, for 4 of Sonnet's 5, and for every miss of Qwen3.6-35B and Qwen3.5-35B, 28 and 34 trials.
+
+What varies is whether they call. The system message of the arm with tools tells the model to use the tool, and the model can still answer without a call. GPT, Qwen3.5-122B and Qwen3.6-27B call a tool in every trial of every task, and Qwen3.5-397B in all but 2 trials. Most of the trials with no call are on two tasks. On plan validation, Gemini makes no call in 450 of its 3{,}000 trials, Qwen3.6-35B in 350 and Qwen3.5-35B in 363. On plan generation, Qwen3.6-35B makes no call in 40 of 300 trials and Qwen3.5-35B in 50. Gemini makes no call in 19 of these 300 trials, Haiku in 22 and Sonnet in 9.
+
+In a trial with no call the answer is the model's own, and what this costs depends on how good the model is without tools. Gemini, Haiku and Sonnet lose almost nothing. Gemini's verdict is right in 449 of its 450 such trials on plan validation. On plan generation Gemini's plan is valid in all 19 such trials, Haiku's in 21 of 22 and Sonnet's in all 9. Qwen3.6-35B and Qwen3.5-35B also lose little on plan validation, where their verdicts are right in 337 of 350 and in 347 of 363 trials with no call. On plan generation they lose more. Qwen3.6-35B delivers a valid plan in 13 of its 40 trials with no call, against 195 of the 232 trials that called the right planner. For Qwen3.5-35B the counts are 13 of 50 against 193 of 216.
 
 The models also call more tools than the task needs. We count the trials that called the task's tool together with another tool, which is the difference between the columns ``called'' and ``alone''.
 
-Outside plan generation the frontier models rarely do this. The count is at most 4 trials in every cell but three.
-\begin{itemize}
-  \item \textbf{Haiku} adds a call in 186 of 600 trials on problem checking, each time the domain validator. On plan validation it adds a call in 127 of 3{,}000 trials, in most of them the simulation tool.
-  \item \textbf{Sonnet} adds a call in 30 of 3{,}000 trials on plan validation, in most of them the simulation tool.
-  \item \textbf{Gemini} adds no call on plan validation. Its 85.0\% in the column ``alone'' comes from its 450 trials with no call.
-\end{itemize}
-On plan generation extra calls are common.
-\begin{itemize}
-  \item \textbf{The frontier models} call the right planner with another tool in 11--36 of 300 trials.
-  \begin{itemize}
-    \item \textbf{GPT:} 26 trials, 16 of them with the plan validator among the additions.
-    \item \textbf{Gemini:} 11 trials, 9 with the plan validator.
-    \item \textbf{Haiku:} 17 trials, 13 with the plan validator.
-    \item \textbf{Sonnet:} 36 trials, 33 with the plan validator.
-  \end{itemize}
-  \item \textbf{The five Qwen models} do so in 135--245 of 300 trials, in most of them with the plan validator. Qwen3.5-122B also calls the domain and problem validators in 204 of these trials, and Qwen3.5-397B in 162.
-\end{itemize}
+Outside plan generation the frontier models rarely do this. The count is at most 4 trials in every cell but three. Haiku adds a call in 186 of 600 trials on problem checking, each time the domain validator. On plan validation Haiku adds a call in 127 of 3{,}000 trials and Sonnet in 30, in most of them the simulation tool.
 
-Extra calls cost tokens for every model, and for the Qwen models they come with lost answers. An extra call is no error in itself. Each call repeats the PDDL text, and we count the tokens in the section on token consumption. For the Qwen models, which run in a window of 16{,}384 tokens, answers are also lost more often in these trials. The list below gives, for plan generation, the trials with a wrong final answer among those that called the right planner. Most of the wrong answers with another tool stopped for length.
-\begin{itemize}
-  \item \textbf{Qwen3.6-35B:} wrong in 28 of 160 trials with another tool, and in 9 of 72 with no other tool.
-  \item \textbf{Qwen3.5-35B:} wrong in 22 of 135 trials with another tool, and in 1 of 81 with no other tool.
-  \item \textbf{Qwen3.5-122B:} wrong in 28 of 245 trials with another tool, and in none of 36 with no other tool.
-  \item \textbf{Qwen3.5-397B:} wrong in 15 of 232 trials with another tool, and in none of 52 with no other tool.
-  \item \textbf{Qwen3.6-27B:} wrong in 16 of 200 trials with another tool, and in none of 81 with no other tool.
-\end{itemize}
+On plan generation extra calls are common. The frontier models call the right planner with another tool in 11--36 of 300 trials. The five Qwen models do so in 135--245. In most of these trials the added tool is the plan validator. Qwen3.5-122B also calls the domain and problem validators in 204 of these trials, and Qwen3.5-397B in 162.
+
+Extra calls cost tokens for every model, and for the Qwen models they come with lost answers. An extra call is no error in itself. Each call repeats the PDDL text, and we count the tokens in the section on token consumption. For the Qwen models, which run in a window of 16{,}384 tokens, answers are also lost more often in these trials. On plan generation, among the trials that called the right planner, Qwen3.5-122B has a wrong final answer in 28 of the 245 trials with another tool and in none of the 36 with no other tool. Qwen3.5-35B, Qwen3.5-397B and Qwen3.6-27B show the same contrast, with 15 to 22 wrong answers among their trials with another tool and at most 1 among their trials with no other tool. For Qwen3.6-35B the two shares are close, 28 of 160 against 9 of 72. Most of the wrong answers with another tool stopped for length. The comparison is descriptive, because the trials with an extra call may also be the longer problems.
 
 On the other two benchmarks calling varies more.
-\begin{itemize}
-  \item \textbf{PlanBench.} The task is stated in natural language. On its Blocksworld domain Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, and both return a valid plan in 100.0\% of trials with tools. GPT and Haiku on both domains, and Gemini and Sonnet on Mystery Blocksworld, call the planner in at least 91.5\% of trials. Three Qwen models almost never call the planner. Over the two domains, Qwen3.6-35B calls it in 3 of 1{,}200 trials, Qwen3.5-35B in 2 and Qwen3.5-122B in none. Qwen3.6-27B calls it in 21.5\% of the Blocksworld trials and in 7.3\% of the Mystery Blocksworld trials. Qwen3.5-397B calls it in 34.0\% of the Blocksworld trials and in 56.2\% of the Mystery Blocksworld trials.
-  \item \textbf{IPC 2026.} One arm with tools has a system message that does not ask for the tool. With it GPT calls a planner in 17 of 260 trials, and with the message that asks for the tool it calls in all 260.
-\end{itemize}
+
+\textbf{PlanBench.} The task is stated in natural language. On its Blocksworld domain Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, and both return a valid plan in 100.0\% of trials with tools. GPT and Haiku on both domains, and Gemini and Sonnet on Mystery Blocksworld, call the planner in at least 91.5\% of trials. Three Qwen models almost never call the planner. Over the two domains, Qwen3.6-35B calls it in 3 of 1{,}200 trials, Qwen3.5-35B in 2 and Qwen3.5-122B in none. Qwen3.6-27B calls it in 21.5\% of the Blocksworld trials and in 7.3\% of the Mystery Blocksworld trials. Qwen3.5-397B calls it in 34.0\% of the Blocksworld trials and in 56.2\% of the Mystery Blocksworld trials.
+
+\textbf{IPC 2026.} One arm with tools has a system message that does not ask for the tool. With it GPT calls a planner in 17 of 260 trials, and with the message that asks for the tool it calls in all 260.
+
 The shares on the five-task benchmark above were measured with a message that asks for the call, so they show how often a model follows that request. The PlanBench table of the supplement gives the share of trials that called the planner for every model. Table~\ref{tab:ipc26} gives, for IPC 2026, the trials in which a planner returned a valid plan.
 
 \subsection{RQ3: Does the Model Use the Tool's Output?}
@@ -538,45 +483,25 @@ The shares on the five-task benchmark above were measured with a message that as
 A right tool result is not yet a right answer. The model still has to carry the result into its final answer. For each task we take the trials in which a tool call returned the right result, and we count those whose final answer is wrong. Table~\ref{tab:frontier} and Table~\ref{tab:hosted-open} give this count in the column ``Tool right, answer wrong''. The loss grows with the size of what has to be carried. It is small for a verdict, larger for a plan and largest for a sequence of states. We state the findings for nine models. Nemotron-3-Nano-30B loses more at every size, for the reason given in its passage under RQ1, and its rows are in Table~\ref{tab:hosted-open} and Table~\ref{tab:lost-traces}.
 
 We take the three kinds of answer in turn. Each share below is taken among the trials in which the tool returned the right result. It is the share of those trials whose final answer is wrong.
-\begin{itemize}
-  \item \textbf{Verdicts.} On domain checking, problem checking and plan validation the answer is one verdict. When the tool returns the right verdict, the final answer is wrong in 0.0--0.8\% of the trials for the frontier models and in 0.0--2.6\% for the five Qwen models. Among the frontier models the largest counts are those of Haiku and Sonnet on plan validation, 20 and 14 trials, and in 19 and 13 of them the answer is over the cap on the answer.
-  \item \textbf{Plans.} When the tool returns a valid plan, the final answer holds no valid plan in 0.4--5.8\% of the trials for the frontier models. Haiku has the most such trials, 14 of 241, and in 11 of them the plan it delivers is not valid. For the five Qwen models the share is 6.7--14.1\%, and most of these trials end with no room left in the window: 19 of 32 for Qwen3.6-35B, 14 of 21 for Qwen3.5-35B, 26 of 35 for Qwen3.5-122B, 15 of 20 for Qwen3.5-397B and 12 of 22 for Qwen3.6-27B.
-  \item \textbf{Sequences of states.} When the simulator returns the right sequence, the final answer is wrong in 27.1\% of the trials for Gemini, 33.6\% for GPT, 49.8\% for Haiku and 50.0\% for Sonnet. For the five Qwen models the share is 57.0--77.0\%.
-\end{itemize}
 
-Table~\ref{tab:lost-traces} splits the lost sequences of each model by how the trial ended, with one reason for each trial.
-\begin{itemize}
-  \item \textbf{GPT, Gemini, Haiku and Sonnet} lose 27.1--50.0\% of their right sequences. The table gives the counts for each model, and they show the following.
-  \begin{itemize}
-    \item \textbf{Complete and longer than the cap on the answer:} the largest group for each of the four models, 50 to 70 trials.
-    \item \textbf{A sequence that differs from the reference:} 63 trials for Sonnet, 35 for GPT, 27 for Haiku and none for Gemini.
-    \item \textbf{No sequence that the grader can read:} 51 trials for Haiku, and 12 to 15 for each of the other three.
-    \item \textbf{Cut off before its end, or no room left to write it:} at most 10 trials for a model.
-  \end{itemize}
-  \item \textbf{The five Qwen models} lose 57.0--77.0\% of their right sequences. In most of these trials the answer was cut off, or the window of 16{,}384 tokens had no room left to write it. The table gives the count for each model. None of their answers is complete and longer than the cap.
-\end{itemize}
-The frontier models run without that window and still lose 27.1--50.0\% of the right sequences, so the window is one cause among several. No lost sequence of any model ended at the limit of ten rounds.
+\textbf{Verdicts.} On domain checking, problem checking and plan validation the answer is one verdict. When the tool returns the right verdict, the final answer is wrong in 0.0--0.8\% of the trials for the frontier models and in 0.0--2.6\% for the five Qwen models. Among the frontier models the largest counts are those of Haiku and Sonnet on plan validation, 20 and 14 trials, and in 19 and 13 of them the answer is over the cap on the answer.
 
-To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description was made after the results were seen, and it is no score. Its counts are over all answers, so they differ from those of Table~\ref{tab:lost-traces}, which counts only the lost sequences and gives each one reason.
-\begin{itemize}
-  \item \textbf{Every state right, and the answer complete and longer than the cap:} 29 to 44 answers for a model. These answers are wrong by the rule on length only.
-  \item \textbf{The first state already differs from the reference:} 12 answers for Gemini and 41 to 74 for each of the other three. In most of them only the numeric values differ.
-  \item \textbf{The first state right and a later state wrong:} at most 8 answers for a model.
-  \item \textbf{Ends early, with every state so far right:} 25 answers for Gemini, 20 for Sonnet, 10 for Haiku and 1 for GPT.
-  \item \textbf{No sequence that can be read:} 67 answers for Haiku and 3 to 17 for each of the other three. For the five Qwen models this holds for 150 to 194 of their 300 answers.
-\end{itemize}
+\textbf{Plans.} When the tool returns a valid plan, the final answer holds no valid plan in 0.4--5.8\% of the trials for the frontier models. Haiku has the most such trials, 14 of 241, and in 11 of them the plan it delivers is not valid. For the five Qwen models the share is 6.7--14.1\%, and for each model more than half of these trials end with no room left in the window.
+
+\textbf{Sequences of states.} When the simulator returns the right sequence, the final answer is wrong in 27.1\% of the trials for Gemini, 33.6\% for GPT, 49.8\% for Haiku and 50.0\% for Sonnet. For the five Qwen models the share is 57.0--77.0\%.
+
+Table~\ref{tab:lost-traces} splits the lost sequences of each model by how the trial ended, with one reason for each trial. For each of the four frontier models the largest group is an answer that is complete and longer than the cap on the answer, 50 to 70 trials. The other groups differ by model. Sonnet has 63 trials with a sequence that differs from the reference and Gemini has none, and Haiku has 51 trials with no sequence that the grader can read. None of the lost sequences of the five Qwen models is complete and longer than the cap. In most of their trials the answer was cut off, or the window of 16{,}384 tokens had no room left to write it.
+
+The frontier models run without that window and still lose 27.1--50.0\% of the right sequences, so the window is one cause among several. The cap on the answer applies in the arm without tools as well, where more answers are longer than it. Sonnet has 102 such answers without tools and 72 with tools, and the other three models show the same direction. No lost sequence of any model ended at the limit of ten rounds.
+
+To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description was made after the results were seen, and it is no score. Its counts are over all answers, so they differ from those of Table~\ref{tab:lost-traces}, which counts only the lost sequences and gives each one reason. For each of the four models, 29 to 44 answers have every state right and are complete and longer than the cap, so they are wrong by the rule on length only. When a state is wrong, it is usually the first one. The first state differs from the reference in 12 answers for Gemini and in 41 to 74 for each of the other three, and in most of them only the numeric values differ. At most 8 answers for a model have the first state right and a later state wrong. The other wrong answers end early with every state so far right, or hold no sequence that can be read, which is the case for 67 answers of Haiku.
+
 A sequence is therefore lost when it is written out. The causes are its length and the conversion into the notation of the answer, which goes wrong most often in the numeric values of the first state. A sequence is rarely lost in the middle. This is a statement about the interface that we tested, in which the model converts the simulator's states itself. We did not run the experiment in which the interface does the conversion.
 
 On IPC 2026 the plans are much longer, and plans are lost there as the sequences of states are lost on the five-task benchmark. Table~\ref{tab:ipc26} gives, for each arm with tools, the trials in which a planner returned a valid plan and those among them whose final answer holds no valid plan. Each pair of counts below is for the plain message and the steered message.
-\begin{itemize}
-  \item \textbf{GPT} loses almost none: 0 of 4 with the plain message and 1 of 95 with the steered one.
-  \item \textbf{Sonnet and Haiku} lose more, and Table~\ref{tab:ipc26} gives the counts. In most of these trials the answer holds a plan shorter than the planner's. The loss comes with long plans. When the planner's plan has at most 50 steps, Haiku delivers more with tools: 19 of 22 and 24 of 25 instances, against 13 and 16 without tools. The counts below are for the instances on which the planner's plan has more than 150 steps.
-  \begin{itemize}
-    \item \textbf{Haiku} delivers 7 of 35 with the plain message and 6 of 38 with the steered one. Without tools it delivers 22 and 23 of the same instances.
-    \item \textbf{Sonnet} delivers 25 of 37 with the plain message and 29 of 43 with the steered one. Without tools it delivers 32 and 39 of the same instances.
-  \end{itemize}
-  \item \textbf{Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B} lose many more, and the table gives the counts. In most of these trials the answer holds no plan. Their window is the limit here. A trial with tools ends with no room for the next request in 41 to 81 of the 260 trials of an arm.
-\end{itemize}
+
+GPT loses almost none of these plans, 0 of 4 with the plain message and 1 of 95 with the steered one. Sonnet and Haiku lose more, and in most of these trials the answer holds a plan shorter than the planner's. The loss comes with long plans. When the planner's plan has at most 50 steps, Haiku delivers more with tools, 19 of 22 instances and 24 of 25, against 13 and 16 without tools. When it has more than 150 steps, Haiku delivers 7 of 35 instances with the plain message and 6 of 38 with the steered one, and without tools it delivers 22 and 23 of the same instances. For Sonnet the loss on these long plans is smaller, 25 of 37 instances and 29 of 43, against 32 and 39 without tools. Qwen3.5-397B, Qwen3.5-122B and Qwen3.5-35B lose many more plans, and in most of these trials the answer holds no plan. Their window is the limit here. A trial with tools ends with no room for the next request in 41 to 81 of the 260 trials of an arm.
+
 The counts by plan length and by what the answer holds were made after the results were seen, and the limits of 50 and 150 steps were chosen then. They explain a result of RQ1. On the 99 instances that the planner solves, a planner returned a valid plan to Sonnet and Haiku in 77 to 99 instances. Sonnet still delivers 75 and 73 plans with tools against 85 without, and Haiku 47 and 48 against 60.
 
 \begin{table*}[t]
