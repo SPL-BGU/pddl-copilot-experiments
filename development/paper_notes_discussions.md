@@ -3377,3 +3377,10 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **Left in the archive:** the header comments of the public domain files with four e-mail addresses of their authors (third parties); Nemotron's public identifier with its maker's prefix, as the supplement prints it.
 - **The supplement's last gap is filled** (Omer: "it sounds like a necessity"). Valid planner plans that were not delivered, without the set whose files hold a solution, plain / steered: GPT 0 / 1, Sonnet 15 / 21, Haiku 19 / 26; the three Qwen models as on all 260 instances (54 / 50, 38 / 56, 15 / 48). Post hoc, block "IPC26-NOT-DELIVERED-BY-SET" of `NUMBERS.md`; the counts on all 260 instances equal Table 2.
 - **Not decided by Omer yet:** the masking of the validation library's name; whether the archive's README should say more about PlanBench's patched evaluator.
+
+## 2026-12-13 — The folder name `olam-compatible` leaves the supplement (Omer, night)
+
+- **Omer:** `olam-compatible` is from another research project that he dropped; five classical domains (gripper, miconic, parking, tpp, zenotravel) may have been copied from there. The name could therefore identify the authors.
+- **Done:** the caption of the supplement's table of the 20 domains no longer names the folder (pull request 206, open). It says that these are domains of an International Planning Competition, taken from a collection of classical benchmark domains. The data archive does not hold the name (scanned). `paper/draft_prose_2026-12-01.tex` still holds it; that file is not compiled, not submitted and not on Overleaf.
+- **Pull request 205 merged** on Omer's word given in this session: three sentences that the length cuts had left wrong (two in Scope, one in RQ3) and five fixes of the supplement. The paper's content ends on page 8; the supplement is 39 pages.
+- **Still open for Omer:** 29 against 28 answers of Haiku that are wrong because of the cap only; the validator's capital-letter fault, stated with no size; two smaller points from the cuts (no pointer to the supplement for the set with a solution in RQ1; the 83.3% in RQ1 without its base of 300 of 360 trials).
