@@ -81,7 +81,9 @@
 % Outline mode: the tables and figures of a section are printed before the next section
 % starts, so that they stand next to their bullets. Before submission, make this macro
 % empty (\newcommand{\outlineflush}{}) and let the floats find their own places.
-\newcommand{\outlineflush}{\clearpage}
+\makeatletter
+\newcommand{\outlineflush}{\clearpage\global\@colht\textheight\global\@colroom\textheight\global\vsize\textheight}
+\makeatother
 
 \begin{document}
 
@@ -222,6 +224,8 @@ The answer key is the output of the tools: a domain, a problem or a plan is vali
 Two tasks repeat an item. In plan validation each problem has five different broken plans, and its valid plan is shown five times, which keeps valid and broken plans equal in number. In domain checking, the same valid domain is shown with each of its five problems, so 300 of the 360 trials hold a valid domain and 60 hold an invalid one. A model that always answers ``valid'' is right in 83.3\% of them. Problem checking is balanced as well. Our intervals are computed over the 20 domains, so repeated items do not narrow them. The supplement gives the exact counts.
 
 On plan generation, the five-task benchmark leaves the tools no room to help the frontier models, which return a valid plan in 98.0--99.7\% of its trials without tools. We therefore add a harder benchmark for this task. The numeric domains of the five-task benchmark come from earlier collections, among them the numeric track of IPC 2023, and their problems are small. The second benchmark is the numeric track of the most recent competition, IPC 2026 \citep{bonassi2026ipc}, which has 13 sets of 20 instances, 260 in all. The planner shows the difference. It solves all 100 problems of the five-task benchmark, each in under 23 seconds, and it solves 99 of the 260 IPC 2026 instances within a limit of 120 seconds.
+
+The third benchmark is PlanBench \citep{valmeekam2023planbench}, a public benchmark in which the planning task is stated in natural language. We use its plan-generation task on two domains, Blocksworld and Mystery Blocksworld, with 600 instances each. Mystery Blocksworld is Blocksworld with its names obscured. All ten models answer both domains. With tools, the model must first write the task as PDDL, because the planner takes PDDL. An answer is right when the benchmark's own grading script, which checks the plan with VAL, accepts it.
 \begin{table}[t]
 \centering
 \footnotesize
@@ -286,7 +290,7 @@ The first is how precise it is. Our 20 domains are one possible selection, and a
 
 The second is whether the difference could be due to chance. If the tools made no difference, it would not matter which of the two arms we call the arm with tools. We therefore swap the two arms, domain by domain, in every possible combination, and count the share of combinations in which the difference is at least as large as the one we observed. A small share means that chance is an unlikely explanation. Each model is tested on five tasks, and among five tests one passes by chance more easily than a single test would. We correct for this with Holm's method, and we call a difference established only when it holds after the correction.
 
-On IPC 2026 each instance is tried once in each arm, so the comparison is made instance by instance. An instance counts as delivered when the final answer holds a plan that the validator accepts. We count the instances that only the arm with tools delivers and those that only the arm without tools delivers, and we test whether the two counts differ, with McNemar's exact test and a 95\% confidence interval for the difference. Each of the two tool arms is tested against the arm without tools, with the same correction over the two tests.
+On IPC 2026 each instance is tried once in each arm, so the comparison is made instance by instance. An instance counts as delivered when the final answer holds a plan that the validator accepts. We count the instances that only the arm with tools delivers and those that only the arm without tools delivers, and we test whether the two counts differ, with McNemar's exact test and a 95\% confidence interval for the difference. Each of the two tool arms is tested against the arm without tools, with the same correction over the two tests. PlanBench is analysed in the same way. There each model is compared with and without tools twice, once on each domain, and the correction is over these two comparisons.
 
 All of these analyses were fixed in writing before the answers were read. For IPC 2026 the plan was changed three times, and the supplement lists the changes.
 
@@ -307,7 +311,14 @@ On domain checking, an answer of ``valid'' every time scores 83.3\%, so the dire
 
 On plan generation, the frontier models return a valid plan in 98.0--99.7\% of trials without tools. With tools their differences lie between $-3.3$ and $0.0$ percentage points, and no difference is established for any of the four. The five Qwen models return a valid plan in 68.3--86.3\% of trials without tools. Two of them gain with tools. Qwen3.5-122B gains 16.7 percentage points, with a 95\% interval from $+8.3$ to $+26.3$, and Qwen3.6-27B gains 13.0, with an interval from $+4.7$ to $+23.0$. For the other three the differences are $+4.7$ to $+7.3$, their intervals include zero, and no difference is established. The frontier models have almost no room to gain on these problems.
 
-The IPC 2026 instances are harder and leave that room. Without tools, GPT delivers a valid plan for 238 of the 260 instances, Sonnet for 175 and Haiku for 126. The planner by itself solves 99. With tools, no gain is established for any of the three, with either system message. For GPT and Sonnet no difference is established. Haiku delivers fewer plans with tools, 108 with the plain message and 97 with the steered one. Without the one set whose problem files hold a solution in a comment, this drop is no longer established. Of the three Qwen models run on these instances, Qwen3.5-122B gains. It delivers 5 plans without tools, 45 with the plain message and 22 with the steered one. The section on IPC 2026 and Table~\ref{tab:ipc26} give the full results. The results on PlanBench, where the task is stated in natural language, are in their own section.
+The IPC 2026 instances are harder and leave that room. Without tools, GPT delivers a valid plan for 238 of the 260 instances, Sonnet for 175 and Haiku for 126. The planner by itself solves 99. With tools, no gain is established for any of the three, with either system message. For GPT and Sonnet no difference is established. Haiku delivers fewer plans with tools, 108 with the plain message and 97 with the steered one. Without the one set whose problem files hold a solution in a comment, this drop is no longer established. Of the three Qwen models run on these instances, Qwen3.5-122B gains. It delivers 5 plans without tools, 45 with the plain message and 22 with the steered one. Table~\ref{tab:ipc26} gives the full results.
+
+On PlanBench the frontier models are again at the ceiling. Without tools the four are right on 96.0--100.0\% of the instances in both domains, and with tools on 99.0--100.0\%. One gain is established, for Haiku on Mystery Blocksworld, from 96.0\% to 99.7\%. Haiku's gain of 0.8 points on Blocksworld has an interval that excludes zero and does not hold after the correction, so we do not count it as established. The five Qwen models have room. Without tools they are right on 25.8--61.7\% of the Blocksworld instances and on 1.2--4.8\% of the Mystery Blocksworld instances. What the tools add follows the calling.
+\begin{itemize}
+  \item \textbf{Qwen3.5-397B and Qwen3.6-27B} call the planner in part of their trials, and they gain. Qwen3.5-397B rises from 3.7\% to 43.2\% on Mystery Blocksworld, and no difference is established for it on Blocksworld. Qwen3.6-27B gains 5.5 points on Blocksworld and 5.3 on Mystery Blocksworld.
+  \item \textbf{Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B} almost never call the planner. With the tools offered they are right less often on Blocksworld, by 4.3, 5.2 and 7.0 points. On Mystery Blocksworld the two 35B models are right on 16 and 18 of 600 instances with the tools offered, against 7 and 7 without, and no difference is established for Qwen3.5-122B. For these three models the two arms differ in the system message and the list of tools and hardly in tool use, so these differences are no effect of a planner.
+\end{itemize}
+The supplement gives the table.
 
 On plan simulation, no model has the tools ahead. Without tools, the frontier models return the exact sequence of states in 48.0--70.3\% of trials, and the five Qwen models in 32.3--40.7\%. With tools, the frontier models are at 48.0--72.0\% and the Qwen models at 24.0--42.0\%. For two models the arm without tools is ahead. Qwen3.6-35B is lower with tools by 10.3 percentage points and Qwen3.5-35B by 11.7. For the other seven models no difference is established. This finding is about the interface that we tested. The simulator returns each state in its own notation. The model has to convert the states into the notation of the answer and write the whole sequence out, within the cap on the answer and the context window. We count the causes of the lost sequences in RQ3.
 
@@ -495,10 +506,10 @@ Extra calls cost tokens for every model, and for the Qwen models they come with 
 
 On the other two benchmarks calling varies more.
 \begin{itemize}
-  \item \textbf{PlanBench.} The task is stated in natural language. On its Blocksworld domain Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, and both return a valid plan in 100.0\% of trials with tools. Over both of its domains, Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B almost never call the planner, in 3, 2 and 0 of 1{,}200 trials.
+  \item \textbf{PlanBench.} The task is stated in natural language. On its Blocksworld domain Gemini calls the planner in 47.0\% of trials and Sonnet in 65.0\%, and both return a valid plan in 100.0\% of trials with tools. In the other six frontier cells the planner is called in 91.5--100\% of trials. Over both of its domains, Qwen3.6-35B, Qwen3.5-35B and Qwen3.5-122B almost never call the planner, in 3, 2 and 0 of 1{,}200 trials. Qwen3.6-27B calls it in 21.5\% of the Blocksworld trials and in 7.3\% of the Mystery Blocksworld trials, and Qwen3.5-397B in 34.0\% and 56.2\%.
   \item \textbf{IPC 2026.} One arm with tools has a system message that does not ask for the tool. With it GPT calls a planner in 17 of 260 trials, and with the message that asks for the tool it calls in all 260.
 \end{itemize}
-The shares on the five-task benchmark above were measured with a message that asks for the call, so they show how often a model follows that request. The sections on PlanBench and on IPC 2026 give the full counts.
+The shares on the five-task benchmark above were measured with a message that asks for the call, so they show how often a model follows that request. The PlanBench table of the supplement gives the share of trials that called the planner for every model. Table~\ref{tab:ipc26} gives, for IPC 2026, the trials in which a planner returned a valid plan.
 
 \subsection{RQ3: Does the Model Use the Tool's Output?}
 \label{sec:rq3}

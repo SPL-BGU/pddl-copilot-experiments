@@ -3179,4 +3179,6 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **Decided by Omer:** each RQ section states what all three benchmarks say about its question; PlanBench and IPC 2026 get no section of their own, so nothing is stated twice.
 - **Where the content goes:** benefit to RQ1, calling to RQ2, plans lost after a valid tool result to RQ3, tokens to Token Consumption, design to the Setup, caveats to Scope of the Claims, the "reading" bullets to the Discussion. The IPC 2026 table stays in the body and the PlanBench table in the supplement.
 - **Approved text is touched only through suggestions:** laid in the working doc for the Setup, RQ1 and RQ2; nothing is in `main.tex` until Omer accepts them.
+- **Accepted by Omer the same day and brought into both tex files:** the PlanBench paragraph and the sentence on its analysis in the Setup, the PlanBench paragraph in RQ1, two calling figures and the table pointers in RQ2.
+- **Layout:** RQ2 was printed in a stretched first column on Overleaf. Cause: after the `\clearpage` of `\outlineflush`, LaTeX kept a reduced height for the first column. The macro now resets it.
 
