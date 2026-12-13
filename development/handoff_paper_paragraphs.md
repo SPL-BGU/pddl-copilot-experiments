@@ -38,11 +38,17 @@ and longer than the cap" and "cut off, or no room left". Omer was offered a rena
 two headers and has not answered. (4) The tab "Paper so far" is behind the tex for RQ1 to
 RQ3 (a note at its end says so); refresh it once the lists are settled.
 
-**Job 2: the next sections,** in this order: Token Consumption, Scope of the Claims,
-Discussion, Conclusion. For each: read its bullets in `main.tex` and the matching PlanBench
-and IPC 2026 bullets in `main_with_notes.tex`; give Omer a paragraph plan or, if he asks, a
-draft in a new tab; follow the number rules below and the reviewer's advice on form (lead
-sentence, few lists, a table for a grid).
+**Job 2: the four sections left. First drafts are in the doc (2026-12-13).** Omer asked for
+all four at once, to sweep over them: Token Consumption (six paragraphs), Discussion (five),
+Scope of the Claims (four) and Conclusion (two), in the tab "Drafts: Token Consumption to
+Conclusion" (tab `2200d7f4-1068`, body `73e662d9-95a5`). Each paragraph has its own heading
+for his checkmark, and an italic note under each section says what was left out and which
+counts are derived. None of it is in the tex. Next: his comments and approvals; then the
+approved text goes into both tex files on a short branch (he said on 2026-12-13 that a pull
+request for approved text may be merged without asking again; ask if in doubt). The
+drafts point to the supplement for: the token table, the recount under every limit, the
+spread over the prompt versions, and the IPC 2026 counts without the set that carries a
+solution. Check that the supplement source holds each before the section goes in.
 
 **How Omer works with the doc (confirmed again on 2026-12-13).** Changes to a draft go in as
 suggestions (`"suggest":true`), one card per paragraph or list; he accepts on the card. A

@@ -77,6 +77,10 @@ his advisors. The paper is also Omer's thesis.
   the tex. Left as they are: the layout of the RQ2 page until the last sections are written,
   and GPT's count on problem checking (64 valid problems rejected, 3 invalid accepted and 1
   answer with no verdict make its 68 wrong answers; the new table shows it).
+- **First drafts of the four sections left are in the working doc (2026-12-13):** Token
+  Consumption, Discussion, Scope of the Claims and Conclusion, in the tab "Drafts: Token
+  Consumption to Conclusion", written under the rules of the finished sections for Omer to
+  sweep. They are still bullets in the tex until he approves.
 - **Still bullets:** Token Consumption, Discussion, Scope of the Claims, Conclusion
   (4 sections). The PlanBench and IPC 2026 bullets for them are in `main_with_notes.tex`.
 - **Next:** Token Consumption.

@@ -3215,3 +3215,12 @@ Separate corpora, never pooled with or ranked against the open models. The old r
 - **GPT, 67 against 68 on problem checking (decided: leave the text).** The frozen table has the missing trial: 64 valid problems rejected, 3 invalid accepted, and 1 answer with no verdict on an invalid problem. No number was wrong. Table `tab:verdict-errors` has a "no verdict" column.
 - **Reading of the new count:** steering changes whether GPT calls a planner on IPC 2026 and changes it much less for the other five. Qwen3.5-35B moves the most among them (166 to 234), and Qwen3.5-122B calls less often with the steered message (260 to 241).
 
+## 2026-12-13 — First drafts of the four sections left, for one sweep (Omer)
+
+- **Asked by Omer:** draft the sections that are still bullets in the working doc, under the preferences and rules of the finished sections, so that he can go over them at once.
+- **Where:** tab "Drafts: Token Consumption to Conclusion" of the working doc. Token Consumption (six paragraphs), Discussion (five), Scope of the Claims (four), Conclusion (two). Not in the tex.
+- **Form:** no bulleted lists; a paragraph opens with its claim, gives the pattern with one anchor number, names the exceptions and points to the table; findings on nine models, with no sentence on Nemotron-3-Nano-30B in these sections (raised with Omer in the tab's notes).
+- **Counts derived for the nine models, from the 50-cell counts of `NUMBERS.md` with Nemotron's five cells taken out:** generated tokens fewer with tools in 17 of 45 pairs, more in 17, no difference in 11; at an output token priced five times an input token, a trial with tools costs more in 38 of 45 pairs, no difference in six, less in one.
+- **Sent to the supplement by the drafts:** the IPC 2026 counts without the set whose files carry a solution (three numbers per model in respective order break the number rule); the ladder of output limits; the time per trial.
+- **Left out on the standing rules:** the renamed-domain runs of earlier models and "a single sentence decides whether it is called" (both rest on local models).
+
