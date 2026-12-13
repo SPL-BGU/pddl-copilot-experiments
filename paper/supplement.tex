@@ -32,6 +32,7 @@
 }
 % No creation date in the PDF: it would show the time zone of the machine that built it.
 \pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
 \pdftrailerid{}
 
 \setcounter{secnumdepth}{2}
@@ -252,7 +253,7 @@ Nemotron-3-Nano-30B & \texttt{nvidia/nemotron-3-nano-30b-a3b} & 2026-12-02 to 20
 \label{tab:models}
 \end{table*}
 
-Table~\ref{tab:models} gives the identifiers and the dates. The frontier models received no setting for temperature or thinking, so each ran at its provider's default. The open-weight models ran with thinking off and at temperature~0. Their window of 16{,}384 tokens was kept by the client, which measured each request before it was sent. The host of the open-weight models does not state the build or the numeric precision of the weights.
+Table~\ref{tab:models} gives the identifiers and the dates, and Table~\ref{tab:domains} gives the names and sources of the 20 domains. The frontier models received no setting for temperature or thinking, so each ran at its provider's default. The open-weight models ran with thinking off and at temperature~0. Their window of 16{,}384 tokens was kept by the client, which measured each request before it was sent. The host of the open-weight models does not state the build or the numeric precision of the weights.
 
 \textbf{Commits.} The commit of the tool suite and the commit of the harness are recorded with every run. We do not print the identifiers here or in the released material, to keep the submission anonymous. The released material gives the settings of every run.
 
@@ -266,7 +267,7 @@ Table~\ref{tab:models} gives the identifiers and the dates. The frontier models 
 
 \subsection{The Three Versions of the Prompt}
 
-\supports{Models}{Every item is asked under three versions of the prompt, and each of these is one trial (the supplement gives the spread across the versions).}
+\supports{Tasks and Test Items}{Every item is asked under three versions of the prompt, and each of these is one trial (the supplement gives the spread across the versions).}
 
 Every item is asked under three versions of the user message (Table~\ref{tab:user-messages}). Tables~\ref{tab:versions-frontier} and~\ref{tab:versions-open} give the right answers under each version. The spread is the highest share of right answers among the three versions minus the lowest, in percentage points.
 
@@ -1543,7 +1544,6 @@ Nemotron-3-Nano-30B & first and third & $200$ & $7$ / $1$ & $-3.0$ {\scriptsize$
 \label{tab:rq3-by-version}
 \end{table*}
 
-\clearpage
 % =====================================================================
 \section{Token Consumption}
 \label{sup:tokens}
@@ -1832,7 +1832,7 @@ Nemotron-3-Nano-30B & \emph{solve} & $69.64$ {\scriptsize$[62.81,\,77.84]$} & $9
 % The next passage is the author's text of paper/main_long.tex (the long text), word for word.
 These comparisons depend on how much output a model is allowed, so we recount the stored answers under smaller limits. An answer counts under a limit when it is right and every response of its trial is within the limit, thinking and answer together. No model was run under a smaller limit, and a model with less room might have answered differently, so the recount describes the stored answers and is no result of a run. Without tools, the models that think or write at length lose right answers as the limit shrinks. On plan generation Gemini has 299 valid plans of 300 as run and 208 when recounted under a limit of 4{,}096 tokens, while GPT keeps all of its 299. With tools the right answers hold under that limit, and Gemini keeps 295 of its 299. Under smaller limits they are lost as well, because the model writes the PDDL into its call and the call needs room. From a limit of 4{,}096 tokens up to the limits of the runs, no comparison of tools against no tools reverses. PlanBench shows the same dependence. Recounted under 4{,}096 tokens, Gemini is right on 300 of the 600 Mystery Blocksworld instances without tools, against 598 as run, and on 585 with tools. On plan simulation the frontier models lose right answers in both arms alike, because the sequence of states is still written in the answer.
 
-The frontier models were allowed long thinking, and some of their results without tools depend on it, as the recount in the section on token consumption shows. That recount is made on stored answers. Under a limit of 1{,}024 tokens a call that carries the PDDL often does not fit, and the arm without tools is then ahead in 14 of the 50 pairs of a model and a task, against 4 as run.
+The frontier models were allowed long thinking, and some of their results without tools depend on it, as the recount below shows. That recount is made on stored answers. Under a limit of 1{,}024 tokens a call that carries the PDDL often does not fit, and the arm without tools is then ahead in 14 of the 50 pairs of a model and a task, against 4 as run. The 50 pairs are those of all ten models, and the counts of 45 pairs above leave out Nemotron-3-Nano-30B.
 
 Tables~\ref{tab:cap-frontier} and~\ref{tab:cap-open} give the recount on the five tasks and Table~\ref{tab:cap-planbench} on PlanBench.
 
