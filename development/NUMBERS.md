@@ -5243,6 +5243,10 @@ Four generators, each of which reproduces the registered counts it touches or ha
   right within the cap (ten models, two arms, three versions). For 15 no stored answer is
   right and at least one frontier answer is the exact trace over the cap. For 6 no stored
   answer is the exact trace. A lower bound: a fitting answer may exist that no model wrote.
+- **Mark on the `petri-net` set (nothing above is rewritten):** the IPC 2026 block says that
+  no planner call returns a valid plan on `petri-net` for any model. The rows show one
+  exception: GPT with the steered message has 4 valid planner plans there, all from PDDL
+  that it changed. For the other five models the statement holds in both arms.
 - **Do NOT** write that the tool returned a wrong result: in the frontier trials the tool was
   right about the text it was given. Do NOT quote a difference on the VAL subset as a tested
   result. Do NOT write "the planner solves 99" as the limit of the planner under 120
