@@ -1307,6 +1307,30 @@ def block_repeated_requests() -> str:
 
 # ----------------------------------------------------------------------------- main
 
+def block_ipc26_planner_time() -> str:
+    """The planner alone on IPC 2026: instances solved within each time."""
+    h, rows = md_table("#### IPC 2026: instances that the planner alone solves within each time")
+    need(h == ["within (s)", "1", "5", "10", "30", "60", "90", "120"], f"planner time: columns {h}")
+    need(len(rows) == 1 and rows[0][0] == "instances solved", "planner time: one row")
+    need(rows[0][-1] == "99", "planner time: 99 within 120 s")
+    return " & ".join(["\\textbf{Instances solved}"] + [num(x) for x in rows[0][1:]]) + " \\\\\n"
+
+
+def block_ipc26_val() -> str:
+    """VAL on every plan that the IPC 2026 analysis counts as delivered."""
+    h, rows = md_table("#### IPC 2026: VAL on the delivered plans (plans)")
+    need(h == ["model", "arm", "delivered (paper)", "delivered on the 12 sets VAL reads",
+               "VAL accepts", "VAL rejects", "VAL no verdict or time-out"], f"VAL: columns {h}")
+    cells = {(BY_NAME[r[0]], r[1]): r for r in rows}
+    need(len(cells) == len(IPC) * 3, "VAL: 18 rows")
+    need(all(r[6] == "0" for r in rows), "VAL: a plan without a verdict; the table has no column")
+    out = {}
+    for k in IPC:
+        out[k] = [" & ".join([name_cell(k, i == 0), arm] + [num(x) for x in cells[(k, arm)][2:6]])
+                  + " \\\\" for i, arm in enumerate(("no tools", "plain", "steered"))]
+    return grouped(out, IPC)
+
+
 def blocks(src: Sources) -> dict:
     return {
         "fixture-domains": block_fixture_domains,
@@ -1345,6 +1369,8 @@ def blocks(src: Sources) -> dict:
         "simulate-cap-problems": block_simulate_cap_problems,
         "capital-bound": block_capital_bound,
         "repeated-requests": block_repeated_requests,
+        "ipc26-planner-time": block_ipc26_planner_time,
+        "ipc26-val": block_ipc26_val,
     }
 
 
