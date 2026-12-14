@@ -3427,3 +3427,12 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **Left in place:** the drafts of the other session (`paper/fit_*.tex`, `paper/figures/draft_*`, `paper/review_figures.*`) are left untracked in the worktree `fig-feas`.
 - **Do NOT** cite `tab:rates` or "the lower part of Table 1" again, and do NOT read blue in Figure 2 as "the tools help": it marks an established difference, gain or loss.
 
+## 2026-12-14 — The abstract names the cap on the answer's length (Omer: "the rewording is approved", merged on his word)
+
+- **Why:** the mock review of the two PDFs found the abstract's simulation sentence the easiest target: its 27 to 50% is the registered grade, under the cap, and the abstract did not mention the cap.
+- **The sentence now:** "Still, 27--50% of those trials end in a wrong answer, because the model must rewrite the sequence in full in the required notation. Without our cap on the length of the answer, 15--40% still do." It replaces "... because the model must convert the sequence into the required notation and write it out in full."
+- **The figures:** 15 to 40% is 14.7% (Gemini, 43 of 292) to 40.1% (Haiku, 115 of 287), block "Hosted simulate, two recounts" of `NUMBERS.md`, recount 1, the same trials as the registered 27.1 to 50.0%. Post hoc; RQ3 says so, the abstract does not. The heading of that block still says "in no tex"; the figures are in RQ3 and now in the abstract.
+- **Length:** the body ends on page 8. Keeping the earlier clause and adding the cap ran 3 lines onto page 9, so the clause was shortened ("rewrite ... in full in the required notation"; the Conclusion already says "rewrite").
+- **For Omer:** the abstract field on the submission site needs the same sentence.
+- **Do NOT** quote 15 to 40% as a registered figure, and do NOT drop the registered 27 to 50% in its favour.
+
