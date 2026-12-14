@@ -46,6 +46,10 @@ This directory holds the paper.
   verdict-error figure without the earlier Claude rows), and
   `rq1_figures.py` for figures. `paper/figures/make_paper_figures.py` draws the funnel
   figure and the figures of the supplement material.
+  The 8-page paper's two results figures (`rq1_by_task.pdf`, `lost_by_size.pdf`) are drawn
+  by `tools/reanalysis/hosted_paper_figures.py`, and its Table 1 is written by
+  `tools/reanalysis/hosted_compact_table_tex.py --layout calls`; both read the two full
+  tables of `main_long.tex`.
 - **`supplement.tex`** is the source of the supplementary PDF. It holds what the paper says
   "the supplement gives". Its tables stand between `%% BEGIN GENERATED` or `%% BEGIN COPIED`
   markers and are written by `tools/reanalysis/supplement_tables_tex.py --splice
