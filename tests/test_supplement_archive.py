@@ -2,6 +2,8 @@
 schema of a trial record and the small readers. No results/ data is read; the host, the
 user and the identifiers below are made up."""
 import sys
+
+import pytest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -142,13 +144,13 @@ def test_the_labels_of_the_checking_tasks():
 
 
 def test_the_paper_tables_are_read():
-    row = " & ".join(["$10.0$", "$\\mathbf{+20.5}$", "$+10.5$$^{\\dagger}$"] * 5)
-    tex = ("\\begin{table*}\n\\begin{tabular}{@{}l@{}}\n"
-           + "\n".join(f"{m[0].replace(' 6.2', '~6.2')} & {row} \\\\" for m in B.MODELS)
-           + "\n\\end{tabular}\n\\begin{tabular}{l}\nGPT~6.2 Sol & $1.0$ \\\\\n\\end{tabular}\n"
-           "\\label{tab:rates}\n\\end{table*}\n")
-    got = B.table_rates(tex)
-    assert len(got) == 50 and got[("GPT 6.2 Sol", "simulate")] == ("10.0", "+20.5")
+    # the five-task shares are read from the two full tables that the supplement prints
+    got = B.table_rates((B.REPO / "paper" / "supplement.tex").read_text())
+    assert len(got) == 50 and got[("GPT 6.2 Sol", "simulate")] == ("70.3", "66.0")
+    assert got[("Claude Haiku 5.5", "validate_domain")] == ("89.4", "100.0")
+    assert got[("Nemotron-3-Nano-30B", "solve")] == ("0.3", "22.7")
+    with pytest.raises(B.Halt):
+        B.table_rates("no table here")
     names = ("GPT", "Sonnet", "Haiku", "Qwen3.5-397B", "Qwen3.5-122B", "Qwen3.5-35B")
     line = (" & $238$ & $238$ & $242$ & $0.00$ {\\scriptsize$[-3.37,\\,+3.37]$} & $1$ & "
             "$+1.54$ & $0.961$ & $4$ & $95$ & $0$ & $1$ \\\\")

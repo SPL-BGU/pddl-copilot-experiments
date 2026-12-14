@@ -15,6 +15,11 @@ layout, so the compact table cannot differ from the full ones:
   bottom  share of tool-arm trials that called the task's tool, share that called it
           alone, and the share of tool-right trials whose final answer is wrong.
 
+With `--layout calls` it writes the one-column table that the paper prints since the
+shares of right answers and the lost results are drawn as figures
+(`hosted_paper_figures.py`): for each model the share that called the task's tool on each
+of the five tasks, and the share that called it alone on plan generation only.
+
 It halts unless it finds 4 and 6 models with the five tasks each, in the order of the
 full tables. The intervals and the counts stay in the full tables (the supplement).
 """
@@ -109,13 +114,42 @@ def render(tex: str) -> str:
     return "\n".join(top + ["", "\\vspace{3pt}", ""] + bottom) + "\n"
 
 
+CALLS_HEADS = ("gen.", "dom.", "prob.", "val.", "sim.")
+CALLS_NAMES = {"Claude Haiku~5.5": "Haiku~5.5", "Claude Sonnet~5.5": "Sonnet~5.5",
+               "Nemotron-3-Nano-30B": "Nemotron"}
+
+
+def render_calls(tex: str) -> str:
+    """The one-column table: `called` on the five tasks, `alone` on plan generation."""
+    groups = [models([parse_row(l) for l in table_rows(tex, label)], n, label)
+              for label, n in GROUPS]
+    out = ["\\begin{tabular}{@{}lrrrrrr@{}}", "\\toprule",
+           " & \\multicolumn{2}{c}{" + CALLS_HEADS[0] + "} & "
+           + " & ".join(CALLS_HEADS[1:]) + " \\\\",
+           "\\cmidrule(lr){2-3}",
+           "\\textbf{Model} & called & alone & " + " & ".join(["called"] * 4) + " \\\\",
+           "\\midrule"]
+    for gi, group in enumerate(groups):
+        if gi:
+            out.append("\\addlinespace")
+        for m in group:
+            c = m["cells"]
+            cells = [c[0]["called"], c[0]["alone"]] + [r["called"] for r in c[1:]]
+            out.append(CALLS_NAMES.get(m["name"], m["name"]) + " & "
+                       + " & ".join(f"${v}$" for v in cells) + " \\\\")
+    return "\n".join(out + ["\\bottomrule", "\\end{tabular}"]) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--source", type=Path, default=REPO / "paper" / "main_long.tex",
                     help="the tex file that holds the two full tables")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--layout", choices=("full", "calls"), default="full",
+                    help="full: the two fifteen-column tabulars; calls: the one-column "
+                         "table of the paper (called on five tasks, alone on plan generation)")
     args = ap.parse_args(argv)
-    text = render(args.source.read_text())
+    text = (render_calls if args.layout == "calls" else render)(args.source.read_text())
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(text)

@@ -47,3 +47,30 @@ def test_a_table_with_a_missing_row_halts():
     first = CT.table_rows(tex, "tab:frontier")[0]
     with pytest.raises(SystemExit):
         CT.render(tex.replace(first, ""))
+
+
+def test_the_table_of_calls_is_the_one_the_paper_prints():
+    out = CT.render_calls((REPO / "paper" / "main_long.tex").read_text())
+    rows = [l for l in out.split("\n") if l.endswith("\\\\") and "$" in l]
+    assert len(rows) == 10 and all(l.count("$") == 12 for l in rows)
+    assert rows[2] == r"Haiku~5.5 & $77.0$ & $71.3$ & $100.0$ & $100.0$ & $99.9$ & $100.0$ \\"
+    for name in ("main.tex", "main_with_notes.tex"):
+        assert out in (REPO / "paper" / name).read_text(), name
+
+
+def test_the_figures_read_the_same_rows():
+    from tools.reanalysis import hosted_paper_figures as PF
+    models = PF.read((REPO / "paper" / "main_long.tex").read_text())
+    assert [m["short"] for m in models][:4] == ["GPT", "Gemini", "Haiku", "Sonnet"]
+    assert models[-1]["short"] == "Nemotron" and sum(m["frontier"] for m in models) == 4
+    held = [(m["short"], k) for m in models for k, c in m["cells"].items() if c["holds"]]
+    assert len(held) == 24
+    # an established difference can be a loss: the figure's legend and caption say so
+    losses = [(m["short"], k) for m in models for k, c in m["cells"].items()
+              if c["holds"] and c["tools"] < c["none"]]
+    assert losses == [("Qwen3.6-35B", "simulate"), ("Qwen3.5-35B", "simulate")]
+    assert PF.lost_labels(models) == ("GPT 34, Gemini 27,\nHaiku 50, Sonnet 50",
+                                      "five Qwen\nmodels, 57\u201377")
+    for name in ("rq1_by_task.pdf", "lost_by_size.pdf"):
+        assert (REPO / "paper" / "figures" / name).is_file()
+        assert "figures/" + name in (REPO / "paper" / "main.tex").read_text()

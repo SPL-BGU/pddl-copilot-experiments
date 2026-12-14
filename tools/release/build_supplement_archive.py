@@ -27,7 +27,9 @@ SOURCES.json (every path absolute):
   planbench_root        folder with one folder per model of the PlanBench runs
   planbench_frozen      list: frozen analysis outputs of the PlanBench runs
   tool_suite            checkout of the tool suite at the commit of the runs
-  paper_tex             the paper's LaTeX source (for its two tables)
+  paper_tex             the paper's LaTeX source (for its Table 2)
+  supplement_tex        optional: the supplement's LaTeX source (for the two full tables
+                        of the five-task benchmark); default paper/supplement.tex
   domains               (optional) the benchmark files; default `domains/` of this repo
 
 The frozen analysis of the IPC 2026 runs is imported unchanged and nothing is written
@@ -374,20 +376,28 @@ class Writer:
 
 # ------------------------------------------------------------------ the paper's tables
 def table_rates(tex: str) -> dict:
-    """Table 1 (`tab:rates`), first tabular: (model, task) -> (none, tools) as printed."""
-    end = tex.index("\\label{tab:rates}")
-    start = tex.rindex("\\begin{table", 0, end)
-    i = tex.index("\\begin{tabular}", start)
-    j = tex.index("\\end{tabular}", i)
+    """The two full tables of the supplement (`tab:frontier`, `tab:hosted-open`):
+    (model, task) -> (none, tools) as printed.
+
+    Until 2026-12-14 the paper printed these shares in its Table 1. It now draws them
+    (Figure 2, `tools/reanalysis/hosted_paper_figures.py`), and the figure and these two
+    tables are set from the same rows, so the check reads the rows where they are printed.
+    """
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    from tools.reanalysis import hosted_compact_table_tex as CT   # standard library only
     out = {}
-    for line in tex[i:j].split("\n"):
-        for m in MODELS:
-            if line.replace("~", " ").startswith(m[0] + " &"):
-                vals = re.findall(r"\$(?:\\mathbf\{)?([+\-]?\d+\.\d)\}?\$", line)
-                need(len(vals) == 15, f"Table 1, row {m[0]}: {len(vals)} values")
-                for t, k in zip(TASKS, range(0, 15, 3)):
-                    out[(m[0], t)] = (vals[k], vals[k + 1])
-    need(len(out) == 50, f"Table 1: {len(out)} of 50 cells read")
+    try:
+        for label, n in CT.GROUPS:
+            rows = [CT.parse_row(l) for l in CT.table_rows(tex, label)]
+            for m in CT.models(rows, n, label):
+                name = m["name"].replace("~", " ")
+                need(name in {x[0] for x in MODELS}, f"the full tables name a model not run: {name}")
+                for task, r in zip(TASKS, m["cells"]):
+                    out[(name, task)] = (r["no_tools"], r["tools"])
+    except SystemExit as exc:
+        need(False, f"the full tables of the supplement cannot be read: {exc}")
+    need(len(out) == 50, f"the full tables: {len(out)} of 50 cells read")
     return out
 
 
@@ -486,14 +496,14 @@ def five_task_arm(folder: Path, model: str, arm: str, grades: dict, kinds: dict)
 
 
 def check_five_task(counts: dict, paper: dict) -> list[str]:
-    """Every cell of Table 1: the share of right answers from the exported records."""
+    """Every cell of the two full tables: the share of right answers from the exported records."""
     diffs = []
     for name, *_ in MODELS:
         for task in TASKS:
             got = tuple(f"{100 * counts[(name, task, arm)][1] / counts[(name, task, arm)][0]:.1f}"
                         for arm in ("no-tools", "tools"))
             if got != paper[(name, task)]:
-                diffs.append(f"{name} {task}: records {got}, Table 1 {paper[(name, task)]}")
+                diffs.append(f"{name} {task}: records {got}, full tables {paper[(name, task)]}")
     return diffs
 
 
@@ -883,8 +893,10 @@ def readme(info: dict) -> str:
 
 This archive holds the material that the paper names as supplementary: the benchmark
 files, the messages as sent, the tool descriptions as offered to the models, the
-settings of every run and the result of every trial. The shares of right answers of the
-paper's Table 1 and the counts of its Table 2 can be recomputed from the trial records
+settings of every run and the result of every trial. The shares of right answers that
+the paper draws in its Figure 2 (printed in the two full tables of the supplementary
+document, one for the four frontier models and one for the six open-weight models) and
+the counts of its Table 2 can be recomputed from the trial records
 (see "Checks").
 
 The archive is anonymous. Names of people, institutions, repositories, the tool suite
@@ -1079,7 +1091,8 @@ The build of this archive recomputed, from the records in it, the following coun
 stopped on any difference:
 
 - Five-task benchmark: the share of right answers of each model, task and arm equals
-  Table 1 of the paper in all 100 cells.
+  the two full tables of the supplementary document, which Figure 2 of the paper draws,
+  in all 100 cells.
 - IPC 2026: the number of delivered plans of each model and arm, the trials in which a
   planner returned a valid plan and those of them that were not delivered equal Table 2
   of the paper and the output of the analysis.
@@ -1257,7 +1270,8 @@ def build(src: dict, out_dir: Path, log=print) -> dict:
     # --- the five-task benchmark
     log("five-task benchmark: reading ...")
     grades = load_grades(src["five_task_grades"])
-    paper = table_rates(tex)
+    paper = table_rates(Path(src.get("supplement_tex") or REPO / "paper" / "supplement.tex")
+                        .read_text(encoding="utf-8"))
     counts, means, settings, n_five = {}, {}, [], 0
     for name, letter, *_ in MODELS:
         need(letter in grades, f"no grades for {name}")
@@ -1275,8 +1289,10 @@ def build(src: dict, out_dir: Path, log=print) -> dict:
             settings.append(s)
             n_five += len(recs)
     diffs1 = check_five_task(counts, paper)
-    need(not diffs1, "Table 1 differs in %d cells:\n  %s" % (len(diffs1), "\n  ".join(diffs1)))
-    log("CHECK 1 passed: all 100 cells of Table 1 equal the exported records")
+    need(not diffs1, "the full tables differ in %d cells:\n  %s"
+         % (len(diffs1), "\n  ".join(diffs1)))
+    log("CHECK 1 passed: all 100 cells of the two full tables (the paper's Figure 2) equal "
+        "the exported records")
     tok_cells, tok_diffs = check_tokens(means, src.get("five_task_tokens") or [])
     need(not tok_diffs, "token counts differ from the frozen output:\n  "
          + "\n  ".join(tok_diffs[:10]))
