@@ -3436,3 +3436,12 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **For Omer:** the abstract field on the submission site needs the same sentence.
 - **Do NOT** quote 15 to 40% as a registered figure, and do NOT drop the registered 27 to 50% in its favour.
 
+## 2026-12-14 — A release statement in the supplement and in the archive's README (Omer: "add it at the supplementary")
+
+- **Omer's wish:** to say that the work, the scripts and the data will be shared with the community after the review, whether or not the paper is accepted, so that other researchers can repeat the study, continue it and report results in the same detail.
+- **Where it is:** a paragraph "Release." on the first page of `paper/supplement.tex`, before Section 1, and the same promise in the README of the data archive (`tools/release/build_supplement_archive.py`). Wording: "After the anonymous review period, whatever its outcome, we will release the code of the experiments and of their analysis, together with the data of every run, in a public archive with a DOI, so that others can repeat the study and build on it."
+- **Not in the 8-page paper:** it has no spare line. A sentence of two lines after "provided as supplementary material" (Models) ran the body 5 lines onto page 9; lower figures and shorter captions won back one line at most. Putting it in the paper means cutting about 5 lines elsewhere, which is Omer's choice. The paper's sentence is unchanged.
+- **The archive** was rebuilt in `results/release/2026-12-14/` (local): all three checks pass; only the README changed.
+- **Consistent with the standing release terms** (`STATUS.md`: code MIT, data CC BY 4.0, set aside during the anonymous review).
+- **Do NOT** name the repository, the lab or the archive's future address in the paper, the supplement or the archive before the review ends.
+
