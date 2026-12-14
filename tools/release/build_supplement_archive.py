@@ -902,6 +902,10 @@ the counts of its Table 2 can be recomputed from the trial records
 The archive is anonymous. Names of people, institutions, repositories, the tool suite
 and the API server are left out or masked (see "What is left out").
 
+After the anonymous review period, whatever its outcome, the code of the experiments
+and of their analysis will be released, together with the data of every run, in a
+public archive with a DOI, so that others can repeat the study and build on it.
+
 ## Contents
 
 ```
