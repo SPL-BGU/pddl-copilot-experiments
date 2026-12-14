@@ -1272,6 +1272,39 @@ def block_capital_bound() -> str:
     return model_rows(out, KEYS)
 
 
+def block_repeated_requests() -> str:
+    h, rows = md_table("#### Hosted runs: identical requests inside an arm and the spread of "
+                       "their grades")
+    need(h == ["model", "arm", "task", "groups", "split", "trials in the groups",
+               "lowest run (%)", "highest run (%)", "range over the five runs (points)"],
+         f"repeated requests: columns {h}")
+    cells = {(BY_NAME[r[0]], r[1], r[2]): r for r in rows}
+    need(len(cells) == len(KEYS) * 4, "repeated requests: 40 rows")
+    groups = {"validate_plan": ("300", "1,497"), "validate_domain": ("60", "300")}
+    out = {}
+    for k in KEYS:
+        row = [TEX[k]]
+        for task in ("validate_plan", "validate_domain"):
+            for col in (4, 8):
+                for arm in ARMS:
+                    r = cells[(k, arm, task)]
+                    need((r[3], r[5]) == groups[task], f"repeated requests: {k} {arm} {task}")
+                    row.append(num(r[col]))
+        out[k] = [" & ".join(row) + " \\\\"]
+    # the paragraph above the table states these facts
+    qwen = [k for k in OPEN if k != "nemotron"]
+
+    def top(models, task, col, arms=ARMS):
+        return [float(cells[(k, a, task)][col]) for k in models for a in arms]
+    need(max(top(FRONTIER, "validate_plan", 8)) == 2.3, "repeated requests: frontier, 2.3")
+    need(max(top(qwen, "validate_plan", 8)) == 3.7, "repeated requests: Qwen, 3.7")
+    need(max(top(FRONTIER, "validate_domain", 8)) == 6.7, "repeated requests: frontier, 6.7")
+    need(max(top(qwen, "validate_domain", 8)) == 11.7, "repeated requests: Qwen, 11.7")
+    split = top(qwen, "validate_plan", 4, ["no tools"])
+    need((min(split), max(split)) == (17.0, 53.0), "repeated requests: Qwen, 17 to 53")
+    return model_rows(out, KEYS)
+
+
 # ----------------------------------------------------------------------------- main
 
 def blocks(src: Sources) -> dict:
@@ -1311,6 +1344,7 @@ def blocks(src: Sources) -> dict:
         "simulate-cap-groups": block_simulate_cap_groups,
         "simulate-cap-problems": block_simulate_cap_problems,
         "capital-bound": block_capital_bound,
+        "repeated-requests": block_repeated_requests,
     }
 
 

@@ -165,6 +165,46 @@ Two tasks repeat an item. In plan validation each problem has five different bro
 
 The counts are these. Of the 500 files that hold a valid plan, 101 are distinct. The five valid plans of a problem are the same plan in 99 of the 100 problems, and one problem has two different plans. All 500 broken plans are different, and so are the 100 problems. An arm of domain checking has 360 trials: 300 show a valid domain and 60 show an invalid one.
 
+\subsection{Requests Sent More Than Once}
+\label{sup:repeated-requests}
+
+\supports{Scope of the Claims}{Each trial was sampled once. The supplement counts how the answers to a request that is sent five times differ.}
+
+The repeated items give a measure of how much an answer changes from one run to the next. The five trials that show the valid plan of a problem send the same request. So do the five trials that show a valid domain, because the request of domain checking holds the domain only. An arm therefore has 360 groups of identical requests, 300 on plan validation and 60 on domain checking, and each trial of a group was sent and answered separately. Table~\ref{tab:repeated-requests} counts the groups whose answers are not all graded the same. It also reads the copies as five runs of the same items, with 300 trials in a run on plan validation and 60 on domain checking, and gives the difference between the highest and the lowest share of right answers among the five runs.
+
+On plan validation this difference is at most 2.3 percentage points for a frontier model and at most 3.7 for a Qwen model. On domain checking, where a run has 60 trials, it is at most 6.7 percentage points for a frontier model and at most 11.7 for a Qwen model. The open-weight models ran at temperature~0 and still answer an identical request in different ways: without tools, 17 to 53 of the 300 groups of a Qwen model on plan validation are split. The count covers valid items of two tasks. Plan generation, problem checking and plan simulation repeat no request. The count is post hoc.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Plan validation (300 groups)}} & \multicolumn{4}{c}{\textbf{Domain checking (60 groups)}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+& \multicolumn{2}{c}{\textbf{split groups}} & \multicolumn{2}{c}{\textbf{range of five runs}} & \multicolumn{2}{c}{\textbf{split groups}} & \multicolumn{2}{c}{\textbf{range of five runs}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Model} & \textbf{no tools} & \textbf{tools} & \textbf{no tools} & \textbf{tools} & \textbf{no tools} & \textbf{tools} & \textbf{no tools} & \textbf{tools} \\
+\midrule
+%% BEGIN GENERATED: repeated-requests
+GPT~6.2 Sol & $12$ & $12$ & $0.0$ & $1.0$ & $2$ & $1$ & $3.3$ & $1.7$ \\
+Gemini~3.1 Pro & $7$ & $4$ & $1.0$ & $1.0$ & $9$ & $0$ & $1.7$ & $0.0$ \\
+Claude Haiku~5.5 & $13$ & $16$ & $1.0$ & $1.3$ & $11$ & $0$ & $6.7$ & $0.0$ \\
+Claude Sonnet~5.5 & $2$ & $12$ & $0.7$ & $2.3$ & $1$ & $0$ & $1.7$ & $0.0$ \\
+\addlinespace
+Qwen3.6-35B & $50$ & $29$ & $3.3$ & $3.0$ & $27$ & $2$ & $11.7$ & $3.3$ \\
+Qwen3.5-35B & $44$ & $16$ & $3.7$ & $1.7$ & $26$ & $2$ & $6.7$ & $3.3$ \\
+Qwen3.5-122B & $53$ & $3$ & $3.0$ & $0.7$ & $8$ & $0$ & $6.7$ & $0.0$ \\
+Qwen3.5-397B & $32$ & $14$ & $1.0$ & $1.0$ & $14$ & $0$ & $1.7$ & $0.0$ \\
+Qwen3.6-27B & $17$ & $4$ & $1.0$ & $0.7$ & $9$ & $0$ & $3.3$ & $0.0$ \\
+Nemotron-3-Nano-30B & $9$ & $76$ & $1.0$ & $5.0$ & $2$ & $10$ & $1.7$ & $8.3$ \\
+%% END GENERATED: repeated-requests
+\bottomrule
+\end{tabular}
+\caption{Requests that an arm sends more than once. A group is a set of trials of one arm that send the same request, each answered separately: the valid plan of a problem shown five times (plan validation; 297 groups of five trials and 3 of four, because one problem has two valid plans) and a valid domain shown with each of its five problems (domain checking). \emph{Split groups}: groups whose answers are not all graded the same. \emph{Range of five runs}: the copies read as five runs of the same items, and the highest share of right answers among the five minus the lowest, in percentage points. In the arm with tools the trials of a group start from the same request, and their later requests depend on the model. Post hoc.}
+\label{tab:repeated-requests}
+\end{table*}
+
 \subsection{VAL on the Domain and Problem Files}
 
 We ran VAL \citep{howey2004val} on the 40 domain files and the 200 problem files of the benchmark, without a plan. In this mode VAL parses a domain and a problem and checks their types. An invalid domain was checked with the first valid problem of its domain, and a problem with its valid domain. The build of VAL is the one that is distributed with PlanBench \citep{valmeekam2023planbench}.
@@ -216,13 +256,13 @@ zenotravel-numeric & numeric & $3$ to $14$ & (e) \\
 
 Table~\ref{tab:domains} names the domains. The domain \emph{depots} is classical and the domain \emph{depot} is numeric.
 
-The ten domains of source (a) are public benchmark domains. Barman is a domain of IPC 2011, Blocksworld of IPC 2000, and Depots, Rovers, Satellite and the numeric Depot of IPC 2002. Counters, Farmland and Sailing are numeric benchmark domains from the literature, and versions of them are in the numeric track of IPC 2023 \citep{taitler2024ipc2023}. The domain \emph{pogo\_stick} is a crafting domain of the Polycraft environment. We compared each domain file with the public competition file, with comments, case and spacing ignored. The numeric Depot is identical to it. The others differ in small edits, such as a name written with an underscore, action costs removed, or the line of requirements. The problems of these ten domains are smaller than the competition's. They were made with problem generators or written for this benchmark, and none of them is one of the first twenty instances of the public set of its domain. All files are part of the supplementary material.
+The ten domains of source (a) are public benchmark domains, and they are the ten domains of the study of Benyamin et al. \citep{benyamin2025copilot}. Barman is a domain of IPC 2011, Blocksworld of IPC 2000, and Depots, Rovers, Satellite and the numeric Depot of IPC 2002. Counters, Farmland and Sailing are numeric benchmark domains from the literature, and versions of them are in the numeric track of IPC 2023 \citep{taitler2024ipc2023}. The domain \emph{pogo\_stick} is a crafting domain of the Polycraft environment. We compared each domain file with the public competition file, with comments, case and spacing ignored. The numeric Depot is identical to it. The others differ in small edits, such as a name written with an underscore, action costs removed, or the line of requirements. The problems of these ten domains are smaller than the competition's. They were made with problem generators or written for this benchmark, and none of them is one of the first twenty instances of the public set of its domain. All files are part of the supplementary material.
 
 % =====================================================================
 \section{Models, Tools and Runs}
 \label{sup:models}
 
-\supports{Models}{The supplement gives each model's identifier, the dates of the runs, the names and sources of the 20 domains, the versions of the planners and the hardware.}
+\supports{Models}{The requests were sent between 2 and 12 December 2026, to the identifiers gpt-6.2-sol, gemini-3.1-pro-preview, claude-haiku-5-5 and claude-sonnet-5-5 and to those of the open-weight models, which the supplement lists with the dates of each run and the sources of the 20 domains.}
 
 \begin{table*}[t]
 \centering
