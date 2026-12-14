@@ -6844,3 +6844,57 @@ generated from the scripts named there.
 
 Rule of thumb: a single-tool number that is not in the Job 2 block is re-derived from
 the CSV (the §6 script or `/verify-claims`), not searched for in the docs.
+
+## IPC 2026: VAL on the delivered plans (added 2026-12-14; post hoc, not registered)
+
+Generator: `tools/reanalysis/ipc26_val_delivered.py` (run with the repo's `.venv` Python: `python -m tools.reanalysis.ipc26_val_delivered --out-dir DIR --jobs 5 --numbers`), over the stored rows of the six models (`results/ipc26-numeric`, local and git-ignored). It takes every trial that the frozen readout (`results/ipc26-numeric-readout/final-six-models-20261212/readout.json`) counts as delivered, re-extracts the graded plan text with the frozen code (`final_plan_lines` of `tools/hosted_runs/ipc26.py` (the frozen IPC 2026 code, kept local), i.e. `pddl_eval.scoring`), and runs KCL VAL on it as the frozen fallback ran it. It halts unless its delivered counts equal Table 2 and the readout, unless each re-extracted plan has the row's `delivered_plan_len` lines, and unless each domain and problem file has the sha256 the sidecar recorded. Calls no model; the paper's delivered counts stay the frozen ones (the tool validator, pddl-pyvalidator 0.1.5). Check of the set-up (by hand, 2026-12-14): 20 accepted plans drawn at random with their last action dropped were all rejected by VAL. **Reading:** VAL accepts 1,544 of the 1,546 delivered plans it can read; the 2 it rejects are Qwen3.5-35B no-tools answers on `onlycraft-sat`, whose action names are written with hyphens (`craft-plank`, `break`) where the domain has underscores (`CRAFT_PLANK`, `BREAK`); VAL reports "Bad plan description!". Not interpreted further; each model is its own corpus and nothing is pooled.
+
+<!-- BEGIN GENERATED: IPC26-VAL-DELIVERED (do not edit by hand; rerun the generator) -->
+Post hoc and descriptive (2026-12-14); not registered; no model called and no grade changed. KCL VAL (the registered fallback binary, sha256 `44a07d6d3b29…`, run as the frozen fallback ran it: `arch -x86_64 validate domain.pddl problem.pddl answer.plan`, no flags, so VAL's default tolerance; 600 s and 8 GB per plan) on the plan text of every trial that the frozen readout counts as delivered, re-extracted with the frozen code. `factory-robot` is not sent: VAL does not parse its domain. Each model is its own corpus.
+
+#### IPC 2026: VAL on the delivered plans (plans)
+
+| model | arm | delivered (paper) | delivered on the 12 sets VAL reads | VAL accepts | VAL rejects | VAL no verdict or time-out |
+|---|---|---|---|---|---|---|
+| GPT 6.2 Sol | no tools | 238 | 219 | 219 | 0 | 0 |
+| GPT 6.2 Sol | plain | 238 | 219 | 219 | 0 | 0 |
+| GPT 6.2 Sol | steered | 242 | 222 | 222 | 0 | 0 |
+| Claude Sonnet 5.5 | no tools | 175 | 156 | 156 | 0 | 0 |
+| Claude Sonnet 5.5 | plain | 159 | 139 | 139 | 0 | 0 |
+| Claude Sonnet 5.5 | steered | 167 | 147 | 147 | 0 | 0 |
+| Claude Haiku 5.5 | no tools | 126 | 109 | 109 | 0 | 0 |
+| Claude Haiku 5.5 | plain | 108 | 90 | 90 | 0 | 0 |
+| Claude Haiku 5.5 | steered | 97 | 82 | 82 | 0 | 0 |
+| Qwen3.5-397B | no tools | 14 | 14 | 14 | 0 | 0 |
+| Qwen3.5-397B | plain | 20 | 18 | 18 | 0 | 0 |
+| Qwen3.5-397B | steered | 25 | 23 | 23 | 0 | 0 |
+| Qwen3.5-122B | no tools | 5 | 5 | 5 | 0 | 0 |
+| Qwen3.5-122B | plain | 45 | 43 | 43 | 0 | 0 |
+| Qwen3.5-122B | steered | 22 | 22 | 22 | 0 | 0 |
+| Qwen3.5-35B | no tools | 19 | 19 | 17 | 2 | 0 |
+| Qwen3.5-35B | plain | 9 | 9 | 9 | 0 | 0 |
+| Qwen3.5-35B | steered | 11 | 10 | 10 | 0 | 0 |
+
+Plans sent to VAL: 1546; seconds per plan: median 0.02, longest 0.1. Wall time 9 s with 5 VAL processes.
+
+**Rejected by VAL** (model, arm, set, instance, graded by, VAL's lines):
+
+- Qwen3.5-35B, no tools, `onlycraft-sat`, `onlycraft-sat/P01_sat`, tool validator: Bad plan description!
+- Qwen3.5-35B, no tools, `onlycraft-sat`, `onlycraft-sat/P07_sat`, tool validator: Bad plan description!
+<!-- END GENERATED: IPC26-VAL-DELIVERED -->
+
+## IPC 2026: the planner alone, instances solved within each time (added 2026-12-14; post hoc count of a run made before the trials)
+
+Generator: `tools/reanalysis/ipc26_planner_times.py` (`python3 tools/reanalysis/ipc26_planner_times.py --numbers`), over the records of the planner-only run of 2026-12-05 (`external/ipc2026-numeric/runs/solve.jsonl`, local and not in git; notes log, 2026-12-05). No run with a longer limit was made (Omer, 2026-12-05: "Yes, keep 120 s"). For scale, the competition's report (Bonassi et al. 2026, arXiv 2612.01395, Sections 3.2 and 3.5.1, read 2026-12-14): Intel Xeon Gold 6138, 8 GB; agile 5 minutes, satisficing 30 minutes; ENHSP-NM 147 (agile, derived from "100 versus 147") and 164 (satisficing, stated); Panino 169 (agile, ranked first by IPC score); Panino-anytime 188 (satisficing, ranked first). ENHSP-NM is not our tool's configuration. **Reading:** 94 of the 99 instances are solved within 60 s; the count still rises near the limit, and past 120 s it is not known.
+
+<!-- BEGIN GENERATED: IPC26-PLANNER-TIMES (do not edit by hand; rerun the generator) -->
+Post hoc count (2026-12-14) of the planner-only run of 2026-12-05, made before any model ran on this benchmark; nothing graded. 260 instances of the 13 sets of the paper; every record is solved or at the limit of 120 s. Times as the planner reports them.
+
+#### IPC 2026: instances that the planner alone solves within each time
+
+| within (s) | 1 | 5 | 10 | 30 | 60 | 90 | 120 |
+|---|---|---|---|---|---|---|---|
+| instances solved | 42 | 58 | 62 | 85 | 94 | 96 | 99 |
+
+Solved after 60 s: `gear-car/p08` 65.2 s, `rainbowttles-sat/p33` 69.0 s, `onlycraft-sat/P11_sat` 93.2 s, `gear-car/p09` 97.2 s, `gear-car/p10` 111.5 s.
+<!-- END GENERATED: IPC26-PLANNER-TIMES -->

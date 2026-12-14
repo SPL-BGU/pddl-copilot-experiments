@@ -2224,6 +2224,79 @@ Claude Haiku~5.5 & plain & \texttt{coins/pfile08} & changed PDDL & $37.6$ \\
 \label{tab:ipc26-planner-claude}
 \end{table*}
 
+\subsection{The Planner's Time Limit}
+\label{sup:ipc26-planner-time}
+
+\supports{Scope of the Claims}{In the trials the same planner, given the same files, solved three more instances within that limit, and a longer limit or another configuration may solve more.}
+
+The count of 99 instances comes from a run of the planner alone, made on 5 December 2026, before any model was run on this benchmark. The run called the suite's numeric planner, ENHSP with a greedy best-first search and the additive heuristic, on each of the 260 instances with a limit of 120 seconds, on the laptop of the Setup, five instances at a time. Every run that found no plan ended at the limit, and the suite's validator accepts every plan that the run found. Table~\ref{tab:ipc26-planner-time} counts the instances solved within each time. Of the 99, 94 are solved within 60 seconds, so the second half of the limit adds five: \texttt{gear-car/p08}, \texttt{rainbowttles-sat/p33}, \texttt{onlycraft-sat/P11\_sat}, \texttt{gear-car/p09} and \texttt{gear-car/p10}, the last after 111.5 seconds. No run with a longer limit was made. The count still rises near the limit, and past 120 seconds it is not known.
+
+The report of the competition gives the scale for other planners and longer limits \citep[Sections 3.2 and 3.5.1]{bonassi2026ipc}. Its runs used an Intel Xeon Gold 6138 with 8~GB of memory, with a limit of 5 minutes in the agile track and 30 minutes in the satisficing track. On the same 260 instances the baseline ENHSP-NM solves 147 in the agile track and 164 in the satisficing track. Panino, ranked first in the agile track, solves 169, and Panino-anytime, ranked first in the satisficing track, solves 188. ENHSP-NM is not the configuration that our tool runs. The paper compares the models with the planner as the tool offers it, and a stronger configuration or a longer limit would solve more of these instances. The count is post hoc, and it changes no grade.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Within (seconds)} & $1$ & $5$ & $10$ & $30$ & $60$ & $90$ & $120$ \\
+\midrule
+%% BEGIN GENERATED: ipc26-planner-time
+\textbf{Instances solved} & $42$ & $58$ & $62$ & $85$ & $94$ & $96$ & $99$ \\
+%% END GENERATED: ipc26-planner-time
+\bottomrule
+\end{tabular}
+\caption{IPC 2026: the instances that the planner alone solves within each time, in its one run of 5 December 2026 with a limit of 120 seconds (260 instances). The times are those that the planner reports. Post hoc count of a run made before the trials.}
+\label{tab:ipc26-planner-time}
+\end{table}
+
+\subsection{VAL on the Delivered Plans}
+\label{sup:ipc26-val}
+
+\supports{Grading and Statistics}{In a post hoc check on the 12 sets that VAL reads, VAL accepts 1{,}544 of the 1{,}546 delivered plans. The other two, both of Qwen3.5-35B without tools, write a hyphen where an action name has an underscore.}
+
+The delivered counts of Table~2 of the paper are graded by the suite's validator, with VAL \citep{howey2004val} as the fallback when that validator does not finish within 600 seconds. Table~\ref{tab:ipc26-val} sends every plan that the paper counts as delivered to VAL, with the same binary and call as the fallback and the same limit. VAL does not read the domain of \texttt{factory-robot}, so the plans of that set are not sent. VAL accepts every plan of the frontier models, of Qwen3.5-397B and of Qwen3.5-122B. It rejects two plans of Qwen3.5-35B without tools, on \texttt{onlycraft-sat/P01\_sat} and \texttt{onlycraft-sat/P07\_sat}, whose action names are written with hyphens where the domain has underscores. The suite's validator accepted both. As a control, 20 accepted plans with the last action removed were all rejected by VAL. The check is post hoc, and it changes no grade.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \textbf{Delivered} & \textbf{On the 12} & \textbf{VAL} & \textbf{VAL} \\
+\textbf{Model} & \textbf{Arm} & \textbf{(paper)} & \textbf{sets} & \textbf{accepts} & \textbf{rejects} \\
+\midrule
+%% BEGIN GENERATED: ipc26-val
+GPT~6.2 Sol & no tools & $238$ & $219$ & $219$ & $0$ \\
+ & plain & $238$ & $219$ & $219$ & $0$ \\
+ & steered & $242$ & $222$ & $222$ & $0$ \\
+\addlinespace
+Claude Sonnet~5.5 & no tools & $175$ & $156$ & $156$ & $0$ \\
+ & plain & $159$ & $139$ & $139$ & $0$ \\
+ & steered & $167$ & $147$ & $147$ & $0$ \\
+\addlinespace
+Claude Haiku~5.5 & no tools & $126$ & $109$ & $109$ & $0$ \\
+ & plain & $108$ & $90$ & $90$ & $0$ \\
+ & steered & $97$ & $82$ & $82$ & $0$ \\
+\addlinespace
+Qwen3.5-397B & no tools & $14$ & $14$ & $14$ & $0$ \\
+ & plain & $20$ & $18$ & $18$ & $0$ \\
+ & steered & $25$ & $23$ & $23$ & $0$ \\
+\addlinespace
+Qwen3.5-122B & no tools & $5$ & $5$ & $5$ & $0$ \\
+ & plain & $45$ & $43$ & $43$ & $0$ \\
+ & steered & $22$ & $22$ & $22$ & $0$ \\
+\addlinespace
+Qwen3.5-35B & no tools & $19$ & $19$ & $17$ & $2$ \\
+ & plain & $9$ & $9$ & $9$ & $0$ \\
+ & steered & $11$ & $10$ & $10$ & $0$ \\
+%% END GENERATED: ipc26-val
+\bottomrule
+\end{tabular}
+\caption{IPC 2026: VAL on every plan that the paper counts as delivered, on the 12 sets whose domain VAL reads (all but \texttt{factory-robot}). No plan timed out or was left without a verdict. Post hoc.}
+\label{tab:ipc26-val}
+\end{table}
+
 \subsection{Without the Set Whose Files Hold a Solution}
 
 \supports{RQ1}{Without the one set whose problem files hold a solution in a comment, this drop is no longer established.}
