@@ -2253,7 +2253,7 @@ The report of the competition gives the scale for other planners and longer limi
 \subsection{VAL on the Delivered Plans}
 \label{sup:ipc26-val}
 
-\supports{Grading and Statistics}{In a post hoc check on the 12 sets that VAL reads, VAL accepts 1{,}544 of the 1{,}546 delivered plans. The other two, both of Qwen3.5-35B without tools, write a hyphen where an action name has an underscore.}
+\supports{Grading and Statistics}{In a post hoc check on the 12 sets that VAL reads, VAL accepts 1{,}544 of the 1{,}546 delivered plans. The other two, both of Qwen3.5-35B without tools, misspell an action name, with a hyphen (-) in place of its underscore (\_).}
 
 The delivered counts of Table~2 of the paper are graded by the suite's validator, with VAL \citep{howey2004val} as the fallback when that validator does not finish within 600 seconds. Table~\ref{tab:ipc26-val} sends every plan that the paper counts as delivered to VAL, with the same binary and call as the fallback and the same limit. VAL does not read the domain of \texttt{factory-robot}, so the plans of that set are not sent. VAL accepts every plan of the frontier models, of Qwen3.5-397B and of Qwen3.5-122B. It rejects two plans of Qwen3.5-35B without tools, on \texttt{onlycraft-sat/P01\_sat} and \texttt{onlycraft-sat/P07\_sat}, whose action names are written with hyphens where the domain has underscores. The suite's validator accepted both. As a control, 20 accepted plans with the last action removed were all rejected by VAL. The check is post hoc, and it changes no grade.
 
@@ -2299,7 +2299,7 @@ Qwen3.5-35B & no tools & $19$ & $19$ & $17$ & $2$ \\
 
 \subsection{Without the Set Whose Files Hold a Solution}
 
-\supports{RQ1}{Without the one set whose problem files hold a solution in a comment, this drop is no longer established.}
+\supports{RQ1}{Without the 2048 set, whose problem files hold a solution in a comment, this drop is no longer established.}
 
 Each of the 20 problem files of one set begins with a comment that gives a sequence of moves that solves the problem. No other set has such a line. Table~\ref{tab:ipc26-without} gives the counts of Table~2 of the paper on the other 240 instances. For Haiku the two $p$-values are 0.253 and 0.0265, and Holm's correction over the two gives 0.053, so the drop is no longer established. The three Qwen models deliver no plan on this set in any arm, so their counts of delivered plans are those of Table~2. These counts are post hoc.
 
