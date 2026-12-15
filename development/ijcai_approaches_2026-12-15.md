@@ -716,7 +716,7 @@ and about right for Gemini.
 
 **Q13 is now a different question.** The limit to know is how much of the account's cap
 is left, not what a run costs. With F, the frontier requests of the fuller Approach 2
-come to roughly 2,500 to 3,500 dollars at list prices (estimate: about 1,670 for F,
-about 230 to 330 for S with two samples, and about 900 to 1,800 for P with nine
-settings and one or two samples).
+come to roughly 3,000 to 4,100 dollars at list prices (estimate: about 1,670 for F;
+about 380 for S with two samples, or 610 with Gemini; and about 930 for P with nine
+settings and one sample, or 1,860 with two).
 
