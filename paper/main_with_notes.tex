@@ -1,8 +1,9 @@
 %% AAAI-27 anonymous submission: single-tool-use evaluation paper.
 %% main_with_notes.tex: the paper (the 8-page submission) with the working comments and the
 %% note macros. main.tex is the same text without them. The long text is the legacy file
-%% main_long.tex (main_long_with_notes.tex with its notes). What left the body of the long
-%% text is in supplement_source.tex.
+%% main_long_with_notes.tex. What left the body of the long text is in supplement_source.tex.
+%% main_roni_comments_2026-12-14.tex is the text as Roni and his AI helper commented on it,
+%% before the rewrites that answer them (a frozen reference copy).
 %% The rows of Table rates come from tools/reanalysis/hosted_compact_table_tex.py.
 %% Full formatting rules: authorkit27/AnonymousSubmission2027.pdf
 %% Preamble below is the AAAI-27 kit preamble verbatim. DO NOT CHANGE the marked lines.
@@ -177,7 +178,7 @@ The reference sequences of plan simulation have one known gap. On the five parki
 \label{sec:rq1}
 
 We compare each of the ten LLMs with and without the PDDL planning tools on the five-task benchmark, on the same 4{,}560 trials in each setting. Figure~\ref{fig:rq1} shows the ten LLMs, and the supplement gives the interval of every percentage and difference.
-% drawn by tools/reanalysis/hosted_paper_figures.py, from the two full tables of main_long.tex
+% drawn by tools/reanalysis/hosted_paper_figures.py, from the two full tables of main_long_with_notes.tex
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/rq1_by_task.pdf}
@@ -208,7 +209,7 @@ Nemotron-3-Nano-30B differs from the other nine LLMs, and we report it here once
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-% rows: tools/reanalysis/hosted_compact_table_tex.py --layout calls, from the two full tables of main_long.tex
+% rows: tools/reanalysis/hosted_compact_table_tex.py --layout calls, from the two full tables of main_long_with_notes.tex
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
  & \multicolumn{2}{c}{gen.} & dom. & prob. & val. & sim. \\
@@ -250,7 +251,7 @@ In a trial with no call the answer is the LLM's own, and what this costs depends
 
 The LLMs also call more tools than the task needs. The difference between the columns ``called'' and ``alone'' is the percentage of trials that called the task's tool together with another tool. On plan generation the five Qwen models do so in 135--245 of 300 trials, and in most of them the added tool is the plan validator. Each call repeats the PDDL text. The supplement gives the counts and the answers lost in them.
 
-% drawn by tools/reanalysis/hosted_paper_figures.py, from the two full tables of main_long.tex
+% drawn by tools/reanalysis/hosted_paper_figures.py, from the two full tables of main_long_with_notes.tex
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/lost_by_size.pdf}

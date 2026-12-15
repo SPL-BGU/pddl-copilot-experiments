@@ -5,13 +5,13 @@
 %%   * A block between "0%%     written by tools/reanalysis/supplement_tables_tex.py (run it with --splice on this
 %%     file). Its sources are development/NUMBERS.md and the frozen outputs of the analyses.
 %%   * A block between "1%%     holds a table copied by the same script from the named tex file.
-%% Text. A passage under the comment "the author's text of paper/main_long.tex" is a paragraph
+%% Text. A passage under the comment "the author's text of paper/main_long_with_notes.tex" is a paragraph
 %% of the long text, word for word, unless the comment says that some words were changed
 %% to those of the 8-page paper. The terms decided on 2026-12-15 (validation, setting, accuracy
 %% and percentage, LLM) replace the earlier ones everywhere except in the sentences quoted from
 %% the paper by \supports, which follow the paper's text. A closing sentence of the form "The supplement gives
 %% ..." was left out of three of them, and a table of this document is named instead.
-%% The preamble is the one of paper/main_long.tex without the note macros.
+%% The preamble is the one of paper/main_long_with_notes.tex without the note macros.
 
 \documentclass[letterpaper]{article} % DO NOT CHANGE THIS
 \usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS  (anonymous submission mode)
@@ -70,7 +70,7 @@ The tables use the short names of the five tasks: \emph{solve} is plan generatio
 
 \supports{Tasks and Test Items}{The supplement lists the changes and reports VAL on the domain and problem files.}
 
-%% BEGIN COPIED: tab:tasks from paper/main_long.tex
+%% BEGIN COPIED: tab:tasks from paper/main_long_with_notes.tex
 \begin{table}[t]
 \centering
 \footnotesize
@@ -162,7 +162,7 @@ Another change (older files written by hand) & $9$ \\
 
 \subsection{Repeated Items}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
 Two tasks repeat an item. In plan validation each problem has five different broken plans, and its valid plan is shown five times, which keeps valid and broken plans equal in number. In domain validation, the same valid domain is shown with each of its five problems, so 300 of the 360 trials hold a valid domain and 60 hold an invalid one. An LLM that always answers ``valid'' is right in 83.3\% of them. Problem validation is balanced as well. Our intervals are computed over the 20 domains, so repeated items do not narrow them.
 
@@ -525,7 +525,7 @@ Plan simulation & 1 & Simulate this plan and return the trajectory. Step 0 is th
 
 \supports{Grading and Statistics}{Beside a difference we give a 95\% interval from a bootstrap that resamples whole domains [\ldots] We test each difference with an exact sign-flip test over the 20 domains.}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
 The analysis asks one question for each LLM and task: is the accuracy different with tools than without them? Both settings answer the same trials, so we subtract the two accuracies and report the difference in percentage points. A difference measured on 20 domains is an estimate, and we judge it in two ways before we rely on it.
 
@@ -551,7 +551,7 @@ The analysis plan of IPC 2026 was fixed in writing on 2026-12-06, before any ans
 
 \supports{Grading and Statistics}{With the counter ignored, each difference between the settings stays the same or moves toward the setting without tools, by at most 4.3 percentage points, and no LLM is reliably better with tools (both grades in the supplement).}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), with some words changed to those of the 8-page paper.
 The reference sequences of plan simulation have one known gap. The five parking problems set a cost counter to zero in the initial state, written \texttt{(= (total-cost) 0)}, and no action changes it. The simulator does not include this counter in the states that it returns, so the reference sequence does not contain it. An LLM that correctly writes \texttt{(= (total-cost) 0)} in every state therefore differs from the reference and is graded wrong. This can happen in 15 of the 300 trials of a setting. We found the gap after the grading rule was fixed, so the results that we report use the rule unchanged. As a check, we graded the answers again with the counter ignored. Each difference between the settings then stays the same or moves toward the setting without tools, by at most 4.3 percentage points. Under either grade, no LLM is reliably better with tools.
 
 Table~\ref{tab:totalcost-all} gives both grades on all 300 trials of a setting, and Table~\ref{tab:totalcost-trials} gives the 15 trials on the parking problems. The check is post hoc. With the counter ignored, the interval of the difference lies below zero for GPT and for Sonnet. We ran no test on this grade.
@@ -626,7 +626,7 @@ Nemotron-3-Nano-30B & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
 
 Tables~\ref{tab:frontier} and~\ref{tab:hosted-open} hold every number that Figure~2, Table~1 and Figure~3 of the paper show, with the interval of every percentage and difference. A difference that Figure~2 draws in blue has an interval that excludes zero and no dagger here. Tables~\ref{tab:rq1-counts-frontier} and~\ref{tab:rq1-counts-open} add the counts behind each difference and the two $p$-values of its test.
 
-%% BEGIN COPIED: tab:frontier from paper/main_long.tex
+%% BEGIN COPIED: tab:frontier from paper/main_long_with_notes.tex
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -688,7 +688,7 @@ an answer over the cap is graded wrong.}
 \end{table*}
 %% END COPIED: tab:frontier
 
-%% BEGIN COPIED: tab:hosted-open from paper/main_long.tex
+%% BEGIN COPIED: tab:hosted-open from paper/main_long_with_notes.tex
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -979,7 +979,7 @@ Nemotron-3-Nano-30B & $+24.7$ {\scriptsize$[+7.5,\,+40.6]$} & $+27.6$ {\scriptsi
 
 Table~\ref{tab:pb-frontier} gives the PlanBench results of all ten LLMs on the two domains. Its last column is the percentage of trials with tools that called the planner.
 
-% The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
 Haiku's gain of 0.8 percentage points on Blocksworld has an interval that excludes zero and does not hold after the correction, so we do not count it as established.
 On Mystery Blocksworld, Qwen3.6-35B and Qwen3.5-35B are each right on 7 of 600 instances without tools, and on 16 and 18 with the tools offered. No difference is established for Qwen3.5-122B there.
@@ -1054,7 +1054,7 @@ Each LLM ran at its configuration of the five-task benchmark, through the same A
 
 Table~\ref{tab:rq2-classes} splits the trials with tools of every LLM and task into four classes: no call, the task's tool and no other, the task's tool with another tool, and other tools only. The columns ``called'' and ``alone'' of Table~1 are percentages of these counts. The split into classes was fixed before the runs. The counts by what else was called, and by the grade of the final answer, are post hoc.
 
-% The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
 On plan generation, Qwen3.6-35B makes no call in 40 of 300 trials and Qwen3.5-35B in 50. Gemini makes no call in 19 of these 300 trials, Haiku in 22 and Sonnet in 9.
 
@@ -1092,7 +1092,7 @@ Nemotron-3-Nano-30B & $0$ & $25$ & $153$ & $122$ & $0$ & $360$ & $0$ & $0$ & $0$
 
 \supports{RQ2}{In the second, the LLM calls no planner and delivers its own plan, which holds for 37 of Haiku's 47 misses and for every miss of Qwen3.6-35B and Qwen3.5-35B (counts in the supplement).}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
 The misses on plan generation are of two kinds. In the first, the LLM calls the numeric planner on a classical domain. The numeric planner can solve such a problem, and in each of these trials it returned a valid plan. Every miss of GPT, Gemini, Qwen3.6-27B, Qwen3.5-122B and Qwen3.5-397B is of this kind. In the second, the LLM calls no planner. It calls only the plan validator or the tool that saves a plan, so the plan it delivers is its own. This holds for 37 of Haiku's 47 misses, for 4 of Sonnet's 5, and for every miss of Qwen3.6-35B and Qwen3.5-35B, 28 and 34 trials.
 
@@ -1166,7 +1166,7 @@ message tells the LLM to use the tool. The counts are post hoc.}
 
 \supports{RQ2}{On plan generation the five Qwen models do so in 135--245 of 300 trials, and in most of them the added tool is the plan validator. Each call repeats the PDDL text. The supplement gives the counts and the answers lost in them.}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), with some words changed to those of the 8-page paper.
 The LLMs also call more tools than the task needs. We count the trials that called the task's tool together with another tool, which is the difference between the columns ``called'' and ``alone''.
 
 Outside plan generation the frontier models rarely do this. The count is at most 4 trials in every cell but three. Haiku adds a call in 186 of 600 trials on problem validation, each time the domain validator. On plan validation Haiku adds a call in 127 of 3{,}000 trials and Sonnet in 30, in most of them the state simulator.
@@ -1304,7 +1304,7 @@ Nemotron-3-Nano-30B & \emph{solve} & $300$ & $214$ & $138$ & $76$ & $24$ & $48$ 
 
 Table~\ref{tab:lost-traces} takes the trials with tools in which the simulator returned the right sequence and the final answer is wrong, and splits them by how the trial ended.
 
-%% BEGIN COPIED: tab:lost-traces from paper/main_long.tex
+%% BEGIN COPIED: tab:lost-traces from paper/main_long_with_notes.tex
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -1346,7 +1346,7 @@ lost sequence of any LLM ended at the limit of ten rounds.}
 
 \supports{RQ3}{Sonnet's moves the most, from $-7.3$ to $-16.3$ percentage points, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. With the cap or without it, no LLM is better with tools (the four differences in the supplement).}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), with some words changed to those of the 8-page paper.
 The cap is our choice, so we also graded the answers of the frontier models without it, in a post hoc analysis. An answer over the cap is then graded on what it holds. The percentage of right sequences that are lost falls to 18.8\% for GPT, 14.7\% for Gemini, 40.1\% for Haiku and 38.2\% for Sonnet. The comparison of the two settings does not improve for the tools. The setting without tools has more complete and right answers over the cap, so each of the four differences moves toward it. GPT's difference goes from $-4.3$ to $-5.3$ percentage points and Gemini's from $+7.3$ to $+4.0$. Haiku's goes from $0.0$ to $-3.0$, and Sonnet's from $-7.3$ to $-16.3$, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. With the cap or without it, no LLM is better with tools.
 
 Table~\ref{tab:rq3-waived-arms} gives the right answers of each setting under both grades, and Table~\ref{tab:rq3-waived-diff} the differences and the lost sequences. The open-weight models have no answer over the cap, so their figures do not change.
@@ -1488,7 +1488,7 @@ No exact sequence & $6$ & $3$ & $28$--$112$ \\
 
 \supports{RQ3}{At most 8 answers for an LLM have the first state right and a later state wrong (counts in the supplement).}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), with some words changed to those of the 8-page paper.
 To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description is post hoc and is not a score. Its counts are over all answers, so they differ from those of Table~\ref{tab:lost-traces}, which counts only the lost sequences and gives each one reason. For each of the four LLMs, 28 to 44 answers are the exact sequence and over the cap, so they are wrong because of the cap only. When a state is wrong, it is usually the first one. The first state differs from the reference in 12 answers for Gemini and in 41 to 74 for each of the other three. In most of these answers the predicates of the first state are right and its numeric part is not. No such answer holds a wrong numeric value. The answer leaves numeric values out, or on the parking problems it adds the cost counter that the reference lacks. GPT has 41 such answers, of which 30 leave out every numeric value of the state and 11 add the counter. Haiku and Sonnet mostly leave out constants, values that no action changes. At most 8 answers for an LLM have the first state right and a later state wrong. The other wrong answers end early with every state so far right, or hold no sequence that can be read, which is the case for 67 answers of Haiku.
 
 Table~\ref{tab:rq3-ends} gives this reading for all ten LLMs and both settings. It is post hoc and is not a score.
@@ -1629,7 +1629,7 @@ All counts in this section were made after the runs and are descriptive.
 
 Table~\ref{tab:tokens} gives the tokens of a trial in each setting and the ratios between the settings. Tables~\ref{tab:tokens-arms-frontier} and~\ref{tab:tokens-arms-open} split the tokens of a trial into input, thinking and answer.
 
-% The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
 What the LLM itself writes changes in two directions. The frontier models think less with tools. On the four tasks other than plan simulation, their thinking tokens with tools are 0.03 to 0.51 times those without tools. Gemini, for example, thinks for 3{,}400 tokens on average in a trial of plan generation without tools and for 672 with tools. On plan simulation the ratio is 0.19 to 0.76. The answer grows, because the LLM writes the PDDL text into its call. Taken together, the tokens that an LLM generates are fewer with tools in 17 of the 45 pairs of an LLM and a task, more in 17, and show no difference in 11. GPT and Sonnet generate more on the four tasks other than plan simulation. The five Qwen models generate fewer on plan validation and on plan simulation.
 
@@ -1817,7 +1817,7 @@ Nemotron-3-Nano-30B & \emph{solve} & $1.00$ & $1{,}144$ & -- & $2{,}279$ & $8.68
 
 \subsection{The Comparison in Money}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
 Whether a trial with tools also costs more money depends on the price of an output token against an input token. As an example we price an output token at five times an input token. At this ratio a trial with tools costs more in 38 of the 45 pairs, by up to 8.7 times. In six pairs no difference is shown. In one pair it costs less: for Qwen3.5-397B on plan simulation the cost with tools is 0.82 times the cost without tools, with an interval from 0.69 to 0.97. The tools therefore do not make a trial cheaper.
 
@@ -1904,7 +1904,7 @@ Nemotron-3-Nano-30B & \emph{solve} & $69.64$ {\scriptsize$[62.81,\,77.84]$} & $9
 
 \supports{Scope of the Claims}{The frontier models were allowed long thinking, and some of their results without tools depend on it, as a recount of the stored answers under smaller limits shows (in the supplement).}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
 These comparisons depend on how much output an LLM is allowed, so we recount the stored answers under smaller limits. An answer counts under a limit when it is right and every response of its trial is within the limit, thinking and answer together. No LLM was run under a smaller limit, and an LLM with less room might have answered differently, so the recount describes the stored answers and is no result of a run. Without tools, the LLMs that think or write at length lose right answers as the limit shrinks. On plan generation Gemini has 299 valid plans of 300 as run and 208 when recounted under a limit of 4{,}096 tokens, while GPT keeps all of its 299. With tools the right answers hold under that limit, and Gemini keeps 295 of its 299. Under smaller limits they are lost as well, because the LLM writes the PDDL into its call and the call needs room. From a limit of 4{,}096 tokens up to the limits of the runs, no comparison of tools against no tools reverses. PlanBench shows the same dependence. Recounted under 4{,}096 tokens, Gemini is right on 300 of the 600 Mystery Blocksworld instances without tools, against 598 as run, and on 585 with tools. On plan simulation the frontier models lose right answers in both settings alike, because the sequence of states is still written in the answer.
 
@@ -2073,7 +2073,7 @@ was made after the runs on the stored answers, and no column is the result of a 
 
 \supports{Token Consumption}{On IPC 2026 the input of a trial with tools is 2.1 to 22.4 times the input of a trial without tools.}
 
-% The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
+% The next passage is the author's text of paper/main_long_with_notes.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
 The other two benchmarks show the same direction. On IPC 2026 the input of a trial with tools is 2.1 to 22.4 times the input of a trial without tools, and the tokens spent for each delivered plan are higher with tools in 11 of the 12 settings with tools. On PlanBench, the LLMs that almost never call the planner still use more than four times the tokens when the tools are offered, because the list of tools is sent with every request.
 

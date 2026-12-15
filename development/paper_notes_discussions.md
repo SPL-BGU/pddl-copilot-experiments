@@ -3471,3 +3471,12 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **The abstract** is rewritten in commit 2 (Roni's request). The ICAPS call allows only minor changes of the abstract after the abstract deadline, so this needs Omer's decision before any upload.
 - **Checks:** the two copies hold the same text, Table 1 is the generator's output, and the paper, its notes copy and the supplement (41 pages) compile with no undefined reference. The full test suite fails in the same 42 places as on `main`.
 - **Not done:** the data archive (its README and the field `arm` of the trial records), the legacy long text, and `paper/supplement_source.tex`.
+
+## 2026-12-15 — The rewritten paper is merged; outdated copies deleted; IJCAI under consideration (Omer: "merge you suggested paper but keep the main papers with roni and his assistant for my reference")
+
+- **Merged on Omer's word:** the branch `paper/roni-edits`, which holds pull requests 214 and 215 and the two commits of the entry above (the four terms, and the 50 rewrites of the review doc with `\citet` for the five named studies). Omer did not go through the suggestions one by one in the doc; he took the suggested paper as a whole.
+- **Kept for reference:** `paper/main_roni_comments_2026-12-14.tex`, the 8-page text as Roni and his AI helper commented on it, before the rewrites, with their 80 notes where they wrote them. Frozen; not synced. `paper/main_with_notes.tex` carries the same 80 notes on the new text, and `paper/main_long_with_notes.tex` keeps Roni's notes on the earlier abstract.
+- **Deleted:** `paper/main_long.tex` and `paper/draft_prose_2026-12-01.tex` (`MOVES.md` gives the last commit of each), and the local build files of `main_8page`. The generators of Table 1, of the two results figures and of the supplement's copied tables now read `main_long_with_notes.tex`; their output did not change.
+- **Overleaf was not pushed.** Roni's commit is still the newest there, so the auto-sync stops at its guard. A push would replace his commented `main.tex` on Overleaf; it waits for Omer's word.
+- **Still true of the merged text:** the body runs about a third of a page past page 8, and the abstract is rewritten.
+- **Venue (Omer, not yet a decision):** he will look into a submission to IJCAI, on the condition of revised experiments that overcome the issues that our methodology introduced. No run is planned or proposed by this entry; new runs stay his decision.

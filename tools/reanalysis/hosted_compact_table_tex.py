@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The compact table of the 8-page paper: one row per model, one column group per task.
 
-    python -m tools.reanalysis.hosted_compact_table_tex [--source paper/main_long.tex] [--out FILE]
+    python -m tools.reanalysis.hosted_compact_table_tex [--source paper/main_long_with_notes.tex] [--out FILE]
 
 Nothing is counted here. The script reads the rows of the two full tables of the long
 text (Tables `tab:frontier` and `tab:hosted-open`, written by `hosted_runs_tex.py` and
@@ -142,7 +142,7 @@ def render_calls(tex: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--source", type=Path, default=REPO / "paper" / "main_long.tex",
+    ap.add_argument("--source", type=Path, default=REPO / "paper" / "main_long_with_notes.tex",
                     help="the tex file that holds the two full tables")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--layout", choices=("full", "calls"), default="full",

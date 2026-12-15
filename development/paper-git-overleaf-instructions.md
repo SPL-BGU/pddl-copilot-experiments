@@ -126,7 +126,7 @@ only the real project files, so the Overleaf file tree stays clean.
 
 ## What the bridge syncs
 
-`main.tex`, `main_with_notes.tex`, `supplement.tex`, `main_long.tex`, `main_long_with_notes.tex`,
+`main.tex`, `main_with_notes.tex`, `supplement.tex`, `main_long_with_notes.tex`,
 `refs.bib`, `aaai2027.sty`, `aaai2027.bst`, `figures/*.pdf` (the `FILES` array in
 `sync_overleaf.sh`). Repo-only docs and `authorkit27/` are intentionally excluded. `paper/`
 compiles standalone (`cd paper && latexmk -pdf main`). `make_overleaf_zip.sh` is only for
@@ -136,10 +136,12 @@ compiles standalone (`cd paper && latexmk -pdf main`). `make_overleaf_zip.sh` is
 8-page submission, with no comments and no note macros. `main_with_notes.tex` is the same
 text with the working comments and the notes of Omer and his colleagues; a change of the
 paper goes into both, and `tests/test_paper_copies.py` fails when they differ. Overleaf
-compiles `main.tex`. The long text, which was `main.tex` until that day, is kept as a
-legacy pair: `main_long.tex` and `main_long_with_notes.tex` (the colleagues' notes on the
-long text are in the second). Its tables are still the source of the paper's compact
-table and of tables copied into the supplement, so do not delete it. `supplement.tex` is
+compiles `main.tex`. The long text, which was `main.tex` until that day, is kept as one
+legacy file since 2026-12-15, `main_long_with_notes.tex` (with the colleagues' notes on the
+long text; `main_long.tex` was deleted, and Overleaf may still hold its copy). Its tables
+are still the source of the paper's Table 1, its two results figures and tables copied into
+the supplement, so do not delete it. `main_roni_comments_2026-12-14.tex` is a frozen
+reference copy of the paper as Roni commented on it; it is not synced. `supplement.tex` is
 the supplementary document.
 
 Two things to know about what does not sync:

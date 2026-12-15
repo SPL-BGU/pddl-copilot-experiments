@@ -438,3 +438,20 @@ in a docstring were left as they are (`tools/reanalysis/rq1_tex.py` is part of a
 package); the code paths that read the long text's tables were moved to `main_long.tex`
 (`hosted_compact_table_tex.py`, the copy markers of `supplement.tex`, four tests).
 
+
+## 2026-12-15: outdated copies of the paper deleted (Omer: "delete other copies of main.tex that are outdated")
+
+| deleted | last commit that holds it | what to use |
+|---|---|---|
+| `paper/main_long.tex` (the long text without notes) | `89dc166` | `paper/main_long_with_notes.tex`, the same text with the notes |
+| `paper/draft_prose_2026-12-01.tex` (the prose draft of 2026-12-01) | `f19fb0b` | nothing; the paper is `paper/main.tex` |
+
+| new | what it is |
+|---|---|
+| `paper/main_roni_comments_2026-12-14.tex` | the 8-page text as Roni and his AI helper commented on it, frozen for reference |
+
+The code that read the long text's tables now reads `main_long_with_notes.tex`
+(`hosted_compact_table_tex.py`, `hosted_paper_figures.py`, the copy markers of
+`supplement.tex`, three tests). `tests/test_paper_copies.py` no longer compares two copies
+of the long text. Scripts of hashed packages that name `main_long.tex` or `paper/main.tex`
+in a docstring were left as they are.

@@ -91,7 +91,7 @@ def test_committed_open_files_are_their_sources_minus_the_claude_rows(name):
 
 @pytest.mark.parametrize("name", OW.TABLES)
 def test_the_paper_holds_the_open_rows(name):
-    main = (OW.HERE.parents[1] / "paper" / "main_long.tex").read_text()
+    main = (OW.HERE.parents[1] / "paper" / "main_long_with_notes.tex").read_text()
     assert (TEXDIR / f"{name}_open.tex").read_text() in main
 
 
@@ -130,7 +130,7 @@ def test_open_only_puts_the_model_list_of_rq1_tex_back():
 def test_the_committed_rq1m_rows_hold_no_claude_row_and_stand_in_the_paper(name):
     rows = (TEXDIR / f"{name}.tex").read_text()
     assert "Claude" not in rows and not rows.rstrip("\n").endswith(OW.RULE)
-    assert rows in (OW.HERE.parents[1] / "paper" / "main_long.tex").read_text()
+    assert rows in (OW.HERE.parents[1] / "paper" / "main_long_with_notes.tex").read_text()
 
 
 def test_the_figure_function_takes_the_open_models_first():
