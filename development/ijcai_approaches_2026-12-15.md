@@ -4,7 +4,10 @@
 no model was called, no code was changed, and nothing here is decided. Every cost and
 every duration below is an estimate, and each one says how it was reached.*
 
-Answer in the `> ANSWER:` lines. The decisions are numbered Q1 to Q16.
+Answer in the `> ANSWER:` lines. The decisions are numbered Q1 to Q17.
+
+**Update of the same day:** Omer said that cost is not the constraint. Section 12 says
+what that changes. Sections 4 to 10 are left as first written.
 
 ## 0. How to read this
 
@@ -659,3 +662,61 @@ the answers to RQ1 to RQ3?".
 - **Seven pages.** Approach 2 holds more than today's paper in one page less. What
   leaves the body is your choice. I did not plan any cut.
 - **The reading of the AI policy** (Fact 2) and **the ICAPS status** (Fact 3).
+
+---
+
+## 12. Update, 2026-12-15: cost is not the constraint (Omer)
+
+Omer showed the gateway's usage page and said that the whole spend so far "is nothing".
+The page bills about 528 dollars on the Gemini line, 333 on the Claude line and 217 on
+the GPT line, about 1,080 in the lines I could see (Omer's figure is about 800). The
+open-weight models show 1.71 billion tokens at no charge, and the page says that they do
+not count toward the account's cap. These lines hold all work through the gateway, the
+pilots and the runs that left the paper included, so they are not a clean check of any
+one run.
+
+**How the bill compares with my list-price figures** (the runs on record: five-task,
+PlanBench, IPC 2026; the IPC sums are my arithmetic from the dollars per trial):
+
+| Line | List price of the runs on record | Billed, all work |
+|---|---|---|
+| Claude (Haiku and Sonnet) | about 618 | 333 |
+| GPT | about 267 | 217 |
+| Gemini | about 522 | 528 |
+
+So the list-price estimates of sections 5 to 8 are upper figures for Claude and GPT,
+and about right for Gemini.
+
+**What this changes.**
+
+- **Dollars no longer separate the approaches.** Time and the 7 pages do. The
+  recommendation stays Approach 2, now in its fuller form.
+- **Experiment P takes the nine settings** that separate the input from the output
+  (Q5). I had offered the five-setting bundle to save money.
+- **Two samples in experiment P as well** (Q9).
+- **Gemini.** Cost was one of three reasons to leave it out. The other two stand: it is
+  at the ceiling on most tasks, and it could not run IPC 2026. I would now keep it on
+  experiment S. Nemotron stays out, because its reason was never the cost.
+- **The request on all five tasks by 11 January becomes possible** (the second of your
+  three questions). A third experiment, F, would run the five-task benchmark's present
+  items under the new harness in three settings: without tools, with tools, with tools
+  and the request. It needs no code beyond what Approach 2 builds. At list prices it is
+  about 1,670 dollars for the four frontier LLMs (the recorded 989, plus the setting
+  with tools once more, about 678 by my arithmetic). At the old pace the requests take
+  about a day. It would fix A1 and A2 on every task, and the new corpus could then
+  carry the whole paper, with the stored answers in the supplement. Its price is time:
+  a larger frozen analysis, and more to write and to fit into 7 pages. The items stay
+  as they are, so E1, E3 and E4 stay open.
+- **What is not changed:** a new run still gets an itemised estimate and a registered
+  analysis first.
+
+> ANSWER (Q17: experiment F, the five-task benchmark again under the new harness with
+> the request as a factor? I would build Approach 2 so that F can be added, and decide
+> at the gate of 23 December whether the time allows it):
+
+**Q13 is now a different question.** The limit to know is how much of the account's cap
+is left, not what a run costs. With F, the frontier requests of the fuller Approach 2
+come to roughly 2,500 to 3,500 dollars at list prices (estimate: about 1,670 for F,
+about 230 to 330 for S with two samples, and about 900 to 1,800 for P with nine
+settings and one or two samples).
+
