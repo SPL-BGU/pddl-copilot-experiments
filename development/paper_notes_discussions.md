@@ -3461,3 +3461,12 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **Not followed, recommended to Omer:** Roni's "do not cite this one" on the earlier study. The decision of 2026-12-14 stands in the suggestions (cited in the third person; the ICAPS call asks for that, and the mock reviewer found the study unprompted). Omer has to settle it with Roni.
 - **One of my own suggestions was wrong and is replaced:** "the frontier models lose sequences mostly to the cap". Answers over the cap are the largest group of lost sequences (50 to 70 trials), and they are less than half of them. The sentence now says that the window alone does not explain the loss.
 - **Do NOT** bring "checking", "arm" or "share" back into new paper text, and do NOT treat a text as clear because it has no dashes or triads.
+
+## 2026-12-15 — The supplement takes the four terms, and Figure 1 draws RQ1 (Omer: "i want the supplement revised to the decision we made here")
+
+- **Pull request 215** (branch `paper/supplement-terms`, for Omer to merge): `paper/supplement.tex` in the terms of the entry above, in its own text, its captions and its table heads. No number changed; 41 pages as before.
+- **How the tables keep the terms:** the copied tables come from the legacy texts, which keep the earlier words. `tools/reanalysis/supplement_tables_tex.py` now passes them through `tools/reanalysis/paper_terms.py` and halts if "checking", "arm" or "share" is left in one.
+- **Left for the paper's own pass:** the sentences that `\supports` quotes from the paper (33 of them) still follow the paper's present text, so they hold the earlier words. They have to be brought in line when `paper/main.tex` changes, and so do the quotes of any sentence that Omer accepts a rewrite for in the review doc.
+- **Two words that met "setting":** "at its settings of the five-task benchmark" and "ran under settings that differ" are now "configuration". The same care is needed in the paper ("Because the two groups run under different settings", Models).
+- **Figure 1:** RQ1 was already in the figure, as a line of text under the drawing, and Roni did not see it. It is now a double arrow between the path with tools and the dashed path without tools, labelled "RQ1 benefit" (`paper/figures/intro_schematic_src.tex`). The figure is 6.5 pt lower than before.
+- **Not done:** the README of the data archive and the field names of the trial records still say "arm". They are data, and the archive was not rebuilt.
