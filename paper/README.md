@@ -55,6 +55,10 @@ This directory holds the paper.
   markers and are written by `tools/reanalysis/supplement_tables_tex.py --splice
   paper/supplement.tex` (rows from `development/NUMBERS.md` and the frozen outputs named on
   the command line; whole tables copied from `main.tex` and `supplement_source.tex`).
+  The copied tables come from the legacy texts, which keep the earlier words; the script
+  puts them in the terms decided on 2026-12-15 (validation, setting, accuracy and
+  percentage, LLM) with `tools/reanalysis/paper_terms.py`. The sentences that `\supports`
+  quotes from the paper follow the paper's text and are brought in line when it changes.
   `tests/test_supplement_tables_tex.py` fails when a table in the tex is not the
   generator's output. A promised item with no source in the record is printed as
   "[To be added: ...]". It does not sync to Overleaf.
