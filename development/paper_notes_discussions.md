@@ -3489,3 +3489,9 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **Overleaf was not pushed.** Roni's commit is still the newest there, so the auto-sync stops at its guard. A push would replace his commented `main.tex` on Overleaf; it waits for Omer's word.
 - **Still true of the merged text:** the body runs about a third of a page past page 8, and the abstract is rewritten.
 - **Venue (Omer, not yet a decision):** he will look into a submission to IJCAI, on the condition of revised experiments that overcome the issues that our methodology introduced. No run is planned or proposed by this entry; new runs stay his decision.
+
+## 2026-12-15 — Yarin's Overleaf note pulled; the methodology issues listed (Omer: "Yes. And yes, list the methodology issues")
+
+- **Overleaf:** one commit after Roni's, by Yarin (36c134d). It adds a single note to `main.tex`, after Roni's question on a citation for the plan simulator: "@Omer, did u created one or used my code or used argamn's code ?". Pull request 217 puts it at the same place in `paper/main_with_notes.tex`. With it the repository holds every edit that is on Overleaf. Overleaf itself was not pushed.
+- **For Omer's answer to Yarin:** the simulator is the tool `get_state_transition` of the `pddl-validator` plugin, which calls the library `pddl-pyvalidator` (built on Unified Planning; release 0.1.5 in the runs). The files here do not say who wrote that library.
+- **The list:** `development/methodology_issues_2026-12-15.md`, 24 issues in six groups, each with what it distorts, what a revised experiment would need, and whether it needs a run, a recount or only a design choice. It quotes counts that are already on record and proposes no run.
