@@ -21,9 +21,10 @@
 \draw[->] (q) -- node[lab, above] {RQ2} node[lab, below] {choice} (c);
 \draw[->] (c) -- node[lab, above] {tool} node[lab, below] {runs} (r);
 \draw[->] (r) -- node[lab, above] {RQ3} node[lab, below] {use} (a);
-\draw[->, dashed] (q.south) -- ++(0,-6mm) -| (a.south);
-\node[lab, below=6.6mm of $(q.south)!0.5!(a.south)$] (nt) {without tools};
-\node[lab, below=0.5mm of nt] {RQ1 (benefit): the final answer with tools against the answer without tools};
+\draw[->, dashed] (q.south) -- ++(0,-11mm) -| (a.south);
+\coordinate (m) at ($(c.east)!0.5!(r.west)$);
+\draw[<->] ($(m |- q.south)+(0,-2.8mm)$) -- node[lab, left] {RQ1} node[lab, right] {benefit} ($(m |- q.south)+(0,-10.3mm)$);
+\node[lab, anchor=south west] at ($(q.south)+(1mm,-10.5mm)$) {without tools};
 \end{tikzpicture}}
 \pdfpagewidth=\dimexpr\wd\pic+4pt\relax
 \pdfpageheight=\dimexpr\ht\pic+\dp\pic+4pt\relax
