@@ -47,6 +47,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
+from tools.reanalysis.paper_terms import agreed_terms  # noqa: E402
 NUMBERS = REPO / "development" / "NUMBERS.md"
 OUT_DIR = REPO / "tools" / "reanalysis" / "out" / "tex" / "supplement"
 
@@ -820,7 +821,7 @@ def ipc26_facts(src: Sources) -> dict:
 def block_user_messages() -> str:
     from pddl_eval import prompts as P
     from tools.reanalysis import prompt_examples_tex as X
-    names = dict(X.TASKS)
+    names = {t: agreed_terms(name) for t, name in X.TASKS}  # the legacy names say "checking"
     rows = []
     for t in TASKS:
         for i, v in enumerate((11, 12, 13)):
@@ -1397,7 +1398,10 @@ def splice(tex: Path, made: dict[str, str]) -> list[str]:
 # must match: "versions of the prompt" is the paper's word for the three user messages.
 # The other edits put the headers and captions in the words of the 8-page paper (the cap,
 # sequence of states, post hoc, the API server); the statement that the rows are not
-# ranked stands once, in the opening paragraph of the supplement.
+# ranked stands once, in the opening paragraph of the supplement. After these edits the
+# terms decided on 2026-12-15 are applied to the whole table (`paper_terms.agreed_terms`:
+# validation, setting, accuracy and percentage, LLM), so the strings below keep the
+# earlier words.
 _NOT_RANKED = " Each model is its own corpus: the rows are not ranked\nagainst each other."
 _TOOL_HEADS = [(r"""\multicolumn{2}{c}{\textbf{Delivered right (\%)}} & \textbf{Paired difference} &
 \multicolumn{2}{c}{\textbf{Right tool (\%)}}""",
@@ -1413,6 +1417,8 @@ COPY_EDITS = {
                          # at \\footnotesize the table and its caption are taller than a page
                          ("\\footnotesize\n", "\\scriptsize\n"),
                          ("message of the tool arm,", "message of the arm with tools,"),
+                         ("Plain arm:", "Plain message:"),
+                         ("Steered arm:", "Steered message:"),
                          ("there are two tool arms:", "there are two arms with tools:"),
                          ("sends the tool-arm message of plan generation.",
                           "sends the plan-generation message of the arm with tools.")],
@@ -1475,7 +1481,7 @@ right result, those whose final answer is wrong, and that share in percent. Brac
 95\% intervals from a bootstrap that resamples whole domains. $\dagger$: the interval
 excludes zero, and the $p$-value of the exact sign-flip test over the domains, after Holm's
 correction over the five tasks of a model, is $0.05$ or more. These models ran under
-settings that differ from those of the open-weight models. They were reached through the API server, as live
+a configuration that differs from that of the open-weight models. They were reached through the API server, as live
 requests in both arms. The temperature and the thinking setting are each provider's
 default, and the models run at their providers. The cap applies to the visible answer, and
 an answer over the cap is graded wrong.}""")],
@@ -1502,13 +1508,15 @@ wrong} are as in Table~\ref{tab:frontier}. \emph{Task's tool, called}: the share
 trials with tools that called the task's tool, alone or with others; \emph{alone}: the
 share that called it and no other; both as in Table~\ref{tab:frontier}. Brackets are 95\%
 intervals from a bootstrap that resamples whole domains. $\dagger$ is as in
-Table~\ref{tab:frontier}. The models were reached through the same API server, at these
-settings: thinking off, temperature 0, a $16{,}384$-token window, and a cap of $8{,}192$
+Table~\ref{tab:frontier}. The models were reached through the same API server, with this
+configuration: thinking off, temperature 0, a $16{,}384$-token window, and a cap of $8{,}192$
 tokens in plan generation and $6{,}144$ in the other tasks. The host does not state the
 build or the precision of the weights.}""")],
     "tab:verdict-errors": [(" Each\nmodel is its own corpus: the rows are not ranked against "
                             "each other.}", "}")],
     "tab:pb-frontier": [
+        # "One setting only" is wider than the header it replaces
+        ("\\setlength{\\tabcolsep}{3pt}\n", "\\setlength{\\tabcolsep}{2.6pt}\n"),
         (r"""\textbf{no-tools} & \textbf{+tool} &
 \textbf{+tool $-$ no-tools} & \textbf{+tool / no-tools}""",
          r"""\textbf{no tools} & \textbf{tools} &
@@ -1534,7 +1542,7 @@ difference}: tools minus no tools in percentage points, paired on the instance, 
 reverse. \emph{$p$ (Holm)}: exact McNemar test, after Holm's correction over the two
 domains of a model. $\dagger$: the interval excludes zero and the corrected $p$ is $0.05$
 or more. \emph{Planner called}: the share of the trials with tools that called the planner.
-Each model ran at its settings of the five-task benchmark, through the same API server.}""")],
+Each model ran at its configuration of the five-task benchmark, through the same API server.}""")],
     # a full-width float, so that it shares a page with the tables around it
     "tab:ipc26-calls": [("\\begin{table}[t]", "\\begin{table*}[t]"),
                         ("\\end{table}", "\\end{table*}"),
@@ -1606,6 +1614,10 @@ def float_with_label(path: Path, label: str) -> str:
         need(text.count(old) == 1, f"{label}: {old!r} occurs {text.count(old)} times")
         text = text.replace(old, new)
     need("wording" not in text, f"{label}: 'wording' is left")
+    # the copied tables come from the legacy long text, which keeps the earlier words
+    text = agreed_terms(text)
+    for old in ("checking", " arm", "share"):
+        need(old not in text, f"{label}: {old.strip()!r} is left after the terms were applied")
     return text
 
 

@@ -3445,3 +3445,19 @@ Read from the Claude Doc "Paper status and open items, 2026-12-13" after Omer wr
 - **Consistent with the standing release terms** (`STATUS.md`: code MIT, data CC BY 4.0, set aside during the anonymous review).
 - **Do NOT** name the repository, the lab or the archive's future address in the paper, the supplement or the archive before the review ends.
 
+
+## 2026-12-15 — Roni's second round of comments: four terms decided, and what recurs (Omer, in the review doc)
+
+- **Where the work is:** the Claude Doc "Paper with advisor comments" (https://claude.ai/artifact/DxWiPT8UURujjP21Gt6qfA) holds the 8-page text of `paper/main_with_notes.tex` (branch `paper/roni-comments`, pull request 214), the 80 comments of Roni (71) and his AI helper (9) on the words they stood on, and 50 open suggestions for Omer to accept or reject. Nothing of this is in the tex yet.
+- **Terms decided by Omer:** (1) the tasks are "domain validation", "problem validation" and "plan validation", together "the three validation tasks", and "checking" goes; (2) "the LLM" where the word stands alone, while "frontier models", "open-weight models" and "Qwen models" stay; (3) "setting" (with tools, without tools) replaces "arm"; (4) "accuracy" is the percentage of trials whose final answer is correct, and "percentage of trials" replaces "share" elsewhere.
+- **Still to do for these terms:** the open suggestions use them. The unchanged sentences of `paper/main.tex` and `paper/main_with_notes.tex`, the section titles ("The Arms", "RQ2: Does the Model ...") and the captions get them in one pass in the tex after Omer has gone through the doc. The supplement and its generated tables still say "arm", "share" and "checking"; whether they change is open.
+- **What recurs across Roni's two rounds** (14 notes on the earlier abstract, kept in `paper/main_long_with_notes.tex`, and the 71 of this round):
+  - Terms used before they are defined ("verdict", "tool access" then; "item", "answer key", "arm", "trial", "share" now). The readability review of 2026-12-13 listed most of them, and they were introduced by use, with no definition.
+  - Sentences that leave a part unsaid ("plans mostly do" then; "A sequence of states often is not" now). The list of AI tells that we worked by covers dashes, reversals and triads. Roni's test is another one: each sentence must be fully clear by itself.
+  - "Answer to which question?" in both rounds: the text says "the answer" before it says what the LLM is asked.
+  - The plan-simulation result surprises him in both rounds ("Were the simulations long?", "even for very long traces?"): it stood with no plan length and no reason.
+  - Two sentences of the old abstract that he marked in round 1 lived on unchanged in the Introduction ("hand them the parts of a planning task", "Having a correct tool does not by itself ..."). After round 1 only the abstract was rewritten.
+  - "Checking" came from the agreed narrative sentence and became a task name; the earlier abstract said "validation".
+- **Not followed, recommended to Omer:** Roni's "do not cite this one" on the earlier study. The decision of 2026-12-14 stands in the suggestions (cited in the third person; the ICAPS call asks for that, and the mock reviewer found the study unprompted). Omer has to settle it with Roni.
+- **One of my own suggestions was wrong and is replaced:** "the frontier models lose sequences mostly to the cap". Answers over the cap are the largest group of lost sequences (50 to 70 trials), and they are less than half of them. The sentence now says that the window alone does not explain the loss.
+- **Do NOT** bring "checking", "arm" or "share" back into new paper text, and do NOT treat a text as clear because it has no dashes or triads.
