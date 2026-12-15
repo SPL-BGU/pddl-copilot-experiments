@@ -455,3 +455,19 @@ The code that read the long text's tables now reads `main_long_with_notes.tex`
 `supplement.tex`, three tests). `tests/test_paper_copies.py` no longer compares two copies
 of the long text. Scripts of hashed packages that name `main_long.tex` or `paper/main.tex`
 in a docstring were left as they are.
+
+
+## 2026-12-15: the reset (Omer: "we freeze the aaai work with tag and main gets a fresh start")
+
+Everything that this reset removed from `main` is at the git tag
+`aaai27-freeze-2026-12-15`. Read a file with `git show aaai27-freeze-2026-12-15:<path>`.
+
+| removed from `main` | what to use now |
+|---|---|
+| `development/paper_notes_discussions.md`, `paper_outline.md`, `OPEN_ISSUES.md`, `unified_run_design.md`, the two handoffs, `icaps_review_consolidated_2026-12-13.md`, `roni_comments_2026-12-15.md` | the roadmap doc linked from `development/STATUS.md` |
+| `development/reference/`, except the files listed in `development/README.md` | the tag |
+| `development/token_consumption/` (generated figures) | the tag; `tools/reanalysis/token_consumption.py` writes them again |
+
+Two plan files written on the same day, `development/ijcai_approaches_2026-12-15.md` and
+`development/ijcai_run_design_2026-12-15.md`, became tabs of the roadmap doc and were
+deleted. They are not under the tag.

@@ -10,37 +10,39 @@ Tests vLLM-served LLMs **with** and **without** MCP planning tools on 5 PDDL tas
 | `validate_plan` | Verify a given plan is correct |
 | `simulate` | Produce a state-transition trace |
 
-## What the paper asks, and which data answer it
+## Status, and the three research questions
 
-The paper (`paper/`, ICAPS 2027 main track) asks three questions:
+The project was reset on 2026-12-15 to one new experiment on a rebuilt benchmark
+(`development/STATUS.md`). The work before that, with the ICAPS 2027 paper in `paper/`,
+is frozen at the git tag `aaai27-freeze-2026-12-15`. The research questions stay:
 
 1. **RQ1.** Do the PDDL tools help the model on planning tasks?
 2. **RQ2.** Does the model pick the right tool?
 3. **RQ3.** Does the model use what the tool returns?
 
-| Data | Folder | Used for |
+| Earlier runs | Folder | Role in the earlier paper |
 |---|---|---|
 | Runs through one API server that routes requests to each provider: four frontier models and six hosted open-weight models, on the same trials | `results/hosted-*` | lead data for RQ1, RQ2 and RQ3, and PlanBench |
 | October rerun (three open models on the cluster, thinking off, full answers stored) | `results/delivered-rerun` | supporting block: RQ2, RQ3, and RQ1 on the three validation tasks |
 | Matched run (same three models, no tools and tools in one job) | `results/matched-run` | supporting block: RQ1 on solve and simulate |
 | May sweep (five models, thinking on and off, answers cut at 500 characters) | `results/sweep5v2-live`, `results/sweep6-live` | supplement |
-| Corrected-prompt control, the pilots, the earlier Claude runs, the filed PlanBench study | see `development/reference/datasets_breakdown.md` | supplement |
+| Corrected-prompt control, the pilots, the earlier Claude runs, the filed PlanBench study | other folders under `results/` | supplement |
 
-These corpora are never pooled. The JSON-schema constraint that was meant for the
+These runs are planning data for the new experiment, not its results. They are never pooled. The JSON-schema constraint that was meant for the
 no-tools arm never took effect in any of them (`EXPERIMENTS_FLOW.md` §4.2).
 
 ## Quick navigation
 
-- What work is left? See `development/STATUS.md` (the single status file) and `development/paper_outline.md` (the paper's outline). `development/README.md` maps the rest.
-- Quoting a result? Check `development/NUMBERS.md` first. It holds the frozen value of every headline figure.
+- What work is left? See `development/STATUS.md`, which links the roadmap. `development/README.md` lists what the folder holds.
+- Quoting a figure of an earlier run? Check `development/NUMBERS.md` first.
 - How the test setup works (tasks, prompts, tool contract, output files)? See `EXPERIMENTS_FLOW.md`.
 - Cluster submission? See `cluster-experimenting/README.md`.
-- Analyzing results? The paper's tables and figures come from `tools/reanalysis/` (`development/NUMBERS.md` names the script behind each block). The manual of the May-sweep scripts is `development/reference/archived_skills/analyzer.md`.
-- Recent changes and open issues? See `development/CHANGELOG.md`, `development/OPEN_ISSUES.md`.
+- Analyzing results? The paper's tables and figures come from `tools/reanalysis/` (`development/NUMBERS.md` names the script behind each block).
+- Recent changes to the harness? See `development/CHANGELOG.md`. The issues that the new experiment has to fix are in `development/methodology_issues_2026-12-15.md`.
 - Main-sweep numbers are checked against `results/sweep5v2-live` and `results/sweep6-live` only (`CLAUDE.md` writes the second as `*_sweep6`, after the run tag). Any other sweep folder is a sync mirror and gives wrong numbers; the old mirrors were moved out of the repo on 2026-10-10 (`development/MOVES.md`).
 - Two success layers exist: *tool-verified* (scored live by the harness from the tool result) and *delivered* (the final answer the model handed back, graded offline). See "How It Works" below and `EXPERIMENTS_FLOW.md` §14.
 - The earlier frontier (Claude API) runs use `tools/frontier_runner.py` and `tools/claude_api_batch.py`, and the Claude run of 2026-11-26 uses `tools/frontier55/`. None of them uses `run_experiment.py`. The paper tables of the API-server runs come from the `hosted_*` generators in `tools/reanalysis/`.
-- PlanBench arm? See `planbench/README.md`; its numbers are in `development/reference/planbench_wt_results_20260803.md`.
+- PlanBench arm? See `planbench/README.md`.
 
 ## Prerequisites
 
@@ -137,11 +139,11 @@ cluster wrapper, and only for the runs that register them:
 
 ## Running (Cluster)
 
-All runs for the paper were made on the BGU CIS SLURM cluster. See
-`cluster-experimenting/README.md` for the submission flow,
-`development/reference/archived_skills/cluster-ops.md` for monitoring helpers (status, sync,
-preflight, postmortem), and `development/reference/archived_skills/analyzer.md` for the
-main-sweep analysis scripts. The scripts themselves are under `.claude/skills/*/scripts/`.
+The earlier open-weight runs were made on the BGU CIS SLURM cluster. The cluster is not
+used in the work that began with the reset of 2026-12-15. See
+`cluster-experimenting/README.md` for the submission flow. The monitoring and analysis
+scripts are under `.claude/skills/*/scripts/`, and their manuals under
+`development/reference/archived_skills/`.
 
 `submit_with_rtx.sh` is the one submit script. The October rerun, the control
 and the matched run each used it with a run tag of their own:
@@ -161,8 +163,8 @@ bash cluster-experimenting/submit_with_rtx.sh Qwen3.5:9B gemma4:26b-a4b qwen3.6:
 `--run-tag` gives the cells their own results folders. `--tasks` limits the
 tasks. `--no-tools-system` picks the no-tools system message on solve and
 simulate. `--with-tools-cell` adds the with-tools cell to such a job. The exact
-command of each registered run is in its registration under
-`development/reference/`.
+command of each registered run is in its registration, under `development/reference/`
+at the tag `aaai27-freeze-2026-12-15`.
 
 `submit_full_sweep.sh` is how the May sweep was submitted: the five models
 (`Qwen3.5:0.8B`, `Qwen3.5:4B`, `Qwen3.5:9B`, `qwen3.6:35b`, `gemma4:26b-a4b`,
