@@ -15,9 +15,11 @@ from __future__ import annotations
 import re
 
 # \label{...}, \ref{...}, \cite...{...} and the marker lines keep their words, and so do
-# the three groups of models that keep the word "models".
+# the groups of models that keep the word "models", "language model", "reasoning model"
+# and the name of the Model Context Protocol.
 _KEEP = re.compile(r"\\(?:label|ref|citep?|citet)\{[^}]*\}|^%%[^\n]*$"
-                   r"|\b(?:[Ff]rontier|[Oo]pen-weight|Qwen|open)\s+models?\b", re.M)
+                   r"|\b(?:[Ff]rontier|[Oo]pen-weight|Qwen|open|[Ll]anguage|reasoning)\s+models?\b"
+                   r"|\bModel\s+Context\s+Protocol\b", re.M)
 
 _RULES: list[tuple[str, str]] = [
     # the two tasks

@@ -265,7 +265,7 @@ The ten domains of source (a) are public benchmark domains, and they are the ten
 \section{LLMs, Tools and Runs}
 \label{sup:models}
 
-\supports{Models}{The requests were sent between 2 and 12 December 2026, to the identifiers gpt-6.2-sol, gemini-3.1-pro-preview, claude-haiku-5-5 and claude-sonnet-5-5 and to those of the open-weight models, which the supplement lists with the dates of each run and the sources of the 20 domains.}
+\supports{LLMs}{The requests were sent between 2 and 12 December 2026, to the identifiers gpt-6.2-sol, gemini-3.1-pro-preview, claude-haiku-5-5 and claude-sonnet-5-5 and to those of the open-weight models, which the supplement lists with the dates of each run and the sources of the 20 domains.}
 
 \begin{table*}[t]
 \centering
@@ -441,7 +441,7 @@ Nemotron-3-Nano-30B & \emph{solve} & $100$ & $0$ & $0$ & $1$ & $1.0$ & $20$ & $2
 \section{The Messages}
 \label{sup:messages}
 
-\supports{The Arms}{The supplement gives the messages of every task as sent.}
+\supports{The Settings}{The supplement gives the messages of every task as sent.}
 
 Table~\ref{tab:prompts-full} gives the system message of each setting for every task and benchmark, with the first version of the user message. Table~\ref{tab:user-messages} gives the three versions of the user message of the five tasks. On IPC 2026 only the first version of plan generation is used. On PlanBench the user message is the benchmark's own prompt of the instance.
 
@@ -549,7 +549,7 @@ The analysis plan of IPC 2026 was fixed in writing on 2026-12-06, before any ans
 
 \subsection{Plan Simulation Under Both Grades for the Parking Cost Counter}
 
-\supports{Grading and Statistics}{With the counter ignored, each difference between the arms stays the same or moves toward the arm without tools, by at most 4.3 percentage points, and no model is reliably better with tools (both grades in the supplement).}
+\supports{Grading and Statistics}{With the counter ignored, each difference between the settings stays the same or moves toward the setting without tools, by at most 4.3 percentage points, and no LLM is reliably better with tools (both grades in the supplement).}
 
 % The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
 The reference sequences of plan simulation have one known gap. The five parking problems set a cost counter to zero in the initial state, written \texttt{(= (total-cost) 0)}, and no action changes it. The simulator does not include this counter in the states that it returns, so the reference sequence does not contain it. An LLM that correctly writes \texttt{(= (total-cost) 0)} in every state therefore differs from the reference and is graded wrong. This can happen in 15 of the 300 trials of a setting. We found the gap after the grading rule was fixed, so the results that we report use the rule unchanged. As a check, we graded the answers again with the counter ignored. Each difference between the settings then stays the same or moves toward the setting without tools, by at most 4.3 percentage points. Under either grade, no LLM is reliably better with tools.
@@ -622,7 +622,7 @@ Nemotron-3-Nano-30B & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
 
 \subsection{The Ten LLMs on the Five Tasks}
 
-\supports{RQ1 and Figure~2}{Figure~2 shows the ten models, and the supplement gives the interval of every share and difference.}
+\supports{RQ1 and Figure~2}{Figure~2 shows the ten LLMs, and the supplement gives the interval of every percentage and difference.}
 
 Tables~\ref{tab:frontier} and~\ref{tab:hosted-open} hold every number that Figure~2, Table~1 and Figure~3 of the paper show, with the interval of every percentage and difference. A difference that Figure~2 draws in blue has an interval that excludes zero and no dagger here. Tables~\ref{tab:rq1-counts-frontier} and~\ref{tab:rq1-counts-open} add the counts behind each difference and the two $p$-values of its test.
 
@@ -850,7 +850,7 @@ Nemotron-3-Nano-30B & \emph{solve} & $300$ & $1$ & $68$ & $68$ & $1$ & $0.00012$
 
 \subsection{Wrong Verdicts by Direction}
 
-\supports{RQ1}{The five Qwen models also err mostly by rejecting valid domains, and on problem checking mostly by accepting invalid problems (counts for all nine models in the supplement).}
+\supports{RQ1}{The five Qwen models also err mostly by rejecting valid domains, and on problem validation mostly by accepting invalid problems (counts for all nine LLMs in the supplement).}
 
 Table~\ref{tab:verdict-errors} gives the wrong verdicts of all ten LLMs by direction, in both settings.
 
@@ -905,7 +905,7 @@ and $300$ on problem validation, and $1{,}500$ and $1{,}500$ on plan validation.
 
 \subsection{The Validation Tasks Against VAL}
 
-\supports{RQ1}{Every invalid item that one of the four accepts without tools is a file that VAL accepts as well, except for one problem, on which VAL gives no verdict. On the trials where VAL and our validator agree, the three established gains keep an interval above zero: 13.9 percentage points for GPT on problem checking, and 9.4 and 3.5 for Haiku on domain checking and on problem checking.}
+\supports{RQ1}{Every invalid item that one of the four accepts without tools is a file that VAL accepts as well, except for one problem, on which VAL gives no verdict. On the trials where VAL and our validator agree, the three established gains keep an interval above zero: 13.9 percentage points for GPT on problem validation, and 9.4 and 3.5 for Haiku on domain validation and on problem validation.}
 
 Section~\ref{sup:items} reports that VAL accepts 10 of the 20 invalid domains and 44 of the 100 invalid problems, and that it cannot read two invalid problems. Table~\ref{tab:val-wrong} splits the wrong answers of the setting without tools by what VAL says of the file. In a setting, domain validation has 30 trials on invalid files that VAL rejects as well and 30 on invalid files that VAL accepts. Problem validation has 162 and 132, and 6 trials on the two files that VAL cannot read. No frontier model is wrong on an invalid file that VAL rejects as well. Sonnet accepts one invalid problem that VAL cannot read.
 
@@ -975,7 +975,7 @@ Nemotron-3-Nano-30B & $+24.7$ {\scriptsize$[+7.5,\,+40.6]$} & $+27.6$ {\scriptsi
 
 \supports{RQ1}{With the tools offered, each of the three is right less often on Blocksworld, by 4.3 to 7.0 percentage points (table in the supplement).}
 
-\supports{RQ2}{Qwen3.5-397B calls it in 34.0\% of the Blocksworld trials and in 56.2\% of the Mystery Blocksworld trials. The supplement gives the share for every model.}
+\supports{RQ2}{Qwen3.5-397B calls it in 34.0\% of the Blocksworld trials and in 56.2\% of the Mystery Blocksworld trials. The supplement gives the percentage for every LLM.}
 
 Table~\ref{tab:pb-frontier} gives the PlanBench results of all ten LLMs on the two domains. Its last column is the percentage of trials with tools that called the planner.
 
@@ -1090,7 +1090,7 @@ Nemotron-3-Nano-30B & $0$ & $25$ & $153$ & $122$ & $0$ & $360$ & $0$ & $0$ & $0$
 
 \subsection{The Two Kinds of Miss on Plan Generation}
 
-\supports{RQ2}{In the second, the model calls no planner and delivers its own plan, which holds for 37 of Haiku's 47 misses and for every miss of Qwen3.6-35B and Qwen3.5-35B (counts in the supplement).}
+\supports{RQ2}{In the second, the LLM calls no planner and delivers its own plan, which holds for 37 of Haiku's 47 misses and for every miss of Qwen3.6-35B and Qwen3.5-35B (counts in the supplement).}
 
 % The next passage is the author's text of paper/main_long.tex (the long text), word for word except for
 % the terms decided on 2026-12-15: validation, setting, accuracy and percentage, LLM.
@@ -1130,7 +1130,7 @@ Nemotron-3-Nano-30B & -- & $5$ / $25$ & $63$ / $153$ & $90$ & $20$ & $0$ / $122$
 
 \subsection{IPC 2026: the Trials That Called a Planner}
 
-\supports{RQ2}{Each of the other five models calls a planner in at least 166 of the 260 trials with the plain message, and in at least 179 with the steered one (counts for each model in the supplement).}
+\supports{RQ2}{Each of the other five LLMs calls a planner in at least 166 of the 260 trials with the plain message, and in at least 179 with the steered one (counts for each LLM in the supplement).}
 
 Table~\ref{tab:ipc26-calls} gives the counts for the six LLMs.
 
@@ -1300,7 +1300,7 @@ Nemotron-3-Nano-30B & \emph{solve} & $300$ & $214$ & $138$ & $76$ & $24$ & $48$ 
 
 \subsection{How the Lost Sequences Ended}
 
-\supports{RQ3}{The supplement splits the lost sequences of each model by how the trial ended, with one reason for each trial.}
+\supports{RQ3}{The supplement splits the lost sequences of each LLM by how the trial ended, with one reason for each trial.}
 
 Table~\ref{tab:lost-traces} takes the trials with tools in which the simulator returned the right sequence and the final answer is wrong, and splits them by how the trial ended.
 
@@ -1344,7 +1344,7 @@ lost sequence of any LLM ended at the limit of ten rounds.}
 
 \subsection{The Grade Without the Cap}
 
-\supports{RQ3}{Sonnet's moves the most, from $-7.3$ to $-16.3$ percentage points, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. With the cap or without it, no model is better with tools (the four differences in the supplement).}
+\supports{RQ3}{Sonnet's moves the most, from $-7.3$ to $-16.3$ percentage points, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. With the cap or without it, no LLM is better with tools (the four differences in the supplement).}
 
 % The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
 The cap is our choice, so we also graded the answers of the frontier models without it, in a post hoc analysis. An answer over the cap is then graded on what it holds. The percentage of right sequences that are lost falls to 18.8\% for GPT, 14.7\% for Gemini, 40.1\% for Haiku and 38.2\% for Sonnet. The comparison of the two settings does not improve for the tools. The setting without tools has more complete and right answers over the cap, so each of the four differences moves toward it. GPT's difference goes from $-4.3$ to $-5.3$ percentage points and Gemini's from $+7.3$ to $+4.0$. Haiku's goes from $0.0$ to $-3.0$, and Sonnet's from $-7.3$ to $-16.3$, with an interval from $-28.0$ to $-3.0$. We ran no test on this grade. With the cap or without it, no LLM is better with tools.
@@ -1422,7 +1422,7 @@ Nemotron-3-Nano-30B & $-2.0$ {\scriptsize$[-3.7,\,-0.7]$} & $-2.0$ {\scriptsize$
 
 \subsection{Problems Without a Right Stored Answer}
 
-\supports{Scope of the Claims}{For 15 of the 100 problems no stored answer of any model is right, while at least one answer of a frontier model is the exact sequence and over the cap, so on these problems the cap may leave no room for a right answer.}
+\supports{Scope of the Claims}{For 15 of the 100 problems no stored answer of any LLM is right, while at least one answer of a frontier model is the exact sequence and over the cap, so on these problems the cap may leave no room for a right answer.}
 
 Each of the 100 problems of plan simulation has 60 stored answers, from ten LLMs, two settings and three versions of the prompt. Table~\ref{tab:cap-groups} sorts the problems by these answers. For 79 problems at least one answer is right under the grade of the paper. For 15 problems no answer is right, and at least one answer of a frontier model is the exact sequence and over the cap. For 6 problems no stored answer is the exact sequence. Table~\ref{tab:cap-problems} lists the 21 problems of the last two groups. The count is a lower bound on what the cap allows, because an answer that fits the cap may exist that no LLM wrote. It is post hoc, and it changes no grade.
 
@@ -1486,7 +1486,7 @@ No exact sequence & $6$ & $3$ & $28$--$112$ \\
 
 \subsection{Where a Sequence Goes Wrong}
 
-\supports{RQ3}{At most 8 answers for a model have the first state right and a later state wrong (counts in the supplement).}
+\supports{RQ3}{At most 8 answers for an LLM have the first state right and a later state wrong (counts in the supplement).}
 
 % The next passage is the author's text of paper/main_long.tex (the long text), with some words changed to those of the 8-page paper.
 To see where a sequence goes wrong, we also read the states of all 300 answers that each frontier model gives with tools. This description is post hoc and is not a score. Its counts are over all answers, so they differ from those of Table~\ref{tab:lost-traces}, which counts only the lost sequences and gives each one reason. For each of the four LLMs, 28 to 44 answers are the exact sequence and over the cap, so they are wrong because of the cap only. When a state is wrong, it is usually the first one. The first state differs from the reference in 12 answers for Gemini and in 41 to 74 for each of the other three. In most of these answers the predicates of the first state are right and its numeric part is not. No such answer holds a wrong numeric value. The answer leaves numeric values out, or on the parking problems it adds the cost counter that the reference lacks. GPT has 41 such answers, of which 30 leave out every numeric value of the state and 11 add the counter. Haiku and Sonnet mostly leave out constants, values that no action changes. At most 8 answers for an LLM have the first state right and a later state wrong. The other wrong answers end early with every state so far right, or hold no sequence that can be read, which is the case for 67 answers of Haiku.
@@ -1621,7 +1621,7 @@ Nemotron-3-Nano-30B & first and third & $200$ & $7$ / $1$ & $-3.0$ {\scriptsize$
 \section{Token Consumption}
 \label{sup:tokens}
 
-\supports{Token Consumption}{The supplement gives the counts for each model, task and arm, a comparison in money, and a recount of the stored answers under smaller limits on the output.}
+\supports{Token Consumption}{The supplement gives the counts for each LLM, task and setting, a comparison in money, and a recount of the stored answers under smaller limits on the output.}
 
 All counts in this section were made after the runs and are descriptive.
 

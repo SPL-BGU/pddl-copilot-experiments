@@ -32,7 +32,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 TASKS = ("solve", "validate\\_domain", "validate\\_problem", "validate\\_plan", "simulate")
-HEADS = ("plan generation", "domain checking", "problem checking", "plan validation",
+HEADS = ("plan generation", "domain validation", "problem validation", "plan validation",
          "plan simulation")
 GROUPS = (("tab:frontier", 4), ("tab:hosted-open", 6))
 NUM = r"\$([+\-]?[\d.]+)\$"
@@ -95,7 +95,7 @@ def tabular(groups: list[list[dict]], sub: str, cell) -> list[str]:
     head = " & ".join(f"\\multicolumn{{3}}{{c}}{{{h}}}" for h in HEADS)
     rules = "".join(f"\\cmidrule(lr){{{2 + 3 * i}-{4 + 3 * i}}}" for i in range(5))
     out = ["\\begin{tabular}{@{}l" + "rrr" * 5 + "@{}}", "\\toprule", " & " + head + " \\\\",
-           rules, "\\textbf{Model} & " + " & ".join([sub] * 5) + " \\\\", "\\midrule"]
+           rules, "\\textbf{LLM} & " + " & ".join([sub] * 5) + " \\\\", "\\midrule"]
     for gi, group in enumerate(groups):
         if gi:
             out.append("\\addlinespace")
@@ -127,7 +127,7 @@ def render_calls(tex: str) -> str:
            " & \\multicolumn{2}{c}{" + CALLS_HEADS[0] + "} & "
            + " & ".join(CALLS_HEADS[1:]) + " \\\\",
            "\\cmidrule(lr){2-3}",
-           "\\textbf{Model} & called & alone & " + " & ".join(["called"] * 4) + " \\\\",
+           "\\textbf{LLM} & called & alone & " + " & ".join(["called"] * 4) + " \\\\",
            "\\midrule"]
     for gi, group in enumerate(groups):
         if gi:

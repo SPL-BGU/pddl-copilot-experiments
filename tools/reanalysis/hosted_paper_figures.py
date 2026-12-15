@@ -123,7 +123,7 @@ def draw(models: list[dict], out_dir: Path, png_dir: Path) -> list[Path]:
         ax.tick_params(axis="y", length=0)
     axes[0].set_yticks([ys[m["name"]] for m in models])
     axes[0].set_yticklabels([m["short"] for m in models], fontsize=7.5)
-    fig.supxlabel("final answers that are right (%), higher is better", fontsize=8, y=0.01)
+    fig.supxlabel("accuracy (%), higher is better", fontsize=8, y=0.01)
     handles = [
         plt.Line2D([], [], marker="o", ls="", ms=3, mfc="white", mec="#333", label="no tools"),
         plt.Line2D([], [], marker="o", ls="", ms=3, color=BLUE,
@@ -155,7 +155,7 @@ def draw(models: list[dict], out_dir: Path, png_dir: Path) -> list[Path]:
             va="center")
     ax.plot([], [], "o", ms=3.4, color=BLUE, mec="white", mew=0.35, label="frontier models")
     ax.plot([], [], "D", ms=3.1, color=ORANGE, mec="white", mew=0.35, label="Qwen models")
-    ax.set_xticks([0, 1, 2], ["verdict\n(three checking tasks)", "plan\n(plan generation)",
+    ax.set_xticks([0, 1, 2], ["verdict\n(three validation tasks)", "plan\n(plan generation)",
                               "sequence of states\n(plan simulation)"], fontsize=7)
     ax.set_xlim(-0.35, 2.95)
     ax.set_ylabel("right tool results\nlost (%)", fontsize=7.5)
