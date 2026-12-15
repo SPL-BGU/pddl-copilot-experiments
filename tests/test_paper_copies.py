@@ -19,7 +19,7 @@ from pathlib import Path
 import pytest
 
 PAPER = Path(__file__).resolve().parents[1] / "paper"
-NOTE_MACROS = ("todo", "roni", "yarin", "shahaf", "omer")
+NOTE_MACROS = ("todo", "roni", "yarin", "shahaf", "omer", "aihelper")
 NOTES_ONLY_MARKER = re.compile(r"^[ \t]*%[ \t]*(BEGIN|END) NOTES-ONLY:[ \t]*(\S+)[ \t]*$")
 
 
