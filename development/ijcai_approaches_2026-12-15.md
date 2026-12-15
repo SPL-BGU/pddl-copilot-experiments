@@ -9,6 +9,10 @@ Answer in the `> ANSWER:` lines. The decisions are numbered Q1 to Q17.
 **Update of the same day:** Omer said that cost is not the constraint. Section 12 says
 what that changes. Sections 4 to 10 are left as first written.
 
+**Second update of the same day:** Omer put method and a benchmark first and took the
+budget out. The recommendation of section 10 is replaced by
+`ijcai_run_design_2026-12-15.md`.
+
 ## 0. How to read this
 
 **Terms used below.**
