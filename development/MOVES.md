@@ -455,3 +455,15 @@ The code that read the long text's tables now reads `main_long_with_notes.tex`
 `supplement.tex`, three tests). `tests/test_paper_copies.py` no longer compares two copies
 of the long text. Scripts of hashed packages that name `main_long.tex` or `paper/main.tex`
 in a docstring were left as they are.
+
+
+## 2026-12-15: the IJCAI plans became a live doc (Omer: "those files should be a live doc i annotate on. not a markdown")
+
+| deleted | last commit that holds it | what to use |
+|---|---|---|
+| `development/ijcai_approaches_2026-12-15.md` (the IJCAI 2027 call, four approaches, costs) | `b3d6615` | the Claude Doc "IJCAI paper: run design and approaches", tab "IJCAI call and approaches": https://claude.ai/artifact/BTyhBkzWtPydhYpM294aVt |
+| `development/ijcai_run_design_2026-12-15.md` (one new experiment on a rebuilt benchmark) | `b3d6615` | the same doc, tab "Run design" |
+
+Omer answers in the doc: a pick-list per decision (R1 to R12, P1 to P3) and comments on
+the text. The doc is the only current version; the two files above are the state before
+his first annotation.
