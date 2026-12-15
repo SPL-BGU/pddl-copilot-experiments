@@ -29,7 +29,7 @@ def test_a_dagger_or_an_interval_over_zero_is_not_bold():
 
 
 def test_the_paper_tables_give_ten_models_and_every_figure_of_the_full_tables():
-    tex = (REPO / "paper" / "main_long.tex").read_text()
+    tex = (REPO / "paper" / "main_long_with_notes.tex").read_text()
     out = CT.render(tex)
     assert out.count("\\begin{tabular}") == 2
     rows = [CT.parse_row(l) for label, _ in CT.GROUPS for l in CT.table_rows(tex, label)]
@@ -43,14 +43,14 @@ def test_the_paper_tables_give_ten_models_and_every_figure_of_the_full_tables():
 
 
 def test_a_table_with_a_missing_row_halts():
-    tex = (REPO / "paper" / "main_long.tex").read_text()
+    tex = (REPO / "paper" / "main_long_with_notes.tex").read_text()
     first = CT.table_rows(tex, "tab:frontier")[0]
     with pytest.raises(SystemExit):
         CT.render(tex.replace(first, ""))
 
 
 def test_the_table_of_calls_is_the_one_the_paper_prints():
-    out = CT.render_calls((REPO / "paper" / "main_long.tex").read_text())
+    out = CT.render_calls((REPO / "paper" / "main_long_with_notes.tex").read_text())
     rows = [l for l in out.split("\n") if l.endswith("\\\\") and "$" in l]
     assert len(rows) == 10 and all(l.count("$") == 12 for l in rows)
     assert rows[2] == r"Haiku~5.5 & $77.0$ & $71.3$ & $100.0$ & $100.0$ & $99.9$ & $100.0$ \\"
@@ -60,7 +60,7 @@ def test_the_table_of_calls_is_the_one_the_paper_prints():
 
 def test_the_figures_read_the_same_rows():
     from tools.reanalysis import hosted_paper_figures as PF
-    models = PF.read((REPO / "paper" / "main_long.tex").read_text())
+    models = PF.read((REPO / "paper" / "main_long_with_notes.tex").read_text())
     assert [m["short"] for m in models][:4] == ["GPT", "Gemini", "Haiku", "Sonnet"]
     assert models[-1]["short"] == "Nemotron" and sum(m["frontier"] for m in models) == 4
     held = [(m["short"], k) for m in models for k, c in m["cells"].items() if c["holds"]]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The two results figures of the 8-page paper.
 
-    python -m tools.reanalysis.hosted_paper_figures [--source paper/main_long.tex] [--out DIR]
+    python -m tools.reanalysis.hosted_paper_figures [--source paper/main_long_with_notes.tex] [--out DIR]
 
 Nothing is counted here. The script reads the rows of the two full tables of the long
 text (Tables `tab:frontier` and `tab:hosted-open`, the same rows that
@@ -123,7 +123,7 @@ def draw(models: list[dict], out_dir: Path, png_dir: Path) -> list[Path]:
         ax.tick_params(axis="y", length=0)
     axes[0].set_yticks([ys[m["name"]] for m in models])
     axes[0].set_yticklabels([m["short"] for m in models], fontsize=7.5)
-    fig.supxlabel("final answers that are right (%), higher is better", fontsize=8, y=0.01)
+    fig.supxlabel("accuracy (%), higher is better", fontsize=8, y=0.01)
     handles = [
         plt.Line2D([], [], marker="o", ls="", ms=3, mfc="white", mec="#333", label="no tools"),
         plt.Line2D([], [], marker="o", ls="", ms=3, color=BLUE,
@@ -155,7 +155,7 @@ def draw(models: list[dict], out_dir: Path, png_dir: Path) -> list[Path]:
             va="center")
     ax.plot([], [], "o", ms=3.4, color=BLUE, mec="white", mew=0.35, label="frontier models")
     ax.plot([], [], "D", ms=3.1, color=ORANGE, mec="white", mew=0.35, label="Qwen models")
-    ax.set_xticks([0, 1, 2], ["verdict\n(three checking tasks)", "plan\n(plan generation)",
+    ax.set_xticks([0, 1, 2], ["verdict\n(three validation tasks)", "plan\n(plan generation)",
                               "sequence of states\n(plan simulation)"], fontsize=7)
     ax.set_xlim(-0.35, 2.95)
     ax.set_ylabel("right tool results\nlost (%)", fontsize=7.5)
@@ -176,7 +176,7 @@ def draw(models: list[dict], out_dir: Path, png_dir: Path) -> list[Path]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--source", type=Path, default=REPO / "paper" / "main_long.tex",
+    ap.add_argument("--source", type=Path, default=REPO / "paper" / "main_long_with_notes.tex",
                     help="the tex file that holds the two full tables")
     ap.add_argument("--out", type=Path, default=REPO / "paper" / "figures")
     ap.add_argument("--png", type=Path, default=REPO / "tools" / "reanalysis" / "out" / "figs")

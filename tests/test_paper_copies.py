@@ -1,17 +1,13 @@
-"""Each text of the paper is kept in two files that must hold the same LaTeX.
+"""The paper is kept in two files that must hold the same LaTeX.
 
-Since 2026-12-13 the paper is the 8-page text: `paper/main.tex` carries no comments and no
-note macros, and `paper/main_with_notes.tex` is the same text with them. The long text is
-kept as a legacy pair, `paper/main_long.tex` and `paper/main_long_with_notes.tex`, under
-the rule it had while it was the paper: two kinds of text are in its notes copy only,
+`paper/main.tex` carries no comments and no note macros, and `paper/main_with_notes.tex`
+is the same text with them. With the comments and the note macros taken out, the two
+files must hold the same LaTeX. A test fails when a paragraph was changed in one file and
+not in the other.
 
-- the earlier abstract (the one that carries Roni's notes);
-- whatever lies between a pair of marker lines
-  ``% BEGIN NOTES-ONLY: <name>`` and ``% END NOTES-ONLY: <name>``.
-
-With the comments, the note macros and these notes-only parts taken out, the two files of
-a pair must hold the same LaTeX. A test fails when a paragraph was changed in one file of
-a pair and not in the other.
+The long text has one file since 2026-12-15, `paper/main_long_with_notes.tex`, so it has
+no pair to compare. The helpers for its NOTES-ONLY blocks are kept and tested, because
+that file still holds such blocks.
 """
 import re
 from pathlib import Path
@@ -19,7 +15,7 @@ from pathlib import Path
 import pytest
 
 PAPER = Path(__file__).resolve().parents[1] / "paper"
-NOTE_MACROS = ("todo", "roni", "yarin", "shahaf", "omer")
+NOTE_MACROS = ("todo", "roni", "yarin", "shahaf", "omer", "aihelper")
 NOTES_ONLY_MARKER = re.compile(r"^[ \t]*%[ \t]*(BEGIN|END) NOTES-ONLY:[ \t]*(\S+)[ \t]*$")
 
 
@@ -124,17 +120,3 @@ def test_the_paper_and_its_notes_copy_hold_the_same_text():
         assert "\\" + macro + "{" not in main and "newcommand{\\" + macro + "}" not in head
     assert notes_only_blocks(main) == notes_only_blocks(notes) == []
     assert body(notes) == body(main)
-
-
-def test_the_two_copies_of_the_long_text_hold_the_same_text():
-    main = (PAPER / "main_long.tex").read_text()
-    notes = (PAPER / "main_long_with_notes.tex").read_text()
-    # the earlier abstract, kept in the notes copy only because it carries Roni's notes
-    first = notes.index(r"\end{abstract}") + len(r"\end{abstract}")
-    second_end = notes.index(r"\end{abstract}", first) + len(r"\end{abstract}")
-    assert r"\roni{" in notes[first:second_end]
-    notes = notes[:first] + notes[second_end:]
-    # the blocks between NOTES-ONLY markers; main.tex has none
-    assert notes_only_blocks(main) == []
-    assert drop_notes_only(main) == main
-    assert body(drop_notes_only(notes)) == body(main)
