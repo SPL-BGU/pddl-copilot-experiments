@@ -77,9 +77,17 @@ def picks(root: Path) -> list[dict]:
             for i, (t, s, n, dom, prob) in enumerate(out, 1)]
 
 
+def halt(root: Path) -> None:
+    missing = sorted({str(p[k].relative_to(root)) for p in picks(root)
+                      for k in ("domain", "problem") if not p[k].is_file()})
+    raise SystemExit(f"HALT: no {MANIFEST.name}; run `write` first. Files not on disk: "
+                     + (", ".join(missing) or "none"))
+
+
 def load(root: Path | None = None, check: bool = True) -> list[dict]:
     """The problems with their texts, comments removed. Halts on a missing or changed file."""
     root = root or main_checkout()
+    check = check and (MANIFEST.exists() or halt(root))
     listed = {p["id"]: p for p in json.loads(MANIFEST.read_text())} if check else {}
     ladder = {k: v["sha256"] if isinstance(v, dict) else v
               for k, v in json.loads(LADDER.read_text())["domain_files"].items()}
