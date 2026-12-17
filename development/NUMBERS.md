@@ -6976,7 +6976,7 @@ Each cell: no planner call / a call but no valid plan / a valid planner plan tha
 | Qwen3.5-35B | plain | 19 | 0 | 4 | 143 | 94 |
 | Qwen3.5-35B | request | 56 | 1 | 4 | 173 | 26 |
 
-Where the changed PDDL gave a plan that is not valid for the instance and the LLM still delivered a valid one, the planner's plan against the delivered one (shorter / same length / longer): GPT 6.2 Sol, plain: 0 / 0 / 1; GPT 6.2 Sol, request: 98 / 36 / 14; Claude Sonnet 5.5, plain: 1 / 0 / 0; Claude Sonnet 5.5, request: 5 / 1 / 0; Claude Haiku 5.5, request: 2 / 0 / 0.
+Where the changed PDDL gave a plan that is not valid for the instance and the LLM still delivered a valid one, the planner's plan against the delivered one (shorter / same length / longer; the median of the planner's length over the delivered length), and the trials among them on instances that the LLM also delivers without tools: GPT 6.2 Sol, plain: 0 / 0 / 1, 1.66, 1 of 1; GPT 6.2 Sol, request: 98 / 36 / 14, 0.32, 142 of 148; Claude Sonnet 5.5, plain: 1 / 0 / 0, 0.02, 1 of 1; Claude Sonnet 5.5, request: 5 / 1 / 0, 0.07, 3 of 6; Claude Haiku 5.5, request: 2 / 0 / 0, 0.37, 1 of 2.
 
 Planner calls that arrived without a domain, trials of the Qwen models, by whether the first such call was cut at the window or the answer cap (cut / not cut): Qwen3.5-397B, plain: 0 / 0; Qwen3.5-397B, request: 0 / 0; Qwen3.5-122B, plain: 62 / 0; Qwen3.5-122B, request: 61 / 0; Qwen3.5-35B, plain: 68 / 0; Qwen3.5-35B, request: 80 / 0.
 <!-- END GENERATED: IPC26-PORTFOLIO-GAP -->

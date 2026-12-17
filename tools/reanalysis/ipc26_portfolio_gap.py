@@ -26,6 +26,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 
@@ -136,7 +137,7 @@ def analyse(root: Path, dataset: Path) -> list[dict]:
                 halt(f"{name} {arm}: the valid planner plans are not the recorded {valid[i]}")
             diff = {k: (k in got) - (k in either) for k in trials}
             rest = {k: v for k, v in diff.items() if not k.startswith(LEAKED + "/")}
-            classes, lengths = Counter(), Counter()
+            classes, lengths, ratios, also_alone = Counter(), Counter(), [], 0
             for k, t in trials.items():
                 c = given(t, own_files(dataset, k, t[1], cache))
                 classes[c] += 1
@@ -144,6 +145,8 @@ def analyse(root: Path, dataset: Path) -> list[dict]:
                     plan = len(last_plan_call(t[0]["result"])[1]["plan"])
                     lengths["shorter" if plan < t[0]["delivered_plan_len"] else
                             "same" if plan == t[0]["delivered_plan_len"] else "longer"] += 1
+                    ratios.append(plan / t[0]["delivered_plan_len"])
+                    also_alone += k in llm
             empty = Counter(filter(None, (first_empty_call(t) for t in trials.values()))) \
                 if name.startswith("Qwen") else Counter()
             out.append({
@@ -157,7 +160,8 @@ def analyse(root: Path, dataset: Path) -> list[dict]:
                 "on_unsolved": (len(llm - planner), len(got - planner)),
                 "on_unsolved_ci": interval({k: (k in got) - (k in llm)
                                             for k in trials if k not in planner}),
-                "given": classes, "lengths": lengths, "empty": empty})
+                "given": classes, "lengths": lengths,
+                "ratio": median(ratios) if ratios else None, "also_alone": also_alone, "empty": empty})
     return out
 
 
@@ -202,9 +206,11 @@ def render(rows: list[dict]) -> str:
                  [[r["model"], r["arm"], *(r["given"][k] for k in kinds)] for r in rows]), "",
         "Where the changed PDDL gave a plan that is not valid for the instance and the LLM still "
         "delivered a valid one, the planner's plan against the delivered one (shorter / same "
-        "length / longer): " + "; ".join(
+        "length / longer; the median of the planner's length over the delivered length), and the "
+        "trials among them on instances that the LLM also delivers without tools: " + "; ".join(
             f"{r['model']}, {r['arm']}: {r['lengths']['shorter']} / {r['lengths']['same']} / "
-            f"{r['lengths']['longer']}" for r in rows if sum(r["lengths"].values())) + ".", "",
+            f"{r['lengths']['longer']}, {r['ratio']:.2f}, {r['also_alone']} of "
+            f"{sum(r['lengths'].values())}" for r in rows if r["lengths"]) + ".", "",
         "Planner calls that arrived without a domain, trials of the Qwen models, by whether the "
         "first such call was cut at the window or the answer cap (cut / not cut): " + "; ".join(
             f"{r['model']}, {r['arm']}: {r['empty']['cut']} / {r['empty']['not cut']}"
