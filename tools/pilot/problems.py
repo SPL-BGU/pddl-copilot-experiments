@@ -84,7 +84,8 @@ def halt(root: Path) -> None:
                      + (", ".join(missing) or "none"))
 
 
-def load(root: Path | None = None, check: bool = True) -> list[dict]:
+def load(root: Path | None = None, check: bool = True,
+         tracks=("classical", "numeric")) -> list[dict]:
     """The problems with their texts, comments removed. Halts on a missing or changed file."""
     root = root or main_checkout()
     check = check and (MANIFEST.exists() or halt(root))
@@ -93,6 +94,8 @@ def load(root: Path | None = None, check: bool = True) -> list[dict]:
               for k, v in json.loads(LADDER.read_text())["domain_files"].items()}
     out, bad = [], []
     for p in picks(root):
+        if p["track"] not in tracks:
+            continue
         rec = {k: p[k] for k in ("id", "track", "set", "name")}
         for part in ("domain", "problem"):
             path: Path = p[part]
