@@ -47,6 +47,7 @@ TOOLS_REL = "external/pddl-copilot-5e4f9c0-acp"
 DATASET_REL = "external/ipc2026-numeric/dataset"
 DECEMBER_REL = "external/ipc2026-numeric/runs/solve.jsonl"     # 120 s, five at a time, 2026-12-05
 N = 260
+NEAR = 0.8      # a solve time this close to the limit can fall on either side of it
 
 
 def halt(msg: str) -> None:
@@ -250,6 +251,12 @@ def cmd_report(a) -> None:
         for k in diff:
             print(f"- {k}: " + " / ".join(f"{r[k]['status']} {r[k].get('solve_time', '')}"
                                           for r in (one, two)))
+        near = [k for k in both if any(r[k]["status"] == "solved"
+                                       and NEAR * limit < r[k]["solve_time"] <= limit / NEAR
+                                       for r in (one, two))]
+        print(f"\nSolved within {round((1 - NEAR) * 100)}% of the limit in a run: "
+              + (", ".join(f"{k} ({one[k].get('solve_time', '-')} / "
+                           f"{two[k].get('solve_time', '-')} s)" for k in near) or "none"))
 
 
 def main() -> None:
