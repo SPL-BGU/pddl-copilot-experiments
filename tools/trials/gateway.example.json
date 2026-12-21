@@ -1,0 +1,8 @@
+{
+  "base_url": "https://gateway.example/v1",
+  "key_env": "GATEWAY_API_KEY",
+  "llms": {
+    "haiku": {"route": "the-gateway's-name-for-this-LLM", "max_tokens": 65536},
+    "qwen397": {"route": "the-gateway's-name-for-this-LLM", "max_tokens": 65536, "extra_body": {}}
+  }
+}
