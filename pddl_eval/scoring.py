@@ -190,10 +190,40 @@ def _canon_atom(s) -> str:
     return " ".join([name, *args])
 
 
+_NUMERIC_VALUE_RE = re.compile(r"^\(\s*=\s*(\(.*\))\s+(\S+)\s*\)$")
+
+
+def _simulator_states(answer: dict):
+    """The per-step states in a `get_state_transition` answer.
+
+    pddl-validator up to 3.1.2 returns them under `trajectory` (true/false
+    maps); from 4.0.0 under `states` (true predicates and numeric values in
+    PDDL notation). `_normalize_trajectory` reads both shapes.
+    """
+    traj = answer.get("trajectory")
+    return traj if traj is not None else answer.get("states")
+
+
+def _numeric_values_to_dict(values: list) -> dict | None:
+    """`["(= (fuel t1) 5)", ...]` (pddl-validator >= 4.0.0) as `{"(fuel t1)": 5.0}`.
+    None when an entry has another shape."""
+    out: dict = {}
+    for item in values:
+        m = _NUMERIC_VALUE_RE.match(item.strip()) if isinstance(item, str) else None
+        if not m:
+            return None
+        out[m.group(1)] = m.group(2)
+    return out
+
+
 def _normalize_trajectory(traj) -> list[dict] | None:
     """Canonicalise a trajectory list to a comparable shape.
 
-    Bridges three field-shape variants (PR-4):
+    Bridges four field-shape variants (PR-4; the fourth added 2026-12-21):
+      - oracle, pddl-validator >= 4.0.0: per step
+        `{step, action, true_predicates: list[str], numeric_values: list[str]}`,
+        the list of TRUE predicates as `(on a b)` and the numeric values as
+        `(= (fuel t1) 5)`.
       - oracle (`get_state_transition` plugin): per step
         `{step, action, boolean_fluents: dict[str, bool], numeric_fluents: dict}`.
         `boolean_fluents` is the full predicate map; `action` is None on step 0.
@@ -235,8 +265,14 @@ def _normalize_trajectory(traj) -> list[dict] | None:
         else:
             booleans = entry.get("boolean_fluents")
             if booleans is None:
+                booleans = entry.get("true_predicates")
+            if booleans is None:
                 booleans = entry.get("boolean")
             numerics = entry.get("numeric_fluents")
+            if numerics is None and isinstance(entry.get("numeric_values"), list):
+                numerics = _numeric_values_to_dict(entry["numeric_values"])
+                if numerics is None:
+                    return None
             if numerics is None:
                 numerics = entry.get("numeric") or {}
 
@@ -594,7 +630,7 @@ async def check_success(
         # equality rule (Risks list — "Simulate trajectory normalization
         # mismatch" mitigation).
         oracle_trace = _safe_json_loads(gt.get("trace"))
-        oracle_traj = oracle_trace.get("trajectory") if isinstance(oracle_trace, dict) else None
+        oracle_traj = _simulator_states(oracle_trace) if isinstance(oracle_trace, dict) else None
         oracle_canon = _normalize_trajectory(oracle_traj)
 
         if tool_calls:
@@ -610,7 +646,7 @@ async def check_success(
                 parsed = _safe_json_loads(raw)
                 if not isinstance(parsed, dict) or parsed.get("error"):
                     continue
-                if _normalize_trajectory(parsed.get("trajectory")) == oracle_canon:
+                if _normalize_trajectory(_simulator_states(parsed)) == oracle_canon:
                     return True, True, FR_OK
             if _tool_error_seen(tool_calls, "get_state_transition"):
                 return True, False, FR_TOOL_ERROR
