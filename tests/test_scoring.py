@@ -570,3 +570,37 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# --- get_state_transition answers of pddl-validator >= 4.0.0 (field `states`) ---
+
+_OLD_SIM = {"trajectory": [
+    {"step": 0, "action": None,
+     "boolean_fluents": {"on(a, b)": True, "clear(b)": False, "handempty": True},
+     "numeric_fluents": {"fuel(t1)": 5.0, "total": 0.0}},
+    {"step": 1, "action": "(unstack a b)",
+     "boolean_fluents": {"on(a, b)": False, "clear(b)": True, "handempty": False},
+     "numeric_fluents": {"fuel(t1)": 4.5, "total": 1.0}},
+]}
+_NEW_SIM = {"states": [
+    {"step": 0, "action": None,
+     "true_predicates": ["(handempty)", "(on a b)"],
+     "numeric_values": ["(= (fuel t1) 5)", "(= (total) 0)"]},
+    {"step": 1, "action": "(unstack a b)",
+     "true_predicates": ["(clear b)"],
+     "numeric_values": ["(= (fuel t1) 4.5)", "(= (total) 1)"]},
+]}
+
+
+def test_simulator_states_field_normalises_like_trajectory():
+    from pddl_eval.scoring import _normalize_trajectory, _simulator_states
+    old = _normalize_trajectory(_simulator_states(_OLD_SIM))
+    new = _normalize_trajectory(_simulator_states(_NEW_SIM))
+    assert old is not None and old == new
+    assert _simulator_states({"valid": True}) is None
+
+
+def test_simulator_states_bad_numeric_value_is_rejected():
+    from pddl_eval.scoring import _normalize_trajectory
+    bad = [{"step": 0, "action": None, "true_predicates": [], "numeric_values": ["fuel 5"]}]
+    assert _normalize_trajectory(bad) is None
