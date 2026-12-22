@@ -11,7 +11,10 @@ A run states its setup: the tools commit, the LLM, the setting, the sample. Answ
 `results/trials/<tools commit>/sample<N>/<LLM>_<setting>/`, so answers under different tools
 never share a folder. The gateway's details are read from a private file (`gateway.py`); the
 rows hold neither its address nor the key. A run can be stopped and started again: a problem
-that has a row is not asked again. Pilot answers are never part of a result.
+that has a row is not asked again. A request that fails for a reason outside the trial (the
+network, a rate limit, a server error) leaves no row, and the problem is asked again; a request
+that the gateway refuses as it stands (the conversation no longer fits the LLM's window) ends
+the trial, with a row. Pilot answers are never part of a result.
 
 The problems are the pilot's 24 (`tools/pilot/problems.py`) until the benchmark of item 6
 replaces them. A setting with tools runs one trial at a time, so at most one planner runs for
@@ -113,7 +116,8 @@ async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: d
                 async with lock:
                     used -= G.MAX_TURNS
                     held.append(p["id"])
-                print(f"  {p['id']}: request failed, no row: {type(e).__name__}", flush=True)
+                print(f"  {p['id']}: request failed, no row: {type(e).__name__} "
+                  f"{getattr(e, 'status_code', '')}", flush=True)
                 return
             grade = await asyncio.to_thread(grader.grade, p, trial,
                                             plans if setting.by_reference else None)
@@ -141,7 +145,8 @@ def report(root: Path, commit: str, sample: int) -> None:
     base = root / "results" / "trials" / commit[:7] / f"sample{sample}"
     print(f"tools {commit[:7]}, sample {sample}. Pilot answers are never part of a result.\n")
     print("LLM | setting | rows | valid | planner called | valid planner plan | of those not "
-          "delivered | LLM validated | answers read from a file | cut | requests | output tokens")
+          "delivered | LLM validated | answers read from a file | cut | too long | requests | "
+          "output tokens")
     for cell in sorted(base.glob("*_*")):
         rows = read_rows(cell / "trials.jsonl")
         if not rows:
@@ -154,12 +159,14 @@ def report(root: Path, commit: str, sample: int) -> None:
             n["lost"] += r["planner_plan_valid"] is True and r["delivered_valid"] is not True
             n["validated"] += r["llm_validated"]
             n["file"] += r["delivered_from"] == "file"
-            n["cut"] += r["ending"] != "answer"
+            n["cut"] += r["ending"] in ("cut", "turns")
+            n["too long"] += r["ending"] in ("too_long", "refused")
             n["requests"] += r["n_requests"]
             n["out"] += r["output_tokens"]
         print(" | ".join(str(x) for x in (
             rows[0]["llm"], rows[0]["setting"], len(rows), n["valid"], n["called"],
-            n["tool valid"], n["lost"], n["validated"], n["file"], n["cut"], n["requests"],
+            n["tool valid"], n["lost"], n["validated"], n["file"], n["cut"], n["too long"],
+            n["requests"],
             n["out"])))
 
 

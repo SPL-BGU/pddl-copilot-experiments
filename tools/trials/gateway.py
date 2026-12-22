@@ -10,12 +10,27 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from pathlib import Path
 
 DEFAULT_CONFIG = "~/.config/pddl-copilot/gateway.json"
 MAX_TURNS = 12                    # requests in one trial; the trial ends unanswered after them
 KEPT_TOOL_RESULT_CHARS = 200_000  # in the stored row; the LLM always gets the whole result
+TOO_LONG = re.compile(r"context|too long|too many tokens|maximum .{0,40}tokens|token limit", re.I)
+
+
+def refusal(e: Exception) -> str | None:
+    """How a trial ends when the gateway refuses a request as it stands: "too_long" when the
+    conversation no longer fits the LLM's window, else "refused". None for any other failure
+    (a network fault, a rate limit, a server error): those are not the trial's doing.
+
+    A refused request is refused again when it is sent again, so the trial is over and gets a
+    row. It is an outcome of the setting, as an answer cut at the output cap is.
+    """
+    if getattr(e, "status_code", None) not in (400, 413, 422):
+        return None
+    return "too_long" if TOO_LONG.search(str(e)) else "refused"
 
 
 def load_config(path: str | None = None) -> dict:
@@ -54,7 +69,8 @@ async def converse(client, llm: dict, system: str, user: str, toolbox=None) -> d
 
     `toolbox` has `.tools` (the functions offered) and `async .call(name, arguments) -> str`;
     None offers no tools. Returns the final answer, every tool call with its arguments and
-    result, the tokens, and how the trial ended: "answer", "cut" (the output cap) or "turns".
+    result, the tokens, and how the trial ended: "answer", "cut" (the output cap), "turns"
+    (no answer within MAX_TURNS requests), or "too_long" / "refused" (see `refusal`).
     """
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     kwargs = {"model": llm["route"], "max_tokens": llm["max_tokens"]}
@@ -66,7 +82,16 @@ async def converse(client, llm: dict, system: str, user: str, toolbox=None) -> d
     t0, answer, ending, served = time.monotonic(), "", "turns", set()
     for _ in range(MAX_TURNS):
         t = time.monotonic()
-        resp = await client.chat.completions.create(messages=msgs, **kwargs)
+        try:
+            resp = await client.chat.completions.create(messages=msgs, **kwargs)
+        except Exception as e:  # noqa: BLE001
+            ending = refusal(e)
+            if ending is None:
+                raise
+            turns.append({"finish_reason": ending, "seconds": round(time.monotonic() - t, 1),
+                          "request_id": None, "refusal": str(e)[:400],
+                          "chars_sent": sum(len(str(m.get("content") or "")) for m in msgs)})
+            break
         choice = resp.choices[0]
         msg, use = choice.message, _usage(resp)
         for k in tokens:

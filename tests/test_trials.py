@@ -143,3 +143,39 @@ def test_run_cell_writes_a_row_a_problem_resumes_and_stops_at_the_request_limit(
     assert sum(r["delivered_valid"] for r in rows) == 2
     setup = json.loads((RUN.cell_dir(tmp_path, "abcdef0", 1, "llm", n) / "setup.json").read_text())
     assert setup["setting"]["name"] == "N" and "base_url" not in json.dumps(setup)
+
+
+class Refusing(Scripted):
+    """The gateway refuses the second request of a trial."""
+    def __init__(self, error):
+        super().__init__([{"calls": [("numeric_planner", {})]}])
+        self.error = error
+
+    async def create(self, **kw):
+        if not self.replies:
+            raise self.error
+        return await super().create(**kw)
+
+
+def _error(status, text):
+    e = RuntimeError(text)
+    e.status_code = status
+    return e
+
+
+def test_a_conversation_too_long_for_the_llm_ends_the_trial_with_a_row():
+    tools = FakeTools({"numeric_planner": {"plan": ["(a)"]}})
+    t = asyncio.run(G.converse(Refusing(_error(400, "prompt is too long: 573000 tokens > 262144 maximum")),
+                               LLM, "s", "u", tools))
+    assert t["ending"] == "too_long" and t["answer"] == "" and t["n_requests"] == 2
+    assert len(t["tool_calls"]) == 1 and t["turns"][-1]["chars_sent"] > 0
+    t = asyncio.run(G.converse(Refusing(_error(400, "invalid tool schema")), LLM, "s", "u", tools))
+    assert t["ending"] == "refused"
+
+
+def test_a_fault_outside_the_trial_is_raised_and_leaves_no_row():
+    tools = FakeTools({"numeric_planner": {"plan": ["(a)"]}})
+    for err in (_error(429, "rate limit"), _error(503, "context deadline exceeded upstream"),
+                RuntimeError("connection reset")):
+        with pytest.raises(RuntimeError):
+            asyncio.run(G.converse(Refusing(err), LLM, "s", "u", tools))
