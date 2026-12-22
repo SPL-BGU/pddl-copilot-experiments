@@ -604,3 +604,27 @@ def test_simulator_states_bad_numeric_value_is_rejected():
     from pddl_eval.scoring import _normalize_trajectory
     bad = [{"step": 0, "action": None, "true_predicates": [], "numeric_values": ["fuel 5"]}]
     assert _normalize_trajectory(bad) is None
+
+
+_CHANGES_SIM = {
+    "initial_state": {"true_predicates": ["(handempty)", "(on a b)"],
+                      "numeric_values": ["(= (fuel t1) 5)", "(= (total) 0)"]},
+    "steps": [{"index": 1, "action": "(unstack a b)", "status": "OK", "changes": {
+        "now_true": ["(clear b)"], "now_false": ["(handempty)", "(on a b)"],
+        "numeric_values": ["(= (fuel t1) 4.5)", "(= (total) 1)"]}}],
+    "final_state": {"true_predicates": ["(clear b)"],
+                    "numeric_values": ["(= (fuel t1) 4.5)", "(= (total) 1)"]},
+}
+
+
+def test_simulator_changes_rebuild_the_same_states():
+    from pddl_eval.scoring import _normalize_trajectory, _simulator_states
+    assert _normalize_trajectory(_simulator_states(_CHANGES_SIM)) \
+        == _normalize_trajectory(_simulator_states(_OLD_SIM))
+
+
+def test_simulator_changes_that_miss_the_final_state_are_rejected():
+    from pddl_eval.scoring import _simulator_states
+    wrong = {**_CHANGES_SIM, "final_state": {"true_predicates": ["(clear a)"], "numeric_values": []}}
+    assert _simulator_states(wrong) is None
+    assert _simulator_states({"initial_state": None, "steps": [], "final_state": None}) is None
