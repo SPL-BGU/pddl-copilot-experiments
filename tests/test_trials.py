@@ -21,7 +21,7 @@ def test_core_settings_send_the_pilots_messages():
 
 def test_a_test_setting_adds_one_sentence_to_the_system_message_only():
     base_sys, base_user = S.messages(S.BY_NAME["T+R"], "D", "P", "/d", "/p")
-    for name, sentence in (("T+R+ref", S.BY_REFERENCE), ("T+R+val", S.VALIDATE_FIRST)):
+    for name, sentence in (("T+R+path", S.BY_REFERENCE), ("T+R+val", S.VALIDATE_FIRST)):
         system, user = S.messages(S.BY_NAME[name], "D", "P", "/d", "/p")
         assert system == base_sys + sentence and user == base_user
 
@@ -143,6 +143,9 @@ def test_run_cell_writes_a_row_a_problem_resumes_and_stops_at_the_request_limit(
     assert sum(r["delivered_valid"] for r in rows) == 2
     setup = json.loads((RUN.cell_dir(tmp_path, "abcdef0", 1, "llm", n) / "setup.json").read_text())
     assert setup["setting"]["name"] == "N" and "base_url" not in json.dumps(setup)
+    monkeypatch.setattr(RUN.S, "messages", lambda *x: ("another system message", "u"))
+    with pytest.raises(SystemExit, match="another system message"):
+        go(Scripted([]), 100)
 
 
 class Refusing(Scripted):

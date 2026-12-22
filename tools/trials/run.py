@@ -83,7 +83,13 @@ async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: d
     out = cell_dir(root, commit, sample, llm_name, setting)
     out.mkdir(parents=True, exist_ok=True)
     rows_path, plans = out / "trials.jsonl", out / "plans"
-    done = {r["id"] for r in read_rows(rows_path)}
+    before = read_rows(rows_path)
+    asked_with = {r["system_sha256"] for r in before}
+    asks_with = {sha(S.messages(setting, "", "", "", "")[0])}      # the same for every problem
+    if asked_with - asks_with:
+        raise SystemExit(f"HALT: {out} holds answers to another system message; a changed "
+                         "sentence is another setting and needs a name of its own")
+    done = {r["id"] for r in before}
     todo = [p for p in todo if p["id"] not in done]
     (out / "setup.json").write_text(json.dumps({
         "tools_commit": T._git(T.tools_dir(root, commit), "rev-parse", "HEAD"),
