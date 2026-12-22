@@ -197,11 +197,47 @@ def _simulator_states(answer: dict):
     """The per-step states in a `get_state_transition` answer.
 
     pddl-validator up to 3.1.2 returns them under `trajectory` (true/false
-    maps); from 4.0.0 under `states` (true predicates and numeric values in
-    PDDL notation). `_normalize_trajectory` reads both shapes.
+    maps); 4.0.0 under `states` (true predicates and numeric values in PDDL
+    notation); from 5.0.0 only the two ends are whole states and each step
+    holds its changes, so the states are rebuilt here.
+    `_normalize_trajectory` reads all of these shapes.
     """
-    traj = answer.get("trajectory")
-    return traj if traj is not None else answer.get("states")
+    for field in ("trajectory", "states"):
+        if answer.get(field) is not None:
+            return answer[field]
+    if isinstance(answer.get("initial_state"), dict):
+        return _states_from_changes(answer)
+    return None
+
+
+def _states_from_changes(answer: dict) -> list[dict] | None:
+    """The state after every step of a pddl-validator >= 5.0.0 answer: the
+    initial state with the changes of the steps so far applied. A failed step
+    leaves the state as it was, as in the older forms. None when the answer has
+    another shape or the rebuilt last state is not the answer's `final_state`.
+    """
+    def by_name(values):          # "(= (fuel t1) 5)" -> {"(= (fuel t1)": "(= (fuel t1) 5)"}
+        return {v.rsplit(" ", 1)[0]: v for v in values}
+
+    try:
+        first, last = answer["initial_state"], answer["final_state"]
+        true = set(first["true_predicates"])
+        numeric = by_name(first["numeric_values"])
+        out = [{"step": 0, "action": None, **first}]
+        for step in answer["steps"]:
+            changes = step.get("changes")
+            if changes:
+                true = (true - set(changes["now_false"])) | set(changes["now_true"])
+                numeric.update(by_name(changes["numeric_values"]))
+            out.append({"step": step["index"], "action": step["action"],
+                        "true_predicates": sorted(true),
+                        "numeric_values": sorted(numeric.values())})
+        if true != set(last["true_predicates"]) \
+                or set(numeric.values()) != set(last["numeric_values"]):
+            return None
+    except (KeyError, TypeError, AttributeError):
+        return None
+    return out
 
 
 def _numeric_values_to_dict(values: list) -> dict | None:
@@ -220,7 +256,7 @@ def _normalize_trajectory(traj) -> list[dict] | None:
     """Canonicalise a trajectory list to a comparable shape.
 
     Bridges four field-shape variants (PR-4; the fourth added 2026-12-21):
-      - oracle, pddl-validator >= 4.0.0: per step
+      - oracle, pddl-validator 4.0.0, and rebuilt from >= 5.0.0: per step
         `{step, action, true_predicates: list[str], numeric_values: list[str]}`,
         the list of TRUE predicates as `(on a b)` and the numeric values as
         `(= (fuel t1) 5)`.
