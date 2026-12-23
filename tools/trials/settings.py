@@ -8,11 +8,13 @@ in which they differ and in nothing else. The user message is the pilot's, uncha
     N          no     no       no            no
     T          yes    no       no            no
     T+R        yes    yes      no            no
-    T+R+ref    yes    yes      yes           no       test, outside the core
+    T+R+path   yes    yes      yes           no       test, outside the core
     T+R+val    yes    yes      no            yes      test, outside the core
 
 `by reference` also starts the tool servers with PDDL_PLAN_BY_REFERENCE=1: a planner then
-writes its plan to a file and returns the file's path, and the final answer may be that path.
+writes its plan to a file and returns the file's path, and the final answer is that path.
+The pilots of 21 and 22 December ran it as `T+R+ref`, with a sentence that only allowed the
+path as the answer. A changed sentence is another setting and gets another name.
 """
 from __future__ import annotations
 
@@ -20,8 +22,10 @@ from dataclasses import dataclass
 
 from tools.pilot import messages as M
 
-BY_REFERENCE = (" A planner tool writes its plan to a file and returns the file's path. Your "
-                "final answer may be that path alone, on one line, in place of the plan.")
+BY_REFERENCE = (" A planner tool writes its plan to a file and returns the file's path. When you "
+                "deliver a plan that is in such a file, your final answer is the file's path alone, "
+                "on one line, and you do not write the plan out. When you deliver a plan of your "
+                "own, your final answer is the plan.")
 VALIDATE_FIRST = (" Before you answer, check your plan with the validate_plan tool, and answer "
                   "only with a plan that it accepts.")
 
@@ -43,7 +47,7 @@ SETTINGS = (
     Setting("N", tools=False),
     Setting("T", tools=True),
     Setting("T+R", tools=True, request=True),
-    Setting("T+R+ref", tools=True, request=True, by_reference=True),
+    Setting("T+R+path", tools=True, request=True, by_reference=True),
     Setting("T+R+val", tools=True, request=True, validate_first=True),
 )
 BY_NAME = {s.name: s for s in SETTINGS}
