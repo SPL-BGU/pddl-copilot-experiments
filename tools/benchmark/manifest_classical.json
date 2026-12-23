@@ -12,8 +12,8 @@
    },
    "seed": 6001,
    "file": "blocksworld/small_1.pddl",
-   "bytes": 305,
-   "sha256": "c82defbb9ed612b3eb9245b40bcfa0f8b0b53e8551c4ef6832fa030c93feee73",
+   "bytes": 296,
+   "sha256": "74f78529f87424b5a8f08ab929b92cf3d9ce2516b1187f976c72e7f04815ee7e",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -25,8 +25,8 @@
    },
    "seed": 6002,
    "file": "blocksworld/small_2.pddl",
-   "bytes": 338,
-   "sha256": "e256c892c1f10f10b596a6c0802fa186843767bab455a26561991013d23aa5a3",
+   "bytes": 329,
+   "sha256": "06ced4d2ad42f6c3a1e5e1e0035bb19bba0bf5dcff24cf146f8a84831d3e9298",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -38,8 +38,8 @@
    },
    "seed": 6003,
    "file": "blocksworld/small_3.pddl",
-   "bytes": 389,
-   "sha256": "65c20a539401e99ae5652bb0b4fec3203e5cdbcd5814f5b1eba07b360c0736be",
+   "bytes": 380,
+   "sha256": "94d6662ebb3208fe44bb5518fd067579033ad937277908f35366a673f8a84e52",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -51,8 +51,8 @@
    },
    "seed": 6004,
    "file": "blocksworld/small_4.pddl",
-   "bytes": 437,
-   "sha256": "4e27dc9cfbcf6605b240400b42ad7bbdbfea0f31a17fb77ae98b739fcac0fb10",
+   "bytes": 428,
+   "sha256": "6095655313e6fcb7bbae31c098351a8099b40b5eafe4ecec625824be53742e88",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -64,8 +64,8 @@
    },
    "seed": 6005,
    "file": "blocksworld/small_5.pddl",
-   "bytes": 508,
-   "sha256": "34917147a04aadc299b05cd5f012efe1569f8974520eaeed1fad555b93e96e5a",
+   "bytes": 499,
+   "sha256": "27f80dfe9ac6d5bcda7e956b8887d94835226bbb4462ddf11b35ea80e4c9cac2",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -77,8 +77,8 @@
    },
    "seed": 6021,
    "file": "blocksworld/medium_1.pddl",
-   "bytes": 734,
-   "sha256": "690fababc2e81e14774eb03167e387aeb9b9426ae31a8a2a7b57fe75e747ca1b",
+   "bytes": 725,
+   "sha256": "a407e71f6ca766cef6c33a674efaafa94e421e5c145926d0fbd3c070df33b5d1",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -90,8 +90,8 @@
    },
    "seed": 6022,
    "file": "blocksworld/medium_2.pddl",
-   "bytes": 996,
-   "sha256": "10bfb7488b149bfc402fd19757bf1095f23bb17eb6f19564093e961e19897ac4",
+   "bytes": 987,
+   "sha256": "82dd849ce50ef5d2ed94370d45136ea5dd161381841a449eb3604524f1056946",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -103,8 +103,8 @@
    },
    "seed": 6023,
    "file": "blocksworld/medium_3.pddl",
-   "bytes": 1096,
-   "sha256": "5bf94a7ef689790e6fc4ff71617cc81863659b407a615c0d3dca47ca3c0afb12",
+   "bytes": 1087,
+   "sha256": "8ed48aab29631dcb050f61c2b06d54b92e398dbbbc3fc25347309128a6bb6c7f",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -116,8 +116,8 @@
    },
    "seed": 6024,
    "file": "blocksworld/medium_4.pddl",
-   "bytes": 1358,
-   "sha256": "8d6a8d7ae852fb29d07cc56a3e2d2589e3433b78d5088a38f915b76a8968aa1e",
+   "bytes": 1349,
+   "sha256": "50021ac2bd7eb747051e20624585428ac38e1e012803418cdb93c9f0dbddcc37",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -129,8 +129,8 @@
    },
    "seed": 6025,
    "file": "blocksworld/medium_5.pddl",
-   "bytes": 1530,
-   "sha256": "65d0401b016048852ecd3d4449736de80085e45f4c41dcede26c9568245ac56d",
+   "bytes": 1521,
+   "sha256": "c0ba26116ee126f7fdc09eafca6c3feb260fddeb91b7a5594fadeb826423daa1",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -142,8 +142,8 @@
    },
    "seed": 6041,
    "file": "blocksworld/large_1.pddl",
-   "bytes": 2208,
-   "sha256": "ca4447cb53b36afc41b904f20c7af6a54ff704008505892ad2ac8a02e0768f73",
+   "bytes": 2199,
+   "sha256": "effa28776a47b9b21753c6ce52d36d8b643e3a3602be63899d39bf1a0c215c8e",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -155,8 +155,8 @@
    },
    "seed": 6042,
    "file": "blocksworld/large_2.pddl",
-   "bytes": 3438,
-   "sha256": "d3bb2ff5877fddc82fb0f42cb0152232aaa92d02b6ea48364f61816ee4f186aa",
+   "bytes": 3429,
+   "sha256": "cb69cb2b20143f834563f01b5a0ae52e74ffc22d24cd0a46fa4e19dbbe6a7504",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -168,8 +168,8 @@
    },
    "seed": 6043,
    "file": "blocksworld/large_3.pddl",
-   "bytes": 4221,
-   "sha256": "435d0961709e21f78b3dcf6eabcb6820710ef5b5a302b4ba53219360ceb2f157",
+   "bytes": 4212,
+   "sha256": "c2d22190e0924a08c94bc355e72bfb0bbc495eea212b1716752faed9ec04d128",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -181,8 +181,8 @@
    },
    "seed": 6044,
    "file": "blocksworld/large_4.pddl",
-   "bytes": 5135,
-   "sha256": "6ed5d1910d5e38bcb52878c85087a1fc29ffb69a514366f5cce5a81eee23d0b2",
+   "bytes": 5126,
+   "sha256": "115510b04a72ce0b409e61af78455b5cf0c7e09673c1ee75ae900123ffca346b",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {
@@ -194,8 +194,8 @@
    },
    "seed": 6045,
    "file": "blocksworld/large_5.pddl",
-   "bytes": 6139,
-   "sha256": "eb7ad7d79337e77415c26835e3dd94e5e3c266f652c3a370fba267ccac2d6ecf",
+   "bytes": 6130,
+   "sha256": "f2baf321bba5a230f0d440afb43b883ebbe92066b3f0c79ca841e05045971467",
    "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
   },
   {

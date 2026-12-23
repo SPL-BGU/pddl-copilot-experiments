@@ -19,9 +19,9 @@ with seeds 9001 and up, solved by the planner alone within 120 s. No LLM was ask
   large   the sizes at which the planner starts to fail, or, where it does not fail below the
           limit on text, long plans
 What the planner alone then did on the 150 problems (300 s, 8 GB, tools eb39bb8): small 49, medium
-48 and large 31 of 50. It solved no large problem of childsnack and floortile, one of spanner,
-three of blocksworld and of ferry, four of rovers, and all of miconic, satellite, sokoban and
-transport. `known_plans.py` gives a plan for each of the 22 that it did not solve.
+48 and large 32 of 50. It solved no large problem of childsnack and floortile, one of spanner,
+three of ferry, four of blocksworld and of rovers, and all of miconic, satellite, sokoban and
+transport. `known_plans.py` gives a plan for each of the 21 that it did not solve.
 Floortile has two robots or more: with one, a small problem can equal one of the source's.
 No file is larger than 60 KB (`MAX_BYTES`): the LLM has to read it.
 """
@@ -148,6 +148,13 @@ def body(problem: str) -> str:
     return " ".join(text.replace("(", " ( ").replace(")", " ) ").split())
 
 
+def without_stray_types(domain: str, problem: str) -> str:
+    """The source's blocksworld problems write `- object` although the domain declares no types,
+    which VAL's strict parser calls an error. An LLM asked whether such a problem is valid could
+    rightly say no, so the two words are removed. The other nine domains are clean."""
+    return problem.replace(" - object)", ")") if domain == "blocksworld" else problem
+
+
 def generate_one(src: Path, p: dict) -> str:
     domain = p["domain"]
     flags, (out_flag, id_flag) = SPEC[domain][0].split(), OUT_ID[domain]
@@ -162,7 +169,7 @@ def generate_one(src: Path, p: dict) -> str:
         made = sorted(Path(td).glob("*.pddl"))
         if r.returncode or len(made) != 1:
             raise SystemExit(f"HALT: {p['id']}: the generator failed: {(r.stderr or r.stdout)[-400:]}")
-        return strip_comments(made[0].read_text())
+        return without_stray_types(domain, strip_comments(made[0].read_text()))
 
 
 def generate(root: Path) -> list[dict]:
@@ -228,7 +235,8 @@ def planner(root: Path, commit: str, only: str | None) -> None:
     from tools.trials.grade import Grader
     plugins = toolbox.check(root, commit)
     path = out_dir(root) / f"planner_alone_{PLANNER_LIMIT_S}s_{commit[:7]}.jsonl"
-    have = {json.loads(x)["id"] for x in path.read_text().splitlines()} if path.exists() else set()
+    have = {(r["id"], r["sha256"]) for r in map(json.loads, path.read_text().splitlines())} \
+        if path.exists() else set()
     grader = Grader(root, plugins, out_dir(root) / "planner-plans")
     if grader.val_cmd is None:
         raise SystemExit("HALT: VAL is not on this machine; a plan needs two programs")
@@ -241,7 +249,7 @@ def planner(root: Path, commit: str, only: str | None) -> None:
             r.update(grader.valid(p, r["plan"]))
         return {k: p[k] for k in ("id", "domain", "size", "sha256")} | r
 
-    todo = [p for p in load(root) if p["id"] not in have and only in (None, p["domain"])]
+    todo = [p for p in load(root) if (p["id"], p["sha256"]) not in have and only in (None, p["domain"])]
     with ThreadPoolExecutor(2) as ex, open(path, "a") as f:
         for rec in ex.map(one, todo):
             f.write(json.dumps(rec) + "\n")
@@ -249,9 +257,15 @@ def planner(root: Path, commit: str, only: str | None) -> None:
     print(f"{path}: {len(path.read_text().splitlines())} rows")
 
 
+def current(root: Path, path: Path) -> list[dict]:
+    """The rows of a file under results/ that belong to the problems as the manifest has them."""
+    now = {p["id"]: p["sha256"] for p in json.loads(MANIFEST.read_text())["problems"]}
+    return [r for r in map(json.loads, path.read_text().splitlines()) if now.get(r["id"]) == r["sha256"]]
+
+
 def report(root: Path) -> None:
     for path in sorted(out_dir(root).glob("planner_alone_*.jsonl")):
-        rows = [json.loads(x) for x in path.read_text().splitlines()]
+        rows = current(root, path)
         print(f"{path.name}: {len(rows)} rows\n\ndomain | small | medium | large | plan lengths")
         for d in SPEC:
             cells = []

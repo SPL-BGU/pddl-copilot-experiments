@@ -283,7 +283,7 @@ def main() -> None:
     if grader.val_cmd is None:
         raise SystemExit("HALT: VAL is not on this machine; a plan needs two programs")
     runs = C.out_dir(root) / f"planner_alone_{C.PLANNER_LIMIT_S}s_{a.tools_commit[:7]}.jsonl"
-    solved = {r["id"] for r in map(json.loads, runs.read_text().splitlines()) if r["status"] == "solved"}
+    solved = {r["id"] for r in C.current(root, runs) if r["status"] == "solved"}
     out, bad = [], []
     for p in C.load(root):
         if (p["id"] in solved and not a.every) or p["domain"] not in METHODS:
