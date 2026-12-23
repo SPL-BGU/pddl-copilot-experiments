@@ -16,10 +16,12 @@ Three sizes, five problems each. They were set on 2026-12-23 from a sweep of 111
 with seeds 9001 and up, solved by the planner alone within 120 s. No LLM was asked.
   small   the planner needs about a second or less, and plans have at most a few dozen actions
   medium  the planner mostly solves them, and plans are longer
-  large   blocksworld, childsnack, ferry, floortile, sokoban, spanner: the sizes at which the
-          planner starts to fail; miconic, rovers, satellite, transport: it does not fail below
-          the limit on text, so large means long plans
-In floortile the planner fails from 4 x 4 tiles on, so most of medium lies beyond it as well.
+  large   the sizes at which the planner starts to fail, or, where it does not fail below the
+          limit on text, long plans
+What the planner alone then did on the 150 problems (300 s, 8 GB, tools eb39bb8): small 49, medium
+48 and large 31 of 50. It solved no large problem of childsnack and floortile, one of spanner,
+three of blocksworld and of ferry, four of rovers, and all of miconic, satellite, sokoban and
+transport. `known_plans.py` gives a plan for each of the 22 that it did not solve.
 Floortile has two robots or more: with one, a small problem can equal one of the source's.
 No file is larger than 60 KB (`MAX_BYTES`): the LLM has to read it.
 """
