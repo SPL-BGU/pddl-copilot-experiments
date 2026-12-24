@@ -4734,6 +4734,15 @@ The outputs are kept locally and are not in git.
   `(total-cost)` a value and the answer key's trace holds none, so an answer that writes
   it differs at the initial state. Measured in the next block ("Hosted simulate with
   `total-cost` ignored").
+- **Added 2026-12-24, by trace length, in tex** (`paper/main.tex` abstract, Introduction, RQ1;
+  supplement Table simulate-by-length; for Roni's question on long plans). Only the "exact
+  trace" and "no trace" columns are used. The bins count the actions of the plan that is
+  simulated (the plan of the answer key, `results/derived/gt_cache.json`): 2 to 111 actions,
+  median 11, 12 of 100 above 40. On six problems it is not the plan of plan validation
+  (`pNN_v1.plan`: 2 to 110, median 11.5, 11 above 40): barman/p01 28 against 30 actions,
+  counters/p01 73 against 27, depot/p01 111 against 62, farmland/p01 16 against 19,
+  pogo_stick/p01 10 against 12, sailing/p01 82 against 100. Do not quote 11.5 for plan
+  simulation. No difference between the arms was tested or given an interval by bin.
 - **Do NOT** quote a "states" figure as the simulate result, and never without the exact
   trace beside it. Do NOT pool or rank the models. The lenient score reads answers cut off
   by the output cap, which the unaided arm has and a tool-arm answer with no room left in

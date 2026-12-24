@@ -971,6 +971,51 @@ Nemotron-3-Nano-30B & $+24.7$ {\scriptsize$[+7.5,\,+40.6]$} & $+27.6$ {\scriptsi
 \label{tab:val-agree}
 \end{table*}
 
+\subsection{Plan Simulation by the Length of the Plan}
+
+\supports{RQ1}{On plans of more than 40 actions, the nine LLMs return the exact sequence in 0.0--25.0\% of trials without tools and in 0.0--13.9\% with tools.}
+
+Table~\ref{tab:simulate-by-length} splits the trials of plan simulation by the number of actions of the plan. The 100 plans have 2 to 111 actions with a median of 11. For six problems the plan is another valid plan than the one that plan validation shows (barman p01, counters p01, depot p01, farmland p01, pogo\_stick p01 and sailing p01). The split was made after the results were seen, and no difference in it was tested. In the group of 11 to 20 actions, the answers with tools that hold no sequence that the grader can read are 51 of 63 for Qwen3.6-35B, 54 for Qwen3.5-35B, 54 for Qwen3.5-122B, 51 for Qwen3.5-397B and 51 for Qwen3.6-27B.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+& & \multicolumn{5}{c}{\textbf{Actions in the plan}} \\
+\cmidrule(l){3-7}
+\textbf{LLM} & \textbf{Setting} & \textbf{1 to 5} & \textbf{6 to 10} & \textbf{11 to 20} & \textbf{21 to 40} & \textbf{more than 40} \\
+\midrule
+%% BEGIN GENERATED: simulate-by-length
+GPT~6.2 Sol & no tools & $81.0$ {\scriptsize$[50.0,\,100.0]$} & $91.4$ {\scriptsize$[79.6,\,100.0]$} & $84.1$ {\scriptsize$[69.7,\,98.1]$} & $42.1$ {\scriptsize$[14.0,\,70.7]$} & $25.0$ {\scriptsize$[0.0,\,53.3]$} \\
+ & tools & $79.4$ {\scriptsize$[57.1,\,98.1]$} & $92.6$ {\scriptsize$[83.3,\,100.0]$} & $77.8$ {\scriptsize$[65.3,\,91.2]$} & $33.3$ {\scriptsize$[10.0,\,57.6]$} & $13.9$ {\scriptsize$[0.0,\,31.0]$} \\
+Gemini~3.1 Pro & no tools & $84.1$ {\scriptsize$[58.3,\,100.0]$} & $96.3$ {\scriptsize$[86.4,\,100.0]$} & $76.2$ {\scriptsize$[55.2,\,100.0]$} & $19.3$ {\scriptsize$[0.0,\,38.1]$} & $11.1$ {\scriptsize$[0.0,\,28.6]$} \\
+ & tools & $96.8$ {\scriptsize$[92.2,\,100.0]$} & $96.3$ {\scriptsize$[90.7,\,100.0]$} & $84.1$ {\scriptsize$[72.2,\,96.3]$} & $33.3$ {\scriptsize$[10.6,\,57.9]$} & $13.9$ {\scriptsize$[0.0,\,35.7]$} \\
+Claude Haiku~5.5 & no tools & $73.0$ {\scriptsize$[48.0,\,95.2]$} & $77.8$ {\scriptsize$[58.9,\,92.9]$} & $49.2$ {\scriptsize$[26.9,\,74.6]$} & $7.0$ {\scriptsize$[0.0,\,20.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+ & tools & $81.0$ {\scriptsize$[72.9,\,88.9]$} & $74.1$ {\scriptsize$[55.6,\,88.5]$} & $44.4$ {\scriptsize$[22.7,\,69.7]$} & $5.3$ {\scriptsize$[0.0,\,12.3]$} & $5.6$ {\scriptsize$[0.0,\,14.3]$} \\
+Claude Sonnet~5.5 & no tools & $79.4$ {\scriptsize$[48.6,\,100.0]$} & $88.9$ {\scriptsize$[76.4,\,98.0]$} & $57.1$ {\scriptsize$[32.1,\,85.2]$} & $15.8$ {\scriptsize$[0.0,\,36.8]$} & $8.3$ {\scriptsize$[0.0,\,21.4]$} \\
+ & tools & $82.5$ {\scriptsize$[75.8,\,90.9]$} & $74.1$ {\scriptsize$[58.3,\,87.0]$} & $46.0$ {\scriptsize$[24.6,\,70.6]$} & $8.8$ {\scriptsize$[0.0,\,21.7]$} & $5.6$ {\scriptsize$[0.0,\,14.3]$} \\
+\addlinespace
+Qwen3.6-35B & no tools & $63.5$ {\scriptsize$[37.5,\,88.3]$} & $60.5$ {\scriptsize$[36.2,\,79.2]$} & $20.6$ {\scriptsize$[6.7,\,36.5]$} & $3.5$ {\scriptsize$[0.0,\,8.3]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+ & tools & $61.9$ {\scriptsize$[40.0,\,83.3]$} & $40.7$ {\scriptsize$[21.4,\,56.2]$} & $1.6$ {\scriptsize$[0.0,\,5.6]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+Qwen3.5-35B & no tools & $69.8$ {\scriptsize$[40.6,\,95.5]$} & $63.0$ {\scriptsize$[39.1,\,80.7]$} & $15.9$ {\scriptsize$[6.1,\,26.7]$} & $3.5$ {\scriptsize$[0.0,\,13.3]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+ & tools & $54.0$ {\scriptsize$[35.6,\,75.0]$} & $42.0$ {\scriptsize$[26.7,\,56.2]$} & $4.8$ {\scriptsize$[0.0,\,13.3]$} & $1.8$ {\scriptsize$[0.0,\,6.7]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+Qwen3.5-122B & no tools & $52.4$ {\scriptsize$[28.8,\,77.8]$} & $58.0$ {\scriptsize$[31.9,\,78.1]$} & $25.4$ {\scriptsize$[5.6,\,48.6]$} & $1.8$ {\scriptsize$[0.0,\,6.7]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+ & tools & $71.4$ {\scriptsize$[64.3,\,80.3]$} & $33.3$ {\scriptsize$[17.5,\,47.1]$} & $7.9$ {\scriptsize$[0.0,\,21.7]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+Qwen3.5-397B & no tools & $58.7$ {\scriptsize$[39.6,\,77.8]$} & $67.9$ {\scriptsize$[45.3,\,85.4]$} & $17.5$ {\scriptsize$[3.0,\,34.9]$} & $1.8$ {\scriptsize$[0.0,\,6.7]$} & $2.8$ {\scriptsize$[0.0,\,7.1]$} \\
+ & tools & $77.8$ {\scriptsize$[69.7,\,88.3]$} & $66.7$ {\scriptsize$[43.2,\,86.7]$} & $4.8$ {\scriptsize$[0.0,\,13.7]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+Qwen3.6-27B & no tools & $68.3$ {\scriptsize$[38.7,\,100.0]$} & $74.1$ {\scriptsize$[52.2,\,89.3]$} & $30.2$ {\scriptsize$[10.0,\,54.4]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+ & tools & $98.4$ {\scriptsize$[94.7,\,100.0]$} & $74.1$ {\scriptsize$[48.8,\,94.7]$} & $6.3$ {\scriptsize$[0.0,\,17.5]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+Nemotron-3-Nano-30B & no tools & $3.2$ {\scriptsize$[0.0,\,7.2]$} & $3.7$ {\scriptsize$[0.0,\,8.6]$} & $1.6$ {\scriptsize$[0.0,\,5.0]$} & $1.8$ {\scriptsize$[0.0,\,5.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+ & tools & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $1.2$ {\scriptsize$[0.0,\,4.5]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} & $0.0$ {\scriptsize$[0.0,\,0.0]$} \\
+%% END GENERATED: simulate-by-length
+\bottomrule
+\end{tabular}
+\caption{Plan simulation by the number of actions of the plan: the percentage of trials whose answer is the exact sequence of states, the grade of the paper. The five groups have 63, 81, 63, 57 and 36 trials per setting. Brackets are 95\% intervals from the bootstrap over the domains.}
+\label{tab:simulate-by-length}
+\end{table*}
+
 \subsection{PlanBench}
 
 \supports{RQ1}{With the tools offered, each of the three is right less often on Blocksworld, by 4.3 to 7.0 percentage points (table in the supplement).}
