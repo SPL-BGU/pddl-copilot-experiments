@@ -611,6 +611,30 @@ def block_rq3_by_version() -> str:
     return model_rows(out, KEYS)
 
 
+LENGTH_BINS = (("1–5", "63"), ("6–10", "81"), ("11–20", "63"), ("21–40", "57"), ("41+", "36"))
+
+
+def block_simulate_by_length() -> str:
+    """Exact sequences by the number of actions of the simulated plan, both settings."""
+    h, rows = md_table("#### Hosted simulate: by trace length")
+    c = {n: col(h, n) for n in ("model", "arm", "bin (actions)", "trials", "exact trace")}
+    cells = {(BY_NAME[r[c["model"]]], r[c["arm"]], r[c["bin (actions)"]]): r for r in rows}
+    need(len(cells) == len(rows) == len(KEYS) * len(ARMS) * len(LENGTH_BINS),
+         f"by trace length: {len(rows)} rows")
+    out = {}
+    for k in KEYS:
+        rows_k = []
+        for i, arm in enumerate(ARMS):
+            parts = []
+            for lab, trials in LENGTH_BINS:
+                r = cells[(k, arm, lab)]
+                need(r[c["trials"]] == trials, f"by trace length: trials of {k} {arm} {lab}")
+                parts.append(ci(r[c["exact trace"]]))
+            rows_k.append(" & ".join([name_cell(k, i == 0), arm] + parts) + " \\\\")
+        out[k] = rows_k
+    return model_rows(out, KEYS)
+
+
 # ----------------------------------------------------------------------------- tokens
 
 def block_tokens_arms(group: list[str]) -> str:
@@ -1356,6 +1380,7 @@ def blocks(src: Sources) -> dict:
         "rq3-ends": block_rq3_ends,
         "rq3-first-state": block_rq3_first_state,
         "rq3-by-version": block_rq3_by_version,
+        "simulate-by-length": block_simulate_by_length,
         "tokens-arms-frontier": lambda: block_tokens_arms(FRONTIER),
         "tokens-arms-open": lambda: block_tokens_arms(OPEN),
         "tokens-priced": block_tokens_priced,
