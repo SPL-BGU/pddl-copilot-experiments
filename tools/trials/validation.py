@@ -1,7 +1,8 @@
 """Plan, problem and domain validation in the runner (roadmap item 10).
 
 The items are the 880 of the benchmark (`tools/benchmark/validation.py`), about half of them
-invalid. The LLM says whether the given plan, problem or domain is valid. The settings are the
+invalid, or the few check items (`tools/benchmark/check_items.py`), which are not in the
+benchmark and are the ones to ask before the analysis is frozen. The LLM says whether the given plan, problem or domain is valid. The settings are the
 three core ones, N, T and T+R: the two test settings of plan generation are about a plan that
 the LLM writes, and here it writes none.
 
@@ -20,6 +21,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from tools.benchmark import check_items as K
 from tools.benchmark import validation as B
 from tools.pilot import messages as M
 from tools.trials.settings import CORE, Setting
@@ -51,13 +53,13 @@ def folder_of(item_id: str) -> str:
     return "t" + hashlib.sha256(item_id.encode()).hexdigest()[:10]
 
 
-def items(task: str, root: Path | None = None) -> list[dict]:
-    """The benchmark's items of one task, in the shape the runner takes."""
+def items(task: str, root: Path | None = None, which: str = "check") -> list[dict]:
+    """The "check" or the "benchmark" items of one task, in the shape the runner takes."""
     out = []
-    for it in B.load(root):
+    for it in {"check": K, "benchmark": B}[which].load(root):
         if it["task"].replace(" ", "-") != task:
             continue
-        p = {"id": it["id"], "task": task, "track": it["track"], "set": it["group"],
+        p = {"id": it["id"], "items": which, "task": task, "track": it["track"], "set": it["group"],
              "from": it["from"], "truth": it["valid"], "kind": it.get("kind"),
              "folder": folder_of(it["id"])}
         for part in TASKS[task][0]:
@@ -136,7 +138,7 @@ def grade(p: dict, trial: dict, _plan_dir=None) -> dict:
     }
 
 
-HEAD = ("task | LLM | setting | track | valid items right | invalid items right | no verdict | "
+HEAD = ("items | task | LLM | setting | track | valid items right | invalid items right | no verdict | "
         "task's tool called | tool right | of those answered wrong | tool given another input | "
         "cut | too long | requests | output tokens")
 
@@ -160,7 +162,7 @@ def report_lines(rows: list[dict]) -> list[str]:
             n["requests"] += r["n_requests"]
             n["out"] += r["output_tokens"]
         out.append(" | ".join(str(x) for x in (
-            mine[0]["task"], mine[0]["llm"], mine[0]["setting"], track,
+            mine[0]["items"], mine[0]["task"], mine[0]["llm"], mine[0]["setting"], track,
             f"{n['valid right']} of {n['valid']}", f"{n['invalid right']} of {n['invalid']}",
             n["none"], n["called"], n["tool right"], n["lost"], n["other input"], n["cut"],
             n["too long"], n["requests"], n["out"])))

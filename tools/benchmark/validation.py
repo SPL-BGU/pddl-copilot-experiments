@@ -286,10 +286,13 @@ def invalid_file(what: str, x: dict, first: int, validator: Validator, val: Val,
 
 # --- write, build, report -------------------------------------------------------------------
 
-def make(root: Path, commit: str) -> tuple[dict, dict]:
+def make(root: Path, commit: str, base: list[dict] | None = None,
+         domains: tuple | None = None) -> tuple[dict, dict]:
+    """The items of the problems in `base` (the benchmark's own unless given), with domain items
+    of the groups in `domains` (all unless given)."""
     from tools.trials import toolbox
     validator, val = Validator(toolbox.check(root, commit)), Val(root)
-    base = classical(root) + numeric(root)
+    base = base or classical(root) + numeric(root)
     items, left_out, plans = [], [], {}
 
     def item(task, x, valid, text, **more):
@@ -338,7 +341,8 @@ def make(root: Path, commit: str) -> tuple[dict, dict]:
             print(f"{x['id']}: {len(got)} items{'; ' + '; '.join(missed) if missed else ''}", flush=True)
     groups: dict[str, dict] = {}
     for x in base:
-        groups.setdefault(x["track"] + x["group"], x)
+        if domains is None or x["group"] in domains:
+            groups.setdefault(x["track"] + x["group"], x)
     for i, x in enumerate(groups.values()):
         if validator.file(x["domain"]).get("valid") is not True:
             left_out.append(f"{x['group']}: the valid domain is not accepted")
@@ -366,6 +370,11 @@ def load(root: Path | None = None) -> list[dict]:
     man, plans = json.loads(MANIFEST.read_text()), json.loads(PLANS.read_text())
     base = {p["id"]: (p["domain_text"], p["problem_text"]) for p in C.load(root)}
     base |= {k: (d, p) for k, (_, d, p) in numeric_base(root).items()}
+    return with_texts(man, plans, base)
+
+
+def with_texts(man: dict, plans: dict, base: dict) -> list[dict]:
+    """The items of a manifest with their texts. Halts when one differs from its checksum."""
     out, bad = [], []
     for it in man["items"]:
         dom, prob = base[it["from"]]
@@ -382,8 +391,8 @@ def load(root: Path | None = None) -> list[dict]:
     return out
 
 
-def report() -> None:
-    man = json.loads(MANIFEST.read_text())
+def report(manifest: Path = MANIFEST) -> None:
+    man = json.loads(manifest.read_text())
     n = Counter((i["task"], i["track"], i["valid"]) for i in man["items"])
     print("task | track | valid | invalid")
     for t, r in sorted({k[:2] for k in n}):
