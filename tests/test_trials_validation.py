@@ -33,7 +33,7 @@ def test_settings_differ_in_the_request_only_and_every_file_is_shown():
         assert n[1].startswith(question) and all(TEXTS[x].strip() in n[1] for x in parts)
         assert n[1].endswith("\n".join(f"/f/{x}" for x in parts))
         with pytest.raises(ValueError):
-            V.messages(S.BY_NAME["T+R+path"], p)
+            V.messages(S.BY_NAME["T+R+file"], p)
 
 
 def test_the_folder_does_not_say_whether_an_item_is_valid():

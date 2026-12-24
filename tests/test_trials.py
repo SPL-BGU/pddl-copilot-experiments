@@ -19,11 +19,19 @@ def test_core_settings_send_the_pilots_messages():
         assert new == M.messages(M.BY_NAME[name], "D", "P", "/d", "/p")
 
 
-def test_a_test_setting_adds_one_sentence_to_the_system_message_only():
+def test_a_test_setting_differs_from_its_base_in_its_own_sentences_only():
     base_sys, base_user = S.messages(S.BY_NAME["T+R"], "D", "P", "/d", "/p")
-    for name, sentence in (("T+R+path", S.BY_REFERENCE), ("T+R+val", S.VALIDATE_FIRST)):
-        system, user = S.messages(S.BY_NAME[name], "D", "P", "/d", "/p")
-        assert system == base_sys + sentence and user == base_user
+    system, user = S.messages(S.BY_NAME["T+R+val"], "D", "P", "/d", "/p")
+    assert system == base_sys + S.VALIDATE_FIRST and user == base_user
+    system, user = S.messages(S.BY_NAME["T+R+file"], "D", "P", "/d", "/p")
+    assert system == base_sys + S.BY_REFERENCE and user != base_user
+    assert user.replace(S.ANSWER_FORM_BY_REFERENCE, S.ANSWER_FORM) == base_user
+    # the sentence as Omer approved it on 24 December
+    assert user.split("\n")[0] == (
+        "Solve this PDDL planning problem. Your final answer is the plan and nothing else: the path "
+        "of the file a planner tool wrote it to, alone on one line, or, for a plan of your own, one "
+        "action per line, in the order of execution, each a parenthesised PDDL action, "
+        "e.g. `(pick-up a)`.")
 
 
 def test_no_gateway_detail_is_in_the_package():
