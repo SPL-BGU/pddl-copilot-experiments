@@ -5,6 +5,7 @@ import json
 import pytest
 
 from test_trials import LLM, Scripted
+from tools.benchmark import check_items as K
 from tools.benchmark import validation as B
 from tools.trials import gateway as G
 from tools.trials import run as RUN
@@ -16,7 +17,7 @@ TEXTS = {"domain": "(define (domain d))\n", "problem": "(define (problem p) (:do
 
 
 def item(task="plan-validation", truth=False, folder="t0", id="plan_x_invalid"):
-    p = {"id": id, "task": task, "track": "classical", "set": "s", "from": "x", "truth": truth,
+    p = {"id": id, "items": "check", "task": task, "track": "classical", "set": "s", "from": "x", "truth": truth,
          "kind": None, "folder": folder}
     for part in V.TASKS[task][0]:
         p |= {f"{part}_text": TEXTS[part], f"{part}_path": f"/f/{part}", f"{part}_sha256": "h"}
@@ -43,6 +44,18 @@ def test_the_folder_does_not_say_whether_an_item_is_valid():
     p |= {f"{x}_path": f"/f/{p['folder']}/{x}" for x in V.TASKS[p["task"]][0]}
     _, user = V.messages(S.BY_NAME["N"], p)
     assert p["id"] not in user and "invalid" not in user.replace("VERDICT: INVALID", "")
+
+
+def test_the_check_items_are_not_in_the_benchmark_and_are_the_default():
+    mine, theirs = (json.loads(m.read_text())["items"] for m in (K.MANIFEST, B.MANIFEST))
+    assert not {i["sha256"] for i in mine} & {i["sha256"] for i in theirs}
+    assert not {i["from"] for i in mine} & {i["from"] for i in theirs}
+    assert not {i["group"] for i in mine if i["task"] == "domain validation"} & {i["group"] for i in theirs}
+    for task in {i["task"] for i in mine}:
+        assert {i["valid"] for i in mine if i["task"] == task} == {True, False}
+    n = S.BY_NAME["N"]
+    check, bench = (RUN.cell_dir(K.HERE, "abcdef0", 1, "llm", n, "plan-validation", x) for x in ("check", "benchmark"))
+    assert check != bench and check == RUN.cell_dir(K.HERE, "abcdef0", 1, "llm", n, "plan-validation")
 
 
 @pytest.mark.parametrize("answer,said", [
@@ -98,7 +111,7 @@ def test_a_run_writes_rows_apart_from_plan_generation_and_reports_valid_and_inva
         tmp_path, tmp_path, "abcdef0", "llm", LLM, Scripted(replies), S.BY_NAME["N"], 1, todo,
         10 * G.MAX_TURNS, task="plan-validation"))
     assert go([{"text": "VERDICT: VALID"}] * 3)["rows"] == 3
-    path = tmp_path / "results/trials/abcdef0/sample1/plan-validation/llm_N/trials.jsonl"
+    path = tmp_path / "results/trials/abcdef0/sample1/check/plan-validation/llm_N/trials.jsonl"
     rows = RUN.read_rows(path)
     assert {r["task"] for r in rows} == {"plan-validation"} and "plan_text" not in rows[0]
     RUN.report(tmp_path, "abcdef0", 1)

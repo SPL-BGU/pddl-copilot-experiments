@@ -4,12 +4,13 @@
     python -m tools.trials.run setup   --tools-commit C
     python -m tools.trials.run dry-run --tools-commit C
     python -m tools.trials.run live    --tools-commit C --llm L --setting S --sample 1
-                                       --max-requests N [--limit K] [--only q13] [--task TASK]
+                                       --max-requests N [--limit K] [--only q13]
+                                       [--task TASK] [--items check|benchmark]
     python -m tools.trials.run report  --tools-commit C [--sample 1]
 
 A run states its setup: the tools commit, the LLM, the setting, the sample. Answers go to
 `results/trials/<tools commit>/sample<N>/<LLM>_<setting>/`, those of a validation task to
-`.../sample<N>/<task>/<LLM>_<setting>/`, so answers under different tools never share a folder.
+`.../sample<N>/<items>/<task>/<LLM>_<setting>/`, so answers under different tools never share a folder.
 The gateway's details are read from a private file (`gateway.py`); the rows hold neither its
 address nor the key. A run can be stopped and started again: a problem
 that has a row is not asked again. A request that fails for a reason outside the trial (the
@@ -18,8 +19,9 @@ that the gateway refuses as it stands (the conversation no longer fits the LLM's
 the trial, with a row. Pilot answers are never part of a result.
 
 Plan generation asks the pilot's 24 problems (`tools/pilot/problems.py`) until the benchmark of
-item 6 replaces them. The validation tasks (`validation.py`) ask the benchmark's own items, so a
-live run of them reads answers that belong to the experiment: not before the freeze.
+item 6 replaces them. The validation tasks (`validation.py`) ask the check items, which are not in
+the benchmark. With `--items benchmark` they ask the benchmark's own, and a live run then reads
+answers that belong to the experiment: not before the freeze.
 A setting with tools runs one trial at a time, so at most one planner runs for one LLM. Planner: 300 s and 8 GB of Java heap, as in items 1 and 4.
 """
 from __future__ import annotations
@@ -51,9 +53,9 @@ def sha(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def problems(root: Path, task: str = GENERATION) -> list[dict]:
+def problems(root: Path, task: str = GENERATION, items: str = "check") -> list[dict]:
     """The items of a task, with their files written where the message says they are."""
-    out = P.load(root) if task == GENERATION else V.items(task, root)
+    out = P.load(root) if task == GENERATION else V.items(task, root, items)
     for p in out:
         folder = FILES / p.get("folder", p["id"])
         folder.mkdir(parents=True, exist_ok=True)
@@ -75,9 +77,9 @@ def messages(task: str, setting: S.Setting, p: dict) -> tuple[str, str]:
 
 
 def cell_dir(root: Path, commit: str, sample: int, llm: str, setting: S.Setting,
-             task: str = GENERATION) -> Path:
+             task: str = GENERATION, items: str = "check") -> Path:
     base = root / "results" / "trials" / commit[:7] / f"sample{sample}"
-    return (base if task == GENERATION else base / task) / f"{llm}_{setting.folder}"
+    return (base if task == GENERATION else base / items / task) / f"{llm}_{setting.folder}"
 
 
 def read_rows(path: Path) -> list[dict]:
@@ -94,9 +96,9 @@ def tool_env(setting: S.Setting, plans: Path) -> dict:
 
 async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: dict, client,
                    setting: S.Setting, sample: int, todo: list[dict], max_requests: int,
-                   toolbox=None, task: str = GENERATION) -> dict:
+                   toolbox=None, task: str = GENERATION, items: str = "check") -> dict:
     """Ask every problem of `todo` once; a row a problem, written as soon as it is graded."""
-    out = cell_dir(root, commit, sample, llm_name, setting, task)
+    out = cell_dir(root, commit, sample, llm_name, setting, task, items)
     out.mkdir(parents=True, exist_ok=True)
     rows_path, plans = out / "trials.jsonl", out / "plans"
     before = read_rows(rows_path)
@@ -112,7 +114,8 @@ async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: d
     (out / "setup.json").write_text(json.dumps({
         "tools_commit": T._git(T.tools_dir(root, commit), "rev-parse", "HEAD"),
         "runner_commit": T._git(P.REPO, "rev-parse", "HEAD"),
-        "task": task, "llm": llm_name, "max_tokens": llm["max_tokens"],
+        "task": task, "items": "pilot" if task == GENERATION else items,
+        "llm": llm_name, "max_tokens": llm["max_tokens"],
         "extra_body": llm.get("extra_body") or {},
         "setting": vars(setting), "sample": sample, "max_turns": G.MAX_TURNS,
         "planner_limit_s": PLANNER_LIMIT_S, "java_heap": JAVA_HEAP,
@@ -191,7 +194,8 @@ def report(root: Path, commit: str, sample: int) -> None:
             n["tool valid"], n["lost"], n["validated"], n["file"], n["cut"], n["too long"],
             n["requests"],
             n["out"])))
-    checks = [read_rows(f) for task in V.TASKS for f in sorted((base / task).glob("*_*/trials.jsonl"))]
+    checks = [read_rows(f) for items in ("check", "benchmark") for task in V.TASKS
+              for f in sorted((base / items / task).glob("*_*/trials.jsonl"))]
     if any(checks):
         print("\n" + V.HEAD)
         for rows in filter(None, checks):
@@ -207,11 +211,17 @@ def dry_run(root: Path, commit: str) -> None:
                                   probs[0]["domain_path"], probs[0]["problem_path"])
         print(f"  {s.name:8} tools={s.tools!s:5} system message {sha(system)[:12]}: {system}")
     for task in V.TASKS:
-        items = problems(root, task)
-        chars = [len(V.messages(S.BY_NAME["N"], p)[1]) for p in items]
-        print(f"{task}: {len(items)} items, {sum(p['truth'] for p in items)} of them valid; the user "
-              f"message has {sum(chars) // len(chars):,} characters on average, {max(chars):,} at most")
-        print(f"  {V.TASKS[task][2]} {V.ANSWER}")
+        print(f"{task}: {V.TASKS[task][2]} {V.ANSWER}")
+        for items in ("check", "benchmark"):
+            try:
+                asked = problems(root, task, items)
+            except SystemExit:
+                print(f"  {items}: not built on this machine")
+                continue
+            chars = [len(V.messages(S.BY_NAME["N"], p)[1]) for p in asked]
+            print(f"  {items}: {len(asked)} items, {sum(p['truth'] for p in asked)} of them valid; "
+                  f"the user message has {sum(chars) // len(chars):,} characters on average, "
+                  f"{max(chars):,} at most")
     print(f"one trial is at most {G.MAX_TURNS} requests; one setting of one LLM is "
           "a trial an item. Nothing was sent.")
 
@@ -223,6 +233,8 @@ def main() -> None:
     ap.add_argument("--llm")
     ap.add_argument("--setting", choices=tuple(S.BY_NAME))
     ap.add_argument("--task", choices=TASKS, default=GENERATION)
+    ap.add_argument("--items", choices=("check", "benchmark"), default="check",
+                    help="of a validation task; the benchmark's only after the freeze")
     ap.add_argument("--sample", type=int, default=1)
     ap.add_argument("--max-requests", type=int)
     ap.add_argument("--limit", type=int, help="the first K problems only")
@@ -244,10 +256,10 @@ def main() -> None:
         if a.llm not in cfg["llms"]:
             ap.error(f"the gateway file has no LLM named {a.llm}")
         plugins = T.check(root, a.tools_commit)
-        todo = [p for p in problems(root, a.task) if a.only in (None, p["id"])][:a.limit]
+        todo = [p for p in problems(root, a.task, a.items) if a.only in (None, p["id"])][:a.limit]
         res = asyncio.run(run_cell(root, plugins, a.tools_commit, a.llm, cfg["llms"][a.llm],
                                    G.client_of(cfg), S.BY_NAME[a.setting], a.sample, todo,
-                                   a.max_requests, task=a.task))
+                                   a.max_requests, task=a.task, items=a.items))
         print(json.dumps(res))
         if res["held"]:
             print(f"not asked ({len(res['held'])}): the request stop or a failed request. "

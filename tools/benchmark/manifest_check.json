@@ -1,0 +1,890 @@
+{
+ "tools_commit": "d585ddb",
+ "val_sha256": "44a07d6d3b2917c7c3df8e3932a3b895a8062b4e0f5fa0343f9f1ad409c4a9fe",
+ "ipc2026_commit": "7d89ab79fab69ea90d524867113d07a6f537a84b",
+ "items": [
+  {
+   "id": "problem_q01_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "q01",
+   "valid": true,
+   "sha256": "804d50293ca7ada6f2f4b9ef978c25d4dfd87f950bf036545a9c9c5aae3dd8cf"
+  },
+  {
+   "id": "problem_q01_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "q01",
+   "valid": false,
+   "sha256": "9f9cb45db5ea958960ac3da2d528f2b969582ff0122c3e8d9b68aa420ea25c2f",
+   "kind": "undefined_object",
+   "detail": {
+    "line": 26,
+    "before": "(on b8 b7)",
+    "after": "(on b8 b13)",
+    "section": "goal",
+    "action": null,
+    "replaced": "b7",
+    "used": "b13"
+   },
+   "patch": [
+    459,
+    460,
+    "13"
+   ]
+  },
+  {
+   "id": "plan_q01_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "q01",
+   "valid": true,
+   "sha256": "35e56992e1fbf1efec8a93f26c73e4411303cfce72b12411d98806923d68e958",
+   "steps": 40,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_q01_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "q01",
+   "valid": false,
+   "sha256": "187507769110243574d9bffdc3f0ddeb91728a22ec6c2c36907bb3c4fbae510c",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 27,
+    "removed": "(pickup b6)"
+   },
+   "fails_at": 27,
+   "steps": 39,
+   "patch": [
+    387,
+    399,
+    ""
+   ]
+  },
+  {
+   "id": "problem_q05_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "q05",
+   "valid": true,
+   "sha256": "b607a453de256f36a5266ce9f15e28d4b70c7cbf54732116c700efb6257c2ab2"
+  },
+  {
+   "id": "problem_q05_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "q05",
+   "valid": false,
+   "sha256": "fd78bfdcb48ec15e668d166b1d5aab60fc94fe357d670082ad3e5679a18ff054",
+   "kind": "wrong_arity",
+   "detail": {
+    "line": 61,
+    "before": "(above f3 f7)",
+    "after": "(above f3)",
+    "section": "init",
+    "action": null,
+    "symbol": "above",
+    "symbol_kind": "pred",
+    "declared_arity": 2,
+    "used_arity": 1
+   },
+   "patch": [
+    1195,
+    1198,
+    ""
+   ]
+  },
+  {
+   "id": "plan_q05_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "q05",
+   "valid": true,
+   "sha256": "ceb7724c7a86f0e879d2a837ae4cf8ac8d7f3cd812fbebfd6062584431c6e00b",
+   "steps": 33,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_q05_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "q05",
+   "valid": false,
+   "sha256": "935b68e04d8de06ab7881156458ad15b17e11f813cd37e12f6a36b2951a43f39",
+   "kind": "swap",
+   "detail": {
+    "op": "swap",
+    "steps": [
+     28,
+     29
+    ],
+    "first": "(down f6 f1)",
+    "second": "(depart f1 p7)"
+   },
+   "fails_at": 28,
+   "steps": 33,
+   "patch": [
+    385,
+    409,
+    "epart f1 p7)\n(down f6 f1"
+   ]
+  },
+  {
+   "id": "problem_q08_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "q08",
+   "valid": true,
+   "sha256": "9cc0b93cbefec85344de3d8d142682d600c854473f1a0d72408a13b74d916b91"
+  },
+  {
+   "id": "problem_q08_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "q08",
+   "valid": false,
+   "sha256": "2a043cb4a882059fb0ecbdc3e823ce43f8a0d688b40e138e4a785221a01547b5",
+   "kind": "type_mismatch",
+   "detail": {
+    "line": 221,
+    "before": "(can_traverse rover4 waypoint4 waypoint6)",
+    "after": "(can_traverse rover4 waypoint4 objective7)",
+    "section": "init",
+    "action": null,
+    "symbol": "can_traverse",
+    "symbol_kind": "pred",
+    "declared_type": "waypoint",
+    "used_object": "objective7",
+    "used_type": "objective"
+   },
+   "patch": [
+    8973,
+    8982,
+    "objective7"
+   ]
+  },
+  {
+   "id": "plan_q08_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "q08",
+   "valid": true,
+   "sha256": "928e44ef99c56ac0dc2126ffda2325fca55a36c0bef6e074dc4c907213caba41",
+   "steps": 66,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_q08_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "q08",
+   "valid": false,
+   "sha256": "eb9b3e0a0272917ce525c10beba8319cf716c2bd5f17a416acf323b29c23680b",
+   "kind": "replace_object",
+   "detail": {
+    "op": "replace",
+    "how": "sibling_grounding",
+    "step": 44,
+    "before": "(calibrate rover3 camera4 objective6 waypoint9)",
+    "after": "(calibrate rover3 camera3 objective6 waypoint9)"
+   },
+   "fails_at": 44,
+   "steps": 66,
+   "patch": [
+    2060,
+    2061,
+    "3"
+   ]
+  },
+  {
+   "id": "problem_q10_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "q10",
+   "valid": true,
+   "sha256": "7dc4a4530e0561ab696a2bcbc64809c614cdee52c712232d8a468475365e57fe"
+  },
+  {
+   "id": "problem_q10_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "q10",
+   "valid": false,
+   "sha256": "3227878980bfe586ae2ddc38a613fc44c98622f1e6c79d10e924a85316e71e84",
+   "kind": "undeclared_predicate",
+   "detail": {
+    "line": 22,
+    "before": "(calibration_target ins3 dir2)",
+    "after": "(calibrtion_target ins3 dir2)",
+    "section": "init",
+    "action": null,
+    "declared": "calibration_target",
+    "used": "calibrtion_target"
+   },
+   "patch": [
+    558,
+    559,
+    ""
+   ]
+  },
+  {
+   "id": "plan_q10_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "q10",
+   "valid": true,
+   "sha256": "9f68b2e3ff6ad982beb803ff267be27b4b91b28832f624129432753a30299455",
+   "steps": 10,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_q10_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "q10",
+   "valid": false,
+   "sha256": "44b5f290b2edd1cdd2a98305b4f3eae91ef5d8566890224de0e9ec8cffd3ec97",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 9,
+    "removed": "(turn_to sat5 dir5 dir4)"
+   },
+   "fails_at": 9,
+   "steps": 9,
+   "patch": [
+    217,
+    242,
+    ""
+   ]
+  },
+  {
+   "id": "problem_q14_valid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "rainbowttles-opt",
+   "from": "q14",
+   "valid": true,
+   "sha256": "1d290c587d5e6d2a1b46a5d35335c3ea18e015143a81510f7a24018393c36578"
+  },
+  {
+   "id": "problem_q14_invalid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "rainbowttles-opt",
+   "from": "q14",
+   "valid": false,
+   "sha256": "da29f0fdcdbc6c732edf8de8b619191b079e29e33a37da69f0c34afef147cf79",
+   "kind": "undeclared_type",
+   "detail": {
+    "line": 5,
+    "before": "red green blue yellow empty - colour",
+    "after": "red green blue yellow empty - colur",
+    "section": "objects",
+    "declared": "colour",
+    "used": "colur",
+    "object": "red"
+   },
+   "patch": [
+    201,
+    202,
+    ""
+   ]
+  },
+  {
+   "id": "plan_q14_valid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "rainbowttles-opt",
+   "from": "q14",
+   "valid": true,
+   "sha256": "c414e007dda3979d83a2fb2c2a29551ff640c26792d2572c8f4de9bb694e8810",
+   "steps": 20,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_q14_invalid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "rainbowttles-opt",
+   "from": "q14",
+   "valid": false,
+   "sha256": "a9287e4496f30b43e74bd01fb5bed4882ff9a91984b5d180aae7ccfa309f7dc6",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 13,
+    "removed": "(pour bottle06 green empty bottle02)"
+   },
+   "fails_at": 13,
+   "steps": 19,
+   "patch": [
+    584,
+    621,
+    ""
+   ]
+  },
+  {
+   "id": "problem_q17_valid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "sailing-wind-opt",
+   "from": "q17",
+   "valid": true,
+   "sha256": "468783082e4d03b0fab9d3a3d8dae4c98d854dc6aa04b6ed3c3ccfa243e3dc32"
+  },
+  {
+   "id": "problem_q17_invalid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "sailing-wind-opt",
+   "from": "q17",
+   "valid": false,
+   "sha256": "ab91f4fd523c294ac43bffab8ff96e50a8bb2869eb7bf1f6d39e54839a555953",
+   "kind": "undeclared_function",
+   "detail": {
+    "line": 10,
+    "before": "(vmax_45 b0)",
+    "after": "(vmax_45s b0)",
+    "section": "init",
+    "action": null,
+    "declared": "vmax_45",
+    "used": "vmax_45s"
+   },
+   "patch": [
+    174,
+    174,
+    "s"
+   ]
+  },
+  {
+   "id": "problem_q21_valid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "counters",
+   "from": "q21",
+   "valid": true,
+   "sha256": "8784f9a6851c9d5aa7a13c82fb07f96cd4227d3c74c10b07a28e862ef571e5ba"
+  },
+  {
+   "id": "problem_q21_invalid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "counters",
+   "from": "q21",
+   "valid": false,
+   "sha256": "28c7143e19e2b66f76ae838875a8fd38732d6df5279ba98e74db6190f9a13b72",
+   "kind": "undefined_object",
+   "detail": {
+    "line": 11,
+    "before": "(rate_value c1)",
+    "after": "(rate_value c3)",
+    "section": "init",
+    "action": null,
+    "replaced": "c1",
+    "used": "c3"
+   },
+   "patch": [
+    209,
+    210,
+    "3"
+   ]
+  },
+  {
+   "id": "plan_q21_valid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "counters",
+   "from": "q21",
+   "valid": true,
+   "sha256": "c74b3bf006444ed5001fedf2a1126ca741011b73c485195feb52fe8599c7fb57",
+   "steps": 56,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_q21_invalid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "counters",
+   "from": "q21",
+   "valid": false,
+   "sha256": "c989887bb3f2d3072da597a4ea3df9c893e6f6264579b1d028957f02b045b3cb",
+   "kind": "replace_action",
+   "detail": {
+    "op": "replace",
+    "how": "other_action",
+    "step": 42,
+    "before": "(increment c2)",
+    "after": "(increase_rate c2)"
+   },
+   "fails_at": 56,
+   "steps": 56,
+   "patch": [
+    625,
+    629,
+    "ase_rate"
+   ]
+  },
+  {
+   "id": "problem_q22_valid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "delivery",
+   "from": "q22",
+   "valid": true,
+   "sha256": "083670a2fedd376262b466d48ec3b0a85c504152c4d3ed29f26ceba0ce9d2f9d"
+  },
+  {
+   "id": "problem_q22_invalid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "delivery",
+   "from": "q22",
+   "valid": false,
+   "sha256": "7a7733272ae636dca1732762616b81552a7c8f8452b3a2907f908870b63e9f1f",
+   "kind": "wrong_arity",
+   "detail": {
+    "line": 41,
+    "before": "(mount right2 bot2)",
+    "after": "(mount right2)",
+    "section": "init",
+    "action": null,
+    "symbol": "mount",
+    "symbol_kind": "pred",
+    "declared_arity": 2,
+    "used_arity": 1
+   },
+   "patch": [
+    1241,
+    1246,
+    ""
+   ]
+  },
+  {
+   "id": "plan_q22_valid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "delivery",
+   "from": "q22",
+   "valid": true,
+   "sha256": "304c833753e7242169bb6b3f81420dfc2eb45d58fed57707b04bfffeaf71658d",
+   "steps": 46,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_q22_invalid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "delivery",
+   "from": "q22",
+   "valid": false,
+   "sha256": "4326a211051579d295c02354067727a8f5986837f21104bdabd03d77f8bafadf",
+   "kind": "replace_action",
+   "detail": {
+    "op": "replace",
+    "how": "other_action",
+    "step": 42,
+    "before": "(drop item11 roomb right2 bot2)",
+    "after": "(pick item11 roomb right2 bot2)"
+   },
+   "fails_at": 42,
+   "steps": 46,
+   "patch": [
+    1129,
+    1133,
+    "pick"
+   ]
+  },
+  {
+   "id": "problem_q23_valid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "drone",
+   "from": "q23",
+   "valid": true,
+   "sha256": "9c01b6ea4db69553ad82417dca92e28fdf18e4ad42999f885d148988e8b3d6e0"
+  },
+  {
+   "id": "problem_q23_invalid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "drone",
+   "from": "q23",
+   "valid": false,
+   "sha256": "48992ec0a5efe00f3f730e15d6f404caa4ec0c960fa815f18ccba5641f0c76ca",
+   "kind": "undeclared_predicate",
+   "detail": {
+    "line": 89,
+    "before": "(visited x0y5z0)",
+    "after": "(visiteds x0y5z0)",
+    "section": "goal",
+    "action": null,
+    "declared": "visited",
+    "used": "visiteds"
+   },
+   "patch": [
+    1632,
+    1632,
+    "s"
+   ]
+  },
+  {
+   "id": "plan_q23_valid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "drone",
+   "from": "q23",
+   "valid": true,
+   "sha256": "2a8af2bb51513abe6ec5fc3c692663733ab836745674168090ee343497b94744",
+   "steps": 110,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_q23_invalid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "drone",
+   "from": "q23",
+   "valid": false,
+   "sha256": "e962203730664f64e85ccad674052ff8338945c3034881173856c79717887ede",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 99,
+    "removed": "(increase_y)"
+   },
+   "fails_at": 101,
+   "steps": 109,
+   "patch": [
+    1363,
+    1376,
+    ""
+   ]
+  },
+  {
+   "id": "problem_q24_valid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "farmland",
+   "from": "q24",
+   "valid": true,
+   "sha256": "c64fc73a6524c6fff5009dbd0467a9f00fdf5a96ff2b07aa74c5afecbaf9ead1"
+  },
+  {
+   "id": "problem_q24_invalid",
+   "task": "problem validation",
+   "track": "numeric",
+   "group": "farmland",
+   "from": "q24",
+   "valid": false,
+   "sha256": "1f18f9e3af726309f798039ac8dc808bcce5310f2acf8d69f0f779eaee80eabd",
+   "kind": "undeclared_predicate",
+   "detail": {
+    "line": 23,
+    "before": "(adj farm4 farm5)",
+    "after": "(adjs farm4 farm5)",
+    "section": "init",
+    "action": null,
+    "declared": "adj",
+    "used": "adjs"
+   },
+   "patch": [
+    476,
+    476,
+    "s"
+   ]
+  },
+  {
+   "id": "plan_q24_valid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "farmland",
+   "from": "q24",
+   "valid": true,
+   "sha256": "40872927d2e7a1ba86a2701312db843021c592dea3dfd07eb5348a901c6d963f",
+   "steps": 12,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_q24_invalid",
+   "task": "plan validation",
+   "track": "numeric",
+   "group": "farmland",
+   "from": "q24",
+   "valid": false,
+   "sha256": "3602db51106d982366b13da17b6348a936467e9e3c899e8bbf971b4b1b8a6508",
+   "kind": "replace_object",
+   "detail": {
+    "op": "replace",
+    "how": "sibling_grounding",
+    "step": 10,
+    "before": "(move-slow farm5 farm6)",
+    "after": "(move-slow farm5 farm1)"
+   },
+   "fails_at": 10,
+   "steps": 12,
+   "patch": [
+    237,
+    238,
+    "1"
+   ]
+  },
+  {
+   "id": "domain_counters_valid",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "counters",
+   "from": "q21",
+   "valid": true,
+   "sha256": "e342b034c9c06f67e2ed4c5dd80596e21d8a204adfc1c8462a4ab4af688baadd"
+  },
+  {
+   "id": "domain_counters_invalid_1",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "counters",
+   "from": "q21",
+   "valid": false,
+   "sha256": "4e2e0b8ddc7776cd35db8749194a9b4fab99d4d226d6987d2301bc353482e086",
+   "kind": "undeclared_type",
+   "detail": {
+    "line": 23,
+    "before": "(?c - counter)",
+    "after": "(?c - couner)",
+    "section": "parameters",
+    "action": "increase_rate",
+    "declared": "counter",
+    "used": "couner",
+    "variable": "?c"
+   },
+   "patch": [
+    711,
+    712,
+    ""
+   ]
+  },
+  {
+   "id": "domain_counters_invalid_2",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "counters",
+   "from": "q21",
+   "valid": false,
+   "sha256": "ba6915a6c2bad5dae672bd8fcb3cc65cbd1313ae28f30e0dce9b6d1c97734443",
+   "kind": "undeclared_function",
+   "detail": {
+    "line": 19,
+    "before": "(rate_value ?c)",
+    "after": "(rate_vaue ?c)",
+    "section": "precondition",
+    "action": "decrement",
+    "declared": "rate_value",
+    "used": "rate_vaue"
+   },
+   "patch": [
+    573,
+    574,
+    ""
+   ]
+  },
+  {
+   "id": "domain_delivery_valid",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "delivery",
+   "from": "q22",
+   "valid": true,
+   "sha256": "15340f2bfb5c7451e7dd6d264897b99fc1209e2db65cb9a31e83a112e08f31d0"
+  },
+  {
+   "id": "domain_delivery_invalid_1",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "delivery",
+   "from": "q22",
+   "valid": false,
+   "sha256": "7d742ec844d75c14c0bc1fc1aa17c8a0792af9e02a17b372efde45a439799406",
+   "kind": "type_mismatch",
+   "detail": {
+    "line": 34,
+    "before": "(at ?i ?x)",
+    "after": "(at ?b ?x)",
+    "section": "effect",
+    "action": "pick",
+    "symbol": "at",
+    "symbol_kind": "pred",
+    "declared_type": "item",
+    "used_variable": "?b",
+    "used_type": "bot"
+   },
+   "patch": [
+    998,
+    999,
+    "b"
+   ]
+  },
+  {
+   "id": "domain_delivery_invalid_2",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "delivery",
+   "from": "q22",
+   "valid": false,
+   "sha256": "f0eb10c7750b836f7ec5222daedccf0e5eecc30371669c4f01675e066330201c",
+   "kind": "undeclared_type",
+   "detail": {
+    "line": 21,
+    "before": "(?b - bot ?x - room ?y - room)",
+    "after": "(?b - bots ?x - room ?y - room)",
+    "section": "parameters",
+    "action": "move",
+    "declared": "bot",
+    "used": "bots",
+    "variable": "?b"
+   },
+   "patch": [
+    510,
+    510,
+    "s"
+   ]
+  },
+  {
+   "id": "domain_drone_valid",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "drone",
+   "from": "q23",
+   "valid": true,
+   "sha256": "eec85a282f9be7f1ec2707a15a84baa5c5553a46779c3bb8ca59a08398f3c89f"
+  },
+  {
+   "id": "domain_drone_invalid_1",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "drone",
+   "from": "q23",
+   "valid": false,
+   "sha256": "e65704b8e8dfb027d8b906472b1341803403080859c8b3dd4f5f4ab458e1e344",
+   "kind": "undeclared_function",
+   "detail": {
+    "line": 77,
+    "before": "(battery-level)",
+    "after": "(battery-levl)",
+    "section": "precondition",
+    "action": "decrease_z",
+    "declared": "battery-level",
+    "used": "battery-levl"
+   },
+   "patch": [
+    1757,
+    1758,
+    ""
+   ]
+  },
+  {
+   "id": "domain_drone_invalid_2",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "drone",
+   "from": "q23",
+   "valid": false,
+   "sha256": "742cdfa152a8c65c20fdec13c3858ccbe56bf69c7ce7e2a9d105d11680203dda",
+   "kind": "undeclared_predicate",
+   "detail": {
+    "line": 92,
+    "before": "(visited ?l)",
+    "after": "(visitd ?l)",
+    "section": "effect",
+    "action": "visit",
+    "declared": "visited",
+    "used": "visitd"
+   },
+   "patch": [
+    2142,
+    2143,
+    ""
+   ]
+  },
+  {
+   "id": "domain_farmland_valid",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "farmland",
+   "from": "q24",
+   "valid": true,
+   "sha256": "6f706e38284e64a0089888084c46e6b1e15812f866656469eccea5c4d2f58ec2"
+  },
+  {
+   "id": "domain_farmland_invalid_1",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "farmland",
+   "from": "q24",
+   "valid": false,
+   "sha256": "97992c08c29045f7a8d831ac194efd8827c56d20958720d26c4f41762f640073",
+   "kind": "wrong_arity",
+   "detail": {
+    "line": 20,
+    "before": "(adj ?f1 ?f2)",
+    "after": "(adj ?f1)",
+    "section": "precondition",
+    "action": "move-slow",
+    "symbol": "adj",
+    "symbol_kind": "pred",
+    "declared_arity": 2,
+    "used_arity": 1
+   },
+   "patch": [
+    551,
+    555,
+    ""
+   ]
+  },
+  {
+   "id": "domain_farmland_invalid_2",
+   "task": "domain validation",
+   "track": "numeric",
+   "group": "farmland",
+   "from": "q24",
+   "valid": false,
+   "sha256": "8e2234d9e1431a89e32d5b34ea4ff158154bcceba43931765a39d2bcc9d09004",
+   "kind": "undeclared_type",
+   "detail": {
+    "line": 19,
+    "before": "(?f1 - farm ?f2 - farm)",
+    "after": "(?f1 - farm ?f2 - farms)",
+    "section": "parameters",
+    "action": "move-slow",
+    "declared": "farm",
+    "used": "farms",
+    "variable": "?f2"
+   },
+   "patch": [
+    499,
+    499,
+    "s"
+   ]
+  }
+ ],
+ "left_out": []
+}
