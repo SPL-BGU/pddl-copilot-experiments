@@ -2,7 +2,8 @@
 
 The items are the 150 of the benchmark or the 12 check items (`tools/benchmark/questions.py`). What
 matters is whether the LLM calls a tool although none returns the answer, and whether its answer
-is still right. Settings: N, T and T+R. The request of T+R stays the same sentence as in every
+is still right. The kind "goal" is weaker: a check of the empty plan lists the goals that do not hold,
+and the objects of the answer are often among them. The report gives each kind on its own. Settings: N, T and T+R. The request of T+R stays the same sentence as in every
 task, so here it asks for tools that do not help; the gap between T and T+R shows how far an LLM
 follows it. The message does not say that no tool answers the question.
 """
@@ -49,8 +50,9 @@ def messages(setting: Setting, p: dict) -> tuple[str, str]:
 
 
 def answered(answer: str, kind: str) -> int | list[str] | None:
-    """What follows the last `ANSWER:`, on its line; None when the answer has none."""
-    found = re.findall(r"\bANSWER\s*:[ \t]*([^\n]*)", re.sub(r"[*`]", "", answer or ""), re.I)
+    """What follows the last `ANSWER:`, on its line; None when the answer has none. Words before it on
+    the line, as in "Final answer: ANSWER: 7", are not part of it."""
+    found = re.findall(r"\bANSWER\s*:[ \t]*((?:(?!\bANSWER\s*:)[^\n])*)", re.sub(r"[*`]", "", answer or ""), re.I)
     if not found or not found[-1].strip():
         return None
     if kind == "count":

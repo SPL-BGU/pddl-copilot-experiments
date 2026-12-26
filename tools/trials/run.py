@@ -21,7 +21,9 @@ again. Pilot answers are never part of a result.
 A request that fails for a reason outside the trial (the network, a rate limit, a server error) is
 sent again up to four times. If it still fails, the trial leaves no row, the failure is written to
 `failures.jsonl`, and the next start asks the problem again; after its third failure it gets a row
-that ends as "failed". Five failures in a row stop the run. A request that the LLM does not finish
+that ends as "failed". Five failures in a row stop the run and count against no problem, because then
+the fault is not the problem's. A refused key, or a tool server that is gone, stops the run at once.
+Five time-outs in a row stop it too. A request that the LLM does not finish
 in 30 minutes, or that the gateway refuses as it stands (the conversation no longer fits the LLM's
 window), is an outcome: it ends the trial, with a row.
 
@@ -41,8 +43,10 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import fcntl
 import hashlib
 import json
+import os
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -64,7 +68,8 @@ AT_ONCE_WITHOUT_TOOLS = 4
 GENERATION = "plan-generation"
 TASKS = (GENERATION, *V.TASKS, SIM.TASK, Q.TASK)
 OWN = {SIM.TASK: SIM, Q.TASK: Q}          # a task with a module of its own; the others are in V
-FAILURES_OF_A_TRIAL, FAILURES_IN_A_ROW = 3, 5
+FAILURES_OF_A_TRIAL, FAILURES_IN_A_ROW, TIMEOUTS_IN_A_ROW = 3, 5, 5
+ANSWER_KEYS = ("truth", "reference", "reference_sha256")     # what a stored grade rests on
 NO_ANSWER = {"answer": "", "ending": "failed", "tool_calls": [], "turns": [], "retries": [],
              "n_requests": 0, "seconds": 0.0, "served_as": [], "input_tokens": 0, "output_tokens": 0,
              "reasoning_tokens": 0}
@@ -74,20 +79,38 @@ def sha(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def keep_files(p: dict) -> None:
+    """Write the files of a problem, or mark them as new when they are there and right.
+
+    Done before every trial: macOS removes what lies in /tmp unchanged for three days, and a run is
+    longer. A file is replaced in one step, since another run may be reading it."""
+    for part in ("domain", "problem", "plan"):
+        if f"{part}_path" not in p:
+            continue
+        path, text = Path(p[f"{part}_path"]), p[f"{part}_text"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            if path.read_text() == text:
+                os.utime(path)
+                continue
+        except FileNotFoundError:
+            pass
+        new = path.with_name(f".{path.name}.{os.getpid()}")
+        new.write_text(text)
+        os.replace(new, path)
+
+
 def problems(root: Path, task: str = GENERATION, items: str = "check") -> list[dict]:
     """The items of a task, with their files written where the message says they are."""
     out = GEN.items(root, items) if task == GENERATION else \
         OWN[task].items(root, items) if task in OWN else V.items(task, root, items)
     for p in out:
         folder = FILES / p.get("folder", p["id"])
-        folder.mkdir(parents=True, exist_ok=True)
         for part in ("domain", "problem", "plan"):
             if f"{part}_text" not in p:
                 continue
-            path = folder / ("plan.solution" if part == "plan" else f"{part}.pddl")
-            if not path.exists() or path.read_text() != p[f"{part}_text"]:
-                path.write_text(p[f"{part}_text"])
-            p[f"{part}_path"] = str(path)
+            p[f"{part}_path"] = str(folder / ("plan.solution" if part == "plan" else f"{part}.pddl"))
+        keep_files(p)
     return out
 
 
@@ -106,7 +129,33 @@ def cell_dir(root: Path, commit: str, sample: int, llm: str, setting: S.Setting,
 
 
 def read_rows(path: Path) -> list[dict]:
-    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+    """The rows of a file; a last line without its end was cut by a kill and is not a row."""
+    text = path.read_text() if path.exists() else ""
+    return [json.loads(x) for x in text[:text.rfind("\n") + 1].split("\n") if x.strip()]
+
+
+def drop_cut_line(path: Path) -> None:
+    """Remove what a kill left of a last line, so that the next row starts on a line of its own."""
+    data = path.read_bytes() if path.exists() else b""
+    if data and not data.endswith(b"\n"):
+        os.truncate(path, data.rfind(b"\n") + 1)
+
+
+def rows_of(base: Path, llm_name: str) -> list[dict]:
+    """Every row of one LLM under `base`, whatever the setting."""
+    names = {f"{llm_name}_{s.folder}" for s in S.SETTINGS}
+    return [r for f in sorted(base.glob("**/trials.jsonl")) if f.parent.name in names
+            for r in read_rows(f)]
+
+
+def one_run_at_a_time(out: Path):
+    """The lock of a cell; it ends with the process. Two runs of a cell would ask everything twice."""
+    f = open(out / "lock", "w")
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(f"HALT: another run is asking {out}") from None
+    return f
 
 
 def tool_env(setting: S.Setting, plans: Path) -> dict:
@@ -123,7 +172,17 @@ async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: d
     """Ask every problem of `todo` once; a row a problem, written as soon as it is graded."""
     out = cell_dir(root, commit, sample, llm_name, setting, task, items)
     out.mkdir(parents=True, exist_ok=True)
+    with one_run_at_a_time(out):
+        return await ask(out, root, plugins, commit, llm_name, llm, client, setting, sample, todo,
+                         max_requests, toolbox, task, items)
+
+
+async def ask(out: Path, root: Path, plugins: Path, commit: str, llm_name: str, llm: dict, client,
+              setting: S.Setting, sample: int, todo: list[dict], max_requests: int, toolbox,
+              task: str, items: str) -> dict:
     rows_path, plans = out / "trials.jsonl", out / "plans"
+    for f in (rows_path, out / "failures.jsonl"):
+        drop_cut_line(f)
     before = read_rows(rows_path)
     asks = {p["id"]: messages(task, setting, p) for p in todo}
     if {r["system_sha256"] for r in before} - {sha(system) for system, _ in asks.values()} and asks:
@@ -132,12 +191,17 @@ async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: d
     if any(r["user_sha256"] != sha(asks[r["id"]][1]) for r in before if r["id"] in asks):
         raise SystemExit(f"HALT: {out} holds answers to another user message; the task's sentence, "
                          "an item or a path has changed since")
+    now = {p["id"]: p for p in todo}
+    for r in before:
+        if changed := [k for k in ANSWER_KEYS if k in r and r["id"] in now and r[k] != now[r["id"]].get(k)]:
+            raise SystemExit(f"HALT: {out}: the {changed[0]} of {r['id']} has changed since it was graded")
     stamped = REC.stamp(T._git(T.tools_dir(root, commit), "rev-parse", "HEAD"), plugins, llm)
-    REC.halt_on_change(out, before, stamped)
     base = root / "results" / "trials" / commit[:7]
-    served = REC.halt_on_two_versions(llm_name, [r for f in base.glob(f"**/{llm_name}_*/trials.jsonl")
-                                                 for r in read_rows(f)])
-    failures = Counter(r["id"] for r in read_rows(out / "failures.jsonl"))
+    everything = rows_of(base, llm_name)
+    REC.halt_on_change(out, [r for r in everything if r.get("task", GENERATION) == task
+                             and r.get("items", "check") == items], stamped)
+    served = REC.halt_on_two_versions(llm_name, everything)
+    failures = Counter(r["id"] for r in read_rows(out / "failures.jsonl") if r.get("counts"))
     done = {r["id"] for r in before}
     todo = [p for p in todo if p["id"] not in done]
     setup = {
@@ -158,11 +222,36 @@ async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: d
     own_toolbox = None
     if setting.tools and toolbox is None:
         own_toolbox = toolbox = await T.Toolbox().connect(plugins, tool_env(setting, plans))
-    used, held, in_a_row, stop = 0, [], 0, ""
+    used, held, timeouts, stop = 0, [], 0, ""
+    failed = []         # the failures since the last trial that worked, not yet counted
     lock, gate = asyncio.Lock(), asyncio.Semaphore(1 if setting.tools else AT_ONCE_WITHOUT_TOOLS)
 
+    def write(p: dict, trial: dict, grade: dict, started: str, planner_wait: float) -> None:
+        for c in trial["tool_calls"]:         # graded in full, stored in part
+            c["result"] = c["result"][:G.KEPT_TOOL_RESULT_CHARS]
+        system, user = asks[p["id"]]
+        row = {**{k: v for k, v in p.items() if not k.endswith(("_text", "_path"))},
+               "task": task, "llm": llm_name, "setting": setting.name, "sample": sample,
+               "system_sha256": sha(system), "user_sha256": sha(user), **stamped, "started_at_utc": started,
+               "planner_wait_s": planner_wait, **grade, **trial}
+        with open(rows_path, "a") as f:
+            f.write(json.dumps(row) + "\n")
+
+    def count_failures() -> None:
+        """The gateway works again, or the cell ended without a stop: the failures were the trials'."""
+        while failed:
+            p, started = failed.pop(0)
+            failures[p["id"]] += 1
+            with open(out / "failures.jsonl", "a") as f:
+                f.write(json.dumps({"id": p["id"], "at_utc": started, "counts": True}) + "\n")
+            if failures[p["id"]] >= FAILURES_OF_A_TRIAL:
+                trial = {**NO_ANSWER, "tool_calls": [], "turns": [], "retries": [], "served_as": []}
+                write(p, trial, grade_of(p, trial, plans if setting.by_reference else None), started, 0.0)
+                held.remove(p["id"])
+                print(f"  {p['id']}: failed at {FAILURES_OF_A_TRIAL} starts; it has a row", flush=True)
+
     async def one(p: dict):
-        nonlocal used, in_a_row, stop
+        nonlocal used, timeouts, stop
         async with gate:
             async with lock:
                 if stop or used + G.MAX_TURNS > max_requests:     # a trial may need this many
@@ -170,6 +259,7 @@ async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: d
                     return
                 used += G.MAX_TURNS
             system, user = asks[p["id"]]
+            keep_files(p)
             started, waited = REC.now(), getattr(toolbox, "planner_wait_s", 0.0)
             try:
                 trial = await G.converse(client, llm, system, user,
@@ -177,46 +267,45 @@ async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: d
             except Exception as e:  # noqa: BLE001  a failed request leaves no row: asked again
                 async with lock:
                     used -= G.MAX_TURNS
-                    failures[p["id"]] += 1
-                    in_a_row += 1
+                    held.append(p["id"])
+                    failed.append((p, started))
+                    status = getattr(e, "status_code", None)
                     with open(out / "failures.jsonl", "a") as f:
                         f.write(json.dumps({"id": p["id"], "at_utc": started, "error": type(e).__name__,
-                                            "status": getattr(e, "status_code", None),
+                                            "status": status, "message": str(e)[:200]
+                                            if isinstance(e, T.ToolsGone) else "",
                                             "retries": getattr(e, "retries", [])}) + "\n")
-                    if in_a_row >= FAILURES_IN_A_ROW:
-                        stop = f"{in_a_row} trials in a row failed"
-                    last = failures[p["id"]] >= FAILURES_OF_A_TRIAL
-                    if not last:
-                        held.append(p["id"])
-                print(f"  {p['id']}: request failed, {'its last start' if last else 'no row'}: "
-                      f"{type(e).__name__} {getattr(e, 'status_code', '')}", flush=True)
-                if not last:
-                    return
-                trial = dict(NO_ANSWER)
+                    if isinstance(e, T.ToolsGone):
+                        stop = "a tool server is gone; a new start connects again"
+                        count_failures()          # a problem that ends the server each time gets a row
+                    elif status in (401, 403):
+                        stop = f"the gateway refused the key or this machine ({status})"
+                    elif len(failed) >= FAILURES_IN_A_ROW:
+                        stop = f"{len(failed)} trials in a row failed"
+                print(f"  {p['id']}: request failed, no row: {type(e).__name__} {status or ''}", flush=True)
+                return
             grade = await asyncio.to_thread(grade_of, p, trial,
                                             plans if setting.by_reference else None)
-            for c in trial["tool_calls"]:         # graded in full, stored in part
-                c["result"] = c["result"][:G.KEPT_TOOL_RESULT_CHARS]
-            row = {**{k: v for k, v in p.items() if not k.endswith(("_text", "_path"))},
-                   "task": task, "llm": llm_name, "setting": setting.name, "sample": sample,
-                   "system_sha256": sha(system), "user_sha256": sha(user), **stamped, "started_at_utc": started,
-                   "planner_wait_s": round(getattr(toolbox, "planner_wait_s", 0.0) - waited, 1),
-                   **grade, **trial}
             async with lock:
-                if trial["ending"] != "failed":
-                    used += trial["n_requests"] - G.MAX_TURNS
-                    in_a_row = 0
+                used += trial["n_requests"] - G.MAX_TURNS
+                timeouts = timeouts + 1 if trial["ending"] == "timeout" else 0
+                if timeouts >= TIMEOUTS_IN_A_ROW:
+                    stop = stop or f"{timeouts} trials in a row ran out of time"
+                elif not timeouts and not stop:
+                    count_failures()
                 if set(trial["served_as"]) - served:
                     if served:
                         stop = "the gateway served the LLM under a second name"
                     served.update(trial["served_as"])
-                with open(rows_path, "a") as f:
-                    f.write(json.dumps(row) + "\n")
+                write(p, trial, grade, started,
+                      round(getattr(toolbox, "planner_wait_s", 0.0) - waited, 1))
             print(f"  {p['id']} {setting.name}: right={grade.get('right', grade.get('delivered_valid'))} "
                   f"requests={trial['n_requests']} ending={trial['ending']}", flush=True)
 
     try:
         await asyncio.gather(*(one(p) for p in todo))
+        if not stop:
+            count_failures()
     finally:
         if own_toolbox is not None:
             await own_toolbox.close()
@@ -307,15 +396,16 @@ def settings_of(task: str) -> tuple[str, ...]:
     return (*S.CORE, "T+R+file") if task == GENERATION else S.CORE
 
 
-def sweep(root: Path, plugins: Path, commit: str, llm_name: str, llm: dict, client, sample: int,
+def sweep(root: Path, plugins: Path, commit: str, llm_name: str, llm: dict, new_client, sample: int,
           items: str, max_requests: int) -> None:
-    """Every task and setting of one LLM for one sample, the settings of a task back to back."""
+    """Every task and setting of one LLM for one sample, the settings of a task back to back.
+    A cell has an event loop of its own and so a client of its own."""
     left = max_requests
     for task in TASKS:
         todo = problems(root, task, items)
         for name in settings_of(task):
             print(f"== {llm_name}, sample {sample}, {items}, {task}, {name}", flush=True)
-            res = asyncio.run(run_cell(root, plugins, commit, llm_name, llm, client, S.BY_NAME[name],
+            res = asyncio.run(run_cell(root, plugins, commit, llm_name, llm, new_client(), S.BY_NAME[name],
                                        sample, todo, left, task=task, items=items))
             left -= res["requests"]
             print(json.dumps(res), flush=True)
@@ -329,7 +419,7 @@ def main() -> None:
     ap.add_argument("--tools-commit", required=True, help="at least 7 characters")
     ap.add_argument("--llm")
     ap.add_argument("--setting", choices=tuple(S.BY_NAME))
-    ap.add_argument("--task", choices=TASKS, default=GENERATION)
+    ap.add_argument("--task", choices=TASKS, help=f"by default {GENERATION}")
     ap.add_argument("--items", choices=("check", "benchmark"), default="check",
                     help="the benchmark's only after the freeze")
     ap.add_argument("--sample", type=int, default=1)
@@ -347,6 +437,9 @@ def main() -> None:
     else:
         if not (a.llm and a.max_requests and (a.setting or a.command == "sweep")):
             ap.error("live needs --llm, --setting and --max-requests; sweep the first and the last")
+        if a.command == "sweep" and (a.task or a.setting or a.limit or a.only):
+            ap.error("sweep asks every task, setting and item; use live for a part")
+        a.task = a.task or GENERATION
         if a.command == "live" and a.task != GENERATION and a.setting not in S.CORE:
             ap.error(f"{a.setting} is a setting of plan generation only")
         cfg = G.load_config()
@@ -354,7 +447,7 @@ def main() -> None:
             ap.error(f"the gateway file has no LLM named {a.llm}")
         plugins = T.check(root, a.tools_commit)
         if a.command == "sweep":
-            return sweep(root, plugins, a.tools_commit, a.llm, cfg["llms"][a.llm], G.client_of(cfg),
+            return sweep(root, plugins, a.tools_commit, a.llm, cfg["llms"][a.llm], lambda: G.client_of(cfg),
                          a.sample, a.items, a.max_requests)
         todo = [p for p in problems(root, a.task, a.items) if a.only in (None, p["id"])][:a.limit]
         res = asyncio.run(run_cell(root, plugins, a.tools_commit, a.llm, cfg["llms"][a.llm],

@@ -54,11 +54,13 @@ def cell(tmp_path, monkeypatch):
             return {"delivered_valid": trial["answer"] == "(a)"}
     monkeypatch.setattr(RUN, "Grader", NoGrader)
     probs = [{"id": f"q{i}", "set": "s", "name": "n", "domain_text": "D", "problem_text": "P",
-              "domain_path": "/d", "problem_path": "/p"} for i in range(8)]
+              "domain_path": str(tmp_path / "files" / "d"), "problem_path": str(tmp_path / "files" / "p")}
+             for i in range(8)]
 
-    def go(client, n=8, llm=LLM, limit=1000):
+    def go(client, n=8, llm=LLM, limit=1000, sample=1):
         return asyncio.run(RUN.run_cell(tmp_path, tmp_path, "abcdef0", "llm", llm, client,
-                                        S.BY_NAME["N"], 1, probs[:n], limit))
+                                        S.BY_NAME["N"], sample, probs[:n], limit))
+    go.probs = probs
     go.dir = RUN.cell_dir(tmp_path, "abcdef0", 1, "llm", S.BY_NAME["N"])
     go.rows = lambda: RUN.read_rows(go.dir / "trials.jsonl")
     return go
@@ -75,7 +77,7 @@ def test_every_row_holds_its_setup_and_another_setup_halts(cell, monkeypatch):
     cell(Scripted([{"text": "(a)"}]), n=2)
     assert (cell.dir / "setup.json").read_text() == first
     assert len((cell.dir / "starts.jsonl").read_text().splitlines()) == 2
-    monkeypatch.setattr(REC, "_sha", lambda text: "changed")
+    monkeypatch.setattr(REC, "RUNNER", "changed")
     with pytest.raises(SystemExit, match="another runner_sha256"):
         cell(Scripted([]))
 
@@ -86,7 +88,7 @@ def test_a_trial_that_fails_three_times_gets_a_row_that_says_so(cell):
         assert cell(Faulty([], down), n=1)["held"] == ["q0"] and not cell.rows()
     assert cell(Faulty([], down), n=1)["held"] == []
     assert [(r["ending"], r["delivered_valid"], r["n_requests"]) for r in cell.rows()] == [("failed", False, 0)]
-    assert len((cell.dir / "failures.jsonl").read_text().splitlines()) == 3
+    assert sum(r.get("counts", False) for r in RUN.read_rows(cell.dir / "failures.jsonl")) == 3
 
 
 def test_five_failures_in_a_row_stop_the_run(cell):
@@ -135,3 +137,101 @@ def test_a_sweep_covers_every_task_and_setting():
                               "domain-validation", "plan-simulation", "no-tool-questions"}
     assert RUN.settings_of("plan-generation") == ("N", "T", "T+R", "T+R+file")
     assert RUN.settings_of("plan-simulation") == ("N", "T", "T+R")
+
+
+def test_an_outage_counts_against_no_problem_however_often_the_run_is_started(cell):
+    for _ in range(4):
+        assert "stopped" in cell(Faulty([], [_error(503, "x")] * 100))
+        assert "refused the key" in cell(Faulty([], [_error(403, "x")] * 100))["stopped"]
+    assert not cell.rows()
+    assert cell(Scripted([{"text": "(a)"}] * 8))["held"] == [] and len(cell.rows()) == 8
+
+
+def test_a_problem_that_fails_while_others_work_gets_its_row_at_the_third_start(cell):
+    class One(Scripted):                               # an error for q0 only
+        async def create(self, **kw):
+            if "D0" in kw["messages"][1]["content"]:
+                raise _error(501, "x")
+            return await super().create(**kw)
+    cell.probs[0]["domain_text"] = "D0"
+    assert [cell(One([{"text": "(a)"}] * 8))["held"] for _ in range(3)] == [["q0"], ["q0"], []]
+    assert [r["ending"] for r in cell.rows() if r["id"] == "q0"] == ["failed"]
+
+
+def test_five_timeouts_in_a_row_stop_the_run_and_keep_their_rows(cell):
+    res = cell(Faulty([], [APITimeoutError()] * 100))
+    assert "ran out of time" in res["stopped"] and {r["ending"] for r in cell.rows()} == {"timeout"}
+
+
+def test_a_gateway_that_cuts_a_long_request_is_a_timeout_and_a_quick_504_is_a_fault():
+    assert G.fault(_error(504, "x"), 200) == "timeout" and G.fault(_error(504, "x"), 2) == "outside"
+    assert G.fault(_error(502, "x"), 200) == "outside"
+
+
+class ClosedResourceError(Exception):
+    pass
+
+
+def test_a_tool_server_that_is_gone_is_no_answer_to_the_llm():
+    class Gone:
+        async def call_tool(self, *a, **k):
+            raise ClosedResourceError
+    box = T.Toolbox()
+    box.tools, box._session = FakeTools.tools, {"validate_plan": Gone()}
+    with pytest.raises(T.ToolsGone):
+        asyncio.run(G.converse(Scripted([{"calls": [("validate_plan", {})]}]), LLM, "s", "u", box))
+
+
+def test_a_row_cut_by_a_kill_is_dropped_and_asked_again(cell):
+    cell(Scripted([{"text": "(a)"}] * 2), n=2)
+    path = cell.dir / "trials.jsonl"
+    path.write_text(path.read_text()[:-20])
+    assert len(cell.rows()) == 1
+    cell(Scripted([{"text": "(a)"}]), n=2)
+    assert len(cell.rows()) == 2 and path.read_text().endswith("\n")
+
+
+def test_the_settings_of_a_task_share_one_setup(cell, monkeypatch):
+    cell(Scripted([{"text": "(a)"}]), n=1)
+    monkeypatch.setattr(REC, "machine", lambda: "another")
+    with pytest.raises(SystemExit, match="another machine"):
+        cell(Scripted([]), n=1, sample=2)
+
+
+def test_the_machine_does_not_depend_on_the_host_name(monkeypatch):
+    REC.machine.cache_clear()
+    a = REC.machine()
+    REC.machine.cache_clear()
+    monkeypatch.setattr(REC.platform, "node", lambda: "another-name")
+    assert REC.machine() == a
+
+
+def test_a_name_that_begins_like_another_llms_is_not_mixed_with_it(tmp_path):
+    for name in ("qwen_N", "qwen_big_N"):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "trials.jsonl").write_text(json.dumps({"id": name}) + "\n")
+    assert [r["id"] for r in RUN.rows_of(tmp_path, "qwen")] == ["qwen_N"]
+
+
+def test_a_second_run_of_a_cell_halts(cell):
+    cell(Scripted([{"text": "(a)"}]), n=1)
+    held = RUN.one_run_at_a_time(cell.dir)
+    with pytest.raises(SystemExit, match="another run"):
+        cell(Scripted([]))
+    held.close()
+
+
+def test_a_changed_reference_answer_halts(cell):
+    cell.probs[0]["reference"] = "x"
+    cell(Scripted([{"text": "(a)"}]), n=1)
+    cell.probs[0]["reference"] = "y"
+    with pytest.raises(SystemExit, match="reference of q0 has changed"):
+        cell(Scripted([]), n=1)
+
+
+def test_the_files_of_a_trial_are_there_again_when_the_system_removed_them(cell):
+    d = cell.probs[0]["domain_path"]
+    cell(Scripted([{"text": "(a)"}]), n=1)
+    RUN.Path(d).unlink()
+    cell(Scripted([{"text": "(a)"}]), n=2)
+    assert RUN.Path(d).read_text() == "D"

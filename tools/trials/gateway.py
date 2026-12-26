@@ -15,10 +15,13 @@ import re
 import time
 from pathlib import Path
 
+from tools.trials.toolbox import ToolsGone
+
 DEFAULT_CONFIG = "~/.config/pddl-copilot/gateway.json"
 MAX_TURNS = 12                    # requests in one trial; the trial ends unanswered after them
 KEPT_TOOL_RESULT_CHARS = 200_000  # in the stored row; the LLM always gets the whole result
 WAITS = (5, 20, 60, 120)           # seconds before a request is sent again after an outside fault
+GATEWAY_CUT_S = 60                 # a 408 or 504 after this long: the LLM was cut while it worked
 TOO_LONG = re.compile(r"context|too long|too many tokens|maximum .{0,40}tokens|token limit", re.I)
 
 
@@ -35,16 +38,19 @@ def refusal(e: Exception) -> str | None:
     return "too_long" if TOO_LONG.search(str(e)) else "refused"
 
 
-def fault(e: Exception) -> str:
+def fault(e: Exception, seconds: float = 0.0) -> str:
     """"timeout" when the LLM did not finish within the client's limit, "outside" for a fault that
     is not the trial's doing (the network, a rate limit, a server error), else "error".
 
     A time-out is an outcome of the trial. To ask again until an answer happens to be short enough
-    would choose among the LLM's answers. An outside fault is sent again, WAITS apart.
+    would choose among the LLM's answers. The same holds when the gateway gives up on a request that
+    ran for `seconds`. An outside fault is sent again, WAITS apart.
     """
     if type(e).__name__ in ("APITimeoutError", "TimeoutError"):
         return "timeout"
     status = getattr(e, "status_code", None)
+    if status in (408, 504) and seconds >= GATEWAY_CUT_S:
+        return "timeout"
     if type(e).__name__ == "APIConnectionError" or status in (408, 409, 429) or (status or 0) >= 500:
         return "outside"
     return "error"
@@ -57,10 +63,11 @@ async def send(client, retries: list, turn: int, **kw):
         try:
             return await client.chat.completions.create(**kw)
         except Exception as e:  # noqa: BLE001
-            retries.append({"turn": turn, "error": type(e).__name__, "fault": fault(e),
-                            "status": getattr(e, "status_code", None),
-                            "seconds": round(time.monotonic() - t, 1)})
-            if fault(e) != "outside" or wait is None:
+            took = time.monotonic() - t
+            e.fault = fault(e, took)
+            retries.append({"turn": turn, "error": type(e).__name__, "fault": e.fault,
+                            "status": getattr(e, "status_code", None), "seconds": round(took, 1)})
+            if e.fault != "outside" or wait is None:
                 raise
         await asyncio.sleep(wait)
 
@@ -118,7 +125,7 @@ async def converse(client, llm: dict, system: str, user: str, toolbox=None) -> d
         try:
             resp = await send(client, retries, len(turns) + 1, messages=msgs, **kwargs)
         except Exception as e:  # noqa: BLE001
-            ending = refusal(e) or ("timeout" if fault(e) == "timeout" else None)
+            ending = refusal(e) or ("timeout" if e.fault == "timeout" else None)
             if ending is None:
                 e.retries = retries
                 raise
@@ -147,6 +154,9 @@ async def converse(client, llm: dict, system: str, user: str, toolbox=None) -> d
             try:
                 args = json.loads(c.function.arguments or "{}")
                 result = await toolbox.call(c.function.name, args)
+            except ToolsGone as e:
+                e.retries = retries
+                raise
             except Exception as e:  # noqa: BLE001  a bad call is an answer to the LLM, and data
                 args = {"_unparsed": c.function.arguments}
                 result = json.dumps({"error": True, "message": f"{type(e).__name__}: {e}"[:500]})

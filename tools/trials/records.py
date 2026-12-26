@@ -10,7 +10,10 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
+import re
+import subprocess
 import time
+from functools import lru_cache
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -30,13 +33,32 @@ def packages(plugins: Path) -> list[str]:
                   for d in (plugins / p / ".venv").glob("lib/python*/site-packages/*.dist-info"))
 
 
+# Read once, when the program starts: a pull during a run does not change the code that is running.
+RUNNER = _sha("".join(f"{p.name}\n{p.read_text()}" for g in CODE for p in sorted(REPO.glob(g))))
+
+
+@lru_cache
+def machine() -> str:
+    """The same for one machine whatever its network: macOS can change the host name with it."""
+    name = ""
+    try:
+        if platform.system() == "Darwin":
+            out = subprocess.run(["/usr/sbin/ioreg", "-rd1", "-c", "IOPlatformExpertDevice"],
+                                 capture_output=True, text=True, timeout=20).stdout
+            name = (re.search(r'"IOPlatformUUID" = "([^"]+)"', out) or [""])[0]
+        else:
+            name = Path("/etc/machine-id").read_text().strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return f"{platform.system()} {platform.machine()} {_sha(name or platform.node())[:8]}"
+
+
 def stamp(tools_commit: str, plugins: Path, llm: dict) -> dict:
-    code = "".join(f"{p.name}\n{p.read_text()}" for g in CODE for p in sorted(REPO.glob(g)))
-    return {"tools_commit": tools_commit, "runner_sha256": _sha(code),
+    return {"tools_commit": tools_commit, "runner_sha256": RUNNER,
             "packages_sha256": _sha("\n".join(packages(plugins))),
             "llm_sha256": _sha(json.dumps({k: llm.get(k) or None for k in
                                            ("route", "max_tokens", "extra_body")}, sort_keys=True)),
-            "machine": f"{platform.system()} {platform.machine()} {_sha(platform.node())[:8]}"}
+            "machine": machine()}
 
 
 def now() -> str:
@@ -47,8 +69,8 @@ def halt_on_change(where: Path, rows: list[dict], stamped: dict) -> None:
     for k in FIXED:
         old = {r[k] for r in rows if k in r}
         if old - {stamped[k]}:
-            raise SystemExit(f"HALT: {where} holds rows with another {k}; a cell has one setup. Go on "
-                             "with the setup it was started with, or start the cell again elsewhere")
+            raise SystemExit(f"HALT: {where} holds rows with another {k}; the settings and samples of a "
+                             "task have one setup. Go on with the setup they were started with")
 
 
 def halt_on_two_versions(llm: str, rows: list[dict]) -> set:

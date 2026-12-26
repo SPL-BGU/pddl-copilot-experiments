@@ -25,7 +25,8 @@ def test_answers_from_the_text():
 
 @pytest.mark.parametrize("answer,kind,said", [
     ("ANSWER: 7", "count", 7), ("I count 6.\n**ANSWER: 7.**", "count", 7), ("ANSWER: seven", "count", None),
-    ("7", "count", None), ("ANSWER: Go lock", "names", ["go", "lock"]),
+    ("7", "count", None), ("Final answer: ANSWER: 7", "count", 7),
+    ("**Final answer:** `ANSWER: go lock`", "names", ["go", "lock"]), ("ANSWER: Go lock", "names", ["go", "lock"]),
     ("`ANSWER: lock, go`", "names", ["go", "lock"]), ("ANSWER:", "names", None), (None, "names", None)])
 def test_answered(answer, kind, said):
     assert Q.answered(answer, kind) == said

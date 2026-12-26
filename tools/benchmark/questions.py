@@ -9,6 +9,8 @@ tools returns it:
   count    how many objects of a type a problem has, subtypes and the domain's constants included
   effects  which actions of a domain add or delete a predicate
   goal     which objects of a type the goal of a problem names
+The last kind is weaker than the others: `validate_plan` on the empty plan lists the goals that do
+not hold yet, and with them most objects of the answer. So "goal" is always reported on its own.
 Fifty of each, spread evenly over the domains and sets, on the problems of the validation items. An
 item enters only when two programs give the same answer: the reader of `mutations.py`, which works
 on the text, and the parser of Unified Planning. The check items come from the check problems.
