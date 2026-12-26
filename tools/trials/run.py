@@ -292,6 +292,8 @@ async def ask(out: Path, root: Path, plugins: Path, commit: str, llm_name: str, 
                                             plans if setting.by_reference else None)
             async with lock:
                 used += trial["n_requests"] - G.MAX_TURNS
+                write(p, trial, grade, started,
+                      round(getattr(toolbox, "planner_wait_s", 0.0) - waited, 1))
                 timeouts = timeouts + 1 if trial["ending"] == "timeout" else 0
                 if timeouts >= TIMEOUTS_IN_A_ROW:
                     if not await G.works(client, llm):
@@ -303,8 +305,6 @@ async def ask(out: Path, root: Path, plugins: Path, commit: str, llm_name: str, 
                     if served:
                         stop = "the gateway served the LLM under a second name"
                     served.update(trial["served_as"])
-                write(p, trial, grade, started,
-                      round(getattr(toolbox, "planner_wait_s", 0.0) - waited, 1))
             print(f"  {p['id']} {setting.name}: right={grade.get('right', grade.get('delivered_valid'))} "
                   f"requests={trial['n_requests']} ending={trial['ending']}", flush=True)
 
