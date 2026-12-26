@@ -22,6 +22,7 @@ from collections import Counter
 from pathlib import Path
 
 from tools.benchmark import check_items as K
+from tools.benchmark import hard as D
 from tools.benchmark import validation as B
 from tools.pilot import messages as M
 from tools.trials.settings import CORE, Setting
@@ -54,9 +55,10 @@ def folder_of(item_id: str) -> str:
 
 
 def items(task: str, root: Path | None = None, which: str = "check") -> list[dict]:
-    """The "check" or the "benchmark" items of one task, in the shape the runner takes."""
+    """The "check", "hard" or "benchmark" items of one task, in the shape the runner takes. There are
+    no hard domain items: the ten domains are the benchmark's."""
     out = []
-    for it in {"check": K, "benchmark": B}[which].load(root):
+    for it in {"check": K, "hard": D, "benchmark": B}[which].load(root):
         if it["task"].replace(" ", "-") != task:
             continue
         p = {"id": it["id"], "items": which, "task": task, "track": it["track"], "set": it["group"],

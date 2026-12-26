@@ -122,3 +122,30 @@ def test_a_run_writes_rows_apart_from_plan_generation_and_reports_valid_and_inva
     todo[0]["plan_text"] = "(other)"
     with pytest.raises(SystemExit, match="another user message"):
         go([])
+
+
+def test_the_hard_check_items_are_new_and_as_large_as_the_benchmarks():
+    from tools.benchmark import hard as D
+    from tools.benchmark import simulation as SIM
+    mine = json.loads(D.MANIFEST.read_text())["items"]
+    others = [i for m in (K.MANIFEST, B.MANIFEST) for i in json.loads(m.read_text())["items"]]
+    assert not {i["sha256"] for i in mine} & {i["sha256"] for i in others}
+    bench = {p["sha256"] for p in json.loads(D.C.MANIFEST.read_text())["problems"]}
+    problems = json.loads(D.PROBLEMS.read_text())
+    assert not {p["sha256"] for p in problems} & bench
+    assert len(problems) == 20 and {p["size"] for p in problems} == {"medium", "large"}
+    states = json.loads(SIM.MANIFEST["hard"].read_text())
+    assert len(states["items"]) == 30 and not states["left_out"]
+
+
+def test_a_sweep_skips_a_task_without_items(monkeypatch, tmp_path, capsys):
+    asked = []
+
+    async def cell(*a, task, items, **kw):
+        asked.append((task, a[6].name, items))
+        return {"requests": 1}
+    monkeypatch.setattr(RUN, "problems", lambda root, task, items: [1] if task != "domain-validation" else [])
+    monkeypatch.setattr(RUN, "run_cell", cell)
+    RUN.sweep(tmp_path, tmp_path, "abcdef0", "llm", LLM, lambda: None, 1, "hard", 100)
+    assert "domain-validation has no hard items" in capsys.readouterr().out
+    assert len(asked) == 4 + 3 * 4 and {i for _, _, i in asked} == {"hard"}

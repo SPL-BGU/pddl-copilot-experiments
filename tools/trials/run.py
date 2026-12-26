@@ -6,9 +6,9 @@ and the questions that no tool answers.
     python -m tools.trials.run dry-run --tools-commit C
     python -m tools.trials.run live    --tools-commit C --llm L --setting S --sample 1
                                        --max-requests N [--limit K] [--only q13]
-                                       [--task TASK] [--items check|benchmark]
+                                       [--task TASK] [--items check|hard|benchmark]
     python -m tools.trials.run sweep   --tools-commit C --llm L --sample 1 --max-requests N
-                                       [--items check|benchmark]     # every task and setting
+                                       [--items check|hard|benchmark]     # every task and setting
     python -m tools.trials.run report  --tools-commit C [--sample 1]
 
 A run states its setup: the tools commit, the LLM, the setting, the sample. Answers go to
@@ -34,7 +34,9 @@ of a task one after the other, for one sample; run sample 1 for every LLM, then 
 
 By default a task asks problems that are not in the benchmark: plan generation (`generation.py`)
 the pilot's 24, the validation tasks (`validation.py`) the 50 check items, plan simulation
-(`simulation.py`) 18, the questions that no tool answers (`questions.py`) 12. With `--items benchmark`
+(`simulation.py`) 18, the questions that no tool answers (`questions.py`) 12. These are easy. With
+`--items hard` it asks problems as hard as the benchmark's and not in it (`tools/benchmark/hard.py`):
+they show before the freeze whether a task has room for a difference. With `--items benchmark`
 it asks the benchmark's own, and a live run then reads answers that belong to the experiment: not
 before the freeze.
 A setting with tools runs one trial at a time, and one planner runs at a time on the whole machine.
@@ -70,6 +72,7 @@ GENERATION = "plan-generation"
 TASKS = (GENERATION, *V.TASKS, SIM.TASK, Q.TASK)
 OWN = {SIM.TASK: SIM, Q.TASK: Q}          # a task with a module of its own; the others are in V
 FAILURES_OF_A_TRIAL, FAILURES_IN_A_ROW, TIMEOUTS_IN_A_ROW = 3, 5, 5
+ITEMS = ("check", "hard", "benchmark")
 ANSWER_KEYS = ("truth", "reference", "reference_sha256")     # what a stored grade rests on
 NO_ANSWER = {"answer": "", "ending": "failed", "tool_calls": [], "turns": [], "retries": [],
              "n_requests": 0, "seconds": 0.0, "served_as": [], "input_tokens": 0, "output_tokens": 0,
@@ -349,19 +352,20 @@ def report(root: Path, commit: str, sample: int) -> None:
             n["tool valid"], n["lost"], n["validated"], n["file"], n["cut"], n["too long"],
             n["requests"],
             n["out"])))
-    solved = [read_rows(f) for f in sorted((base / "benchmark" / GENERATION).glob("*_*/trials.jsonl"))]
-    if any(solved):
-        print("\nplan generation, the benchmark\n" + GEN.HEAD)
-        for rows in filter(None, solved):
-            print("\n".join(GEN.report_lines(rows)))
-    checks = [read_rows(f) for items in ("check", "benchmark") for task in V.TASKS
+    for items in ITEMS[1:]:
+        solved = [read_rows(f) for f in sorted((base / items / GENERATION).glob("*_*/trials.jsonl"))]
+        if any(solved):
+            print(f"\nplan generation, {items}\n" + GEN.HEAD)
+            for rows in filter(None, solved):
+                print("\n".join(GEN.report_lines(rows)))
+    checks = [read_rows(f) for items in ITEMS for task in V.TASKS
               for f in sorted((base / items / task).glob("*_*/trials.jsonl"))]
     if any(checks):
         print("\n" + V.HEAD)
         for rows in filter(None, checks):
             print("\n".join(V.report_lines(rows)))
     for task, module in OWN.items():
-        cells = [read_rows(f) for items in ("check", "benchmark")
+        cells = [read_rows(f) for items in ITEMS
                  for f in sorted((base / items / task).glob("*_*/trials.jsonl"))]
         if any(cells):
             print(f"\n{task}\n{module.HEAD}")
@@ -377,21 +381,25 @@ def dry_run(root: Path, commit: str) -> None:
         system, user = S.messages(s, probs[0]["domain_text"], probs[0]["problem_text"],
                                   probs[0]["domain_path"], probs[0]["problem_path"])
         print(f"  {s.name:8} tools={s.tools!s:5} system message {sha(system)[:12]}: {system}")
-    try:
-        asked = problems(root, GENERATION, "benchmark")
-        chars = [len(messages(GENERATION, S.BY_NAME["N"], p)[1]) for p in asked]
-        print(f"{GENERATION}, benchmark: {len(asked)} problems; the user message has "
-              f"{sum(chars) // len(chars):,} characters on average, {max(chars):,} at most")
-    except (SystemExit, OSError):
-        print(f"{GENERATION}, benchmark: not built on this machine")
+    for items in ITEMS[1:]:
+        try:
+            asked = problems(root, GENERATION, items)
+            chars = [len(messages(GENERATION, S.BY_NAME["N"], p)[1]) for p in asked]
+            print(f"{GENERATION}, {items}: {len(asked)} problems; the user message has "
+                  f"{sum(chars) // len(chars):,} characters on average, {max(chars):,} at most")
+        except (SystemExit, OSError):
+            print(f"{GENERATION}, {items}: not built on this machine")
     for task in (*V.TASKS, *OWN):
         print(f"{task}: " + (SIM.QUESTION if task == SIM.TASK else "three kinds of question"
                              if task == Q.TASK else f"{V.TASKS[task][2]} {V.ANSWER}"))
-        for items in ("check", "benchmark"):
+        for items in ITEMS:
             try:
                 asked = problems(root, task, items)
             except (SystemExit, OSError):
                 print(f"  {items}: not built on this machine")
+                continue
+            if not asked:
+                print(f"  {items}: none")
                 continue
             chars = [len(messages(task, S.BY_NAME["N"], p)[1]) for p in asked]
             valid = "" if task in OWN else f", {sum(p['truth'] for p in asked)} of them valid"
@@ -412,6 +420,9 @@ def sweep(root: Path, plugins: Path, commit: str, llm_name: str, llm: dict, new_
     left = max_requests
     for task in TASKS:
         todo = problems(root, task, items)
+        if not todo:
+            print(f"== {task} has no {items} items", flush=True)
+            continue
         for name in settings_of(task):
             print(f"== {llm_name}, sample {sample}, {items}, {task}, {name}", flush=True)
             res = asyncio.run(run_cell(root, plugins, commit, llm_name, llm, new_client(), S.BY_NAME[name],
@@ -429,7 +440,7 @@ def main() -> None:
     ap.add_argument("--llm")
     ap.add_argument("--setting", choices=tuple(S.BY_NAME))
     ap.add_argument("--task", choices=TASKS, help=f"by default {GENERATION}")
-    ap.add_argument("--items", choices=("check", "benchmark"), default="check",
+    ap.add_argument("--items", choices=ITEMS, default="check",
                     help="the benchmark's only after the freeze")
     ap.add_argument("--sample", type=int, default=1)
     ap.add_argument("--max-requests", type=int)
