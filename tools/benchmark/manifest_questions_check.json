@@ -1,0 +1,163 @@
+{
+"tools_commit": "52e9317",
+"items": [
+{
+"id": "question_count_q01_object",
+"track": "classical",
+"group": "blocksworld",
+"from": "q01",
+"kind": "count",
+"name": null,
+"answer": 12
+},
+{
+"id": "question_count_q21_counter",
+"track": "numeric",
+"group": "counters",
+"from": "q21",
+"kind": "count",
+"name": "counter",
+"answer": 3
+},
+{
+"id": "question_count_q22_item",
+"track": "numeric",
+"group": "delivery",
+"from": "q22",
+"kind": "count",
+"name": "item",
+"answer": 12
+},
+{
+"id": "question_count_q23_location",
+"track": "numeric",
+"group": "drone",
+"from": "q23",
+"kind": "count",
+"name": "location",
+"answer": 18
+},
+{
+"id": "question_effects_blocksworld_on",
+"track": "classical",
+"group": "blocksworld",
+"from": "q01",
+"kind": "effects",
+"name": "on",
+"answer": [
+"stack",
+"unstack"
+]
+},
+{
+"id": "question_effects_delivery_in-tray",
+"track": "numeric",
+"group": "delivery",
+"from": "q22",
+"kind": "effects",
+"name": "in-tray",
+"answer": [
+"from-tray",
+"to-tray"
+]
+},
+{
+"id": "question_effects_drone_visited",
+"track": "numeric",
+"group": "drone",
+"from": "q23",
+"kind": "effects",
+"name": "visited",
+"answer": [
+"visit"
+]
+},
+{
+"id": "question_effects_miconic_served",
+"track": "classical",
+"group": "miconic",
+"from": "q05",
+"kind": "effects",
+"name": "served",
+"answer": [
+"depart"
+]
+},
+{
+"id": "question_goal_q01_object",
+"track": "classical",
+"group": "blocksworld",
+"from": "q01",
+"kind": "goal",
+"name": null,
+"answer": [
+"b1",
+"b10",
+"b11",
+"b12",
+"b2",
+"b3",
+"b4",
+"b5",
+"b6",
+"b7",
+"b8",
+"b9"
+]
+},
+{
+"id": "question_goal_q21_counter",
+"track": "numeric",
+"group": "counters",
+"from": "q21",
+"kind": "goal",
+"name": "counter",
+"answer": [
+"c0",
+"c1",
+"c2"
+]
+},
+{
+"id": "question_goal_q22_room",
+"track": "numeric",
+"group": "delivery",
+"from": "q22",
+"kind": "goal",
+"name": "room",
+"answer": [
+"roomb",
+"roomc"
+]
+},
+{
+"id": "question_goal_q23_location",
+"track": "numeric",
+"group": "drone",
+"from": "q23",
+"kind": "goal",
+"name": "location",
+"answer": [
+"x0y0z0",
+"x0y1z0",
+"x0y2z0",
+"x0y3z0",
+"x0y4z0",
+"x0y5z0",
+"x0y6z0",
+"x0y7z0",
+"x0y8z0",
+"x1y0z0",
+"x1y1z0",
+"x1y2z0",
+"x1y3z0",
+"x1y4z0",
+"x1y5z0",
+"x1y6z0",
+"x1y7z0",
+"x1y8z0"
+]
+}
+],
+"left_out": []
+}

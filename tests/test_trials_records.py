@@ -132,6 +132,6 @@ def test_a_long_tool_answer_is_graded_in_full_and_stored_in_part(monkeypatch):
 
 def test_a_sweep_covers_every_task_and_setting():
     assert set(RUN.TASKS) == {"plan-generation", "plan-validation", "problem-validation",
-                              "domain-validation", "plan-simulation"}
+                              "domain-validation", "plan-simulation", "no-tool-questions"}
     assert RUN.settings_of("plan-generation") == ("N", "T", "T+R", "T+R+file")
     assert RUN.settings_of("plan-simulation") == ("N", "T", "T+R")

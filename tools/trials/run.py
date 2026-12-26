@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The runner of roadmap item 10: plan generation, the three validation tasks, plan simulation.
+"""The runner of roadmap item 10: plan generation, the three validation tasks, plan simulation,
+and the questions that no tool answers.
 
     python -m tools.trials.run setup   --tools-commit C
     python -m tools.trials.run dry-run --tools-commit C
@@ -30,7 +31,7 @@ of a task one after the other, for one sample; run sample 1 for every LLM, then 
 
 By default a task asks problems that are not in the benchmark: plan generation (`generation.py`)
 the pilot's 24, the validation tasks (`validation.py`) the 50 check items, plan simulation
-(`simulation.py`) 18. With `--items benchmark`
+(`simulation.py`) 18, the questions that no tool answers (`questions.py`) 12. With `--items benchmark`
 it asks the benchmark's own, and a live run then reads answers that belong to the experiment: not
 before the freeze.
 A setting with tools runs one trial at a time, and one planner runs at a time on the whole machine.
@@ -49,6 +50,7 @@ from pathlib import Path
 from tools.pilot import problems as P
 from tools.trials import gateway as G
 from tools.trials import generation as GEN
+from tools.trials import questions as Q
 from tools.trials import records as REC
 from tools.trials import settings as S
 from tools.trials import simulation as SIM
@@ -60,7 +62,8 @@ FILES = Path("/tmp/pddl-tasks")          # what the message names: neutral, one 
 PLANNER_LIMIT_S, JAVA_HEAP = 300, "8g"
 AT_ONCE_WITHOUT_TOOLS = 4
 GENERATION = "plan-generation"
-TASKS = (GENERATION, *V.TASKS, SIM.TASK)
+TASKS = (GENERATION, *V.TASKS, SIM.TASK, Q.TASK)
+OWN = {SIM.TASK: SIM, Q.TASK: Q}          # a task with a module of its own; the others are in V
 FAILURES_OF_A_TRIAL, FAILURES_IN_A_ROW = 3, 5
 NO_ANSWER = {"answer": "", "ending": "failed", "tool_calls": [], "turns": [], "retries": [],
              "n_requests": 0, "seconds": 0.0, "served_as": [], "input_tokens": 0, "output_tokens": 0,
@@ -74,7 +77,7 @@ def sha(text: str) -> str:
 def problems(root: Path, task: str = GENERATION, items: str = "check") -> list[dict]:
     """The items of a task, with their files written where the message says they are."""
     out = GEN.items(root, items) if task == GENERATION else \
-        SIM.items(root, items) if task == SIM.TASK else V.items(task, root, items)
+        OWN[task].items(root, items) if task in OWN else V.items(task, root, items)
     for p in out:
         folder = FILES / p.get("folder", p["id"])
         folder.mkdir(parents=True, exist_ok=True)
@@ -90,7 +93,7 @@ def problems(root: Path, task: str = GENERATION, items: str = "check") -> list[d
 
 def messages(task: str, setting: S.Setting, p: dict) -> tuple[str, str]:
     if task != GENERATION:
-        return (SIM if task == SIM.TASK else V).messages(setting, p)
+        return OWN.get(task, V).messages(setting, p)
     return S.messages(setting, p["domain_text"], p["problem_text"], p["domain_path"],
                       p["problem_path"])
 
@@ -151,7 +154,7 @@ async def run_cell(root: Path, plugins: Path, commit: str, llm_name: str, llm: d
         f.write(json.dumps({"at_utc": REC.now(), "to_ask": len(todo), **stamped,
                             "runner_commit": setup["runner_commit"]}) + "\n")
     grade_of = Grader(root, plugins, out / "graded-plans").grade if task == GENERATION \
-        else SIM.grade if task == SIM.TASK else V.grade
+        else OWN.get(task, V).grade
     own_toolbox = None
     if setting.tools and toolbox is None:
         own_toolbox = toolbox = await T.Toolbox().connect(plugins, tool_env(setting, plans))
@@ -259,12 +262,13 @@ def report(root: Path, commit: str, sample: int) -> None:
         print("\n" + V.HEAD)
         for rows in filter(None, checks):
             print("\n".join(V.report_lines(rows)))
-    states = [read_rows(f) for items in ("check", "benchmark")
-              for f in sorted((base / items / SIM.TASK).glob("*_*/trials.jsonl"))]
-    if any(states):
-        print("\nplan simulation\n" + SIM.HEAD)
-        for rows in filter(None, states):
-            print("\n".join(SIM.report_lines(rows)))
+    for task, module in OWN.items():
+        cells = [read_rows(f) for items in ("check", "benchmark")
+                 for f in sorted((base / items / task).glob("*_*/trials.jsonl"))]
+        if any(cells):
+            print(f"\n{task}\n{module.HEAD}")
+            for rows in filter(None, cells):
+                print("\n".join(module.report_lines(rows)))
 
 
 def dry_run(root: Path, commit: str) -> None:
@@ -282,8 +286,9 @@ def dry_run(root: Path, commit: str) -> None:
               f"{sum(chars) // len(chars):,} characters on average, {max(chars):,} at most")
     except (SystemExit, OSError):
         print(f"{GENERATION}, benchmark: not built on this machine")
-    for task in (*V.TASKS, SIM.TASK):
-        print(f"{task}: " + (SIM.QUESTION if task == SIM.TASK else f"{V.TASKS[task][2]} {V.ANSWER}"))
+    for task in (*V.TASKS, *OWN):
+        print(f"{task}: " + (SIM.QUESTION if task == SIM.TASK else "three kinds of question"
+                             if task == Q.TASK else f"{V.TASKS[task][2]} {V.ANSWER}"))
         for items in ("check", "benchmark"):
             try:
                 asked = problems(root, task, items)
@@ -291,7 +296,7 @@ def dry_run(root: Path, commit: str) -> None:
                 print(f"  {items}: not built on this machine")
                 continue
             chars = [len(messages(task, S.BY_NAME["N"], p)[1]) for p in asked]
-            valid = "" if task == SIM.TASK else f", {sum(p['truth'] for p in asked)} of them valid"
+            valid = "" if task in OWN else f", {sum(p['truth'] for p in asked)} of them valid"
             print(f"  {items}: {len(asked)} items{valid}; the user message has {sum(chars) // len(chars):,} characters on average, "
                   f"{max(chars):,} at most")
     print(f"one trial is at most {G.MAX_TURNS} requests; one setting of one LLM is "
