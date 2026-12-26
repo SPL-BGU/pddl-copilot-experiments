@@ -66,6 +66,15 @@ def setup(root: Path, commit: str) -> Path:
     return check(root, commit)
 
 
+class ToolsGone(Exception):
+    """The connection to a tool server is lost: a fault of the run, and not an answer to the LLM."""
+
+
+def _lost(e: Exception) -> bool:
+    return type(e).__name__ in ("ClosedResourceError", "BrokenResourceError", "EndOfStream") \
+        or (type(e).__name__ == "McpError" and "connection closed" in str(e).lower())
+
+
 class PlannerLock:
     """One planner at a time on this machine, whichever process asks: the planner has a time limit,
     so another planner beside it could decide a result. The wait is outside the planner's limit."""
@@ -117,6 +126,14 @@ class Toolbox:
         return self
 
     async def call(self, name: str, arguments: dict) -> str:
+        try:
+            return await self._call(name, arguments)
+        except Exception as e:  # noqa: BLE001
+            if _lost(e):
+                raise ToolsGone(f"{name}: {type(e).__name__}") from e
+            raise
+
+    async def _call(self, name: str, arguments: dict) -> str:
         session = self._session.get(name)
         if session is None:
             raise ValueError(f"no tool named {name}")
