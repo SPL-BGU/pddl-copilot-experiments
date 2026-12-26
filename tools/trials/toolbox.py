@@ -7,14 +7,19 @@ of the tools than the one it states.
 """
 from __future__ import annotations
 
+import asyncio
+import fcntl
 import os
 import subprocess
 import sys
+import time
 from contextlib import AsyncExitStack
 from pathlib import Path
 
 TOOLS_REPO = "https://github.com/SPL-BGU/pddl-copilot"
 PLUGINS = ("pddl-solver", "pddl-validator")
+PLANNERS = ("classic_planner", "numeric_planner")
+PLANNER_LOCK = Path("/tmp/pddl-planner.lock")
 
 
 def tools_dir(root: Path, commit: str) -> Path:
@@ -61,6 +66,20 @@ def setup(root: Path, commit: str) -> Path:
     return check(root, commit)
 
 
+class PlannerLock:
+    """One planner at a time on this machine, whichever process asks: the planner has a time limit,
+    so another planner beside it could decide a result. The wait is outside the planner's limit."""
+    def __enter__(self):
+        t = time.monotonic()
+        self.file = open(PLANNER_LOCK, "w")
+        fcntl.flock(self.file, fcntl.LOCK_EX)
+        self.waited = time.monotonic() - t
+        return self
+
+    def __exit__(self, *_):
+        self.file.close()
+
+
 class Toolbox:
     """The tools of the two plugins, over MCP, as an LLM is offered them.
 
@@ -74,6 +93,7 @@ class Toolbox:
         self.stack = AsyncExitStack()
         self.tools: list[dict] = []
         self._session = {}
+        self.planner_wait_s = 0.0
 
     async def connect(self, plugins: Path, env: dict):
         from mcp import ClientSession, StdioServerParameters
@@ -102,7 +122,16 @@ class Toolbox:
             raise ValueError(f"no tool named {name}")
         if name in self.PINNED_VERBOSE_FALSE:
             arguments = {**(arguments or {}), "verbose": False}
-        result = await session.call_tool(name, arguments=arguments)
+        if name in PLANNERS:
+            lock = PlannerLock()
+            await asyncio.to_thread(lock.__enter__)
+            self.planner_wait_s += lock.waited
+            try:
+                result = await session.call_tool(name, arguments=arguments)
+            finally:
+                lock.__exit__()
+        else:
+            result = await session.call_tool(name, arguments=arguments)
         return result.content[0].text if result.content else ""
 
     async def close(self):

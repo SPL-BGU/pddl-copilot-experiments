@@ -13,6 +13,11 @@ from tools.trials import run as RUN
 from tools.trials import settings as S
 
 
+@pytest.fixture(autouse=True)
+def no_waiting(monkeypatch):
+    monkeypatch.setattr(G, "WAITS", (0, 0))
+
+
 def test_core_settings_send_the_pilots_messages():
     for name in S.CORE:
         new = S.messages(S.BY_NAME[name], "D", "P", "/d", "/p")
