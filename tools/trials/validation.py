@@ -157,7 +157,7 @@ def report_lines(rows: list[dict]) -> list[str]:
             n["tool right"] += r["tool_right"] is True
             n["lost"] += r["tool_right"] is True and not r["right"]
             n["other input"] += r["tool_input_is_item"] is False
-            n["cut"] += r["ending"] in ("cut", "turns")
+            n["cut"] += r["ending"] in ("cut", "turns", "timeout", "failed")
             n["too long"] += r["ending"] in ("too_long", "refused")
             n["requests"] += r["n_requests"]
             n["out"] += r["output_tokens"]

@@ -66,7 +66,7 @@ def report_lines(rows: list[dict]) -> list[str]:
             n["tool valid"] += r["planner_plan_valid"] is True
             n["lost"] += r["planner_plan_valid"] is True and r["delivered_valid"] is not True
             n["validated"] += r["llm_validated"]
-            n["cut"] += r["ending"] in ("cut", "turns")
+            n["cut"] += r["ending"] in ("cut", "turns", "timeout", "failed")
             n["too long"] += r["ending"] in ("too_long", "refused")
             n["requests"] += r["n_requests"]
             n["out"] += r["output_tokens"]
