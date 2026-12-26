@@ -15,6 +15,7 @@ VAL, whose printed changes are applied here to the problem's initial state. ztal
 out: our simulator does not keep its counter `total-cost`. What the two could not confirm is
 listed. The check items (`which="check"`) are made in the same way from the check problems of
 `check_items.py`, each at 5 actions and at its longest length; none of them is in the benchmark.
+The hard check items (`which="hard"`) come in the same way from the problems of `hard.py`.
 """
 from __future__ import annotations
 
@@ -27,12 +28,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from tools.benchmark import check_items as K
+from tools.benchmark import hard as D
 from tools.benchmark import mutations as H
 from tools.benchmark import validation as B
 from tools.pilot.problems import main_checkout
 
 HERE = Path(__file__).parent
-MANIFEST = {"benchmark": HERE / "manifest_simulation.json", "check": HERE / "manifest_simulation_check.json"}
+MANIFEST = {"benchmark": HERE / "manifest_simulation.json", "check": HERE / "manifest_simulation_check.json",
+            "hard": HERE / "manifest_simulation_hard.json"}
 LENGTHS = (5, 10, 20, 40, 80)
 PER_GROUP = 3
 NO_COUNTER = ("ztalloc-sum",)
@@ -110,10 +113,11 @@ def by_val(val: B.Val, domain: str, problem: str, plan: str) -> tuple | None:
 
 def bases(root: Path, which: str) -> list[tuple[dict, tuple]]:
     """The problems with their plan, and the lengths each is asked at."""
-    if which == "check":
-        plans = json.loads(K.PLANS.read_text())
+    if which in ("check", "hard"):
+        source = {"check": K, "hard": D}[which]
+        plans = json.loads(source.PLANS.read_text())
         out = []
-        for x in K.base(root):
+        for x in source.base(root):
             steps = H.plan_steps(plans.get(x["id"], ""))
             fits = [n for n in LENGTHS if n <= len(steps)]
             if fits:

@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from tools.benchmark import check_items as K
+from tools.benchmark import hard as D
 from tools.benchmark import simulation as SIM
 from tools.benchmark import validation as B
 from tools.pilot.problems import main_checkout
@@ -39,7 +40,7 @@ def wrong(root: Path, plugins: Path, part: int = 1, of: int = 1) -> tuple[int, l
                                                SIM.read_state(SIM.state_text(o["final_state"])))
         return None if ok else it["id"]
 
-    todo = [(verdict, i) for i in B.load(root) + K.load(root)] + \
+    todo = [(verdict, i) for i in B.load(root) + K.load(root) + D.load(root)] + \
         [(state, i) for w in SIM.MANIFEST for i in SIM.load(root, w)]
     todo = todo[part - 1::of]
     with ThreadPoolExecutor(1 if of > 1 else 4) as ex:

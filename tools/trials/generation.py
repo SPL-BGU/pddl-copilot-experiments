@@ -1,4 +1,4 @@
-"""Plan generation in the runner: the pilot's 24 problems, or the benchmark's 410.
+"""Plan generation in the runner: the pilot's 24 problems, 20 hard ones, or the benchmark's 410.
 
     python -m tools.trials.generation write     # once: the checksums of the numeric problems
 
@@ -16,6 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 from tools.benchmark import classical as C
+from tools.benchmark import hard as D
 from tools.benchmark import validation as B
 from tools.pilot import problems as P
 from tools.trials.validation import folder_of
@@ -35,9 +36,14 @@ def checksums(items: list[dict]) -> dict:
 
 
 def items(root: Path, which: str = "check") -> list[dict]:
-    """The problems to solve: the pilot's ("check") or the benchmark's."""
+    """The problems to solve: the pilot's ("check"), those of `hard.py`, or the benchmark's."""
     if which == "check":
         return P.load(root)
+    if which == "hard":
+        return [{"id": x["id"], "track": x["track"], "set": x["group"], "size": x["size"], "name": x["id"],
+                 "domain_text": x["domain"], "problem_text": x["problem"], "domain_sha256": B.sha(x["domain"]),
+                 "problem_sha256": B.sha(x["problem"]), "items": which, "folder": folder_of(x["id"])}
+                for x in D.base(root)]
     out = [{"id": p["id"], "track": "classical", "set": p["domain"], "size": p["size"],
             "name": p["id"], "domain_text": p["domain_text"], "problem_text": p["problem_text"],
             "domain_sha256": B.sha(p["domain_text"]), "problem_sha256": B.sha(p["problem_text"])}

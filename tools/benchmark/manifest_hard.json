@@ -1,0 +1,1205 @@
+{
+ "tools_commit": "52e9317",
+ "val_sha256": "44a07d6d3b2917c7c3df8e3932a3b895a8062b4e0f5fa0343f9f1ad409c4a9fe",
+ "ipc2026_commit": "13997e0464113e8628857cb29b2f9c3585d8277f",
+ "items": [
+  {
+   "id": "problem_h_blocksworld_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "h_blocksworld_medium",
+   "valid": true,
+   "sha256": "810e9a768cbd3abf522929bd1616f90d48f8d747d43430f86c65dd5c8b70070f"
+  },
+  {
+   "id": "problem_h_blocksworld_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "h_blocksworld_medium",
+   "valid": false,
+   "sha256": "729fd6e8a1349a81f3ced0bf6f5f02e2729b1f5f7c68588a86813029b44d7b6b",
+   "kind": "undefined_object",
+   "detail": {
+    "line": 63,
+    "before": "(on b20 b1)",
+    "after": "(on b20 b26)",
+    "section": "goal",
+    "action": null,
+    "replaced": "b1",
+    "used": "b26"
+   },
+   "patch": [
+    1137,
+    1138,
+    "26"
+   ]
+  },
+  {
+   "id": "plan_h_blocksworld_medium_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "h_blocksworld_medium",
+   "valid": true,
+   "sha256": "ac94783b2d278977df201da1ad33fd22b71bc0d862ba6b644ed935e791f8efde",
+   "steps": 144,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_blocksworld_medium_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "h_blocksworld_medium",
+   "valid": false,
+   "sha256": "2cadbe399101d923649482d4992a8537b3de9bb707f13938f1e1c7cdc0c59451",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 123,
+    "removed": "(unstack b24 b9)"
+   },
+   "fails_at": 123,
+   "steps": 143,
+   "patch": [
+    1827,
+    1844,
+    ""
+   ]
+  },
+  {
+   "id": "problem_h_blocksworld_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "h_blocksworld_large",
+   "valid": true,
+   "sha256": "a2568aee677e70ef3b046edb3bd3e9e8bc5b81e25d04af4ed6770bd28a17e885"
+  },
+  {
+   "id": "problem_h_blocksworld_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "h_blocksworld_large",
+   "valid": false,
+   "sha256": "1ac310e2f9d9304c11377b0c15ca4787074c672d158074c16bf223cb4d0a1f2e",
+   "kind": "wrong_arity",
+   "detail": {
+    "line": 41,
+    "before": "(on b68 b62)",
+    "after": "(on b68)",
+    "section": "init",
+    "action": null,
+    "symbol": "on",
+    "symbol_kind": "pred",
+    "declared_arity": 2,
+    "used_arity": 1
+   },
+   "patch": [
+    1084,
+    1088,
+    ""
+   ]
+  },
+  {
+   "id": "plan_h_blocksworld_large_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "h_blocksworld_large",
+   "valid": true,
+   "sha256": "b268b7d88fab2adaf44d4d5f4f5e2acdec5606f93a8b1ee24311d1971b24d2bc",
+   "steps": 576,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_blocksworld_large_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "blocksworld",
+   "from": "h_blocksworld_large",
+   "valid": false,
+   "sha256": "80c2283c57667812ec2f7edbd2e7a03f5e2ffe574abea0f384cc32794b4a05ae",
+   "kind": "swap",
+   "detail": {
+    "op": "swap",
+    "steps": [
+     424,
+     425
+    ],
+    "first": "(putdown b33)",
+    "second": "(pickup b78)"
+   },
+   "fails_at": 424,
+   "steps": 576,
+   "patch": [
+    6554,
+    6577,
+    "ickup b78)\n(putdown b33"
+   ]
+  },
+  {
+   "id": "problem_h_childsnack_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "childsnack",
+   "from": "h_childsnack_medium",
+   "valid": true,
+   "sha256": "2d10f795ef04e0e8ad824125b811d45c129815cb8cef906b0aea4f319a004afd"
+  },
+  {
+   "id": "problem_h_childsnack_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "childsnack",
+   "from": "h_childsnack_medium",
+   "valid": false,
+   "sha256": "e003963ac3cc9fc528e9ea6b4f0c8ac8a32389530be6927383053b0343597995",
+   "kind": "type_mismatch",
+   "detail": {
+    "line": 42,
+    "before": "(not_allergic_gluten child8)",
+    "after": "(not_allergic_gluten sandw11)",
+    "section": "init",
+    "action": null,
+    "symbol": "not_allergic_gluten",
+    "symbol_kind": "pred",
+    "declared_type": "child",
+    "used_object": "sandw11",
+    "used_type": "sandwich"
+   },
+   "patch": [
+    1520,
+    1526,
+    "sandw11"
+   ]
+  },
+  {
+   "id": "problem_h_childsnack_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "childsnack",
+   "from": "h_childsnack_large",
+   "valid": true,
+   "sha256": "4c0c80387832bb5fb8a49eea8b54514e4b27e64f2b3fdb47267303a5bc3d420d"
+  },
+  {
+   "id": "problem_h_childsnack_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "childsnack",
+   "from": "h_childsnack_large",
+   "valid": false,
+   "sha256": "a991549442cb6b94c61a62c200e4133d49da9dc4c2028113718bf1bc5e8fa67d",
+   "kind": "undeclared_predicate",
+   "detail": {
+    "line": 61,
+    "before": "(allergic_gluten child9)",
+    "after": "(allergic_glutens child9)",
+    "section": "init",
+    "action": null,
+    "declared": "allergic_gluten",
+    "used": "allergic_glutens"
+   },
+   "patch": [
+    2462,
+    2462,
+    "s"
+   ]
+  },
+  {
+   "id": "problem_h_ferry_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "ferry",
+   "from": "h_ferry_medium",
+   "valid": true,
+   "sha256": "0faeab5e19ba8ac40519a87e1feabe279068f925a200fad28b1cc8e6b3f0a193"
+  },
+  {
+   "id": "problem_h_ferry_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "ferry",
+   "from": "h_ferry_medium",
+   "valid": false,
+   "sha256": "fdfba7091ae47283e6ab1e907b6537c4176d68a58f3910f5d22d30a161f084d8",
+   "kind": "undeclared_type",
+   "detail": {
+    "line": 4,
+    "before": "car1 car2 car3 car4 car5 car6 car7 car8 car9 car10 car11 car12 car13 car14 car15 - car",
+    "after": "car1 car2 car3 car4 car5 car6 car7 car8 car9 car10 car11 car12 car13 car14 car15 - cars",
+    "section": "objects",
+    "declared": "car",
+    "used": "cars",
+    "object": "car8"
+   },
+   "patch": [
+    145,
+    145,
+    "s"
+   ]
+  },
+  {
+   "id": "plan_h_ferry_medium_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "ferry",
+   "from": "h_ferry_medium",
+   "valid": true,
+   "sha256": "a6438d2f202666f3fcac9f9d63855004f421690bdfc0905d6b096d275d99aa0c",
+   "steps": 82,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_ferry_medium_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "ferry",
+   "from": "h_ferry_medium",
+   "valid": false,
+   "sha256": "33fec2749a51ec2a261e950024700db7cfa60e73fae041abde434470d4fac8b7",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 52,
+    "removed": "(sail loc2 loc7)"
+   },
+   "fails_at": 52,
+   "steps": 81,
+   "patch": [
+    950,
+    967,
+    ""
+   ]
+  },
+  {
+   "id": "problem_h_ferry_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "ferry",
+   "from": "h_ferry_large",
+   "valid": true,
+   "sha256": "d878c4bd0714a775683c50b1db4ef38c01c4d7cc03ecca2b251ad3d6681725c9"
+  },
+  {
+   "id": "problem_h_ferry_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "ferry",
+   "from": "h_ferry_large",
+   "valid": false,
+   "sha256": "477acd803ed4af734dc43f585c193b81de0a4e0458a07d13500296ec9a34c922",
+   "kind": "undefined_object",
+   "detail": {
+    "line": 91,
+    "before": "(at car31 loc6)",
+    "after": "(at car31 loc29)",
+    "section": "goal",
+    "action": null,
+    "replaced": "loc6",
+    "used": "loc29"
+   },
+   "patch": [
+    2214,
+    2215,
+    "29"
+   ]
+  },
+  {
+   "id": "problem_h_floortile_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "floortile",
+   "from": "h_floortile_medium",
+   "valid": true,
+   "sha256": "9af130630d4aa577ce6042dac2a180634e987007d6d31a2989130704964cec21"
+  },
+  {
+   "id": "problem_h_floortile_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "floortile",
+   "from": "h_floortile_medium",
+   "valid": false,
+   "sha256": "782e62a5a8a738bb75abc63a8de4d95e6db61684464f7ab170193c9587522a88",
+   "kind": "wrong_arity",
+   "detail": {
+    "line": 65,
+    "before": "(down tile_3_2 tile_4_2 )",
+    "after": "(down tile_3_2 )",
+    "section": "init",
+    "action": null,
+    "symbol": "down",
+    "symbol_kind": "pred",
+    "declared_arity": 2,
+    "used_arity": 1
+   },
+   "patch": [
+    1433,
+    1442,
+    ""
+   ]
+  },
+  {
+   "id": "plan_h_floortile_medium_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "floortile",
+   "from": "h_floortile_medium",
+   "valid": true,
+   "sha256": "a76bf33be677d8ec13553c3153d9ec06f31ea505d98905411ca8a3e393851901",
+   "steps": 47,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_floortile_medium_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "floortile",
+   "from": "h_floortile_medium",
+   "valid": false,
+   "sha256": "ae5616c98fc5f30448493d3c678c84bed8c4549218d78214a29e9dcccbcad07e",
+   "kind": "replace_object",
+   "detail": {
+    "op": "replace",
+    "how": "sibling_grounding",
+    "step": 32,
+    "before": "(move_right robot2 tile_1_2 tile_1_3)",
+    "after": "(move_right robot2 tile_1_2 tile_0_2)"
+   },
+   "fails_at": 32,
+   "steps": 47,
+   "patch": [
+    1189,
+    1192,
+    "0_2"
+   ]
+  },
+  {
+   "id": "problem_h_floortile_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "floortile",
+   "from": "h_floortile_large",
+   "valid": true,
+   "sha256": "83ebfffbdb25b4dcfa350206eb3a8da2d56bcdbf3b4b29f778fb162769463e4a"
+  },
+  {
+   "id": "problem_h_floortile_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "floortile",
+   "from": "h_floortile_large",
+   "valid": false,
+   "sha256": "8bfe67b80cb50094eebeccdcb167ac9d5096644b9c93dfa7a4afca715b401a01",
+   "kind": "type_mismatch",
+   "detail": {
+    "line": 227,
+    "before": "(painted tile_6_3 black)",
+    "after": "(painted tile_6_3 tile_4_4)",
+    "section": "goal",
+    "action": null,
+    "symbol": "painted",
+    "symbol_kind": "pred",
+    "declared_type": "color",
+    "used_object": "tile_4_4",
+    "used_type": "tile"
+   },
+   "patch": [
+    5726,
+    5731,
+    "tile_4_4"
+   ]
+  },
+  {
+   "id": "problem_h_miconic_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "h_miconic_medium",
+   "valid": true,
+   "sha256": "ced0d1285b8440509e0d0b0c879b11f81f86d5ebf874e6a678f0900a2c0ac6cc"
+  },
+  {
+   "id": "problem_h_miconic_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "h_miconic_medium",
+   "valid": false,
+   "sha256": "82885cdda201b24576b43664a0ab94708c7b959b12b1ed525d64b4c20ef0aa89",
+   "kind": "undeclared_predicate",
+   "detail": {
+    "line": 214,
+    "before": "(above f15 f16)",
+    "after": "(aove f15 f16)",
+    "section": "init",
+    "action": null,
+    "declared": "above",
+    "used": "aove"
+   },
+   "patch": [
+    4173,
+    4174,
+    ""
+   ]
+  },
+  {
+   "id": "plan_h_miconic_medium_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "h_miconic_medium",
+   "valid": true,
+   "sha256": "42a8eeb04046b78eb9581811beeea52b7b43e77ae0a79e17001b5e4fa7a9a92d",
+   "steps": 58,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_miconic_medium_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "h_miconic_medium",
+   "valid": false,
+   "sha256": "8d1f0fdec91ef1320b8e52ef7b8ceed4bdca0a3f03c02948a05f8345274c96bb",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 31,
+    "removed": "(up f3 f11)"
+   },
+   "fails_at": 31,
+   "steps": 57,
+   "patch": [
+    424,
+    436,
+    ""
+   ]
+  },
+  {
+   "id": "problem_h_miconic_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "h_miconic_large",
+   "valid": true,
+   "sha256": "e3dfc324cbe165bca96a81e485d74d9b402d4385445bd917789c74b8912bd8cb"
+  },
+  {
+   "id": "problem_h_miconic_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "h_miconic_large",
+   "valid": false,
+   "sha256": "a50ac7ee26a7a485b18d3415613ac69f8bf639176a63ae6a5de484cb5648048d",
+   "kind": "undeclared_type",
+   "detail": {
+    "line": 5,
+    "before": "f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f22 f23 f24 f25 f26 f27 f28 f29 f30 f31 f32 f33 f34 f35 f36 f37 f38 f39 f40 f41 f42 f43 f44 f45 f46 f47 f48 f49 f50 - floor",
+    "after": "f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f22 f23 f24 f25 f26 f27 f28 f29 f30 f31 f32 f33 f34 f35 f36 f37 f38 f39 f40 f41 f42 f43 f44 f45 f46 f47 f48 f49 f50 - floors",
+    "section": "objects",
+    "declared": "floor",
+    "used": "floors",
+    "object": "f20"
+   },
+   "patch": [
+    468,
+    468,
+    "s"
+   ]
+  },
+  {
+   "id": "plan_h_miconic_large_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "h_miconic_large",
+   "valid": true,
+   "sha256": "6bfa3736da01c4ccd175ac612b85484fded92c731b910aa4d86dc9fa2e3a6e37",
+   "steps": 197,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_miconic_large_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "miconic",
+   "from": "h_miconic_large",
+   "valid": false,
+   "sha256": "94c23ae3a8c92d3c4a95d00c9755f49429025b28afb4b86ead938d7f88e72a3f",
+   "kind": "swap",
+   "detail": {
+    "op": "swap",
+    "steps": [
+     146,
+     147
+    ],
+    "first": "(down f25 f18)",
+    "second": "(depart f18 p36)"
+   },
+   "fails_at": 146,
+   "steps": 197,
+   "patch": [
+    2135,
+    2163,
+    "epart f18 p36)\n(down f25 f18"
+   ]
+  },
+  {
+   "id": "problem_h_rovers_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "h_rovers_medium",
+   "valid": true,
+   "sha256": "55819dd302fd31375dba7035ed828cd1d86b474a767b45e64e0e86a483aa95cb"
+  },
+  {
+   "id": "problem_h_rovers_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "h_rovers_medium",
+   "valid": false,
+   "sha256": "64ac377719c09ae4306c2817024ff45ab8dfed5f34635606b7adb4ecbab838f8",
+   "kind": "undefined_object",
+   "detail": {
+    "line": 47,
+    "before": "(visible waypoint3 waypoint1)",
+    "after": "(visible waypoint11 waypoint1)",
+    "section": "init",
+    "action": null,
+    "replaced": "waypoint3",
+    "used": "waypoint11"
+   },
+   "patch": [
+    1653,
+    1654,
+    "11"
+   ]
+  },
+  {
+   "id": "plan_h_rovers_medium_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "h_rovers_medium",
+   "valid": true,
+   "sha256": "efad762039199f5e97166a8267640cf5b218fd2f6fe22cf4cb8b1fce5306932a",
+   "steps": 109,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_rovers_medium_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "h_rovers_medium",
+   "valid": false,
+   "sha256": "f95273dd44efe7111db2ec8b5037c1e7c02502cd8fafbad50c28a12a10b46ce2",
+   "kind": "replace_object",
+   "detail": {
+    "op": "replace",
+    "how": "sibling_grounding",
+    "step": 78,
+    "before": "(navigate rover2 waypoint7 waypoint5)",
+    "after": "(navigate rover2 waypoint5 waypoint5)"
+   },
+   "fails_at": 78,
+   "steps": 109,
+   "patch": [
+    3713,
+    3714,
+    "5"
+   ]
+  },
+  {
+   "id": "problem_h_rovers_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "h_rovers_large",
+   "valid": true,
+   "sha256": "40a7b2a01e664037adf9c0f2816c3556e1f0cbff9e210038f4b574985fc03270"
+  },
+  {
+   "id": "problem_h_rovers_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "h_rovers_large",
+   "valid": false,
+   "sha256": "bbd86972ea112a30bf9d42afa22b9b3aec92baadb9c96a636d5f67dc041ef2b0",
+   "kind": "wrong_arity",
+   "detail": {
+    "line": 233,
+    "before": "(visible_from objective3 waypoint3)",
+    "after": "(visible_from objective3)",
+    "section": "init",
+    "action": null,
+    "symbol": "visible_from",
+    "symbol_kind": "pred",
+    "declared_arity": 2,
+    "used_arity": 1
+   },
+   "patch": [
+    9672,
+    9682,
+    ""
+   ]
+  },
+  {
+   "id": "plan_h_rovers_large_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "h_rovers_large",
+   "valid": true,
+   "sha256": "41ac4c8bbaa175524aba6e913b2828ed2301594b047a3c601b03e8105630b59e",
+   "steps": 202,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_rovers_large_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "rovers",
+   "from": "h_rovers_large",
+   "valid": false,
+   "sha256": "55c1a42019ba7d9d3feb80ef020a88c673a77edbbe6a6ae5ad1769be51b96d60",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 182,
+    "removed": "(navigate rover4 waypoint4 waypoint5)"
+   },
+   "fails_at": 182,
+   "steps": 201,
+   "patch": [
+    8826,
+    8864,
+    ""
+   ]
+  },
+  {
+   "id": "problem_h_satellite_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "h_satellite_medium",
+   "valid": true,
+   "sha256": "13d9ff8a00636b75274eef54935044c8f33691b1bb26dded255b1b94d012d7df"
+  },
+  {
+   "id": "problem_h_satellite_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "h_satellite_medium",
+   "valid": false,
+   "sha256": "d0542a389ac9bd7528fab509e3470d5ae41912008c519088bff68fb6f6e7db03",
+   "kind": "type_mismatch",
+   "detail": {
+    "line": 107,
+    "before": "(supports ins19 mod3)",
+    "after": "(supports ins19 sat12)",
+    "section": "init",
+    "action": null,
+    "symbol": "supports",
+    "symbol_kind": "pred",
+    "declared_type": "mode",
+    "used_object": "sat12",
+    "used_type": "satellite"
+   },
+   "patch": [
+    3075,
+    3079,
+    "sat12"
+   ]
+  },
+  {
+   "id": "plan_h_satellite_medium_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "h_satellite_medium",
+   "valid": true,
+   "sha256": "1f174ee15add9463c39906a6c543db55b11fc20c95b0bc51c5bd8ba301b59f56",
+   "steps": 52,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_satellite_medium_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "h_satellite_medium",
+   "valid": false,
+   "sha256": "a5229aa3a9400f3aaa319cb2756d1283f781473f32e1fe8ffc4aa418e961880b",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 35,
+    "removed": "(turn_to sat9 dir6 dir5)"
+   },
+   "fails_at": 35,
+   "steps": 51,
+   "patch": [
+    1042,
+    1067,
+    ""
+   ]
+  },
+  {
+   "id": "problem_h_satellite_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "h_satellite_large",
+   "valid": true,
+   "sha256": "d9b1953d0dee1841ddcedcc1602790ae771a0845aa6d7fb573fe00e80bf429b3"
+  },
+  {
+   "id": "problem_h_satellite_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "h_satellite_large",
+   "valid": false,
+   "sha256": "58a04826f66b99411ee07bd7fee3abae1ef34f325a6502679f085c1ff85f41c7",
+   "kind": "undeclared_predicate",
+   "detail": {
+    "line": 456,
+    "before": "(supports ins69 mod6)",
+    "after": "(suports ins69 mod6)",
+    "section": "init",
+    "action": null,
+    "declared": "supports",
+    "used": "suports"
+   },
+   "patch": [
+    13940,
+    13941,
+    ""
+   ]
+  },
+  {
+   "id": "plan_h_satellite_large_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "h_satellite_large",
+   "valid": true,
+   "sha256": "3c7e3a187d2f753ad7641d3a9bb5c0ef9b57efb24d4c1d8f59d39cf51d8548dc",
+   "steps": 211,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_satellite_large_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "satellite",
+   "from": "h_satellite_large",
+   "valid": false,
+   "sha256": "3ab3ea9d4967b39a86c9fb3da782a04ef8cb563a9b2eb33441643ce88df620c9",
+   "kind": "swap",
+   "detail": {
+    "op": "swap",
+    "steps": [
+     178,
+     179
+    ],
+    "first": "(take_image sat8 dir33 ins60 mod6)",
+    "second": "(turn_to sat8 dir19 dir33)"
+   },
+   "fails_at": 179,
+   "steps": 211,
+   "patch": [
+    5392,
+    5450,
+    "urn_to sat8 dir19 dir33)\n(take_image sat8 dir33 ins60 mod6"
+   ]
+  },
+  {
+   "id": "problem_h_sokoban_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "sokoban",
+   "from": "h_sokoban_medium",
+   "valid": true,
+   "sha256": "44b325e5ef29504d6de8087e65c6f50215ecf1a7a46f02007e9d35b009f33298"
+  },
+  {
+   "id": "problem_h_sokoban_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "sokoban",
+   "from": "h_sokoban_medium",
+   "valid": false,
+   "sha256": "773ea7ab9ea1f4e6584269da097418c7736617e78b4abc05d62f4fdcdb166ae9",
+   "kind": "undeclared_type",
+   "detail": {
+    "line": 4,
+    "before": "loc_1_1 loc_1_2 loc_1_3 loc_1_4 loc_1_5 loc_1_6 loc_1_7 loc_1_8 loc_1_9 loc_1_10 loc_1_11 loc_1_12 loc_2_1 loc_2_2 loc_2_3 loc_2_4 loc_2_5 loc_2_6 loc_2_7 loc_2_8 loc_2_9 loc_2_10 loc_2_11 loc_2_12 loc_3_1 loc_3_2 loc_3_3 loc_3_4 loc_3_5 loc_3_6 loc_3_7 loc_3_8 loc_3_9 loc_3_10 loc_3_11 loc_3_12 loc_4_1 loc_4_2 loc_4_3 loc_4_4 loc_4_5 loc_4_6 loc_4_7 loc_4_8 loc_4_9 loc_4_10 loc_4_11 loc_4_12 loc_5_1 loc_5_2 loc_5_3 loc_5_4 loc_5_5 loc_5_6 loc_5_7 loc_5_8 loc_5_9 loc_5_10 loc_5_11 loc_5_12 loc_6_1 loc_6_2 loc_6_3 loc_6_4 loc_6_5 loc_6_6 loc_6_7 loc_6_8 loc_6_9 loc_6_10 loc_6_11 loc_6_12 loc_7_1 loc_7_2 loc_7_3 loc_7_4 loc_7_5 loc_7_6 loc_7_7 loc_7_8 loc_7_9 loc_7_10 loc_7_11 loc_7_12 loc_8_1 loc_8_2 loc_8_3 loc_8_4 loc_8_5 loc_8_6 loc_8_7 loc_8_8 loc_8_9 loc_8_10 loc_8_11 loc_8_12 loc_9_1 loc_9_2 loc_9_3 loc_9_4 loc_9_5 loc_9_6 loc_9_7 loc_9_8 loc_9_9 loc_9_10 loc_9_11 loc_9_12 loc_10_1 loc_10_2 loc_10_3 loc_10_4 loc_10_5 loc_10_6 loc_10_7 loc_10_8 loc_10_9 loc_10_10 loc_10_11 loc_10_12 loc_11_1 loc_11_2 loc_11_3 loc_11_4 loc_11_5 loc_11_6 loc_11_7 loc_11_8 loc_11_9 loc_11_10 loc_11_11 loc_11_12 loc_12_1 loc_12_2 loc_12_3 loc_12_4 loc_12_5 loc_12_6 loc_12_7 loc_12_8 loc_12_9 loc_12_10 loc_12_11 loc_12_12 - location",
+    "after": "loc_1_1 loc_1_2 loc_1_3 loc_1_4 loc_1_5 loc_1_6 loc_1_7 loc_1_8 loc_1_9 loc_1_10 loc_1_11 loc_1_12 loc_2_1 loc_2_2 loc_2_3 loc_2_4 loc_2_5 loc_2_6 loc_2_7 loc_2_8 loc_2_9 loc_2_10 loc_2_11 loc_2_12 loc_3_1 loc_3_2 loc_3_3 loc_3_4 loc_3_5 loc_3_6 loc_3_7 loc_3_8 loc_3_9 loc_3_10 loc_3_11 loc_3_12 loc_4_1 loc_4_2 loc_4_3 loc_4_4 loc_4_5 loc_4_6 loc_4_7 loc_4_8 loc_4_9 loc_4_10 loc_4_11 loc_4_12 loc_5_1 loc_5_2 loc_5_3 loc_5_4 loc_5_5 loc_5_6 loc_5_7 loc_5_8 loc_5_9 loc_5_10 loc_5_11 loc_5_12 loc_6_1 loc_6_2 loc_6_3 loc_6_4 loc_6_5 loc_6_6 loc_6_7 loc_6_8 loc_6_9 loc_6_10 loc_6_11 loc_6_12 loc_7_1 loc_7_2 loc_7_3 loc_7_4 loc_7_5 loc_7_6 loc_7_7 loc_7_8 loc_7_9 loc_7_10 loc_7_11 loc_7_12 loc_8_1 loc_8_2 loc_8_3 loc_8_4 loc_8_5 loc_8_6 loc_8_7 loc_8_8 loc_8_9 loc_8_10 loc_8_11 loc_8_12 loc_9_1 loc_9_2 loc_9_3 loc_9_4 loc_9_5 loc_9_6 loc_9_7 loc_9_8 loc_9_9 loc_9_10 loc_9_11 loc_9_12 loc_10_1 loc_10_2 loc_10_3 loc_10_4 loc_10_5 loc_10_6 loc_10_7 loc_10_8 loc_10_9 loc_10_10 loc_10_11 loc_10_12 loc_11_1 loc_11_2 loc_11_3 loc_11_4 loc_11_5 loc_11_6 loc_11_7 loc_11_8 loc_11_9 loc_11_10 loc_11_11 loc_11_12 loc_12_1 loc_12_2 loc_12_3 loc_12_4 loc_12_5 loc_12_6 loc_12_7 loc_12_8 loc_12_9 loc_12_10 loc_12_11 loc_12_12 - locations",
+    "section": "objects",
+    "declared": "location",
+    "used": "locations",
+    "object": "loc_10_8"
+   },
+   "patch": [
+    1297,
+    1297,
+    "s"
+   ]
+  },
+  {
+   "id": "plan_h_sokoban_medium_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "sokoban",
+   "from": "h_sokoban_medium",
+   "valid": true,
+   "sha256": "6283e4cd693218cb78eccfbfff3ff02940411f4f1dffe0cd65cf103d2d66f475",
+   "steps": 146,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_sokoban_medium_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "sokoban",
+   "from": "h_sokoban_medium",
+   "valid": false,
+   "sha256": "4471c5bd241299db2ab4a9d08def64342365253c486576d2da4a0fb5ef1cd16e",
+   "kind": "replace_object",
+   "detail": {
+    "op": "replace",
+    "how": "sibling_grounding",
+    "step": 77,
+    "before": "(move loc_7_7 loc_8_7 down)",
+    "after": "(move loc_7_7 loc_7_4 down)"
+   },
+   "fails_at": 77,
+   "steps": 146,
+   "patch": [
+    2482,
+    2485,
+    "7_4"
+   ]
+  },
+  {
+   "id": "problem_h_sokoban_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "sokoban",
+   "from": "h_sokoban_large",
+   "valid": true,
+   "sha256": "0bc71032688d62afe0e4891d975306bd91253d618a9579c8b363f60e905ee3b8"
+  },
+  {
+   "id": "problem_h_sokoban_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "sokoban",
+   "from": "h_sokoban_large",
+   "valid": false,
+   "sha256": "71fb7f47a4a9926592f3b16ce45db67ae37c43d2b6b79443bd7abdf06bded6b6",
+   "kind": "undefined_object",
+   "detail": {
+    "line": 451,
+    "before": "(adjacent loc_11_2 loc_11_3 right)",
+    "after": "(adjacent loc_11_19 loc_11_3 right)",
+    "section": "init",
+    "action": null,
+    "replaced": "loc_11_2",
+    "used": "loc_11_19"
+   },
+   "patch": [
+    16298,
+    16299,
+    "19"
+   ]
+  },
+  {
+   "id": "plan_h_sokoban_large_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "sokoban",
+   "from": "h_sokoban_large",
+   "valid": true,
+   "sha256": "01f1d7f2a6a0955275bfd88e180eed07959e81376023537c3c65535fe2b855b3",
+   "steps": 263,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_sokoban_large_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "sokoban",
+   "from": "h_sokoban_large",
+   "valid": false,
+   "sha256": "ba949b9f4b417b144dc40cc3c97023c6f75f388e4a15643b97112e14b66dc40c",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 153,
+    "removed": "(move loc_14_5 loc_14_6 right)"
+   },
+   "fails_at": 153,
+   "steps": 262,
+   "patch": [
+    5368,
+    5399,
+    ""
+   ]
+  },
+  {
+   "id": "problem_h_spanner_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "spanner",
+   "from": "h_spanner_medium",
+   "valid": true,
+   "sha256": "6f1d5d4afa46a81b9afbcb85a0dd602d9666de281e4f966e6cc931420a2bf276"
+  },
+  {
+   "id": "problem_h_spanner_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "spanner",
+   "from": "h_spanner_medium",
+   "valid": false,
+   "sha256": "6eefc737e5abcceaa9d05f06679a40d32ae76a31550c83a02fefa82221e728ff",
+   "kind": "wrong_arity",
+   "detail": {
+    "line": 53,
+    "before": "(link location5 location6)",
+    "after": "(link location5)",
+    "section": "init",
+    "action": null,
+    "symbol": "link",
+    "symbol_kind": "pred",
+    "declared_arity": 2,
+    "used_arity": 1
+   },
+   "patch": [
+    1394,
+    1404,
+    ""
+   ]
+  },
+  {
+   "id": "plan_h_spanner_medium_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "spanner",
+   "from": "h_spanner_medium",
+   "valid": true,
+   "sha256": "5011c100fa77fbd9b3c2faea1079cc7e2141310b3a4e18658a69ea1efe41466d",
+   "steps": 25,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_spanner_medium_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "spanner",
+   "from": "h_spanner_medium",
+   "valid": false,
+   "sha256": "0388c0c05a9993c7ba57ff31466598c8faef5627828d3153f836e23284ac3f45",
+   "kind": "delete",
+   "detail": {
+    "op": "delete",
+    "step": 18,
+    "removed": "(walk location10 gate bob)"
+   },
+   "fails_at": 18,
+   "steps": 24,
+   "patch": [
+    587,
+    614,
+    ""
+   ]
+  },
+  {
+   "id": "problem_h_spanner_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "spanner",
+   "from": "h_spanner_large",
+   "valid": true,
+   "sha256": "7acbb54fc9301c3be8a4abb7983aa98d06fadb3e52179a6e8708ef469937a881"
+  },
+  {
+   "id": "problem_h_spanner_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "spanner",
+   "from": "h_spanner_large",
+   "valid": false,
+   "sha256": "9ac989516068dff62528c8668dbb72965b49269d8002058384c567141419f4cc",
+   "kind": "type_mismatch",
+   "detail": {
+    "line": 25,
+    "before": "(at spanner8 location10)",
+    "after": "(at spanner8 nut12)",
+    "section": "init",
+    "action": null,
+    "symbol": "at",
+    "symbol_kind": "pred",
+    "declared_type": "location",
+    "used_object": "nut12",
+    "used_type": "nut"
+   },
+   "patch": [
+    930,
+    940,
+    "nut12"
+   ]
+  },
+  {
+   "id": "problem_h_transport_medium_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "transport",
+   "from": "h_transport_medium",
+   "valid": true,
+   "sha256": "a77db4b9c61be859ed2d50503f2712841b860663f7350210a0bdab2ac488a0cc"
+  },
+  {
+   "id": "problem_h_transport_medium_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "transport",
+   "from": "h_transport_medium",
+   "valid": false,
+   "sha256": "c573e64bab1867bcbb3b022f59dcafc483c1e4866d83eec0b5aaf06cfe360c0e",
+   "kind": "undeclared_predicate",
+   "detail": {
+    "line": 199,
+    "before": "(road l9 l5)",
+    "after": "(roads l9 l5)",
+    "section": "init",
+    "action": null,
+    "declared": "road",
+    "used": "roads"
+   },
+   "patch": [
+    3717,
+    3717,
+    "s"
+   ]
+  },
+  {
+   "id": "plan_h_transport_medium_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "transport",
+   "from": "h_transport_medium",
+   "valid": true,
+   "sha256": "9e6cc609fba6a0edcee072852ed5aaca2d54a5b2f3f6fd262ea835d55fba9ce9",
+   "steps": 41,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_transport_medium_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "transport",
+   "from": "h_transport_medium",
+   "valid": false,
+   "sha256": "4c8863b4155f2b4af6671bed202819deb3d12ff2a501b9c12d1e2045970c972f",
+   "kind": "replace_object",
+   "detail": {
+    "op": "replace",
+    "how": "sibling_grounding",
+    "step": 25,
+    "before": "(drive v3 l2 l12)",
+    "after": "(drive v3 l4 l12)"
+   },
+   "fails_at": 25,
+   "steps": 41,
+   "patch": [
+    505,
+    506,
+    "4"
+   ]
+  },
+  {
+   "id": "problem_h_transport_large_valid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "transport",
+   "from": "h_transport_large",
+   "valid": true,
+   "sha256": "35fe1a093fd7705176a84b23962201190cc172501cb8ab02612068a73c04882c"
+  },
+  {
+   "id": "problem_h_transport_large_invalid",
+   "task": "problem validation",
+   "track": "classical",
+   "group": "transport",
+   "from": "h_transport_large",
+   "valid": false,
+   "sha256": "610e6c06b0803c5a3d0b0f3e0fbdecdea866c498e3d76cab79014a8bc0e9ef21",
+   "kind": "undeclared_type",
+   "detail": {
+    "line": 5,
+    "before": "p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 - package",
+    "after": "p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 - packages",
+    "section": "objects",
+    "declared": "package",
+    "used": "packages",
+    "object": "p19"
+   },
+   "patch": [
+    212,
+    212,
+    "s"
+   ]
+  },
+  {
+   "id": "plan_h_transport_large_valid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "transport",
+   "from": "h_transport_large",
+   "valid": true,
+   "sha256": "a3629f9e3522262069ef7c38f5003483cb503b1899550f82978a62026ad7b9f3",
+   "steps": 95,
+   "plan_by": "planner"
+  },
+  {
+   "id": "plan_h_transport_large_invalid",
+   "task": "plan validation",
+   "track": "classical",
+   "group": "transport",
+   "from": "h_transport_large",
+   "valid": false,
+   "sha256": "31b8d0dd80b91b016dfcbc406576d996104a58270afa09261176d972e2bee20d",
+   "kind": "replace_action",
+   "detail": {
+    "op": "replace",
+    "how": "other_action",
+    "step": 58,
+    "before": "(pick-up v1 l21 p4 c0 c1)",
+    "after": "(drop v1 l21 p4 c0 c1)"
+   },
+   "fails_at": 58,
+   "steps": 95,
+   "patch": [
+    1271,
+    1277,
+    "dro"
+   ]
+  }
+ ],
+ "left_out": []
+}

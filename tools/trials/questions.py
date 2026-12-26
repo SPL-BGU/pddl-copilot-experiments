@@ -26,6 +26,8 @@ NAMES = (" Your final answer is one line and nothing else, the names in any orde
 
 
 def items(root: Path | None = None, which: str = "check") -> list[dict]:
+    if which == "hard":             # such a question does not grow harder with the problem's search
+        return []
     out = []
     for it in B.load(root, which):
         p = {"id": it["id"], "items": which, "task": TASK, "track": it["track"], "set": it["group"],
