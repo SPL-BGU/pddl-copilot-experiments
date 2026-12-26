@@ -32,6 +32,7 @@ def rows_path(root: Path, commit: str, repeat: int) -> Path:
 def run(root: Path, commit: str, repeat: int, limit: int | None) -> None:
     plugins, path = T.check(root, commit), rows_path(root, commit, repeat)
     path.parent.mkdir(parents=True, exist_ok=True)
+    RUN.drop_cut_line(path)
     before = RUN.read_rows(path)
     stamped = {k: v for k, v in REC.stamp(T._git(T.tools_dir(root, commit), "rev-parse", "HEAD"),
                                           plugins, {}).items() if k not in ("llm_sha256", "runner_sha256")}
@@ -41,6 +42,7 @@ def run(root: Path, commit: str, repeat: int, limit: int | None) -> None:
     env, done = RUN.tool_env(S.BY_NAME["T"], path.parent), {r["id"] for r in before}
     todo = [p for p in RUN.problems(root, RUN.GENERATION, "benchmark") if p["id"] not in done][:limit]
     for k, p in enumerate(todo, 1):
+        RUN.keep_files(p)
         started = REC.now()
         with T.PlannerLock():
             rec = call(plugins, "pddl-solver", ["solve", TOOL[p["track"]], p["domain_path"],

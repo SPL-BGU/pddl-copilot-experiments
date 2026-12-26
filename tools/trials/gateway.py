@@ -72,6 +72,18 @@ async def send(client, retries: list, turn: int, **kw):
         await asyncio.sleep(wait)
 
 
+async def works(client, llm: dict) -> bool:
+    """Whether the gateway answers a short request to this LLM now. No part of any trial."""
+    try:
+        await client.chat.completions.create(
+            model=llm["route"], max_tokens=llm["max_tokens"], timeout=300.0,
+            messages=[{"role": "user", "content": "Reply with the word OK."}],
+            **({"extra_body": llm["extra_body"]} if llm.get("extra_body") else {}))
+    except Exception:  # noqa: BLE001
+        return False
+    return True
+
+
 def load_config(path: str | None = None) -> dict:
     p = Path(os.path.expanduser(path or os.environ.get("PDDL_GATEWAY_CONFIG") or DEFAULT_CONFIG))
     if not p.is_file():
