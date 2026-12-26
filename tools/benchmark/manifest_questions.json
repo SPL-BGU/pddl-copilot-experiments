@@ -1,0 +1,1868 @@
+{
+"tools_commit": "52e9317",
+"items": [
+{
+"id": "question_count_2048_pfile25_direction",
+"track": "numeric",
+"group": "2048",
+"from": "2048/pfile25",
+"kind": "count",
+"name": "direction",
+"answer": 4
+},
+{
+"id": "question_count_c_blocksworld_medium_1_object",
+"track": "classical",
+"group": "blocksworld",
+"from": "c_blocksworld_medium_1",
+"kind": "count",
+"name": null,
+"answer": 15
+},
+{
+"id": "question_count_c_childsnack_medium_4_tray",
+"track": "classical",
+"group": "childsnack",
+"from": "c_childsnack_medium_4",
+"kind": "count",
+"name": "tray",
+"answer": 3
+},
+{
+"id": "question_count_coins_pfile06_coin",
+"track": "numeric",
+"group": "coins",
+"from": "coins/pfile06",
+"kind": "count",
+"name": "coin",
+"answer": 5
+},
+{
+"id": "question_count_expedition_pfile2_waypoint",
+"track": "numeric",
+"group": "expedition",
+"from": "expedition/pfile2",
+"kind": "count",
+"name": "waypoint",
+"answer": 7
+},
+{
+"id": "question_count_c_ferry_small_3_car",
+"track": "classical",
+"group": "ferry",
+"from": "c_ferry_small_3",
+"kind": "count",
+"name": "car",
+"answer": 5
+},
+{
+"id": "question_count_c_floortile_large_1_robot",
+"track": "classical",
+"group": "floortile",
+"from": "c_floortile_large_1",
+"kind": "count",
+"name": "robot",
+"answer": 2
+},
+{
+"id": "question_count_forestfire_prob20_grass",
+"track": "numeric",
+"group": "forestfire",
+"from": "forestfire/prob20",
+"kind": "count",
+"name": "grass",
+"answer": 55
+},
+{
+"id": "question_count_gear-car_p000_gear",
+"track": "numeric",
+"group": "gear-car",
+"from": "gear-car/p000",
+"kind": "count",
+"name": "gear",
+"answer": 2
+},
+{
+"id": "question_count_line-exchange-snp_3_10_90_50_robot",
+"track": "numeric",
+"group": "line-exchange-snp",
+"from": "line-exchange-snp/3_10_90_50",
+"kind": "count",
+"name": "robot",
+"answer": 3
+},
+{
+"id": "question_count_c_miconic_small_5_passenger",
+"track": "classical",
+"group": "miconic",
+"from": "c_miconic_small_5",
+"kind": "count",
+"name": "passenger",
+"answer": 8
+},
+{
+"id": "question_count_onlycraft-sat_P03_sat_cell",
+"track": "numeric",
+"group": "onlycraft-sat",
+"from": "onlycraft-sat/P03_sat",
+"kind": "count",
+"name": "cell",
+"answer": 16
+},
+{
+"id": "question_count_petri-net_prob08-3_place",
+"track": "numeric",
+"group": "petri-net",
+"from": "petri-net/prob08-3",
+"kind": "count",
+"name": "place",
+"answer": 26
+},
+{
+"id": "question_count_rainbowttles-sat_p31_colour",
+"track": "numeric",
+"group": "rainbowttles-sat",
+"from": "rainbowttles-sat/p31",
+"kind": "count",
+"name": "colour",
+"answer": 6
+},
+{
+"id": "question_count_c_rovers_small_4_waypoint",
+"track": "classical",
+"group": "rovers",
+"from": "c_rovers_small_4",
+"kind": "count",
+"name": "waypoint",
+"answer": 6
+},
+{
+"id": "question_count_sailing-wind-sat_problem_9_person",
+"track": "numeric",
+"group": "sailing-wind-sat",
+"from": "sailing-wind-sat/problem_9",
+"kind": "count",
+"name": "person",
+"answer": 2
+},
+{
+"id": "question_count_c_satellite_medium_2_direction",
+"track": "classical",
+"group": "satellite",
+"from": "c_satellite_medium_2",
+"kind": "count",
+"name": "direction",
+"answer": 10
+},
+{
+"id": "question_count_settlers-snp_pfile4_store",
+"track": "numeric",
+"group": "settlers-snp",
+"from": "settlers-snp/pfile4",
+"kind": "count",
+"name": "store",
+"answer": 11
+},
+{
+"id": "question_count_c_sokoban_large_3_direction",
+"track": "classical",
+"group": "sokoban",
+"from": "c_sokoban_large_3",
+"kind": "count",
+"name": "direction",
+"answer": 4
+},
+{
+"id": "question_count_c_spanner_large_3_locatable",
+"track": "classical",
+"group": "spanner",
+"from": "c_spanner_large_3",
+"kind": "count",
+"name": "locatable",
+"answer": 33
+},
+{
+"id": "question_count_c_transport_small_2_locatable",
+"track": "classical",
+"group": "transport",
+"from": "c_transport_small_2",
+"kind": "count",
+"name": "locatable",
+"answer": 5
+},
+{
+"id": "question_count_ztalloc-sum_pfile3_register",
+"track": "numeric",
+"group": "ztalloc-sum",
+"from": "ztalloc-sum/pfile3",
+"kind": "count",
+"name": "register",
+"answer": 3
+},
+{
+"id": "question_count_2048_pfile8_status",
+"track": "numeric",
+"group": "2048",
+"from": "2048/pfile8",
+"kind": "count",
+"name": "status",
+"answer": 9
+},
+{
+"id": "question_count_c_blocksworld_large_4_object",
+"track": "classical",
+"group": "blocksworld",
+"from": "c_blocksworld_large_4",
+"kind": "count",
+"name": null,
+"answer": 120
+},
+{
+"id": "question_count_c_childsnack_medium_3_place",
+"track": "classical",
+"group": "childsnack",
+"from": "c_childsnack_medium_3",
+"kind": "count",
+"name": "place",
+"answer": 4
+},
+{
+"id": "question_count_coins_pfile01_coin",
+"track": "numeric",
+"group": "coins",
+"from": "coins/pfile01",
+"kind": "count",
+"name": "coin",
+"answer": 5
+},
+{
+"id": "question_count_expedition_pfile3_waypoint",
+"track": "numeric",
+"group": "expedition",
+"from": "expedition/pfile3",
+"kind": "count",
+"name": "waypoint",
+"answer": 8
+},
+{
+"id": "question_count_c_ferry_medium_4_car",
+"track": "classical",
+"group": "ferry",
+"from": "c_ferry_medium_4",
+"kind": "count",
+"name": "car",
+"answer": 18
+},
+{
+"id": "question_count_c_floortile_large_3_color",
+"track": "classical",
+"group": "floortile",
+"from": "c_floortile_large_3",
+"kind": "count",
+"name": "color",
+"answer": 2
+},
+{
+"id": "question_count_forestfire_prob15_location",
+"track": "numeric",
+"group": "forestfire",
+"from": "forestfire/prob15",
+"kind": "count",
+"name": "location",
+"answer": 30
+},
+{
+"id": "question_count_gear-car_p10_gear",
+"track": "numeric",
+"group": "gear-car",
+"from": "gear-car/p10",
+"kind": "count",
+"name": "gear",
+"answer": 3
+},
+{
+"id": "question_count_line-exchange-snp_4_10_90_100_robot",
+"track": "numeric",
+"group": "line-exchange-snp",
+"from": "line-exchange-snp/4_10_90_100",
+"kind": "count",
+"name": "robot",
+"answer": 4
+},
+{
+"id": "question_count_c_miconic_medium_1_floor",
+"track": "classical",
+"group": "miconic",
+"from": "c_miconic_medium_1",
+"kind": "count",
+"name": "floor",
+"answer": 15
+},
+{
+"id": "question_count_onlycraft-sat_P11_sat_cell",
+"track": "numeric",
+"group": "onlycraft-sat",
+"from": "onlycraft-sat/P11_sat",
+"kind": "count",
+"name": "cell",
+"answer": 64
+},
+{
+"id": "question_count_petri-net_prob07-2_place",
+"track": "numeric",
+"group": "petri-net",
+"from": "petri-net/prob07-2",
+"kind": "count",
+"name": "place",
+"answer": 18
+},
+{
+"id": "question_count_rainbowttles-sat_p37_colour",
+"track": "numeric",
+"group": "rainbowttles-sat",
+"from": "rainbowttles-sat/p37",
+"kind": "count",
+"name": "colour",
+"answer": 8
+},
+{
+"id": "question_count_c_rovers_large_3_rover",
+"track": "classical",
+"group": "rovers",
+"from": "c_rovers_large_3",
+"kind": "count",
+"name": "rover",
+"answer": 4
+},
+{
+"id": "question_count_sailing-wind-sat_problem_18_person",
+"track": "numeric",
+"group": "sailing-wind-sat",
+"from": "sailing-wind-sat/problem_18",
+"kind": "count",
+"name": "person",
+"answer": 2
+},
+{
+"id": "question_count_c_satellite_small_2_direction",
+"track": "classical",
+"group": "satellite",
+"from": "c_satellite_small_2",
+"kind": "count",
+"name": "direction",
+"answer": 5
+},
+{
+"id": "question_count_settlers-snp_pfile4_place",
+"track": "numeric",
+"group": "settlers-snp",
+"from": "settlers-snp/pfile4",
+"kind": "count",
+"name": "place",
+"answer": 6
+},
+{
+"id": "question_count_c_sokoban_small_4_location",
+"track": "classical",
+"group": "sokoban",
+"from": "c_sokoban_small_4",
+"kind": "count",
+"name": "location",
+"answer": 81
+},
+{
+"id": "question_count_c_spanner_large_5_nut",
+"track": "classical",
+"group": "spanner",
+"from": "c_spanner_large_5",
+"kind": "count",
+"name": "nut",
+"answer": 20
+},
+{
+"id": "question_count_c_transport_medium_3_size",
+"track": "classical",
+"group": "transport",
+"from": "c_transport_medium_3",
+"kind": "count",
+"name": "size",
+"answer": 4
+},
+{
+"id": "question_count_ztalloc-sum_pfile10_register",
+"track": "numeric",
+"group": "ztalloc-sum",
+"from": "ztalloc-sum/pfile10",
+"kind": "count",
+"name": "register",
+"answer": 4
+},
+{
+"id": "question_count_2048_pfile13_idx",
+"track": "numeric",
+"group": "2048",
+"from": "2048/pfile13",
+"kind": "count",
+"name": "idx",
+"answer": 4
+},
+{
+"id": "question_count_c_blocksworld_medium_3_object",
+"track": "classical",
+"group": "blocksworld",
+"from": "c_blocksworld_medium_3",
+"kind": "count",
+"name": null,
+"answer": 25
+},
+{
+"id": "question_count_c_childsnack_large_2_sandwich",
+"track": "classical",
+"group": "childsnack",
+"from": "c_childsnack_large_2",
+"kind": "count",
+"name": "sandwich",
+"answer": 21
+},
+{
+"id": "question_count_coins_pfile05_coin",
+"track": "numeric",
+"group": "coins",
+"from": "coins/pfile05",
+"kind": "count",
+"name": "coin",
+"answer": 5
+},
+{
+"id": "question_count_expedition_pfile2_sled",
+"track": "numeric",
+"group": "expedition",
+"from": "expedition/pfile2",
+"kind": "count",
+"name": "sled",
+"answer": 2
+},
+{
+"id": "question_count_c_ferry_large_4_car",
+"track": "classical",
+"group": "ferry",
+"from": "c_ferry_large_4",
+"kind": "count",
+"name": "car",
+"answer": 60
+},
+{
+"id": "question_effects_2048_shifting",
+"track": "numeric",
+"group": "2048",
+"from": "2048/pfile8",
+"kind": "effects",
+"name": "shifting",
+"answer": [
+"combine-finish",
+"play",
+"shift-finish",
+"shift-finish-to-combine"
+]
+},
+{
+"id": "question_effects_blocksworld_on",
+"track": "classical",
+"group": "blocksworld",
+"from": "c_blocksworld_small_1",
+"kind": "effects",
+"name": "on",
+"answer": [
+"stack",
+"unstack"
+]
+},
+{
+"id": "question_effects_childsnack_at_kitchen_content",
+"track": "classical",
+"group": "childsnack",
+"from": "c_childsnack_small_1",
+"kind": "effects",
+"name": "at_kitchen_content",
+"answer": [
+"make_sandwich",
+"make_sandwich_no_gluten"
+]
+},
+{
+"id": "question_effects_coins_no-coin-update",
+"track": "numeric",
+"group": "coins",
+"from": "coins/pfile01",
+"kind": "effects",
+"name": "no-coin-update",
+"answer": [
+"addcoin",
+"update-penalty"
+]
+},
+{
+"id": "question_effects_expedition_at",
+"track": "numeric",
+"group": "expedition",
+"from": "expedition/pfile1",
+"kind": "effects",
+"name": "at",
+"answer": [
+"move_backwards",
+"move_forwards"
+]
+},
+{
+"id": "question_effects_ferry_empty-ferry",
+"track": "classical",
+"group": "ferry",
+"from": "c_ferry_small_1",
+"kind": "effects",
+"name": "empty-ferry",
+"answer": [
+"board",
+"debark"
+]
+},
+{
+"id": "question_effects_floortile_clear",
+"track": "classical",
+"group": "floortile",
+"from": "c_floortile_small_1",
+"kind": "effects",
+"name": "clear",
+"answer": [
+"move_down",
+"move_left",
+"move_right",
+"move_up",
+"paint_down",
+"paint_up"
+]
+},
+{
+"id": "question_effects_forestfire_at",
+"track": "numeric",
+"group": "forestfire",
+"from": "forestfire/prob01",
+"kind": "effects",
+"name": "at",
+"answer": [
+"move-bushes",
+"move-grass",
+"pick-ax"
+]
+},
+{
+"id": "question_effects_gear-car_current_gear",
+"track": "numeric",
+"group": "gear-car",
+"from": "gear-car/p000",
+"kind": "effects",
+"name": "current_gear",
+"answer": [
+"gear_down",
+"gear_up"
+]
+},
+{
+"id": "question_effects_line-exchange-snp_pd",
+"track": "numeric",
+"group": "line-exchange-snp",
+"from": "line-exchange-snp/3_10_50_10",
+"kind": "effects",
+"name": "pd",
+"answer": [
+"conn",
+"disc"
+]
+},
+{
+"id": "question_effects_miconic_served",
+"track": "classical",
+"group": "miconic",
+"from": "c_miconic_small_1",
+"kind": "effects",
+"name": "served",
+"answer": [
+"depart"
+]
+},
+{
+"id": "question_effects_onlycraft-sat_tree_cell",
+"track": "numeric",
+"group": "onlycraft-sat",
+"from": "onlycraft-sat/P01_sat",
+"kind": "effects",
+"name": "tree_cell",
+"answer": [
+"break",
+"break_brutal",
+"place_tree_tap"
+]
+},
+{
+"id": "question_effects_rainbowttles-sat_upper-colour",
+"track": "numeric",
+"group": "rainbowttles-sat",
+"from": "rainbowttles-sat/p32",
+"kind": "effects",
+"name": "upper-colour",
+"answer": [
+"pour",
+"pour-to-empty-bottle"
+]
+},
+{
+"id": "question_effects_rovers_communicated_soil_data",
+"track": "classical",
+"group": "rovers",
+"from": "c_rovers_small_1",
+"kind": "effects",
+"name": "communicated_soil_data",
+"answer": [
+"communicate_soil_data"
+]
+},
+{
+"id": "question_effects_sailing-wind-sat_saved",
+"track": "numeric",
+"group": "sailing-wind-sat",
+"from": "sailing-wind-sat/problem_0",
+"kind": "effects",
+"name": "saved",
+"answer": [
+"save_person"
+]
+},
+{
+"id": "question_effects_satellite_power_avail",
+"track": "classical",
+"group": "satellite",
+"from": "c_satellite_small_1",
+"kind": "effects",
+"name": "power_avail",
+"answer": [
+"switch_off",
+"switch_on"
+]
+},
+{
+"id": "question_effects_settlers-snp_is-ship",
+"track": "numeric",
+"group": "settlers-snp",
+"from": "settlers-snp/pfile2",
+"kind": "effects",
+"name": "is-ship",
+"answer": [
+"buildship1"
+]
+},
+{
+"id": "question_effects_sokoban_at",
+"track": "classical",
+"group": "sokoban",
+"from": "c_sokoban_small_1",
+"kind": "effects",
+"name": "at",
+"answer": [
+"push"
+]
+},
+{
+"id": "question_effects_spanner_carrying",
+"track": "classical",
+"group": "spanner",
+"from": "c_spanner_small_1",
+"kind": "effects",
+"name": "carrying",
+"answer": [
+"pickup_spanner"
+]
+},
+{
+"id": "question_effects_transport_in",
+"track": "classical",
+"group": "transport",
+"from": "c_transport_small_1",
+"kind": "effects",
+"name": "in",
+"answer": [
+"drop",
+"pick-up"
+]
+},
+{
+"id": "question_effects_ztalloc-sum_free",
+"track": "numeric",
+"group": "ztalloc-sum",
+"from": "ztalloc-sum/pfile3",
+"kind": "effects",
+"name": "free",
+"answer": [
+"m1d3-finish",
+"m1d3-start"
+]
+},
+{
+"id": "question_effects_2048_must-combine",
+"track": "numeric",
+"group": "2048",
+"from": "2048/pfile8",
+"kind": "effects",
+"name": "must-combine",
+"answer": [
+"combine-finish",
+"play"
+]
+},
+{
+"id": "question_effects_blocksworld_on-table",
+"track": "classical",
+"group": "blocksworld",
+"from": "c_blocksworld_small_1",
+"kind": "effects",
+"name": "on-table",
+"answer": [
+"pickup",
+"putdown"
+]
+},
+{
+"id": "question_effects_childsnack_served",
+"track": "classical",
+"group": "childsnack",
+"from": "c_childsnack_small_1",
+"kind": "effects",
+"name": "served",
+"answer": [
+"serve_sandwich",
+"serve_sandwich_no_gluten"
+]
+},
+{
+"id": "question_effects_coins_coin-update",
+"track": "numeric",
+"group": "coins",
+"from": "coins/pfile01",
+"kind": "effects",
+"name": "coin-update",
+"answer": [
+"addcoin",
+"update-penalty"
+]
+},
+{
+"id": "question_effects_ferry_on",
+"track": "classical",
+"group": "ferry",
+"from": "c_ferry_small_1",
+"kind": "effects",
+"name": "on",
+"answer": [
+"board",
+"debark"
+]
+},
+{
+"id": "question_effects_floortile_robot-has",
+"track": "classical",
+"group": "floortile",
+"from": "c_floortile_small_1",
+"kind": "effects",
+"name": "robot-has",
+"answer": [
+"change_color"
+]
+},
+{
+"id": "question_effects_forestfire_has",
+"track": "numeric",
+"group": "forestfire",
+"from": "forestfire/prob01",
+"kind": "effects",
+"name": "has",
+"answer": [
+"pick-ax"
+]
+},
+{
+"id": "question_effects_line-exchange-snp_ps",
+"track": "numeric",
+"group": "line-exchange-snp",
+"from": "line-exchange-snp/3_10_50_10",
+"kind": "effects",
+"name": "ps",
+"answer": [
+"conn",
+"disc"
+]
+},
+{
+"id": "question_effects_miconic_origin",
+"track": "classical",
+"group": "miconic",
+"from": "c_miconic_small_1",
+"kind": "effects",
+"name": "origin",
+"answer": [
+"board"
+]
+},
+{
+"id": "question_effects_onlycraft-sat_low_tree_cell",
+"track": "numeric",
+"group": "onlycraft-sat",
+"from": "onlycraft-sat/P01_sat",
+"kind": "effects",
+"name": "low_tree_cell",
+"answer": [
+"break_low"
+]
+},
+{
+"id": "question_effects_rainbowttles-sat_colour-below",
+"track": "numeric",
+"group": "rainbowttles-sat",
+"from": "rainbowttles-sat/p32",
+"kind": "effects",
+"name": "colour-below",
+"answer": [
+"pour-to-empty-bottle"
+]
+},
+{
+"id": "question_effects_rovers_have_image",
+"track": "classical",
+"group": "rovers",
+"from": "c_rovers_small_1",
+"kind": "effects",
+"name": "have_image",
+"answer": [
+"take_image"
+]
+},
+{
+"id": "question_effects_satellite_pointing",
+"track": "classical",
+"group": "satellite",
+"from": "c_satellite_small_1",
+"kind": "effects",
+"name": "pointing",
+"answer": [
+"turn_to"
+]
+},
+{
+"id": "question_effects_settlers-snp_has-sawmill",
+"track": "numeric",
+"group": "settlers-snp",
+"from": "settlers-snp/pfile2",
+"kind": "effects",
+"name": "has-sawmill",
+"answer": [
+"buildsawmill1"
+]
+},
+{
+"id": "question_effects_sokoban_clear",
+"track": "classical",
+"group": "sokoban",
+"from": "c_sokoban_small_1",
+"kind": "effects",
+"name": "clear",
+"answer": [
+"push"
+]
+},
+{
+"id": "question_effects_spanner_loose",
+"track": "classical",
+"group": "spanner",
+"from": "c_spanner_small_1",
+"kind": "effects",
+"name": "loose",
+"answer": [
+"tighten_nut"
+]
+},
+{
+"id": "question_effects_transport_capacity",
+"track": "classical",
+"group": "transport",
+"from": "c_transport_small_1",
+"kind": "effects",
+"name": "capacity",
+"answer": [
+"drop",
+"pick-up"
+]
+},
+{
+"id": "question_effects_ztalloc-sum_normal",
+"track": "numeric",
+"group": "ztalloc-sum",
+"from": "ztalloc-sum/pfile3",
+"kind": "effects",
+"name": "normal",
+"answer": [
+"m1d3-finish",
+"m1d3-start"
+]
+},
+{
+"id": "question_effects_2048_shiftstatus",
+"track": "numeric",
+"group": "2048",
+"from": "2048/pfile8",
+"kind": "effects",
+"name": "shiftstatus",
+"answer": [
+"combine-finish",
+"combine-row-advance",
+"play",
+"shift-0000",
+"shift-0001",
+"shift-0010",
+"shift-0011",
+"shift-0100",
+"shift-0101",
+"shift-0110",
+"shift-0111",
+"shift-1000",
+"shift-1001",
+"shift-1010",
+"shift-1011",
+"shift-1100",
+"shift-1101",
+"shift-1110",
+"shift-1111",
+"shift-finish",
+"shift-finish-to-combine"
+]
+},
+{
+"id": "question_effects_childsnack_notexist",
+"track": "classical",
+"group": "childsnack",
+"from": "c_childsnack_small_1",
+"kind": "effects",
+"name": "notexist",
+"answer": [
+"make_sandwich",
+"make_sandwich_no_gluten"
+]
+},
+{
+"id": "question_effects_ferry_at",
+"track": "classical",
+"group": "ferry",
+"from": "c_ferry_small_1",
+"kind": "effects",
+"name": "at",
+"answer": [
+"board",
+"debark"
+]
+},
+{
+"id": "question_effects_floortile_robot-at",
+"track": "classical",
+"group": "floortile",
+"from": "c_floortile_small_1",
+"kind": "effects",
+"name": "robot-at",
+"answer": [
+"move_down",
+"move_left",
+"move_right",
+"move_up"
+]
+},
+{
+"id": "question_effects_miconic_lift-at",
+"track": "classical",
+"group": "miconic",
+"from": "c_miconic_small_1",
+"kind": "effects",
+"name": "lift-at",
+"answer": [
+"down",
+"up"
+]
+},
+{
+"id": "question_effects_onlycraft-sat_dead_tree_cell",
+"track": "numeric",
+"group": "onlycraft-sat",
+"from": "onlycraft-sat/P01_sat",
+"kind": "effects",
+"name": "dead_tree_cell",
+"answer": [
+"break_brutal"
+]
+},
+{
+"id": "question_effects_rainbowttles-sat_closed",
+"track": "numeric",
+"group": "rainbowttles-sat",
+"from": "rainbowttles-sat/p32",
+"kind": "effects",
+"name": "closed",
+"answer": [
+"close-bottle",
+"close-empty-bottle"
+]
+},
+{
+"id": "question_effects_rovers_at_soil_sample",
+"track": "classical",
+"group": "rovers",
+"from": "c_rovers_small_1",
+"kind": "effects",
+"name": "at_soil_sample",
+"answer": [
+"sample_soil"
+]
+},
+{
+"id": "question_effects_satellite_have_image",
+"track": "classical",
+"group": "satellite",
+"from": "c_satellite_small_1",
+"kind": "effects",
+"name": "have_image",
+"answer": [
+"take_image"
+]
+},
+{
+"id": "question_effects_settlers-snp_has-mine",
+"track": "numeric",
+"group": "settlers-snp",
+"from": "settlers-snp/pfile2",
+"kind": "effects",
+"name": "has-mine",
+"answer": [
+"buildmine1"
+]
+},
+{
+"id": "question_effects_spanner_usable",
+"track": "classical",
+"group": "spanner",
+"from": "c_spanner_small_1",
+"kind": "effects",
+"name": "usable",
+"answer": [
+"tighten_nut"
+]
+},
+{
+"id": "question_goal_2048_pfile8_pos",
+"track": "numeric",
+"group": "2048",
+"from": "2048/pfile8",
+"kind": "goal",
+"name": "pos",
+"answer": [
+"p11",
+"p12",
+"p13",
+"p14",
+"p21",
+"p22",
+"p23",
+"p24",
+"p31",
+"p32",
+"p33",
+"p34",
+"p41",
+"p42",
+"p43",
+"p44"
+]
+},
+{
+"id": "question_goal_c_blocksworld_small_1_object",
+"track": "classical",
+"group": "blocksworld",
+"from": "c_blocksworld_small_1",
+"kind": "goal",
+"name": null,
+"answer": [
+"b1",
+"b2",
+"b3",
+"b4"
+]
+},
+{
+"id": "question_goal_c_childsnack_medium_3_child",
+"track": "classical",
+"group": "childsnack",
+"from": "c_childsnack_medium_3",
+"kind": "goal",
+"name": "child",
+"answer": [
+"child1",
+"child10",
+"child11",
+"child2",
+"child3",
+"child4",
+"child5",
+"child6",
+"child7",
+"child8",
+"child9"
+]
+},
+{
+"id": "question_goal_expedition_pfile2_sled",
+"track": "numeric",
+"group": "expedition",
+"from": "expedition/pfile2",
+"kind": "goal",
+"name": "sled",
+"answer": [
+"s0",
+"s1"
+]
+},
+{
+"id": "question_goal_c_ferry_small_3_location",
+"track": "classical",
+"group": "ferry",
+"from": "c_ferry_small_3",
+"kind": "goal",
+"name": "location",
+"answer": [
+"loc2",
+"loc5",
+"loc6"
+]
+},
+{
+"id": "question_goal_c_floortile_large_4_color",
+"track": "classical",
+"group": "floortile",
+"from": "c_floortile_large_4",
+"kind": "goal",
+"name": "color",
+"answer": [
+"black",
+"white"
+]
+},
+{
+"id": "question_goal_forestfire_prob13_location",
+"track": "numeric",
+"group": "forestfire",
+"from": "forestfire/prob13",
+"kind": "goal",
+"name": "location",
+"answer": [
+"grass1_6",
+"grass5_6"
+]
+},
+{
+"id": "question_goal_line-exchange-snp_4_15_50_10_robot",
+"track": "numeric",
+"group": "line-exchange-snp",
+"from": "line-exchange-snp/4_15_50_10",
+"kind": "goal",
+"name": "robot",
+"answer": [
+"r0",
+"r1",
+"r2",
+"r3"
+]
+},
+{
+"id": "question_goal_c_miconic_medium_5_passenger",
+"track": "classical",
+"group": "miconic",
+"from": "c_miconic_medium_5",
+"kind": "goal",
+"name": "passenger",
+"answer": [
+"p1",
+"p10",
+"p11",
+"p12",
+"p13",
+"p14",
+"p15",
+"p16",
+"p17",
+"p18",
+"p19",
+"p2",
+"p20",
+"p3",
+"p4",
+"p5",
+"p6",
+"p7",
+"p8",
+"p9"
+]
+},
+{
+"id": "question_goal_petri-net_prob07-2_place",
+"track": "numeric",
+"group": "petri-net",
+"from": "petri-net/prob07-2",
+"kind": "goal",
+"name": "place",
+"answer": [
+"g",
+"p2",
+"p3",
+"p4",
+"p5",
+"q2",
+"q3",
+"q4",
+"q5"
+]
+},
+{
+"id": "question_goal_rainbowttles-sat_p37_bottle",
+"track": "numeric",
+"group": "rainbowttles-sat",
+"from": "rainbowttles-sat/p37",
+"kind": "goal",
+"name": "bottle",
+"answer": [
+"bottle01",
+"bottle02",
+"bottle03",
+"bottle04",
+"bottle05",
+"bottle06",
+"bottle07",
+"bottle08",
+"bottle09",
+"bottle10"
+]
+},
+{
+"id": "question_goal_c_rovers_small_3_mode",
+"track": "classical",
+"group": "rovers",
+"from": "c_rovers_small_3",
+"kind": "goal",
+"name": "mode",
+"answer": [
+"colour",
+"high_res",
+"low_res"
+]
+},
+{
+"id": "question_goal_sailing-wind-sat_problem_9_person",
+"track": "numeric",
+"group": "sailing-wind-sat",
+"from": "sailing-wind-sat/problem_9",
+"kind": "goal",
+"name": "person",
+"answer": [
+"p0",
+"p1"
+]
+},
+{
+"id": "question_goal_c_satellite_medium_5_mode",
+"track": "classical",
+"group": "satellite",
+"from": "c_satellite_medium_5",
+"kind": "goal",
+"name": "mode",
+"answer": [
+"mod1",
+"mod2",
+"mod3",
+"mod4"
+]
+},
+{
+"id": "question_goal_settlers-snp_pfile6_place",
+"track": "numeric",
+"group": "settlers-snp",
+"from": "settlers-snp/pfile6",
+"kind": "goal",
+"name": "place",
+"answer": [
+"location0",
+"location2",
+"location3",
+"location4",
+"location5"
+]
+},
+{
+"id": "question_goal_c_sokoban_small_2_box",
+"track": "classical",
+"group": "sokoban",
+"from": "c_sokoban_small_2",
+"kind": "goal",
+"name": "box",
+"answer": [
+"box1",
+"box2"
+]
+},
+{
+"id": "question_goal_c_spanner_medium_4_nut",
+"track": "classical",
+"group": "spanner",
+"from": "c_spanner_medium_4",
+"kind": "goal",
+"name": "nut",
+"answer": [
+"nut1",
+"nut2",
+"nut3",
+"nut4",
+"nut5",
+"nut6",
+"nut7",
+"nut8"
+]
+},
+{
+"id": "question_goal_c_transport_small_3_package",
+"track": "classical",
+"group": "transport",
+"from": "c_transport_small_3",
+"kind": "goal",
+"name": "package",
+"answer": [
+"p1",
+"p2",
+"p3"
+]
+},
+{
+"id": "question_goal_ztalloc-sum_pfile3_register",
+"track": "numeric",
+"group": "ztalloc-sum",
+"from": "ztalloc-sum/pfile3",
+"kind": "goal",
+"name": "register",
+"answer": [
+"r1",
+"r2",
+"r3"
+]
+},
+{
+"id": "question_goal_2048_pfile13_pos",
+"track": "numeric",
+"group": "2048",
+"from": "2048/pfile13",
+"kind": "goal",
+"name": "pos",
+"answer": [
+"p11",
+"p12",
+"p13",
+"p14",
+"p21",
+"p22",
+"p23",
+"p24",
+"p31",
+"p32",
+"p33",
+"p34",
+"p41",
+"p42",
+"p43",
+"p44"
+]
+},
+{
+"id": "question_goal_c_blocksworld_small_3_object",
+"track": "classical",
+"group": "blocksworld",
+"from": "c_blocksworld_small_3",
+"kind": "goal",
+"name": null,
+"answer": [
+"b1",
+"b2",
+"b3",
+"b4",
+"b5",
+"b6"
+]
+},
+{
+"id": "question_goal_c_childsnack_large_2_child",
+"track": "classical",
+"group": "childsnack",
+"from": "c_childsnack_large_2",
+"kind": "goal",
+"name": "child",
+"answer": [
+"child1",
+"child10",
+"child11",
+"child12",
+"child13",
+"child14",
+"child15",
+"child16",
+"child17",
+"child2",
+"child3",
+"child4",
+"child5",
+"child6",
+"child7",
+"child8",
+"child9"
+]
+},
+{
+"id": "question_goal_expedition_pfile10_waypoint",
+"track": "numeric",
+"group": "expedition",
+"from": "expedition/pfile10",
+"kind": "goal",
+"name": "waypoint",
+"answer": [
+"wa6",
+"wb6"
+]
+},
+{
+"id": "question_goal_c_ferry_small_5_location",
+"track": "classical",
+"group": "ferry",
+"from": "c_ferry_small_5",
+"kind": "goal",
+"name": "location",
+"answer": [
+"loc1",
+"loc2",
+"loc3",
+"loc6",
+"loc7",
+"loc8"
+]
+},
+{
+"id": "question_goal_c_floortile_small_1_color",
+"track": "classical",
+"group": "floortile",
+"from": "c_floortile_small_1",
+"kind": "goal",
+"name": "color",
+"answer": [
+"black",
+"white"
+]
+},
+{
+"id": "question_goal_forestfire_prob13_grass",
+"track": "numeric",
+"group": "forestfire",
+"from": "forestfire/prob13",
+"kind": "goal",
+"name": "grass",
+"answer": [
+"grass1_6",
+"grass5_6"
+]
+},
+{
+"id": "question_goal_line-exchange-snp_3_10_90_50_robot",
+"track": "numeric",
+"group": "line-exchange-snp",
+"from": "line-exchange-snp/3_10_90_50",
+"kind": "goal",
+"name": "robot",
+"answer": [
+"r0",
+"r1",
+"r2"
+]
+},
+{
+"id": "question_goal_c_miconic_small_5_passenger",
+"track": "classical",
+"group": "miconic",
+"from": "c_miconic_small_5",
+"kind": "goal",
+"name": "passenger",
+"answer": [
+"p1",
+"p2",
+"p3",
+"p4",
+"p5",
+"p6",
+"p7",
+"p8"
+]
+},
+{
+"id": "question_goal_petri-net_prob10-4_place",
+"track": "numeric",
+"group": "petri-net",
+"from": "petri-net/prob10-4",
+"kind": "goal",
+"name": "place",
+"answer": [
+"a3",
+"b3",
+"c3",
+"g"
+]
+},
+{
+"id": "question_goal_rainbowttles-sat_p31_bottle",
+"track": "numeric",
+"group": "rainbowttles-sat",
+"from": "rainbowttles-sat/p31",
+"kind": "goal",
+"name": "bottle",
+"answer": [
+"bottle01",
+"bottle02",
+"bottle03",
+"bottle04",
+"bottle05",
+"bottle06",
+"bottle07"
+]
+},
+{
+"id": "question_goal_c_rovers_large_2_objective",
+"track": "classical",
+"group": "rovers",
+"from": "c_rovers_large_2",
+"kind": "goal",
+"name": "objective",
+"answer": [
+"objective1",
+"objective10",
+"objective11",
+"objective12",
+"objective2",
+"objective3",
+"objective4",
+"objective5",
+"objective6",
+"objective7",
+"objective8",
+"objective9"
+]
+},
+{
+"id": "question_goal_sailing-wind-sat_problem_18_person",
+"track": "numeric",
+"group": "sailing-wind-sat",
+"from": "sailing-wind-sat/problem_18",
+"kind": "goal",
+"name": "person",
+"answer": [
+"p0",
+"p1"
+]
+},
+{
+"id": "question_goal_c_satellite_small_2_mode",
+"track": "classical",
+"group": "satellite",
+"from": "c_satellite_small_2",
+"kind": "goal",
+"name": "mode",
+"answer": [
+"mod1",
+"mod2"
+]
+},
+{
+"id": "question_goal_settlers-snp_pfile1_place",
+"track": "numeric",
+"group": "settlers-snp",
+"from": "settlers-snp/pfile1",
+"kind": "goal",
+"name": "place",
+"answer": [
+"location0",
+"location1",
+"location2"
+]
+},
+{
+"id": "question_goal_c_sokoban_medium_3_location",
+"track": "classical",
+"group": "sokoban",
+"from": "c_sokoban_medium_3",
+"kind": "goal",
+"name": "location",
+"answer": [
+"loc_10_7",
+"loc_3_7",
+"loc_4_4"
+]
+},
+{
+"id": "question_goal_c_spanner_small_5_nut",
+"track": "classical",
+"group": "spanner",
+"from": "c_spanner_small_5",
+"kind": "goal",
+"name": "nut",
+"answer": [
+"nut1",
+"nut2",
+"nut3",
+"nut4",
+"nut5"
+]
+},
+{
+"id": "question_goal_c_transport_small_2_package",
+"track": "classical",
+"group": "transport",
+"from": "c_transport_small_2",
+"kind": "goal",
+"name": "package",
+"answer": [
+"p1",
+"p2"
+]
+},
+{
+"id": "question_goal_ztalloc-sum_pfile8_register",
+"track": "numeric",
+"group": "ztalloc-sum",
+"from": "ztalloc-sum/pfile8",
+"kind": "goal",
+"name": "register",
+"answer": [
+"r1",
+"r2",
+"r3",
+"r4"
+]
+},
+{
+"id": "question_goal_2048_pfile19_pos",
+"track": "numeric",
+"group": "2048",
+"from": "2048/pfile19",
+"kind": "goal",
+"name": "pos",
+"answer": [
+"p11",
+"p12",
+"p13",
+"p14",
+"p21",
+"p22",
+"p23",
+"p24",
+"p31",
+"p32",
+"p33",
+"p34",
+"p41",
+"p42",
+"p43",
+"p44"
+]
+},
+{
+"id": "question_goal_c_blocksworld_medium_1_object",
+"track": "classical",
+"group": "blocksworld",
+"from": "c_blocksworld_medium_1",
+"kind": "goal",
+"name": null,
+"answer": [
+"b1",
+"b10",
+"b11",
+"b12",
+"b13",
+"b14",
+"b15",
+"b2",
+"b3",
+"b4",
+"b5",
+"b6",
+"b7",
+"b8",
+"b9"
+]
+},
+{
+"id": "question_goal_c_childsnack_small_3_child",
+"track": "classical",
+"group": "childsnack",
+"from": "c_childsnack_small_3",
+"kind": "goal",
+"name": "child",
+"answer": [
+"child1",
+"child2",
+"child3",
+"child4",
+"child5",
+"child6"
+]
+},
+{
+"id": "question_goal_expedition_pfile9_sled",
+"track": "numeric",
+"group": "expedition",
+"from": "expedition/pfile9",
+"kind": "goal",
+"name": "sled",
+"answer": [
+"s0",
+"s1"
+]
+},
+{
+"id": "question_goal_c_ferry_small_3_car",
+"track": "classical",
+"group": "ferry",
+"from": "c_ferry_small_3",
+"kind": "goal",
+"name": "car",
+"answer": [
+"car1",
+"car2",
+"car3",
+"car4",
+"car5"
+]
+},
+{
+"id": "question_goal_c_floortile_medium_5_tile",
+"track": "classical",
+"group": "floortile",
+"from": "c_floortile_medium_5",
+"kind": "goal",
+"name": "tile",
+"answer": [
+"tile_1_1",
+"tile_1_2",
+"tile_1_3",
+"tile_1_4",
+"tile_2_1",
+"tile_2_2",
+"tile_2_3",
+"tile_2_4",
+"tile_3_1",
+"tile_3_2",
+"tile_3_3",
+"tile_3_4",
+"tile_4_1",
+"tile_4_2",
+"tile_4_3",
+"tile_4_4"
+]
+},
+{
+"id": "question_goal_forestfire_prob10_location",
+"track": "numeric",
+"group": "forestfire",
+"from": "forestfire/prob10",
+"kind": "goal",
+"name": "location",
+"answer": [
+"grass1_8",
+"grass7_8"
+]
+},
+{
+"id": "question_goal_line-exchange-snp_3_10_50_10_robot",
+"track": "numeric",
+"group": "line-exchange-snp",
+"from": "line-exchange-snp/3_10_50_10",
+"kind": "goal",
+"name": "robot",
+"answer": [
+"r0",
+"r1",
+"r2"
+]
+},
+{
+"id": "question_goal_c_miconic_small_1_passenger",
+"track": "classical",
+"group": "miconic",
+"from": "c_miconic_small_1",
+"kind": "goal",
+"name": "passenger",
+"answer": [
+"p1",
+"p2",
+"p3"
+]
+},
+{
+"id": "question_goal_petri-net_prob08-3_place",
+"track": "numeric",
+"group": "petri-net",
+"from": "petri-net/prob08-3",
+"kind": "goal",
+"name": "place",
+"answer": [
+"a7",
+"b7",
+"c7",
+"g"
+]
+},
+{
+"id": "question_goal_rainbowttles-sat_p40_bottle",
+"track": "numeric",
+"group": "rainbowttles-sat",
+"from": "rainbowttles-sat/p40",
+"kind": "goal",
+"name": "bottle",
+"answer": [
+"bottle01",
+"bottle02",
+"bottle03",
+"bottle04",
+"bottle05",
+"bottle06",
+"bottle07",
+"bottle08",
+"bottle09",
+"bottle10"
+]
+},
+{
+"id": "question_goal_c_rovers_small_2_objective",
+"track": "classical",
+"group": "rovers",
+"from": "c_rovers_small_2",
+"kind": "goal",
+"name": "objective",
+"answer": [
+"objective1",
+"objective2",
+"objective3"
+]
+}
+],
+"left_out": []
+}

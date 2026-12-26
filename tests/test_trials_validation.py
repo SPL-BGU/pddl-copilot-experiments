@@ -107,6 +107,8 @@ def test_a_run_writes_rows_apart_from_plan_generation_and_reports_valid_and_inva
     monkeypatch.setattr(RUN.T, "_git", lambda *a: "0" * 40)
     monkeypatch.setattr(RUN, "Grader", None)                    # no validator is needed
     todo = [item(truth=t, id=f"i{k}") for k, t in enumerate((True, False, False))]
+    for p in todo:
+        p |= {k: str(tmp_path / "files" / v) for k, v in p.items() if k.endswith("_path") for v in [v[3:]]}
     go = lambda replies: asyncio.run(RUN.run_cell(  # noqa: E731
         tmp_path, tmp_path, "abcdef0", "llm", LLM, Scripted(replies), S.BY_NAME["N"], 1, todo,
         10 * G.MAX_TURNS, task="plan-validation"))
