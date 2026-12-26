@@ -1,0 +1,260 @@
+[
+ {
+  "id": "h_blocksworld_medium",
+  "domain": "blocksworld",
+  "size": "medium",
+  "seed": 7001,
+  "params": {
+   "b": 25
+  },
+  "sha256": "810e9a768cbd3abf522929bd1616f90d48f8d747d43430f86c65dd5c8b70070f",
+  "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
+ },
+ {
+  "id": "h_blocksworld_large",
+  "domain": "blocksworld",
+  "size": "large",
+  "seed": 7002,
+  "params": {
+   "b": 100
+  },
+  "sha256": "a2568aee677e70ef3b046edb3bd3e9e8bc5b81e25d04af4ed6770bd28a17e885",
+  "domain_sha256": "6a23f1c20e69220f78354bd8e0b8a47e90eb2fc5b91b2bc6528615df1d249bd8"
+ },
+ {
+  "id": "h_childsnack_medium",
+  "domain": "childsnack",
+  "size": "medium",
+  "seed": 7011,
+  "params": {
+   "c": 11,
+   "a": 5,
+   "t": 3,
+   "s": 14
+  },
+  "sha256": "2d10f795ef04e0e8ad824125b811d45c129815cb8cef906b0aea4f319a004afd",
+  "domain_sha256": "420c616cc1eddf8021f518f040d76b28c9b3480c55d4a8e6e5dc4f523beb7fc4"
+ },
+ {
+  "id": "h_childsnack_large",
+  "domain": "childsnack",
+  "size": "large",
+  "seed": 7012,
+  "params": {
+   "c": 20,
+   "a": 10,
+   "t": 3,
+   "s": 25
+  },
+  "sha256": "4c0c80387832bb5fb8a49eea8b54514e4b27e64f2b3fdb47267303a5bc3d420d",
+  "domain_sha256": "420c616cc1eddf8021f518f040d76b28c9b3480c55d4a8e6e5dc4f523beb7fc4"
+ },
+ {
+  "id": "h_ferry_medium",
+  "domain": "ferry",
+  "size": "medium",
+  "seed": 7021,
+  "params": {
+   "c": 15,
+   "l": 12
+  },
+  "sha256": "0faeab5e19ba8ac40519a87e1feabe279068f925a200fad28b1cc8e6b3f0a193",
+  "domain_sha256": "9a02ef4eeaafe0a380f6cc52a5ac92789fd76b8a2782c8cd8fb1ada3ccab358c"
+ },
+ {
+  "id": "h_ferry_large",
+  "domain": "ferry",
+  "size": "large",
+  "seed": 7022,
+  "params": {
+   "c": 50,
+   "l": 28
+  },
+  "sha256": "d878c4bd0714a775683c50b1db4ef38c01c4d7cc03ecca2b251ad3d6681725c9",
+  "domain_sha256": "9a02ef4eeaafe0a380f6cc52a5ac92789fd76b8a2782c8cd8fb1ada3ccab358c"
+ },
+ {
+  "id": "h_floortile_medium",
+  "domain": "floortile",
+  "size": "medium",
+  "seed": 7031,
+  "params": {
+   "r": 4,
+   "c": 3,
+   "p": 2
+  },
+  "sha256": "9af130630d4aa577ce6042dac2a180634e987007d6d31a2989130704964cec21",
+  "domain_sha256": "95b404b8256e908b9cab2b7887d4ba8ee16c14a2010825ce191438a530bc6f40"
+ },
+ {
+  "id": "h_floortile_large",
+  "domain": "floortile",
+  "size": "large",
+  "seed": 7032,
+  "params": {
+   "r": 6,
+   "c": 5,
+   "p": 2
+  },
+  "sha256": "83ebfffbdb25b4dcfa350206eb3a8da2d56bcdbf3b4b29f778fb162769463e4a",
+  "domain_sha256": "95b404b8256e908b9cab2b7887d4ba8ee16c14a2010825ce191438a530bc6f40"
+ },
+ {
+  "id": "h_miconic_medium",
+  "domain": "miconic",
+  "size": "medium",
+  "seed": 7041,
+  "params": {
+   "p": 15,
+   "f": 20
+  },
+  "sha256": "ced0d1285b8440509e0d0b0c879b11f81f86d5ebf874e6a678f0900a2c0ac6cc",
+  "domain_sha256": "110a7c6dd720f3d7d33529df211702ba1ccf5be7cb81bd9cd68270ea8dab2a8d"
+ },
+ {
+  "id": "h_miconic_large",
+  "domain": "miconic",
+  "size": "large",
+  "seed": 7042,
+  "params": {
+   "p": 50,
+   "f": 50
+  },
+  "sha256": "e3dfc324cbe165bca96a81e485d74d9b402d4385445bd917789c74b8912bd8cb",
+  "domain_sha256": "110a7c6dd720f3d7d33529df211702ba1ccf5be7cb81bd9cd68270ea8dab2a8d"
+ },
+ {
+  "id": "h_rovers_medium",
+  "domain": "rovers",
+  "size": "medium",
+  "seed": 7051,
+  "params": {
+   "r": 4,
+   "w": 10,
+   "c": 4,
+   "o": 8
+  },
+  "sha256": "55819dd302fd31375dba7035ed828cd1d86b474a767b45e64e0e86a483aa95cb",
+  "domain_sha256": "6510b0ffe08bd9a5c83368fdbf7ce9b34f63868c782c533a65d38db5bdc2364f"
+ },
+ {
+  "id": "h_rovers_large",
+  "domain": "rovers",
+  "size": "large",
+  "seed": 7052,
+  "params": {
+   "r": 4,
+   "w": 15,
+   "c": 5,
+   "o": 12
+  },
+  "sha256": "40a7b2a01e664037adf9c0f2816c3556e1f0cbff9e210038f4b574985fc03270",
+  "domain_sha256": "6510b0ffe08bd9a5c83368fdbf7ce9b34f63868c782c533a65d38db5bdc2364f"
+ },
+ {
+  "id": "h_satellite_medium",
+  "domain": "satellite",
+  "size": "medium",
+  "seed": 7061,
+  "params": {
+   "s": 12,
+   "i": 20,
+   "m": 3,
+   "d": 12
+  },
+  "sha256": "13d9ff8a00636b75274eef54935044c8f33691b1bb26dded255b1b94d012d7df",
+  "domain_sha256": "425b8c55307ff169a71bc1ad1c5af26986b1900e36b20644ef1ef968aecf813d"
+ },
+ {
+  "id": "h_satellite_large",
+  "domain": "satellite",
+  "size": "large",
+  "seed": 7062,
+  "params": {
+   "s": 50,
+   "i": 100,
+   "m": 6,
+   "d": 40
+  },
+  "sha256": "d9b1953d0dee1841ddcedcc1602790ae771a0845aa6d7fb573fe00e80bf429b3",
+  "domain_sha256": "425b8c55307ff169a71bc1ad1c5af26986b1900e36b20644ef1ef968aecf813d"
+ },
+ {
+  "id": "h_sokoban_medium",
+  "domain": "sokoban",
+  "size": "medium",
+  "seed": 7071,
+  "params": {
+   "g": 12,
+   "b": 3
+  },
+  "sha256": "44b325e5ef29504d6de8087e65c6f50215ecf1a7a46f02007e9d35b009f33298",
+  "domain_sha256": "f51105fba446010ac94ed08c7d788c8eed83f090996d3be460ab22cd52a4c5f8"
+ },
+ {
+  "id": "h_sokoban_large",
+  "domain": "sokoban",
+  "size": "large",
+  "seed": 7072,
+  "params": {
+   "g": 18,
+   "b": 5
+  },
+  "sha256": "0bc71032688d62afe0e4891d975306bd91253d618a9579c8b363f60e905ee3b8",
+  "domain_sha256": "f51105fba446010ac94ed08c7d788c8eed83f090996d3be460ab22cd52a4c5f8"
+ },
+ {
+  "id": "h_spanner_medium",
+  "domain": "spanner",
+  "size": "medium",
+  "seed": 7081,
+  "params": {
+   "s": 11,
+   "n": 7,
+   "l": 10
+  },
+  "sha256": "6f1d5d4afa46a81b9afbcb85a0dd602d9666de281e4f966e6cc931420a2bf276",
+  "domain_sha256": "ccaabd33ab84a52a83d8881c37d56349dc23a8ef033d8a44a6b6c76879f3769a"
+ },
+ {
+  "id": "h_spanner_large",
+  "domain": "spanner",
+  "size": "large",
+  "seed": 7082,
+  "params": {
+   "s": 20,
+   "n": 12,
+   "l": 15
+  },
+  "sha256": "7acbb54fc9301c3be8a4abb7983aa98d06fadb3e52179a6e8708ef469937a881",
+  "domain_sha256": "ccaabd33ab84a52a83d8881c37d56349dc23a8ef033d8a44a6b6c76879f3769a"
+ },
+ {
+  "id": "h_transport_medium",
+  "domain": "transport",
+  "size": "medium",
+  "seed": 7091,
+  "params": {
+   "v": 5,
+   "p": 10,
+   "l": 20,
+   "m": 3
+  },
+  "sha256": "a77db4b9c61be859ed2d50503f2712841b860663f7350210a0bdab2ac488a0cc",
+  "domain_sha256": "e54d2a651bd9d8a598ffdffda9907c6c862d9a091aff8fcc51e2e052fe769a14"
+ },
+ {
+  "id": "h_transport_large",
+  "domain": "transport",
+  "size": "large",
+  "seed": 7092,
+  "params": {
+   "v": 10,
+   "p": 25,
+   "l": 40,
+   "m": 4
+  },
+  "sha256": "35fe1a093fd7705176a84b23962201190cc172501cb8ab02612068a73c04882c",
+  "domain_sha256": "e54d2a651bd9d8a598ffdffda9907c6c862d9a091aff8fcc51e2e052fe769a14"
+ }
+]
