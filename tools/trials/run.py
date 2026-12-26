@@ -21,9 +21,10 @@ again. Pilot answers are never part of a result.
 A request that fails for a reason outside the trial (the network, a rate limit, a server error) is
 sent again up to four times. If it still fails, the trial leaves no row, the failure is written to
 `failures.jsonl`, and the next start asks the problem again; after its third failure it gets a row
-that ends as "failed". Five failures in a row stop the run and count against no problem, because then
-the fault is not the problem's. A refused key, or a tool server that is gone, stops the run at once.
-Five time-outs in a row stop it too. A request that the LLM does not finish
+that ends as "failed". Whose fault it is, one short request decides: after five failures in a row, and at the end of a
+cell. When the gateway answers it, the failures count against their problems and the run goes on;
+when it does not, the run stops and they count against none. A refused key, or a tool server that is gone, stops the run at once.
+Five time-outs in a row are checked in the same way. A request that the LLM does not finish
 in 30 minutes, or that the gateway refuses as it stands (the conversation no longer fits the LLM's
 window), is an outcome: it ends the trial, with a row.
 
@@ -238,7 +239,7 @@ async def ask(out: Path, root: Path, plugins: Path, commit: str, llm_name: str, 
             f.write(json.dumps(row) + "\n")
 
     def count_failures() -> None:
-        """The gateway works again, or the cell ended without a stop: the failures were the trials'."""
+        """The gateway works, so the failures were the trials' own."""
         while failed:
             p, started = failed.pop(0)
             failures[p["id"]] += 1
@@ -280,8 +281,11 @@ async def ask(out: Path, root: Path, plugins: Path, commit: str, llm_name: str, 
                         count_failures()          # a problem that ends the server each time gets a row
                     elif status in (401, 403):
                         stop = f"the gateway refused the key or this machine ({status})"
-                    elif len(failed) >= FAILURES_IN_A_ROW:
-                        stop = f"{len(failed)} trials in a row failed"
+                    elif len(failed) >= FAILURES_IN_A_ROW and not stop:
+                        if await G.works(client, llm):
+                            count_failures()
+                        else:
+                            stop = f"{len(failed)} trials in a row failed and the gateway does not answer"
                 print(f"  {p['id']}: request failed, no row: {type(e).__name__} {status or ''}", flush=True)
                 return
             grade = await asyncio.to_thread(grade_of, p, trial,
@@ -290,7 +294,9 @@ async def ask(out: Path, root: Path, plugins: Path, commit: str, llm_name: str, 
                 used += trial["n_requests"] - G.MAX_TURNS
                 timeouts = timeouts + 1 if trial["ending"] == "timeout" else 0
                 if timeouts >= TIMEOUTS_IN_A_ROW:
-                    stop = stop or f"{timeouts} trials in a row ran out of time"
+                    if not await G.works(client, llm):
+                        stop = stop or f"{timeouts} trials in a row ran out of time and the gateway does not answer"
+                    timeouts = 0
                 elif not timeouts and not stop:
                     count_failures()
                 if set(trial["served_as"]) - served:
@@ -304,8 +310,11 @@ async def ask(out: Path, root: Path, plugins: Path, commit: str, llm_name: str, 
 
     try:
         await asyncio.gather(*(one(p) for p in todo))
-        if not stop:
-            count_failures()
+        if failed and not stop:
+            if await G.works(client, llm):
+                count_failures()
+            else:
+                stop = "trials failed at the end of the cell and the gateway does not answer"
     finally:
         if own_toolbox is not None:
             await own_toolbox.close()

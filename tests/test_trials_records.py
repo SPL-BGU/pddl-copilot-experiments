@@ -85,8 +85,8 @@ def test_every_row_holds_its_setup_and_another_setup_halts(cell, monkeypatch):
 def test_a_trial_that_fails_three_times_gets_a_row_that_says_so(cell):
     down = [_error(503, "x")] * 3                       # the first request and two more
     for k in (1, 2):
-        assert cell(Faulty([], down), n=1)["held"] == ["q0"] and not cell.rows()
-    assert cell(Faulty([], down), n=1)["held"] == []
+        assert cell(Faulty([{"text": "OK"}], down), n=1)["held"] == ["q0"] and not cell.rows()
+    assert cell(Faulty([{"text": "OK"}], down), n=1)["held"] == []
     assert [(r["ending"], r["delivered_valid"], r["n_requests"]) for r in cell.rows()] == [("failed", False, 0)]
     assert sum(r.get("counts", False) for r in RUN.read_rows(cell.dir / "failures.jsonl")) == 3
 
@@ -150,7 +150,7 @@ def test_an_outage_counts_against_no_problem_however_often_the_run_is_started(ce
 def test_a_problem_that_fails_while_others_work_gets_its_row_at_the_third_start(cell):
     class One(Scripted):                               # an error for q0 only
         async def create(self, **kw):
-            if "D0" in kw["messages"][1]["content"]:
+            if "D0" in kw["messages"][-1]["content"]:
                 raise _error(501, "x")
             return await super().create(**kw)
     cell.probs[0]["domain_text"] = "D0"
@@ -235,3 +235,33 @@ def test_the_files_of_a_trial_are_there_again_when_the_system_removed_them(cell)
     RUN.Path(d).unlink()
     cell(Scripted([{"text": "(a)"}]), n=2)
     assert RUN.Path(d).read_text() == "D"
+
+
+def test_an_outage_with_one_problem_left_counts_against_nobody(cell):
+    for _ in range(4):
+        assert "does not answer" in cell(Faulty([], [_error(503, "x")] * 100), n=1)["stopped"]
+    assert not cell.rows()
+
+
+def test_a_cell_ends_although_many_of_its_problems_always_fail(cell):
+    class Six(Scripted):
+        async def create(self, **kw):
+            if "BAD" in kw["messages"][-1]["content"]:
+                raise _error(500, "x")
+            self.replies.append({"text": "(a)"})
+            return await super().create(**kw)
+    for p in cell.probs[:6]:
+        p["domain_text"] = "BAD"
+    assert [len(cell(Six([]))["held"]) for _ in range(3)] == [6, 6, 0]
+    assert sorted(r["ending"] for r in cell.rows()) == ["answer"] * 2 + ["failed"] * 6
+
+
+def test_timeouts_of_a_gateway_that_answers_do_not_stop_the_run(cell):
+    class Slow(Scripted):
+        async def create(self, **kw):
+            if len(kw["messages"]) == 2:
+                raise APITimeoutError
+            self.replies.append({"text": "OK"})
+            return await super().create(**kw)
+    res = cell(Slow([]))
+    assert "stopped" not in res and [r["ending"] for r in cell.rows()] == ["timeout"] * 8
