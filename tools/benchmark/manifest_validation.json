@@ -1,7 +1,7 @@
 {
  "tools_commit": "d585ddb",
  "val_sha256": "44a07d6d3b2917c7c3df8e3932a3b895a8062b4e0f5fa0343f9f1ad409c4a9fe",
- "ipc2026_commit": "fbf5c021d63d31f2dc2f45f569c07f18bda5a704",
+ "ipc2026_commit": "85195dbbcccd90ef6359605e43baf7ceb4b5a786",
  "items": [
   {
    "id": "problem_c_blocksworld_small_1_valid",
